@@ -126,6 +126,10 @@
         <source>Behaviour</source>
         <translation>Elgsena</translation>
     </message>
+    <message>
+        <source>Devices</source>
+        <translation>Įrenginiai</translation>
+    </message>
 </context>
 <context>
     <name>AddDirectoryServerDialog</name>
@@ -871,6 +875,88 @@
     </message>
 </context>
 <context>
+    <name>DeviceActions</name>
+    <message>
+        <source>This device signs out through the sign-out.</source>
+        <translation>Šis įrenginys atsijungia įprastu atsijungimu.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password.</source>
+        <translation>Serveris nepriėmė slaptažodžio.</translation>
+    </message>
+    <message>
+        <source>Your server wants a confirmation this app cannot give. Sign the device out from another client.</source>
+        <translation>Tavo serveris prašo patvirtinimo, kurio ši programėlė negali suteikti. Atjunk įrenginį iš kitos programėlės.</translation>
+    </message>
+    <message>
+        <source>Your server names no account page for signing devices out.</source>
+        <translation>Tavo serveris nenurodo paskyros puslapio įrenginiams atjungti.</translation>
+    </message>
+    <message>
+        <source>The server did not answer in time.</source>
+        <translation>Serveris neatsakė laiku.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Neprisijungta.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Serveris atmetė užklausą.</translation>
+    </message>
+</context>
+<context>
+    <name>DevicesPage</name>
+    <message>
+        <source>Never seen</source>
+        <translation>Niekada nematytas</translation>
+    </message>
+    <message>
+        <source>Last active %1</source>
+        <translation>Paskutinį kartą aktyvus %1</translation>
+    </message>
+    <message>
+        <source>Verified</source>
+        <translation>Patvirtintas</translation>
+    </message>
+    <message>
+        <source>Not verified</source>
+        <translation>Nepatvirtintas</translation>
+    </message>
+    <message>
+        <source>No encryption keys</source>
+        <translation>Nėra šifravimo raktų</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>Įrenginiai</translation>
+    </message>
+    <message>
+        <source>Every device signed in to your account. Sign out the ones you no longer use: each can read your encrypted messages.</source>
+        <translation>Visi įrenginiai, prisijungę prie tavo paskyros. Atjunk tuos, kurių nebenaudoji: kiekvienas iš jų gali skaityti tavo šifruotas žinutes.</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Atnaujinti</translation>
+    </message>
+    <message>
+        <source>This device</source>
+        <translation>Šis įrenginys</translation>
+    </message>
+    <message>
+        <source>Sign out this device</source>
+        <translation>Atjungti šį įrenginį</translation>
+    </message>
+    <message>
+        <source>No devices listed</source>
+        <translation>Įrenginių nėra</translation>
+    </message>
+    <message>
+        <source>Pull down to ask the server again.</source>
+        <translation>Patrauk žemyn, kad dar kartą paklaustum serverio.</translation>
+    </message>
+</context>
+<context>
     <name>DirectoryPage</name>
     <message>
         <source>Remove this server</source>
@@ -919,6 +1005,14 @@
     <message>
         <source>Public rooms of the chosen directory show up here.</source>
         <translation>Pasirinkto katalogo vieši kambariai atsiranda čia.</translation>
+    </message>
+    <message>
+        <source>Request sent. The room&apos;s moderators decide; an invitation appears in the chat list.</source>
+        <translation>Prašymas išsiųstas. Sprendžia kambario moderatoriai; pakvietimas atsiras pokalbių sąraše.</translation>
+    </message>
+    <message>
+        <source>Ask to join</source>
+        <translation>Prašyti prisijungti</translation>
     </message>
 </context>
 <context>
@@ -1049,6 +1143,18 @@
         <source>Set up cross-signing</source>
         <translation>Nustatyti kryžminį pasirašymą</translation>
     </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Kambarių raktai</translation>
+    </message>
+    <message>
+        <source>Your room keys as a file locked with a passphrase, for a device without the backup, or to read history from another client.</source>
+        <translation>Tavo kambarių raktai kaip slaptafraze užrakintas failas – įrenginiui be atsarginės kopijos arba istorijai skaityti kitoje programėlėje.</translation>
+    </message>
+    <message>
+        <source>Export or import room keys</source>
+        <translation>Eksportuoti arba importuoti kambarių raktus</translation>
+    </message>
 </context>
 <context>
     <name>ErrorLogPage</name>
@@ -1078,6 +1184,108 @@
     <message>
         <source>Forward to</source>
         <translation>Persiųsti</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetActions</name>
+    <message>
+        <source>Your server wants your password for this. Nothing has been changed yet.</source>
+        <translation>Tavo serveris tam prašo tavo slaptažodžio. Kol kas niekas nepakeista.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
+        <translation>Serveris nepriėmė slaptažodžio. Senoji raktų atsarginė kopija jau gali būti ištrinta; pradėk iš naujo.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
+        <translation>Atstatymas sustabdytas. Senoji raktų atsarginė kopija jau gali būti ištrinta; pradėk iš naujo, kad jį užbaigtum.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Start again to finish the reset.</source>
+        <translation>Patvirtinimas negautas laiku. Pradėk iš naujo, kad užbaigtum atstatymą.</translation>
+    </message>
+    <message>
+        <source>A reset is already running.</source>
+        <translation>Atstatymas jau vykdomas.</translation>
+    </message>
+    <message>
+        <source>Your server named no secure page to approve the reset.</source>
+        <translation>Tavo serveris nenurodė saugaus puslapio atstatymui patvirtinti.</translation>
+    </message>
+    <message>
+        <source>The reset was not confirmed.</source>
+        <translation>Atstatymas nepatvirtintas.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Neprisijungta.</translation>
+    </message>
+    <message>
+        <source>The reset failed. Start again to finish it.</source>
+        <translation>Atstatymas nepavyko. Pradėk iš naujo, kad jį užbaigtum.</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetPage</name>
+    <message>
+        <source>Done. This device holds a new identity. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Atlikta. Šis įrenginys turi naują tapatybę. Dabar sukurk naują raktų atsarginę kopiją ir iš naujo patvirtink kitus savo įrenginius.</translation>
+    </message>
+    <message>
+        <source>Really reset your identity?</source>
+        <translation>Tikrai atstatyti tavo tapatybę?</translation>
+    </message>
+    <message>
+        <source>Encryption identity</source>
+        <translation>Šifravimo tapatybė</translation>
+    </message>
+    <message>
+        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Pirmiausia ištrinama tavo raktų atsarginė kopija. Žinutės, kurių dabar negali perskaityti, liks neįskaitomos visam laikui, o kiekvienas asmuo ir įrenginys turės tave patvirtinti iš naujo.</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Atstatyti</translation>
+    </message>
+    <message>
+        <source>Reset identity</source>
+        <translation>Atstatyti tapatybę</translation>
+    </message>
+    <message>
+        <source>Only for when your recovery key is lost and none of your other devices is verified. A reset cannot be undone: the key backup on the server is deleted, encrypted history this device cannot read now is lost, and everybody who verified you sees a warning until they verify you again.</source>
+        <translation>Tik tuo atveju, jei pametei atkūrimo raktą ir nė vienas kitas tavo įrenginys nėra patvirtintas. Atstatymo atšaukti negalima: raktų atsarginė kopija serveryje ištrinama, šifruota istorija, kurios šis įrenginys dabar negali perskaityti, prarandama, o visi, kurie tave patvirtino, mato įspėjimą, kol tavęs nepatvirtins iš naujo.</translation>
+    </message>
+    <message>
+        <source>If you still have the recovery key or a verified device, go back and use that instead.</source>
+        <translation>Jei dar turi atkūrimo raktą arba patvirtintą įrenginį, grįžk ir naudok jį.</translation>
+    </message>
+    <message>
+        <source>I understand and want to reset</source>
+        <translation>Suprantu ir noriu atstatyti</translation>
+    </message>
+    <message>
+        <source>Arms the button below.</source>
+        <translation>Įjungia mygtuką žemiau.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Tavo slaptažodis</translation>
+    </message>
+    <message>
+        <source>Approve the reset on your account page in the browser, then come back. This page waits.</source>
+        <translation>Patvirtink atstatymą savo paskyros puslapyje naršyklėje ir tada grįžk. Šis puslapis laukia.</translation>
+    </message>
+    <message>
+        <source>Open the account page again</source>
+        <translation>Vėl atverti paskyros puslapį</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Sustabdyti</translation>
+    </message>
+    <message>
+        <source>Set up the key backup</source>
+        <translation>Sukurti raktų atsarginę kopiją</translation>
     </message>
 </context>
 <context>
@@ -1166,6 +1374,33 @@
     <message>
         <source>The room appears in the list once the server has answered. Joining a large public room can take a moment.</source>
         <translation>Kambarys atsiranda sąraše, kai tik serveris atsako. Prisijungti prie didelio viešo kambario gali užtrukti.</translation>
+    </message>
+</context>
+<context>
+    <name>KnockRequestsPage</name>
+    <message>
+        <source>Requests to join</source>
+        <translation>Prašymai prisijungti</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Įkelti iš naujo</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Priimti</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Atmesti</translation>
+    </message>
+    <message>
+        <source>Declining</source>
+        <translation>Atmetama</translation>
+    </message>
+    <message>
+        <source>No open requests</source>
+        <translation>Atvirų prašymų nėra</translation>
     </message>
 </context>
 <context>
@@ -1661,6 +1896,46 @@
     <message>
         <source>Set power level</source>
         <translation>Nustatyti teisių lygį</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n messages removed.</source>
+        <translation>
+            <numerusform>Pašalinta %n žinutė.</numerusform>
+            <numerusform>Pašalintos %n žinutės.</numerusform>
+            <numerusform>Pašalinta %n žinučių.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n could not be removed.</source>
+        <translation>
+            <numerusform>%n nepavyko pašalinti.</numerusform>
+            <numerusform>%n nepavyko pašalinti.</numerusform>
+            <numerusform>%n nepavyko pašalinti.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove this person&apos;s recent messages?</source>
+        <translation>Pašalinti naujausias šio asmens žinutes?</translation>
+    </message>
+    <message numerus="yes">
+        <source>Up to %n of their latest messages in this room are removed for everyone. This cannot be undone.</source>
+        <translation>
+            <numerusform>Iki %n naujausios jo žinutės šiame kambaryje pašalinama visiems. To atšaukti negalima.</numerusform>
+            <numerusform>Iki %n naujausių jo žinučių šiame kambaryje pašalinama visiems. To atšaukti negalima.</numerusform>
+            <numerusform>Iki %n naujausių jo žinučių šiame kambaryje pašalinama visiems. To atšaukti negalima.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Pašalinti</translation>
+    </message>
+    <message>
+        <source>Removing…</source>
+        <translation>Šalinama…</translation>
+    </message>
+    <message>
+        <source>Remove recent messages</source>
+        <translation>Pašalinti naujausias žinutes</translation>
     </message>
 </context>
 <context>
@@ -2680,6 +2955,29 @@
     </message>
 </context>
 <context>
+    <name>RemoveDeviceDialog</name>
+    <message>
+        <source>Continue</source>
+        <translation>Tęsti</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Atjungti</translation>
+    </message>
+    <message>
+        <source>Your account is managed on your server&apos;s account page. It opens in the browser with this device selected; sign it out there.</source>
+        <translation>Tavo paskyra tvarkoma tavo serverio paskyros puslapyje. Jis atsidaro naršyklėje su pažymėtu šiuo įrenginiu; atjunk jį ten.</translation>
+    </message>
+    <message>
+        <source>The device is signed out and loses access to your encrypted messages. Whoever uses it has to sign in again.</source>
+        <translation>Įrenginys atjungiamas ir praranda prieigą prie tavo šifruotų žinučių. Kas juo naudojasi, turės prisijungti iš naujo.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Tavo slaptažodis</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -2704,6 +3002,220 @@
     <message>
         <source>Left rooms (%1)</source>
         <translation>Paliktieji kambariai (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminActions</name>
+    <message>
+        <source>Your role in this room does not allow that.</source>
+        <translation>Tavo vaidmuo šiame kambaryje to neleidžia.</translation>
+    </message>
+    <message>
+        <source>These lists would shut out your own server. Nobody here could undo that, so nothing was sent.</source>
+        <translation>Šie sąrašai užblokuotų tavo paties serverį. Niekas čia negalėtų to atšaukti, todėl niekas nebuvo išsiųsta.</translation>
+    </message>
+    <message>
+        <source>This room or server does not support that.</source>
+        <translation>Šis kambarys arba serveris to nepalaiko.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current setting, so nothing was changed.</source>
+        <translation>Nepavyko paklausti serverio apie dabartinį nustatymą, todėl niekas nepakeista.</translation>
+    </message>
+    <message>
+        <source>This address is already taken.</source>
+        <translation>Šis adresas jau užimtas.</translation>
+    </message>
+    <message>
+        <source>That value is not valid here.</source>
+        <translation>Ši reikšmė čia negalioja.</translation>
+    </message>
+    <message>
+        <source>Only a joined room can be changed.</source>
+        <translation>Keisti galima tik kambarį, į kurį esi prisijungęs.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Neprisijungta.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Serveris atmetė užklausą.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Įrašyta</translation>
+    </message>
+    <message>
+        <source>The room was upgraded. The old room now points to the new one, and its members are asked to follow.</source>
+        <translation>Kambarys atnaujintas. Senasis kambarys dabar nurodo į naująjį, o jo nariai kviečiami pereiti.</translation>
+    </message>
+    <message>
+        <source>Invited people only</source>
+        <translation>Tik pakviesti asmenys</translation>
+    </message>
+    <message>
+        <source>Anyone may ask to join</source>
+        <translation>Bet kas gali prašyti prisijungti</translation>
+    </message>
+    <message>
+        <source>Anyone may join</source>
+        <translation>Bet kas gali prisijungti</translation>
+    </message>
+    <message>
+        <source>Members of the space</source>
+        <translation>Erdvės nariai</translation>
+    </message>
+    <message>
+        <source>Members of the space, others may ask</source>
+        <translation>Erdvės nariai, kiti gali prašyti</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Nežinoma</translation>
+    </message>
+    <message>
+        <source>Members, also from before they joined</source>
+        <translation>Nariai, taip pat iš laikų prieš jiems įeinant</translation>
+    </message>
+    <message>
+        <source>Members, from their invitation on</source>
+        <translation>Nariai, nuo savo pakvietimo</translation>
+    </message>
+    <message>
+        <source>Members, from their joining on</source>
+        <translation>Nariai, nuo savo įėjimo</translation>
+    </message>
+    <message>
+        <source>Anyone, also without joining</source>
+        <translation>Bet kas, net neprisijungęs</translation>
+    </message>
+    <message>
+        <source>Let anyone join?</source>
+        <translation>Leisti prisijungti bet kam?</translation>
+    </message>
+    <message>
+        <source>Anyone who knows the address can join and read what is written from then on, without asking.</source>
+        <translation>Bet kas, žinantis adresą, gali neprašęs prisijungti ir skaityti tai, kas rašoma nuo tada.</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>Leisti</translation>
+    </message>
+    <message>
+        <source>Make the history readable for anyone?</source>
+        <translation>Padaryti istoriją skaitomą bet kam?</translation>
+    </message>
+    <message>
+        <source>Anyone can read new messages without joining, also from outside your server. In an encrypted room only members can decrypt them.</source>
+        <translation>Bet kas gali skaityti naujas žinutes neprisijungęs, taip pat ir už tavo serverio ribų. Šifruotame kambaryje jas iššifruoti gali tik nariai.</translation>
+    </message>
+    <message>
+        <source>Make readable</source>
+        <translation>Padaryti skaitomą</translation>
+    </message>
+    <message>
+        <source>Upgrade this room?</source>
+        <translation>Atnaujinti šį kambarį?</translation>
+    </message>
+    <message>
+        <source>A new room of version %1 replaces this one. Everybody has to move over, the old room stays as an archive, and this cannot be undone.</source>
+        <translation>Šį kambarį pakeičia naujas %1 versijos kambarys. Visi turi pereiti, senasis kambarys lieka kaip archyvas, ir to atšaukti negalima.</translation>
+    </message>
+    <message>
+        <source>Upgrade</source>
+        <translation>Atnaujinti</translation>
+    </message>
+    <message>
+        <source>Requests to join</source>
+        <translation>Prašymai prisijungti</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Serverių prieiga</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Įkelti iš naujo</translation>
+    </message>
+    <message>
+        <source>Joining and history</source>
+        <translation>Prisijungimas ir istorija</translation>
+    </message>
+    <message>
+        <source>Who may join</source>
+        <translation>Kas gali prisijungti</translation>
+    </message>
+    <message>
+        <source>Tap to change</source>
+        <translation>Bakstelėk, kad pakeistum</translation>
+    </message>
+    <message>
+        <source>Read only: your role does not allow a change, or the server could not be asked.</source>
+        <translation>Tik skaitymui: tavo vaidmuo neleidžia keisti arba nepavyko paklausti serverio.</translation>
+    </message>
+    <message>
+        <source>Who reads the history</source>
+        <translation>Kas skaito istoriją</translation>
+    </message>
+    <message>
+        <source>Applies to messages from now on. Older ones keep the rule they were written under.</source>
+        <translation>Galioja žinutėms nuo dabar. Senesnės išlaiko taisyklę, kuri galiojo jas rašant.</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>Adresai</translation>
+    </message>
+    <message>
+        <source>This room has no address. People join it by invitation or through a space.</source>
+        <translation>Šis kambarys neturi adreso. Į jį patenkama gavus pakvietimą arba per erdvę.</translation>
+    </message>
+    <message>
+        <source>main address</source>
+        <translation>pagrindinis adresas</translation>
+    </message>
+    <message>
+        <source>Make main address</source>
+        <translation>Padaryti pagrindiniu adresu</translation>
+    </message>
+    <message>
+        <source>Remove address</source>
+        <translation>Pašalinti adresą</translation>
+    </message>
+    <message>
+        <source>New address, ends in :%1</source>
+        <translation>Naujas adresas, baigiasi :%1</translation>
+    </message>
+    <message>
+        <source>New address</source>
+        <translation>Naujas adresas</translation>
+    </message>
+    <message>
+        <source>Add address</source>
+        <translation>Pridėti adresą</translation>
+    </message>
+    <message>
+        <source>Room version</source>
+        <translation>Kambario versija</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>Versija %1</translation>
+    </message>
+    <message>
+        <source>Upgrade to version</source>
+        <translation>Atnaujinti į versiją</translation>
+    </message>
+    <message>
+        <source>Upgrade room</source>
+        <translation>Atnaujinti kambarį</translation>
+    </message>
+    <message>
+        <source>Only a version your server calls stable is accepted.</source>
+        <translation>Priimama tik versija, kurią tavo serveris vadina stabilia.</translation>
     </message>
 </context>
 <context>
@@ -2898,6 +3410,164 @@
     <message>
         <source>Edit room</source>
         <translation>Redaguoti kambarį</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeyActions</name>
+    <message>
+        <source>The two passphrases differ.</source>
+        <translation>Abi slaptafrazės skiriasi.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The passphrase needs at least %n characters.</source>
+        <translation>
+            <numerusform>Slaptafrazėje turi būti bent %n simbolis.</numerusform>
+            <numerusform>Slaptafrazėje turi būti bent %n simboliai.</numerusform>
+            <numerusform>Slaptafrazėje turi būti bent %n simbolių.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Enter the passphrase first.</source>
+        <translation>Pirmiausia įvesk slaptafrazę.</translation>
+    </message>
+    <message>
+        <source>Wrong passphrase, or the file was changed.</source>
+        <translation>Neteisinga slaptafrazė arba failas buvo pakeistas.</translation>
+    </message>
+    <message>
+        <source>This is not a room key export.</source>
+        <translation>Tai nėra kambarių raktų eksportas.</translation>
+    </message>
+    <message>
+        <source>The file opens with this passphrase but its content is damaged.</source>
+        <translation>Failas atsidaro su šia slaptafraze, bet jo turinys sugadintas.</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a room key export.</source>
+        <translation>Failas per didelis, kad būtų kambarių raktų eksportas.</translation>
+    </message>
+    <message>
+        <source>There are no room keys on this device yet. Nothing was written.</source>
+        <translation>Šiame įrenginyje dar nėra kambarių raktų. Niekas neįrašyta.</translation>
+    </message>
+    <message>
+        <source>An export or import is already running.</source>
+        <translation>Eksportas arba importas jau vykdomas.</translation>
+    </message>
+    <message>
+        <source>The written file could not be read back, so it was removed. Nothing was kept.</source>
+        <translation>Įrašyto failo nepavyko perskaityti atgal, todėl jis pašalintas. Niekas neišsaugota.</translation>
+    </message>
+    <message>
+        <source>The file could not be written.</source>
+        <translation>Failo nepavyko įrašyti.</translation>
+    </message>
+    <message>
+        <source>The file could not be read.</source>
+        <translation>Failo nepavyko perskaityti.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Neprisijungta.</translation>
+    </message>
+    <message>
+        <source>The room keys could not be imported.</source>
+        <translation>Kambarių raktų nepavyko importuoti.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeysPage</name>
+    <message numerus="yes">
+        <source>%n room keys written to %1 in the folder %2. The file opens only with the passphrase.</source>
+        <translation>
+            <numerusform>%n kambario raktas įrašytas į %1 aplanke %2. Failas atsidaro tik su slaptafraze.</numerusform>
+            <numerusform>%n kambarių raktai įrašyti į %1 aplanke %2. Failas atsidaro tik su slaptafraze.</numerusform>
+            <numerusform>%n kambarių raktų įrašyta į %1 aplanke %2. Failas atsidaro tik su slaptafraze.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n of the room keys in the file were new here.</source>
+        <translation>
+            <numerusform>%n iš faile esančių kambarių raktų čia buvo naujas.</numerusform>
+            <numerusform>%n iš faile esančių kambarių raktų čia buvo nauji.</numerusform>
+            <numerusform>%n iš faile esančių kambarių raktų čia buvo naujų.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The file holds %n room keys.</source>
+        <translation>
+            <numerusform>Faile yra %n kambario raktas.</numerusform>
+            <numerusform>Faile yra %n kambarių raktai.</numerusform>
+            <numerusform>Faile yra %n kambarių raktų.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Kambarių raktai</translation>
+    </message>
+    <message>
+        <source>A room key export is a file with the keys of your encrypted messages, locked with a passphrase you choose. Any Matrix client can read it back. Whoever has the file and the passphrase can read your encrypted history.</source>
+        <translation>Kambarių raktų eksportas – tai failas su tavo šifruotų žinučių raktais, užrakintas tavo pasirinkta slaptafraze. Bet kuri Matrix programėlė gali jį perskaityti atgal. Kas turi failą ir slaptafrazę, gali skaityti tavo šifruotą istoriją.</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Eksportuoti</translation>
+    </message>
+    <message numerus="yes">
+        <source>Passphrase, at least %n characters</source>
+        <translation>
+            <numerusform>Slaptafrazė, bent %n simbolis</numerusform>
+            <numerusform>Slaptafrazė, bent %n simboliai</numerusform>
+            <numerusform>Slaptafrazė, bent %n simbolių</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Passphrase</source>
+        <translation>Slaptafrazė</translation>
+    </message>
+    <message>
+        <source>The passphrases differ</source>
+        <translation>Slaptafrazės skiriasi</translation>
+    </message>
+    <message>
+        <source>Repeat the passphrase</source>
+        <translation>Pakartok slaptafrazę</translation>
+    </message>
+    <message>
+        <source>Export room keys</source>
+        <translation>Eksportuoti kambarių raktus</translation>
+    </message>
+    <message>
+        <source>The file is written into %1 and read back with the passphrase before it counts. An earlier export is never replaced.</source>
+        <translation>Failas įrašomas į %1 ir prieš pripažįstant tinkamu perskaitomas atgal su slaptafraze. Ankstesnis eksportas niekada nepakeičiamas.</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>Importuoti</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Failas</translation>
+    </message>
+    <message>
+        <source>Choose</source>
+        <translation>Pasirinkti</translation>
+    </message>
+    <message>
+        <source>Passphrase of the file</source>
+        <translation>Failo slaptafrazė</translation>
+    </message>
+    <message>
+        <source>Import room keys</source>
+        <translation>Importuoti kambarių raktus</translation>
+    </message>
+    <message>
+        <source>Keys this device already holds stay as they are. Nothing is deleted.</source>
+        <translation>Raktai, kuriuos šis įrenginys jau turi, lieka nepakitę. Niekas neištrinama.</translation>
+    </message>
+    <message>
+        <source>Room key export</source>
+        <translation>Kambarių raktų eksportas</translation>
     </message>
 </context>
 <context>
@@ -3420,6 +4090,14 @@
         <source>Change it anyway?</source>
         <translation>Vis tiek pakeisti?</translation>
     </message>
+    <message>
+        <source>Access</source>
+        <translation>Prieiga</translation>
+    </message>
+    <message>
+        <source>Joining, history and addresses</source>
+        <translation>Prisijungimas, istorija ir adresai</translation>
+    </message>
 </context>
 <context>
     <name>SearchPage</name>
@@ -3769,6 +4447,57 @@
     <message>
         <source>The server has not taken it for half an hour. Send it again, or discard it.</source>
         <translation>Serveris jo nepriėmė pusvalandį. Siųsk dar kartą arba atmesk.</translation>
+    </message>
+</context>
+<context>
+    <name>ServerAclPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Įrašyta</translation>
+    </message>
+    <message>
+        <source>Change the server access?</source>
+        <translation>Pakeisti serverių prieigą?</translation>
+    </message>
+    <message>
+        <source>Servers left out can no longer take part: their users stop receiving messages and cannot write. Your own server is always kept.</source>
+        <translation>Neįtraukti serveriai nebegali dalyvauti: jų naudotojai nebegauna žinučių ir negali rašyti. Tavo paties serveris visada paliekamas.</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>Pakeisti</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Serverių prieiga</translation>
+    </message>
+    <message>
+        <source>One server per line. * stands for any run of characters, ? for one. A server must be allowed and not denied to take part.</source>
+        <translation>Po vieną serverį eilutėje. * reiškia bet kokią simbolių seką, ? – vieną simbolį. Kad galėtų dalyvauti, serveris turi būti leidžiamas ir nedraudžiamas.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current lists, so they cannot be changed now.</source>
+        <translation>Nepavyko paklausti serverio apie dabartinius sąrašus, todėl dabar jų pakeisti negalima.</translation>
+    </message>
+    <message>
+        <source>Allowed servers</source>
+        <translation>Leidžiami serveriai</translation>
+    </message>
+    <message>
+        <source>Denied servers</source>
+        <translation>Draudžiami serveriai</translation>
+    </message>
+    <message>
+        <source>Allow servers addressed by IP</source>
+        <translation>Leisti serverius, nurodytus IP adresu</translation>
+    </message>
+    <message>
+        <source>Servers without a name are a common way around a deny list.</source>
+        <translation>Serveriai be pavadinimo – dažnas būdas apeiti draudimų sąrašą.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Įrašyti</translation>
     </message>
 </context>
 <context>

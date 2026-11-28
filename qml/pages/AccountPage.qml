@@ -139,6 +139,13 @@ Page {
             }
 
             WrapButton {
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: column.buttonWidth
+                label: qsTr("Devices")
+                onClicked: pageStack.push(Qt.resolvedUrl("DevicesPage.qml"))
+            }
+
+            WrapButton {
                 id: ignoredButton
 
                 anchors.horizontalCenter: parent.horizontalCenter

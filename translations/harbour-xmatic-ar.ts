@@ -129,6 +129,10 @@
         <source>Behaviour</source>
         <translation>السلوك</translation>
     </message>
+    <message>
+        <source>Devices</source>
+        <translation>الأجهزة</translation>
+    </message>
 </context>
 <context>
     <name>AddDirectoryServerDialog</name>
@@ -874,6 +878,88 @@
     </message>
 </context>
 <context>
+    <name>DeviceActions</name>
+    <message>
+        <source>This device signs out through the sign-out.</source>
+        <translation>يُسجَّل خروج هذا الجهاز عبر «تسجيل الخروج».</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password.</source>
+        <translation>لم يقبل الخادم كلمة المرور.</translation>
+    </message>
+    <message>
+        <source>Your server wants a confirmation this app cannot give. Sign the device out from another client.</source>
+        <translation>يطلب خادمك تأكيدًا لا يستطيع هذا التطبيق تقديمه. سجّل خروج الجهاز من عميل آخر.</translation>
+    </message>
+    <message>
+        <source>Your server names no account page for signing devices out.</source>
+        <translation>لا يحدّد خادمك صفحة حساب لتسجيل خروج الأجهزة.</translation>
+    </message>
+    <message>
+        <source>The server did not answer in time.</source>
+        <translation>لم يُجب الخادم في الوقت المحدد.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>لم يتم تسجيل الدخول.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>رفض الخادم الطلب.</translation>
+    </message>
+</context>
+<context>
+    <name>DevicesPage</name>
+    <message>
+        <source>Never seen</source>
+        <translation>لم يُشاهَد قط</translation>
+    </message>
+    <message>
+        <source>Last active %1</source>
+        <translation>آخر نشاط %1</translation>
+    </message>
+    <message>
+        <source>Verified</source>
+        <translation>مُتحقَّق منه</translation>
+    </message>
+    <message>
+        <source>Not verified</source>
+        <translation>غير مُتحقَّق منه</translation>
+    </message>
+    <message>
+        <source>No encryption keys</source>
+        <translation>لا مفاتيح تعمية</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>الأجهزة</translation>
+    </message>
+    <message>
+        <source>Every device signed in to your account. Sign out the ones you no longer use: each can read your encrypted messages.</source>
+        <translation>كل الأجهزة المسجّل دخولها إلى حسابك. سجّل خروج ما لم تعد تستخدمه منها: كل جهاز منها يستطيع قراءة رسائلك المُعمّاة.</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>تحديث</translation>
+    </message>
+    <message>
+        <source>This device</source>
+        <translation>هذا الجهاز</translation>
+    </message>
+    <message>
+        <source>Sign out this device</source>
+        <translation>تسجيل خروج هذا الجهاز</translation>
+    </message>
+    <message>
+        <source>No devices listed</source>
+        <translation>لا أجهزة مدرجة</translation>
+    </message>
+    <message>
+        <source>Pull down to ask the server again.</source>
+        <translation>اسحب للأسفل لسؤال الخادم مجددًا.</translation>
+    </message>
+</context>
+<context>
     <name>DirectoryPage</name>
     <message>
         <source>Remove this server</source>
@@ -925,6 +1011,14 @@
     <message>
         <source>Public rooms of the chosen directory show up here.</source>
         <translation>تظهر هنا الغرف العامة للدليل المختار.</translation>
+    </message>
+    <message>
+        <source>Request sent. The room&apos;s moderators decide; an invitation appears in the chat list.</source>
+        <translation>أُرسل الطلب. يقرّر مشرفو الغرفة؛ وتظهر الدعوة في قائمة المحادثات.</translation>
+    </message>
+    <message>
+        <source>Ask to join</source>
+        <translation>طلب الانضمام</translation>
     </message>
 </context>
 <context>
@@ -1055,6 +1149,18 @@
         <source>Set up cross-signing</source>
         <translation>إعداد التوقيع المتقاطع</translation>
     </message>
+    <message>
+        <source>Room keys</source>
+        <translation>مفاتيح الغرف</translation>
+    </message>
+    <message>
+        <source>Your room keys as a file locked with a passphrase, for a device without the backup, or to read history from another client.</source>
+        <translation>مفاتيح غرفك في ملف مقفل بعبارة مرور، لجهاز لا يصل إلى النسخة الاحتياطية، أو لقراءة السجل في عميل آخر.</translation>
+    </message>
+    <message>
+        <source>Export or import room keys</source>
+        <translation>تصدير مفاتيح الغرف أو استيرادها</translation>
+    </message>
 </context>
 <context>
     <name>ErrorLogPage</name>
@@ -1084,6 +1190,108 @@
     <message>
         <source>Forward to</source>
         <translation>إعادة التوجيه إلى</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetActions</name>
+    <message>
+        <source>Your server wants your password for this. Nothing has been changed yet.</source>
+        <translation>يطلب خادمك كلمة مرورك لهذا. لم يتغيّر شيء بعد.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
+        <translation>لم يقبل الخادم كلمة المرور. ربما حُذفت النسخة الاحتياطية القديمة للمفاتيح بالفعل؛ ابدأ من جديد.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
+        <translation>أُوقفت إعادة التعيين. ربما حُذفت النسخة الاحتياطية القديمة للمفاتيح بالفعل؛ ابدأ من جديد لإكمالها.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Start again to finish the reset.</source>
+        <translation>لم تصل موافقة في الوقت المحدد. ابدأ من جديد لإكمال إعادة التعيين.</translation>
+    </message>
+    <message>
+        <source>A reset is already running.</source>
+        <translation>هناك إعادة تعيين جارية بالفعل.</translation>
+    </message>
+    <message>
+        <source>Your server named no secure page to approve the reset.</source>
+        <translation>لم يحدّد خادمك صفحة آمنة للموافقة على إعادة التعيين.</translation>
+    </message>
+    <message>
+        <source>The reset was not confirmed.</source>
+        <translation>لم تُؤكَّد إعادة التعيين.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>لم يتم تسجيل الدخول.</translation>
+    </message>
+    <message>
+        <source>The reset failed. Start again to finish it.</source>
+        <translation>فشلت إعادة التعيين. ابدأ من جديد لإكمالها.</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetPage</name>
+    <message>
+        <source>Done. This device holds a new identity. Set up a new key backup now and verify your other devices again.</source>
+        <translation>تم. يحمل هذا الجهاز هوية جديدة. أنشئ نسخة احتياطية جديدة للمفاتيح الآن وتحقّق من أجهزتك الأخرى مجددًا.</translation>
+    </message>
+    <message>
+        <source>Really reset your identity?</source>
+        <translation>هل تريد حقًا إعادة تعيين هويتك؟</translation>
+    </message>
+    <message>
+        <source>Encryption identity</source>
+        <translation>هوية التعمية</translation>
+    </message>
+    <message>
+        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>تُحذف نسختك الاحتياطية للمفاتيح أولًا. الرسائل التي لا تستطيع قراءتها الآن تبقى غير مقروءة إلى الأبد، ويجب على كل شخص وكل جهاز التحقق منك مجددًا.</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>إعادة التعيين</translation>
+    </message>
+    <message>
+        <source>Reset identity</source>
+        <translation>إعادة تعيين الهوية</translation>
+    </message>
+    <message>
+        <source>Only for when your recovery key is lost and none of your other devices is verified. A reset cannot be undone: the key backup on the server is deleted, encrypted history this device cannot read now is lost, and everybody who verified you sees a warning until they verify you again.</source>
+        <translation>فقط عندما يضيع مفتاح الاسترداد ولا يكون أيٌّ من أجهزتك الأخرى مُتحقَّقًا منه. لا يمكن التراجع عن إعادة التعيين: تُحذف النسخة الاحتياطية للمفاتيح على الخادم، ويضيع السجل المُعمّى الذي لا يستطيع هذا الجهاز قراءته الآن، ويرى كل من تحقّق منك تحذيرًا إلى أن يتحقق منك مجددًا.</translation>
+    </message>
+    <message>
+        <source>If you still have the recovery key or a verified device, go back and use that instead.</source>
+        <translation>إن كان لا يزال لديك مفتاح الاسترداد أو جهاز مُتحقَّق منه، فارجع واستخدمه بدلًا من ذلك.</translation>
+    </message>
+    <message>
+        <source>I understand and want to reset</source>
+        <translation>أفهم ذلك وأريد إعادة التعيين</translation>
+    </message>
+    <message>
+        <source>Arms the button below.</source>
+        <translation>يفعّل الزر أدناه.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>كلمة مرورك</translation>
+    </message>
+    <message>
+        <source>Approve the reset on your account page in the browser, then come back. This page waits.</source>
+        <translation>وافق على إعادة التعيين في صفحة حسابك في المتصفح، ثم عُد. هذه الصفحة تنتظر.</translation>
+    </message>
+    <message>
+        <source>Open the account page again</source>
+        <translation>فتح صفحة الحساب مجددًا</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message>
+        <source>Set up the key backup</source>
+        <translation>إعداد النسخة الاحتياطية للمفاتيح</translation>
     </message>
 </context>
 <context>
@@ -1172,6 +1380,33 @@
     <message>
         <source>The room appears in the list once the server has answered. Joining a large public room can take a moment.</source>
         <translation>تظهر الغرفة في القائمة بمجرد أن يجيب الخادم. قد يستغرق الانضمام إلى غرفة عامة كبيرة لحظة.</translation>
+    </message>
+</context>
+<context>
+    <name>KnockRequestsPage</name>
+    <message>
+        <source>Requests to join</source>
+        <translation>طلبات الانضمام</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>إعادة التحميل</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>قبول</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>رفض</translation>
+    </message>
+    <message>
+        <source>Declining</source>
+        <translation>جارٍ الرفض</translation>
+    </message>
+    <message>
+        <source>No open requests</source>
+        <translation>لا طلبات مفتوحة</translation>
     </message>
 </context>
 <context>
@@ -1667,6 +1902,55 @@
     <message>
         <source>Set power level</source>
         <translation>تعيين مستوى الصلاحيات</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n messages removed.</source>
+        <translation>
+            <numerusform>أُزيلت %n رسالة.</numerusform>
+            <numerusform>أُزيلت %n رسالة.</numerusform>
+            <numerusform>أُزيلت %n رسالتان.</numerusform>
+            <numerusform>أُزيلت %n رسائل.</numerusform>
+            <numerusform>أُزيلت %n رسالةً.</numerusform>
+            <numerusform>أُزيلت %n رسالة.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n could not be removed.</source>
+        <translation>
+            <numerusform>تعذّرت إزالة %n رسالة.</numerusform>
+            <numerusform>تعذّرت إزالة %n رسالة.</numerusform>
+            <numerusform>تعذّرت إزالة %n رسالتين.</numerusform>
+            <numerusform>تعذّرت إزالة %n رسائل.</numerusform>
+            <numerusform>تعذّرت إزالة %n رسالةً.</numerusform>
+            <numerusform>تعذّرت إزالة %n رسالة.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove this person&apos;s recent messages?</source>
+        <translation>هل تريد إزالة الرسائل الأخيرة لهذا الشخص؟</translation>
+    </message>
+    <message numerus="yes">
+        <source>Up to %n of their latest messages in this room are removed for everyone. This cannot be undone.</source>
+        <translation>
+            <numerusform>تُزال لدى الجميع حتى %n من أحدث رسائله في هذه الغرفة. لا يمكن التراجع عن ذلك.</numerusform>
+            <numerusform>تُزال لدى الجميع حتى %n من أحدث رسائله في هذه الغرفة. لا يمكن التراجع عن ذلك.</numerusform>
+            <numerusform>تُزال لدى الجميع حتى %n من أحدث رسائله في هذه الغرفة. لا يمكن التراجع عن ذلك.</numerusform>
+            <numerusform>تُزال لدى الجميع حتى %n من أحدث رسائله في هذه الغرفة. لا يمكن التراجع عن ذلك.</numerusform>
+            <numerusform>تُزال لدى الجميع حتى %n من أحدث رسائله في هذه الغرفة. لا يمكن التراجع عن ذلك.</numerusform>
+            <numerusform>تُزال لدى الجميع حتى %n من أحدث رسائله في هذه الغرفة. لا يمكن التراجع عن ذلك.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>إزالة</translation>
+    </message>
+    <message>
+        <source>Removing…</source>
+        <translation>جارٍ الإزالة…</translation>
+    </message>
+    <message>
+        <source>Remove recent messages</source>
+        <translation>إزالة الرسائل الأخيرة</translation>
     </message>
 </context>
 <context>
@@ -2689,6 +2973,29 @@
     </message>
 </context>
 <context>
+    <name>RemoveDeviceDialog</name>
+    <message>
+        <source>Continue</source>
+        <translation>متابعة</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>تسجيل الخروج</translation>
+    </message>
+    <message>
+        <source>Your account is managed on your server&apos;s account page. It opens in the browser with this device selected; sign it out there.</source>
+        <translation>يُدار حسابك في صفحة الحساب على خادمك. تُفتح في المتصفح وهذا الجهاز محدَّد فيها؛ سجّل خروجه هناك.</translation>
+    </message>
+    <message>
+        <source>The device is signed out and loses access to your encrypted messages. Whoever uses it has to sign in again.</source>
+        <translation>يُسجَّل خروج الجهاز ويفقد الوصول إلى رسائلك المُعمّاة. من يستخدمه عليه تسجيل الدخول مجددًا.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>كلمة مرورك</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -2713,6 +3020,220 @@
     <message>
         <source>Left rooms (%1)</source>
         <translation>الغرف المغادَرة (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminActions</name>
+    <message>
+        <source>Your role in this room does not allow that.</source>
+        <translation>لا يسمح لك دورك في هذه الغرفة بذلك.</translation>
+    </message>
+    <message>
+        <source>These lists would shut out your own server. Nobody here could undo that, so nothing was sent.</source>
+        <translation>هذه القوائم ستُقصي خادمك أنت. لا أحد هنا يستطيع التراجع عن ذلك، لذا لم يُرسَل شيء.</translation>
+    </message>
+    <message>
+        <source>This room or server does not support that.</source>
+        <translation>هذه الغرفة أو هذا الخادم لا يدعم ذلك.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current setting, so nothing was changed.</source>
+        <translation>تعذّر سؤال الخادم عن الإعداد الحالي، لذا لم يتغيّر شيء.</translation>
+    </message>
+    <message>
+        <source>This address is already taken.</source>
+        <translation>هذا العنوان مأخوذ بالفعل.</translation>
+    </message>
+    <message>
+        <source>That value is not valid here.</source>
+        <translation>هذه القيمة غير صالحة هنا.</translation>
+    </message>
+    <message>
+        <source>Only a joined room can be changed.</source>
+        <translation>لا يمكن تغيير إلا غرفة منضمّ إليها.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>لم يتم تسجيل الدخول.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>رفض الخادم الطلب.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>تم الحفظ</translation>
+    </message>
+    <message>
+        <source>The room was upgraded. The old room now points to the new one, and its members are asked to follow.</source>
+        <translation>رُقّيت الغرفة. تشير الغرفة القديمة الآن إلى الجديدة، ويُطلب من أعضائها الانتقال إليها.</translation>
+    </message>
+    <message>
+        <source>Invited people only</source>
+        <translation>المدعوون فقط</translation>
+    </message>
+    <message>
+        <source>Anyone may ask to join</source>
+        <translation>يمكن لأي شخص طلب الانضمام</translation>
+    </message>
+    <message>
+        <source>Anyone may join</source>
+        <translation>يمكن لأي شخص الانضمام</translation>
+    </message>
+    <message>
+        <source>Members of the space</source>
+        <translation>أعضاء المساحة</translation>
+    </message>
+    <message>
+        <source>Members of the space, others may ask</source>
+        <translation>أعضاء المساحة، ويمكن للآخرين الطلب</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>غير معروف</translation>
+    </message>
+    <message>
+        <source>Members, also from before they joined</source>
+        <translation>الأعضاء، بما في ذلك ما قبل انضمامهم</translation>
+    </message>
+    <message>
+        <source>Members, from their invitation on</source>
+        <translation>الأعضاء، منذ دعوتهم</translation>
+    </message>
+    <message>
+        <source>Members, from their joining on</source>
+        <translation>الأعضاء، منذ انضمامهم</translation>
+    </message>
+    <message>
+        <source>Anyone, also without joining</source>
+        <translation>أي شخص، حتى دون انضمام</translation>
+    </message>
+    <message>
+        <source>Let anyone join?</source>
+        <translation>السماح لأي شخص بالانضمام؟</translation>
+    </message>
+    <message>
+        <source>Anyone who knows the address can join and read what is written from then on, without asking.</source>
+        <translation>يستطيع كل من يعرف العنوان الانضمام دون طلب، وقراءة ما يُكتب منذ ذلك الحين.</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>سماح</translation>
+    </message>
+    <message>
+        <source>Make the history readable for anyone?</source>
+        <translation>جعل السجل مقروءًا لأي شخص؟</translation>
+    </message>
+    <message>
+        <source>Anyone can read new messages without joining, also from outside your server. In an encrypted room only members can decrypt them.</source>
+        <translation>يستطيع أي شخص قراءة الرسائل الجديدة دون انضمام، حتى من خارج خادمك. في الغرفة المُعمّاة لا يستطيع فكّ تعميتها إلا الأعضاء.</translation>
+    </message>
+    <message>
+        <source>Make readable</source>
+        <translation>جعله مقروءًا</translation>
+    </message>
+    <message>
+        <source>Upgrade this room?</source>
+        <translation>ترقية هذه الغرفة؟</translation>
+    </message>
+    <message>
+        <source>A new room of version %1 replaces this one. Everybody has to move over, the old room stays as an archive, and this cannot be undone.</source>
+        <translation>تحلّ محلّ هذه الغرفة غرفة جديدة بالإصدار %1. على الجميع الانتقال إليها، وتبقى الغرفة القديمة أرشيفًا، ولا يمكن التراجع عن ذلك.</translation>
+    </message>
+    <message>
+        <source>Upgrade</source>
+        <translation>ترقية</translation>
+    </message>
+    <message>
+        <source>Requests to join</source>
+        <translation>طلبات الانضمام</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>وصول الخوادم</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>إعادة التحميل</translation>
+    </message>
+    <message>
+        <source>Joining and history</source>
+        <translation>الانضمام والسجل</translation>
+    </message>
+    <message>
+        <source>Who may join</source>
+        <translation>من يمكنه الانضمام</translation>
+    </message>
+    <message>
+        <source>Tap to change</source>
+        <translation>انقر للتغيير</translation>
+    </message>
+    <message>
+        <source>Read only: your role does not allow a change, or the server could not be asked.</source>
+        <translation>للقراءة فقط: دورك لا يسمح بالتغيير، أو تعذّر سؤال الخادم.</translation>
+    </message>
+    <message>
+        <source>Who reads the history</source>
+        <translation>من يقرأ السجل</translation>
+    </message>
+    <message>
+        <source>Applies to messages from now on. Older ones keep the rule they were written under.</source>
+        <translation>يسري على الرسائل من الآن فصاعدًا. تحتفظ الرسائل الأقدم بالقاعدة التي كُتبت في ظلها.</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>العناوين</translation>
+    </message>
+    <message>
+        <source>This room has no address. People join it by invitation or through a space.</source>
+        <translation>ليس لهذه الغرفة عنوان. ينضم إليها الناس بدعوة أو عبر مساحة.</translation>
+    </message>
+    <message>
+        <source>main address</source>
+        <translation>العنوان الرئيسي</translation>
+    </message>
+    <message>
+        <source>Make main address</source>
+        <translation>جعله العنوان الرئيسي</translation>
+    </message>
+    <message>
+        <source>Remove address</source>
+        <translation>إزالة العنوان</translation>
+    </message>
+    <message>
+        <source>New address, ends in :%1</source>
+        <translation>عنوان جديد، ينتهي بـ :%1</translation>
+    </message>
+    <message>
+        <source>New address</source>
+        <translation>عنوان جديد</translation>
+    </message>
+    <message>
+        <source>Add address</source>
+        <translation>إضافة عنوان</translation>
+    </message>
+    <message>
+        <source>Room version</source>
+        <translation>إصدار الغرفة</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>الإصدار %1</translation>
+    </message>
+    <message>
+        <source>Upgrade to version</source>
+        <translation>الترقية إلى الإصدار</translation>
+    </message>
+    <message>
+        <source>Upgrade room</source>
+        <translation>ترقية الغرفة</translation>
+    </message>
+    <message>
+        <source>Only a version your server calls stable is accepted.</source>
+        <translation>لا يُقبل إلا إصدار يعدّه خادمك مستقرًا.</translation>
     </message>
 </context>
 <context>
@@ -2907,6 +3428,179 @@
     <message>
         <source>Edit room</source>
         <translation>تعديل الغرفة</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeyActions</name>
+    <message>
+        <source>The two passphrases differ.</source>
+        <translation>عبارتا المرور مختلفتان.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The passphrase needs at least %n characters.</source>
+        <translation>
+            <numerusform>تحتاج عبارة المرور إلى %n حرف على الأقل.</numerusform>
+            <numerusform>تحتاج عبارة المرور إلى %n حرف على الأقل.</numerusform>
+            <numerusform>تحتاج عبارة المرور إلى %n حرفين على الأقل.</numerusform>
+            <numerusform>تحتاج عبارة المرور إلى %n أحرف على الأقل.</numerusform>
+            <numerusform>تحتاج عبارة المرور إلى %n حرفًا على الأقل.</numerusform>
+            <numerusform>تحتاج عبارة المرور إلى %n حرف على الأقل.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Enter the passphrase first.</source>
+        <translation>أدخل عبارة المرور أولًا.</translation>
+    </message>
+    <message>
+        <source>Wrong passphrase, or the file was changed.</source>
+        <translation>عبارة مرور خاطئة، أو أن الملف تغيّر.</translation>
+    </message>
+    <message>
+        <source>This is not a room key export.</source>
+        <translation>هذا ليس ملف تصدير لمفاتيح الغرف.</translation>
+    </message>
+    <message>
+        <source>The file opens with this passphrase but its content is damaged.</source>
+        <translation>يُفتح الملف بعبارة المرور هذه لكن محتواه تالف.</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a room key export.</source>
+        <translation>الملف أكبر من أن يكون ملف تصدير لمفاتيح الغرف.</translation>
+    </message>
+    <message>
+        <source>There are no room keys on this device yet. Nothing was written.</source>
+        <translation>لا توجد مفاتيح غرف على هذا الجهاز بعد. لم يُكتب شيء.</translation>
+    </message>
+    <message>
+        <source>An export or import is already running.</source>
+        <translation>هناك تصدير أو استيراد جارٍ بالفعل.</translation>
+    </message>
+    <message>
+        <source>The written file could not be read back, so it was removed. Nothing was kept.</source>
+        <translation>تعذّرت قراءة الملف المكتوب مجددًا، لذا أُزيل. لم يُحتفظ بشيء.</translation>
+    </message>
+    <message>
+        <source>The file could not be written.</source>
+        <translation>تعذّرت كتابة الملف.</translation>
+    </message>
+    <message>
+        <source>The file could not be read.</source>
+        <translation>تعذّرت قراءة الملف.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>لم يتم تسجيل الدخول.</translation>
+    </message>
+    <message>
+        <source>The room keys could not be imported.</source>
+        <translation>تعذّر استيراد مفاتيح الغرف.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeysPage</name>
+    <message numerus="yes">
+        <source>%n room keys written to %1 in the folder %2. The file opens only with the passphrase.</source>
+        <translation>
+            <numerusform>عدد مفاتيح الغرف المكتوبة إلى %1 في المجلد %2: %n. لا يُفتح الملف إلا بعبارة المرور.</numerusform>
+            <numerusform>عدد مفاتيح الغرف المكتوبة إلى %1 في المجلد %2: %n. لا يُفتح الملف إلا بعبارة المرور.</numerusform>
+            <numerusform>عدد مفاتيح الغرف المكتوبة إلى %1 في المجلد %2: %n. لا يُفتح الملف إلا بعبارة المرور.</numerusform>
+            <numerusform>عدد مفاتيح الغرف المكتوبة إلى %1 في المجلد %2: %n. لا يُفتح الملف إلا بعبارة المرور.</numerusform>
+            <numerusform>عدد مفاتيح الغرف المكتوبة إلى %1 في المجلد %2: %n. لا يُفتح الملف إلا بعبارة المرور.</numerusform>
+            <numerusform>عدد مفاتيح الغرف المكتوبة إلى %1 في المجلد %2: %n. لا يُفتح الملف إلا بعبارة المرور.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n of the room keys in the file were new here.</source>
+        <translation>
+            <numerusform>عدد مفاتيح الغرف في الملف التي كانت جديدة هنا: %n.</numerusform>
+            <numerusform>عدد مفاتيح الغرف في الملف التي كانت جديدة هنا: %n.</numerusform>
+            <numerusform>عدد مفاتيح الغرف في الملف التي كانت جديدة هنا: %n.</numerusform>
+            <numerusform>عدد مفاتيح الغرف في الملف التي كانت جديدة هنا: %n.</numerusform>
+            <numerusform>عدد مفاتيح الغرف في الملف التي كانت جديدة هنا: %n.</numerusform>
+            <numerusform>عدد مفاتيح الغرف في الملف التي كانت جديدة هنا: %n.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The file holds %n room keys.</source>
+        <translation>
+            <numerusform>عدد مفاتيح الغرف في الملف: %n.</numerusform>
+            <numerusform>عدد مفاتيح الغرف في الملف: %n.</numerusform>
+            <numerusform>عدد مفاتيح الغرف في الملف: %n.</numerusform>
+            <numerusform>عدد مفاتيح الغرف في الملف: %n.</numerusform>
+            <numerusform>عدد مفاتيح الغرف في الملف: %n.</numerusform>
+            <numerusform>عدد مفاتيح الغرف في الملف: %n.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Room keys</source>
+        <translation>مفاتيح الغرف</translation>
+    </message>
+    <message>
+        <source>A room key export is a file with the keys of your encrypted messages, locked with a passphrase you choose. Any Matrix client can read it back. Whoever has the file and the passphrase can read your encrypted history.</source>
+        <translation>تصدير مفاتيح الغرف ملف يحوي مفاتيح رسائلك المُعمّاة، مقفل بعبارة مرور تختارها. يستطيع أي عميل Matrix قراءته مجددًا. من يملك الملف وعبارة المرور معًا يستطيع قراءة سجلك المُعمّى.</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>تصدير</translation>
+    </message>
+    <message numerus="yes">
+        <source>Passphrase, at least %n characters</source>
+        <translation>
+            <numerusform>عبارة المرور، %n حرف على الأقل</numerusform>
+            <numerusform>عبارة المرور، %n حرف على الأقل</numerusform>
+            <numerusform>عبارة المرور، %n حرفان على الأقل</numerusform>
+            <numerusform>عبارة المرور، %n أحرف على الأقل</numerusform>
+            <numerusform>عبارة المرور، %n حرفًا على الأقل</numerusform>
+            <numerusform>عبارة المرور، %n حرف على الأقل</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Passphrase</source>
+        <translation>عبارة المرور</translation>
+    </message>
+    <message>
+        <source>The passphrases differ</source>
+        <translation>عبارتا المرور مختلفتان</translation>
+    </message>
+    <message>
+        <source>Repeat the passphrase</source>
+        <translation>كرّر عبارة المرور</translation>
+    </message>
+    <message>
+        <source>Export room keys</source>
+        <translation>تصدير مفاتيح الغرف</translation>
+    </message>
+    <message>
+        <source>The file is written into %1 and read back with the passphrase before it counts. An earlier export is never replaced.</source>
+        <translation>يُكتب الملف في %1 ويُقرأ مجددًا بعبارة المرور قبل أن يُعتدّ به. لا يُستبدل أي تصدير سابق أبدًا.</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>استيراد</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>ملف</translation>
+    </message>
+    <message>
+        <source>Choose</source>
+        <translation>اختيار</translation>
+    </message>
+    <message>
+        <source>Passphrase of the file</source>
+        <translation>عبارة مرور الملف</translation>
+    </message>
+    <message>
+        <source>Import room keys</source>
+        <translation>استيراد مفاتيح الغرف</translation>
+    </message>
+    <message>
+        <source>Keys this device already holds stay as they are. Nothing is deleted.</source>
+        <translation>تبقى المفاتيح الموجودة على هذا الجهاز كما هي. لا يُحذف شيء.</translation>
+    </message>
+    <message>
+        <source>Room key export</source>
+        <translation>تصدير مفاتيح الغرف</translation>
     </message>
 </context>
 <context>
@@ -3432,6 +4126,14 @@
         <source>Change it anyway?</source>
         <translation>هل تريد التغيير على أي حال؟</translation>
     </message>
+    <message>
+        <source>Access</source>
+        <translation>الوصول</translation>
+    </message>
+    <message>
+        <source>Joining, history and addresses</source>
+        <translation>الانضمام والسجل والعناوين</translation>
+    </message>
 </context>
 <context>
     <name>SearchPage</name>
@@ -3781,6 +4483,57 @@
     <message>
         <source>The server has not taken it for half an hour. Send it again, or discard it.</source>
         <translation>لم يقبله الخادم منذ نصف ساعة. أرسله من جديد أو تجاهله.</translation>
+    </message>
+</context>
+<context>
+    <name>ServerAclPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>تم الحفظ</translation>
+    </message>
+    <message>
+        <source>Change the server access?</source>
+        <translation>تغيير وصول الخوادم؟</translation>
+    </message>
+    <message>
+        <source>Servers left out can no longer take part: their users stop receiving messages and cannot write. Your own server is always kept.</source>
+        <translation>لن تتمكن الخوادم المستبعدة من المشاركة بعد الآن: يتوقف مستخدموها عن تلقي الرسائل ولا يستطيعون الكتابة. يُبقى على خادمك أنت دائمًا.</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>تغيير</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>وصول الخوادم</translation>
+    </message>
+    <message>
+        <source>One server per line. * stands for any run of characters, ? for one. A server must be allowed and not denied to take part.</source>
+        <translation>خادم واحد في كل سطر. * تعني أي سلسلة من المحارف، و ? تعني محرفًا واحدًا. ليشارك الخادم يجب أن يكون مسموحًا وغير محظور.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current lists, so they cannot be changed now.</source>
+        <translation>تعذّر سؤال الخادم عن القوائم الحالية، لذا لا يمكن تغييرها الآن.</translation>
+    </message>
+    <message>
+        <source>Allowed servers</source>
+        <translation>الخوادم المسموح بها</translation>
+    </message>
+    <message>
+        <source>Denied servers</source>
+        <translation>الخوادم المحظورة</translation>
+    </message>
+    <message>
+        <source>Allow servers addressed by IP</source>
+        <translation>السماح بالخوادم المعنونة بـ IP</translation>
+    </message>
+    <message>
+        <source>Servers without a name are a common way around a deny list.</source>
+        <translation>الخوادم التي بلا اسم طريقة شائعة للالتفاف على قائمة الحظر.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>حفظ</translation>
     </message>
 </context>
 <context>

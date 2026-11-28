@@ -114,14 +114,31 @@ Page {
     property var pendingAction: null
 
     // Fires before the children go, so the field can still be read. An edit is not
-    // a draft, and an empty field removes what stood there before.
+    // a draft and leaves the kept one alone; an empty field removes it.
     Component.onDestruction: {
         if (!invited) {
             // Same reason as in submit(): without this the draft keeps
             // everything except the word the user stopped in the middle of.
             Qt.inputMethod.commit()
-            matrix.setDraft(roomId,
-                            page.editingEventId.length > 0 ? "" : messageComposer.text)
+            page.noteDraft()
+            matrix.drafts.flush()
+        }
+    }
+
+    /// src/draftstore.cpp: memory now, the encrypted store a moment later.
+    function noteDraft() {
+        if (!invited && page.editingEventId.length === 0) {
+            matrix.drafts.keep(roomId, messageComposer.text)
+        }
+    }
+
+    Connections {
+        target: matrix.drafts
+        onLoaded: {
+            if (roomId === page.roomId && threadRoot.length === 0 && !page.invited
+                    && page.editingEventId.length === 0 && messageComposer.text.length === 0) {
+                messageComposer.text = text
+            }
         }
     }
 
@@ -133,14 +150,21 @@ Page {
         if (!appForeground && activeRemorse && activeRemorse.pending) {
             activeRemorse.cancel()
         }
+        // The background is where the low-memory killer finds the app.
+        if (!appForeground) {
+            matrix.drafts.flush()
+        }
     }
 
 
     Component.onCompleted: {
         if (!invited) {
             // What was typed here last time. Going back destroys this page, so the field
-            // is filled from somewhere that outlives it.
-            messageComposer.text = matrix.draft(roomId)
+            // is filled from somewhere that outlives it; after a restart, from the store.
+            messageComposer.text = matrix.drafts.text(roomId)
+            if (messageComposer.text.length === 0) {
+                matrix.drafts.load(roomId)
+            }
             matrix.openRoom(roomId)
             refreshRecipients(true)
             // The lock has to state the room's answer, not the caller's guess - not every
@@ -1812,6 +1836,7 @@ Page {
                                      ? qsTr("New text") : qsTr("Message")
 
                     onSubmitted: page.submit()
+                    onTextChanged: page.noteDraft()
                     onAttachRequested: pageStack.push(picturePicker)
                     onTextFileRequested: page.sendTextFile()
                     onEmojiRequested: page.pickEmoji()

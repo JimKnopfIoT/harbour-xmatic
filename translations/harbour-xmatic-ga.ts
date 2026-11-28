@@ -126,6 +126,10 @@
         <source>Behaviour</source>
         <translation>Iompar</translation>
     </message>
+    <message>
+        <source>Devices</source>
+        <translation>Gléasanna</translation>
+    </message>
 </context>
 <context>
     <name>AddDirectoryServerDialog</name>
@@ -871,6 +875,88 @@
     </message>
 </context>
 <context>
+    <name>DeviceActions</name>
+    <message>
+        <source>This device signs out through the sign-out.</source>
+        <translation>Síníonn an gléas seo amach tríd an ngnáthshíniú amach.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password.</source>
+        <translation>Níor ghlac an freastalaí leis an bpasfhocal.</translation>
+    </message>
+    <message>
+        <source>Your server wants a confirmation this app cannot give. Sign the device out from another client.</source>
+        <translation>Tá dearbhú ag teastáil ó do fhreastalaí nach féidir leis an aip seo a thabhairt. Sínigh an gléas amach ó chliant eile.</translation>
+    </message>
+    <message>
+        <source>Your server names no account page for signing devices out.</source>
+        <translation>Ní ainmníonn do fhreastalaí aon leathanach cuntais chun gléasanna a shíniú amach.</translation>
+    </message>
+    <message>
+        <source>The server did not answer in time.</source>
+        <translation>Níor fhreagair an freastalaí in am.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Gan síniú isteach.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Dhiúltaigh an freastalaí don iarratas.</translation>
+    </message>
+</context>
+<context>
+    <name>DevicesPage</name>
+    <message>
+        <source>Never seen</source>
+        <translation>Ní fhacthas riamh</translation>
+    </message>
+    <message>
+        <source>Last active %1</source>
+        <translation>Gníomhach go deireanach %1</translation>
+    </message>
+    <message>
+        <source>Verified</source>
+        <translation>Fíoraithe</translation>
+    </message>
+    <message>
+        <source>Not verified</source>
+        <translation>Gan fíorú</translation>
+    </message>
+    <message>
+        <source>No encryption keys</source>
+        <translation>Gan eochracha criptithe</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>Gléasanna</translation>
+    </message>
+    <message>
+        <source>Every device signed in to your account. Sign out the ones you no longer use: each can read your encrypted messages.</source>
+        <translation>Gach gléas atá sínithe isteach i do chuntas. Sínigh amach na cinn nach n-úsáideann tú a thuilleadh: is féidir le gach ceann acu do theachtaireachtaí criptithe a léamh.</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Athnuaigh</translation>
+    </message>
+    <message>
+        <source>This device</source>
+        <translation>An gléas seo</translation>
+    </message>
+    <message>
+        <source>Sign out this device</source>
+        <translation>Sínigh an gléas seo amach</translation>
+    </message>
+    <message>
+        <source>No devices listed</source>
+        <translation>Níl aon ghléas liostaithe</translation>
+    </message>
+    <message>
+        <source>Pull down to ask the server again.</source>
+        <translation>Tarraing anuas chun an freastalaí a cheistiú arís.</translation>
+    </message>
+</context>
+<context>
     <name>DirectoryPage</name>
     <message>
         <source>Remove this server</source>
@@ -919,6 +1005,14 @@
     <message>
         <source>Public rooms of the chosen directory show up here.</source>
         <translation>Taispeántar seomraí poiblí an eolaire roghnaithe anseo.</translation>
+    </message>
+    <message>
+        <source>Request sent. The room&apos;s moderators decide; an invitation appears in the chat list.</source>
+        <translation>Seoladh an t-iarratas. Is iad modhnóirí an tseomra a chinneann; beidh cuireadh le feiceáil sa liosta comhráite.</translation>
+    </message>
+    <message>
+        <source>Ask to join</source>
+        <translation>Iarr teacht isteach</translation>
     </message>
 </context>
 <context>
@@ -1049,6 +1143,18 @@
         <source>Set up cross-signing</source>
         <translation>Socraigh sínithe crosach</translation>
     </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Eochracha seomra</translation>
+    </message>
+    <message>
+        <source>Your room keys as a file locked with a passphrase, for a device without the backup, or to read history from another client.</source>
+        <translation>D&apos;eochracha seomra mar chomhad faoi ghlas le pasfhrása, do ghléas nach bhfuil an cúltaca aige, nó chun an stair a léamh i gcliant eile.</translation>
+    </message>
+    <message>
+        <source>Export or import room keys</source>
+        <translation>Easpórtáil nó iompórtáil eochracha seomra</translation>
+    </message>
 </context>
 <context>
     <name>ErrorLogPage</name>
@@ -1078,6 +1184,108 @@
     <message>
         <source>Forward to</source>
         <translation>Cuir ar aghaidh chuig</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetActions</name>
+    <message>
+        <source>Your server wants your password for this. Nothing has been changed yet.</source>
+        <translation>Tá do phasfhocal ag teastáil ó do fhreastalaí chuige seo. Níor athraíodh aon rud fós.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
+        <translation>Níor ghlac an freastalaí leis an bpasfhocal. D&apos;fhéadfadh go bhfuil an seanchúltaca eochracha imithe cheana; tosaigh arís.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
+        <translation>Stopadh an t-athshocrú. D&apos;fhéadfadh go bhfuil an seanchúltaca eochracha imithe cheana; tosaigh arís chun é a chríochnú.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Start again to finish the reset.</source>
+        <translation>Níor tháinig aon cheadú in am. Tosaigh arís chun an t-athshocrú a chríochnú.</translation>
+    </message>
+    <message>
+        <source>A reset is already running.</source>
+        <translation>Tá athshocrú ar siúl cheana.</translation>
+    </message>
+    <message>
+        <source>Your server named no secure page to approve the reset.</source>
+        <translation>Níor ainmnigh do fhreastalaí aon leathanach slán chun an t-athshocrú a cheadú.</translation>
+    </message>
+    <message>
+        <source>The reset was not confirmed.</source>
+        <translation>Níor deimhníodh an t-athshocrú.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Gan síniú isteach.</translation>
+    </message>
+    <message>
+        <source>The reset failed. Start again to finish it.</source>
+        <translation>Theip ar an athshocrú. Tosaigh arís chun é a chríochnú.</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetPage</name>
+    <message>
+        <source>Done. This device holds a new identity. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Déanta. Tá aitheantas nua ag an ngléas seo. Socraigh cúltaca eochracha nua anois agus fíoraigh do ghléasanna eile arís.</translation>
+    </message>
+    <message>
+        <source>Really reset your identity?</source>
+        <translation>An bhfuil tú cinnte gur mhaith leat d&apos;aitheantas a athshocrú?</translation>
+    </message>
+    <message>
+        <source>Encryption identity</source>
+        <translation>Aitheantas criptithe</translation>
+    </message>
+    <message>
+        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Scriostar do chúltaca eochracha ar dtús. Fanann teachtaireachtaí nach féidir leat a léamh anois do-léite go deo, agus caithfidh gach duine agus gach gléas tú a fhíorú arís.</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Athshocraigh</translation>
+    </message>
+    <message>
+        <source>Reset identity</source>
+        <translation>Athshocraigh an t-aitheantas</translation>
+    </message>
+    <message>
+        <source>Only for when your recovery key is lost and none of your other devices is verified. A reset cannot be undone: the key backup on the server is deleted, encrypted history this device cannot read now is lost, and everybody who verified you sees a warning until they verify you again.</source>
+        <translation>Ach amháin nuair atá d&apos;eochair aisghabhála caillte agus nach bhfuil aon cheann de do ghléasanna eile fíoraithe. Ní féidir athshocrú a chealú: scriostar an cúltaca eochracha ar an bhfreastalaí, cailltear an stair chriptithe nach féidir leis an ngléas seo a léamh anois, agus feiceann gach duine a d&apos;fhíoraigh tú rabhadh go dtí go bhfíoraíonn siad tú arís.</translation>
+    </message>
+    <message>
+        <source>If you still have the recovery key or a verified device, go back and use that instead.</source>
+        <translation>Má tá an eochair aisghabhála nó gléas fíoraithe agat fós, téigh ar ais agus úsáid é sin ina ionad.</translation>
+    </message>
+    <message>
+        <source>I understand and want to reset</source>
+        <translation>Tuigim agus ba mhaith liom athshocrú</translation>
+    </message>
+    <message>
+        <source>Arms the button below.</source>
+        <translation>Gníomhachtaíonn sé seo an cnaipe thíos.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Do phasfhocal</translation>
+    </message>
+    <message>
+        <source>Approve the reset on your account page in the browser, then come back. This page waits.</source>
+        <translation>Ceadaigh an t-athshocrú ar leathanach do chuntais sa bhrabhsálaí, agus tar ar ais ansin. Fanann an leathanach seo.</translation>
+    </message>
+    <message>
+        <source>Open the account page again</source>
+        <translation>Oscail leathanach an chuntais arís</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Stop</translation>
+    </message>
+    <message>
+        <source>Set up the key backup</source>
+        <translation>Socraigh an cúltaca eochracha</translation>
     </message>
 </context>
 <context>
@@ -1166,6 +1374,33 @@
     <message>
         <source>The room appears in the list once the server has answered. Joining a large public room can take a moment.</source>
         <translation>Tagann an seomra chun cinn sa liosta chomh luath is a fhreagraíonn an freastalaí. D&apos;fhéadfadh sé tamall a thógáil dul isteach i seomra mór poiblí.</translation>
+    </message>
+</context>
+<context>
+    <name>KnockRequestsPage</name>
+    <message>
+        <source>Requests to join</source>
+        <translation>Iarratais teacht isteach</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Athluchtaigh</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Glac leis</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Diúltaigh</translation>
+    </message>
+    <message>
+        <source>Declining</source>
+        <translation>Ag diúltú</translation>
+    </message>
+    <message>
+        <source>No open requests</source>
+        <translation>Níl aon iarratas oscailte</translation>
     </message>
 </context>
 <context>
@@ -1661,6 +1896,46 @@
     <message>
         <source>Set power level</source>
         <translation>Socraigh leibhéal cumhachta</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n messages removed.</source>
+        <translation>
+            <numerusform>Baineadh %n teachtaireacht.</numerusform>
+            <numerusform>Baineadh %n theachtaireacht.</numerusform>
+            <numerusform>Baineadh %n teachtaireacht.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n could not be removed.</source>
+        <translation>
+            <numerusform>Níorbh fhéidir %n a bhaint.</numerusform>
+            <numerusform>Níorbh fhéidir %n a bhaint.</numerusform>
+            <numerusform>Níorbh fhéidir %n a bhaint.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove this person&apos;s recent messages?</source>
+        <translation>Bain teachtaireachtaí le déanaí an duine seo?</translation>
+    </message>
+    <message numerus="yes">
+        <source>Up to %n of their latest messages in this room are removed for everyone. This cannot be undone.</source>
+        <translation>
+            <numerusform>Bainfear suas le %n teachtaireacht dá chuid is déanaí sa seomra seo do gach duine. Ní féidir é seo a chealú.</numerusform>
+            <numerusform>Bainfear suas le %n theachtaireacht dá chuid is déanaí sa seomra seo do gach duine. Ní féidir é seo a chealú.</numerusform>
+            <numerusform>Bainfear suas le %n teachtaireacht dá chuid is déanaí sa seomra seo do gach duine. Ní féidir é seo a chealú.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Bain</translation>
+    </message>
+    <message>
+        <source>Removing…</source>
+        <translation>Á bhaint…</translation>
+    </message>
+    <message>
+        <source>Remove recent messages</source>
+        <translation>Bain teachtaireachtaí le déanaí</translation>
     </message>
 </context>
 <context>
@@ -2680,6 +2955,29 @@
     </message>
 </context>
 <context>
+    <name>RemoveDeviceDialog</name>
+    <message>
+        <source>Continue</source>
+        <translation>Lean ar aghaidh</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Sínigh amach</translation>
+    </message>
+    <message>
+        <source>Your account is managed on your server&apos;s account page. It opens in the browser with this device selected; sign it out there.</source>
+        <translation>Bainistítear do chuntas ar leathanach cuntais do fhreastalaí. Osclaíonn sé sa bhrabhsálaí agus an gléas seo roghnaithe; sínigh amach ansin é.</translation>
+    </message>
+    <message>
+        <source>The device is signed out and loses access to your encrypted messages. Whoever uses it has to sign in again.</source>
+        <translation>Síntear an gléas amach agus cailleann sé rochtain ar do theachtaireachtaí criptithe. Caithfidh cibé duine a úsáideann é síniú isteach arís.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Do phasfhocal</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -2704,6 +3002,220 @@
     <message>
         <source>Left rooms (%1)</source>
         <translation>Seomraí fágtha (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminActions</name>
+    <message>
+        <source>Your role in this room does not allow that.</source>
+        <translation>Ní cheadaíonn do ról sa seomra seo é sin.</translation>
+    </message>
+    <message>
+        <source>These lists would shut out your own server. Nobody here could undo that, so nothing was sent.</source>
+        <translation>Choinneodh na liostaí seo do fhreastalaí féin amach. Ní fhéadfadh aon duine anseo é sin a chealú, mar sin níor seoladh aon rud.</translation>
+    </message>
+    <message>
+        <source>This room or server does not support that.</source>
+        <translation>Ní thacaíonn an seomra nó an freastalaí seo leis sin.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current setting, so nothing was changed.</source>
+        <translation>Níorbh fhéidir an freastalaí a cheistiú faoin socrú reatha, mar sin níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>This address is already taken.</source>
+        <translation>Tá an seoladh seo in úsáid cheana.</translation>
+    </message>
+    <message>
+        <source>That value is not valid here.</source>
+        <translation>Níl an luach sin bailí anseo.</translation>
+    </message>
+    <message>
+        <source>Only a joined room can be changed.</source>
+        <translation>Ní féidir ach seomra a ndeachaigh tú isteach ann a athrú.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Gan síniú isteach.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Dhiúltaigh an freastalaí don iarratas.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Sábháilte</translation>
+    </message>
+    <message>
+        <source>The room was upgraded. The old room now points to the new one, and its members are asked to follow.</source>
+        <translation>Uasghrádaíodh an seomra. Díríonn an seanseomra ar an gceann nua anois, agus iarrtar ar a bhaill leanúint.</translation>
+    </message>
+    <message>
+        <source>Invited people only</source>
+        <translation>Daoine a fuair cuireadh amháin</translation>
+    </message>
+    <message>
+        <source>Anyone may ask to join</source>
+        <translation>Is féidir le duine ar bith iarraidh teacht isteach</translation>
+    </message>
+    <message>
+        <source>Anyone may join</source>
+        <translation>Is féidir le duine ar bith teacht isteach</translation>
+    </message>
+    <message>
+        <source>Members of the space</source>
+        <translation>Baill an spáis</translation>
+    </message>
+    <message>
+        <source>Members of the space, others may ask</source>
+        <translation>Baill an spáis, is féidir le daoine eile iarraidh</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Anaithnid</translation>
+    </message>
+    <message>
+        <source>Members, also from before they joined</source>
+        <translation>Baill, ó roimh a dteacht isteach freisin</translation>
+    </message>
+    <message>
+        <source>Members, from their invitation on</source>
+        <translation>Baill, óna gcuireadh ar aghaidh</translation>
+    </message>
+    <message>
+        <source>Members, from their joining on</source>
+        <translation>Baill, óna dteacht isteach ar aghaidh</translation>
+    </message>
+    <message>
+        <source>Anyone, also without joining</source>
+        <translation>Duine ar bith, fiú gan teacht isteach</translation>
+    </message>
+    <message>
+        <source>Let anyone join?</source>
+        <translation>Lig do dhuine ar bith teacht isteach?</translation>
+    </message>
+    <message>
+        <source>Anyone who knows the address can join and read what is written from then on, without asking.</source>
+        <translation>Is féidir le duine ar bith a bhfuil an seoladh aige teacht isteach agus a bhfuil scríofa as sin amach a léamh, gan iarraidh.</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>Ceadaigh</translation>
+    </message>
+    <message>
+        <source>Make the history readable for anyone?</source>
+        <translation>An stair a dhéanamh inléite do chách?</translation>
+    </message>
+    <message>
+        <source>Anyone can read new messages without joining, also from outside your server. In an encrypted room only members can decrypt them.</source>
+        <translation>Is féidir le duine ar bith teachtaireachtaí nua a léamh gan teacht isteach, fiú ó lasmuigh de do fhreastalaí. I seomra criptithe ní féidir ach leis na baill iad a dhíchriptiú.</translation>
+    </message>
+    <message>
+        <source>Make readable</source>
+        <translation>Déan inléite</translation>
+    </message>
+    <message>
+        <source>Upgrade this room?</source>
+        <translation>Uasghrádaigh an seomra seo?</translation>
+    </message>
+    <message>
+        <source>A new room of version %1 replaces this one. Everybody has to move over, the old room stays as an archive, and this cannot be undone.</source>
+        <translation>Tagann seomra nua de leagan %1 in ionad an chinn seo. Caithfidh gach duine bogadh anonn, fanann an seanseomra mar chartlann, agus ní féidir é seo a chealú.</translation>
+    </message>
+    <message>
+        <source>Upgrade</source>
+        <translation>Uasghrádaigh</translation>
+    </message>
+    <message>
+        <source>Requests to join</source>
+        <translation>Iarratais teacht isteach</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Rochtain freastalaithe</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Athluchtaigh</translation>
+    </message>
+    <message>
+        <source>Joining and history</source>
+        <translation>Teacht isteach agus stair</translation>
+    </message>
+    <message>
+        <source>Who may join</source>
+        <translation>Cé a fhéadann teacht isteach</translation>
+    </message>
+    <message>
+        <source>Tap to change</source>
+        <translation>Tapáil chun athrú</translation>
+    </message>
+    <message>
+        <source>Read only: your role does not allow a change, or the server could not be asked.</source>
+        <translation>Léamh amháin: ní cheadaíonn do ról athrú, nó níorbh fhéidir an freastalaí a cheistiú.</translation>
+    </message>
+    <message>
+        <source>Who reads the history</source>
+        <translation>Cé a léann an stair</translation>
+    </message>
+    <message>
+        <source>Applies to messages from now on. Older ones keep the rule they were written under.</source>
+        <translation>Baineann sé le teachtaireachtaí as seo amach. Coinníonn cinn níos sine an riail faoinar scríobhadh iad.</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>Seoltaí</translation>
+    </message>
+    <message>
+        <source>This room has no address. People join it by invitation or through a space.</source>
+        <translation>Níl aon seoladh ag an seomra seo. Tagann daoine isteach ann trí chuireadh nó trí spás.</translation>
+    </message>
+    <message>
+        <source>main address</source>
+        <translation>príomhsheoladh</translation>
+    </message>
+    <message>
+        <source>Make main address</source>
+        <translation>Déan príomhsheoladh de</translation>
+    </message>
+    <message>
+        <source>Remove address</source>
+        <translation>Bain an seoladh</translation>
+    </message>
+    <message>
+        <source>New address, ends in :%1</source>
+        <translation>Seoladh nua, críochnaíonn le :%1</translation>
+    </message>
+    <message>
+        <source>New address</source>
+        <translation>Seoladh nua</translation>
+    </message>
+    <message>
+        <source>Add address</source>
+        <translation>Cuir seoladh leis</translation>
+    </message>
+    <message>
+        <source>Room version</source>
+        <translation>Leagan an tseomra</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>Leagan %1</translation>
+    </message>
+    <message>
+        <source>Upgrade to version</source>
+        <translation>Uasghrádaigh go leagan</translation>
+    </message>
+    <message>
+        <source>Upgrade room</source>
+        <translation>Uasghrádaigh an seomra</translation>
+    </message>
+    <message>
+        <source>Only a version your server calls stable is accepted.</source>
+        <translation>Ní ghlactar ach le leagan a mheasann do fhreastalaí a bheith cobhsaí.</translation>
     </message>
 </context>
 <context>
@@ -2898,6 +3410,164 @@
     <message>
         <source>Edit room</source>
         <translation>Cuir an seomra in eagar</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeyActions</name>
+    <message>
+        <source>The two passphrases differ.</source>
+        <translation>Tá an dá phasfhrása difriúil.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The passphrase needs at least %n characters.</source>
+        <translation>
+            <numerusform>Teastaíonn %n charachtar ar a laghad ón bpasfhrása.</numerusform>
+            <numerusform>Teastaíonn %n charachtar ar a laghad ón bpasfhrása.</numerusform>
+            <numerusform>Teastaíonn %n carachtar ar a laghad ón bpasfhrása.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Enter the passphrase first.</source>
+        <translation>Cuir isteach an pasfhrása ar dtús.</translation>
+    </message>
+    <message>
+        <source>Wrong passphrase, or the file was changed.</source>
+        <translation>Pasfhrása mícheart, nó athraíodh an comhad.</translation>
+    </message>
+    <message>
+        <source>This is not a room key export.</source>
+        <translation>Ní easpórtáil eochracha seomra é seo.</translation>
+    </message>
+    <message>
+        <source>The file opens with this passphrase but its content is damaged.</source>
+        <translation>Osclaíonn an comhad leis an bpasfhrása seo ach tá a ábhar damáistithe.</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a room key export.</source>
+        <translation>Tá an comhad rómhór le bheith ina easpórtáil eochracha seomra.</translation>
+    </message>
+    <message>
+        <source>There are no room keys on this device yet. Nothing was written.</source>
+        <translation>Níl aon eochracha seomra ar an ngléas seo fós. Níor scríobhadh aon rud.</translation>
+    </message>
+    <message>
+        <source>An export or import is already running.</source>
+        <translation>Tá easpórtáil nó iompórtáil ar siúl cheana.</translation>
+    </message>
+    <message>
+        <source>The written file could not be read back, so it was removed. Nothing was kept.</source>
+        <translation>Níorbh fhéidir an comhad scríofa a léamh ar ais, mar sin baineadh é. Níor coinníodh aon rud.</translation>
+    </message>
+    <message>
+        <source>The file could not be written.</source>
+        <translation>Níorbh fhéidir an comhad a scríobh.</translation>
+    </message>
+    <message>
+        <source>The file could not be read.</source>
+        <translation>Níorbh fhéidir an comhad a léamh.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Gan síniú isteach.</translation>
+    </message>
+    <message>
+        <source>The room keys could not be imported.</source>
+        <translation>Níorbh fhéidir na heochracha seomra a iompórtáil.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeysPage</name>
+    <message numerus="yes">
+        <source>%n room keys written to %1 in the folder %2. The file opens only with the passphrase.</source>
+        <translation>
+            <numerusform>Scríobhadh %n eochair seomra chuig %1 san fhillteán %2. Ní osclaíonn an comhad ach leis an bpasfhrása.</numerusform>
+            <numerusform>Scríobhadh %n eochair seomra chuig %1 san fhillteán %2. Ní osclaíonn an comhad ach leis an bpasfhrása.</numerusform>
+            <numerusform>Scríobhadh %n eochair seomra chuig %1 san fhillteán %2. Ní osclaíonn an comhad ach leis an bpasfhrása.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n of the room keys in the file were new here.</source>
+        <translation>
+            <numerusform>Bhí %n de na heochracha seomra sa chomhad nua anseo.</numerusform>
+            <numerusform>Bhí %n de na heochracha seomra sa chomhad nua anseo.</numerusform>
+            <numerusform>Bhí %n de na heochracha seomra sa chomhad nua anseo.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The file holds %n room keys.</source>
+        <translation>
+            <numerusform>Tá %n eochair seomra sa chomhad.</numerusform>
+            <numerusform>Tá %n eochair seomra sa chomhad.</numerusform>
+            <numerusform>Tá %n eochair seomra sa chomhad.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Eochracha seomra</translation>
+    </message>
+    <message>
+        <source>A room key export is a file with the keys of your encrypted messages, locked with a passphrase you choose. Any Matrix client can read it back. Whoever has the file and the passphrase can read your encrypted history.</source>
+        <translation>Is éard is easpórtáil eochracha seomra ann ná comhad ina bhfuil eochracha do theachtaireachtaí criptithe, faoi ghlas le pasfhrása a roghnaíonn tú féin. Is féidir le cliant Matrix ar bith é a léamh ar ais. Is féidir le cibé duine a bhfuil an comhad agus an pasfhrása aige do stair chriptithe a léamh.</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Easpórtáil</translation>
+    </message>
+    <message numerus="yes">
+        <source>Passphrase, at least %n characters</source>
+        <translation>
+            <numerusform>Pasfhrása, %n charachtar ar a laghad</numerusform>
+            <numerusform>Pasfhrása, %n charachtar ar a laghad</numerusform>
+            <numerusform>Pasfhrása, %n carachtar ar a laghad</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Passphrase</source>
+        <translation>Pasfhrása</translation>
+    </message>
+    <message>
+        <source>The passphrases differ</source>
+        <translation>Tá na pasfhrásaí difriúil</translation>
+    </message>
+    <message>
+        <source>Repeat the passphrase</source>
+        <translation>Athscríobh an pasfhrása</translation>
+    </message>
+    <message>
+        <source>Export room keys</source>
+        <translation>Easpórtáil eochracha seomra</translation>
+    </message>
+    <message>
+        <source>The file is written into %1 and read back with the passphrase before it counts. An earlier export is never replaced.</source>
+        <translation>Scríobhtar an comhad chuig %1 agus léitear ar ais é leis an bpasfhrása sula n-áirítear é. Ní fhorscríobhtar easpórtáil níos luaithe riamh.</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>Iompórtáil</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Comhad</translation>
+    </message>
+    <message>
+        <source>Choose</source>
+        <translation>Roghnaigh</translation>
+    </message>
+    <message>
+        <source>Passphrase of the file</source>
+        <translation>Pasfhrása an chomhaid</translation>
+    </message>
+    <message>
+        <source>Import room keys</source>
+        <translation>Iompórtáil eochracha seomra</translation>
+    </message>
+    <message>
+        <source>Keys this device already holds stay as they are. Nothing is deleted.</source>
+        <translation>Fanann eochracha atá ag an ngléas seo cheana mar atá siad. Ní scriostar aon rud.</translation>
+    </message>
+    <message>
+        <source>Room key export</source>
+        <translation>Easpórtáil eochracha seomra</translation>
     </message>
 </context>
 <context>
@@ -3420,6 +4090,14 @@
         <source>Change it anyway?</source>
         <translation>É a athrú mar sin féin?</translation>
     </message>
+    <message>
+        <source>Access</source>
+        <translation>Rochtain</translation>
+    </message>
+    <message>
+        <source>Joining, history and addresses</source>
+        <translation>Teacht isteach, stair agus seoltaí</translation>
+    </message>
 </context>
 <context>
     <name>SearchPage</name>
@@ -3769,6 +4447,57 @@
     <message>
         <source>The server has not taken it for half an hour. Send it again, or discard it.</source>
         <translation>Níor ghlac an freastalaí leis le leathuair an chloig. Seol arís é nó caith uait é.</translation>
+    </message>
+</context>
+<context>
+    <name>ServerAclPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Sábháilte</translation>
+    </message>
+    <message>
+        <source>Change the server access?</source>
+        <translation>Athraigh rochtain na bhfreastalaithe?</translation>
+    </message>
+    <message>
+        <source>Servers left out can no longer take part: their users stop receiving messages and cannot write. Your own server is always kept.</source>
+        <translation>Ní féidir le freastalaithe a fágadh amach páirt a ghlacadh a thuilleadh: ní fhaigheann a n-úsáideoirí teachtaireachtaí a thuilleadh agus ní féidir leo scríobh. Coinnítear do fhreastalaí féin i gcónaí.</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>Athraigh</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Rochtain freastalaithe</translation>
+    </message>
+    <message>
+        <source>One server per line. * stands for any run of characters, ? for one. A server must be allowed and not denied to take part.</source>
+        <translation>Freastalaí amháin in aghaidh na líne. Seasann * do shraith ar bith carachtar, ? do charachtar amháin. Ní mór freastalaí a bheith ceadaithe agus gan a bheith diúltaithe chun páirt a ghlacadh.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current lists, so they cannot be changed now.</source>
+        <translation>Níorbh fhéidir an freastalaí a cheistiú faoi na liostaí reatha, mar sin ní féidir iad a athrú anois.</translation>
+    </message>
+    <message>
+        <source>Allowed servers</source>
+        <translation>Freastalaithe ceadaithe</translation>
+    </message>
+    <message>
+        <source>Denied servers</source>
+        <translation>Freastalaithe diúltaithe</translation>
+    </message>
+    <message>
+        <source>Allow servers addressed by IP</source>
+        <translation>Ceadaigh freastalaithe a bhfuil seoladh IP orthu</translation>
+    </message>
+    <message>
+        <source>Servers without a name are a common way around a deny list.</source>
+        <translation>Is bealach coitianta iad freastalaithe gan ainm chun liosta diúltaithe a sheachaint.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Sábháil</translation>
     </message>
 </context>
 <context>

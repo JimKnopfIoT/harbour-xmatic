@@ -125,6 +125,10 @@
         <source>Behaviour</source>
         <translation>Hegðun</translation>
     </message>
+    <message>
+        <source>Devices</source>
+        <translation>Tæki</translation>
+    </message>
 </context>
 <context>
     <name>AddDirectoryServerDialog</name>
@@ -870,6 +874,88 @@
     </message>
 </context>
 <context>
+    <name>DeviceActions</name>
+    <message>
+        <source>This device signs out through the sign-out.</source>
+        <translation>Þetta tæki er skráð út með venjulegri útskráningu.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password.</source>
+        <translation>Þjónninn samþykkti ekki lykilorðið.</translation>
+    </message>
+    <message>
+        <source>Your server wants a confirmation this app cannot give. Sign the device out from another client.</source>
+        <translation>Þjónninn þinn krefst staðfestingar sem þetta forrit getur ekki veitt. Skráðu tækið út úr öðrum biðlara.</translation>
+    </message>
+    <message>
+        <source>Your server names no account page for signing devices out.</source>
+        <translation>Þjónninn þinn tilgreinir enga reikningssíðu til að skrá tæki út.</translation>
+    </message>
+    <message>
+        <source>The server did not answer in time.</source>
+        <translation>Þjónninn svaraði ekki í tæka tíð.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Ekki innskráð.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Þjónninn hafnaði beiðninni.</translation>
+    </message>
+</context>
+<context>
+    <name>DevicesPage</name>
+    <message>
+        <source>Never seen</source>
+        <translation>Aldrei séð</translation>
+    </message>
+    <message>
+        <source>Last active %1</source>
+        <translation>Síðast virkt %1</translation>
+    </message>
+    <message>
+        <source>Verified</source>
+        <translation>Staðfest</translation>
+    </message>
+    <message>
+        <source>Not verified</source>
+        <translation>Óstaðfest</translation>
+    </message>
+    <message>
+        <source>No encryption keys</source>
+        <translation>Engir dulkóðunarlyklar</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>Tæki</translation>
+    </message>
+    <message>
+        <source>Every device signed in to your account. Sign out the ones you no longer use: each can read your encrypted messages.</source>
+        <translation>Öll tæki sem eru skráð inn á reikninginn þinn. Skráðu út þau sem þú notar ekki lengur: hvert þeirra getur lesið dulkóðuðu skilaboðin þín.</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Endurnýja</translation>
+    </message>
+    <message>
+        <source>This device</source>
+        <translation>Þetta tæki</translation>
+    </message>
+    <message>
+        <source>Sign out this device</source>
+        <translation>Skrá þetta tæki út</translation>
+    </message>
+    <message>
+        <source>No devices listed</source>
+        <translation>Engin tæki skráð</translation>
+    </message>
+    <message>
+        <source>Pull down to ask the server again.</source>
+        <translation>Dragðu niður til að spyrja þjóninn aftur.</translation>
+    </message>
+</context>
+<context>
     <name>DirectoryPage</name>
     <message>
         <source>Remove this server</source>
@@ -917,6 +1003,14 @@
     <message>
         <source>Public rooms of the chosen directory show up here.</source>
         <translation>Opin herbergi valinnar skrár birtast hér.</translation>
+    </message>
+    <message>
+        <source>Request sent. The room&apos;s moderators decide; an invitation appears in the chat list.</source>
+        <translation>Beiðnin var send. Umsjónarmenn herbergisins ákveða; boð birtist í spjalllistanum.</translation>
+    </message>
+    <message>
+        <source>Ask to join</source>
+        <translation>Biðja um inngöngu</translation>
     </message>
 </context>
 <context>
@@ -1047,6 +1141,18 @@
         <source>Set up cross-signing</source>
         <translation>Setja upp víxlundirritun</translation>
     </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Herbergjalyklar</translation>
+    </message>
+    <message>
+        <source>Your room keys as a file locked with a passphrase, for a device without the backup, or to read history from another client.</source>
+        <translation>Herbergjalyklarnir þínir sem skrá læst með lykilsetningu, fyrir tæki án afritsins eða til að lesa söguna úr öðrum biðlara.</translation>
+    </message>
+    <message>
+        <source>Export or import room keys</source>
+        <translation>Flytja herbergjalykla út eða inn</translation>
+    </message>
 </context>
 <context>
     <name>ErrorLogPage</name>
@@ -1076,6 +1182,108 @@
     <message>
         <source>Forward to</source>
         <translation>Áframsenda til</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetActions</name>
+    <message>
+        <source>Your server wants your password for this. Nothing has been changed yet.</source>
+        <translation>Þjónninn þinn vill fá lykilorðið þitt fyrir þetta. Engu hefur verið breytt enn.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
+        <translation>Þjónninn samþykkti ekki lykilorðið. Gamla lyklaafritið gæti þegar verið horfið; byrjaðu upp á nýtt.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
+        <translation>Endurstillingin var stöðvuð. Gamla lyklaafritið gæti þegar verið horfið; byrjaðu upp á nýtt til að ljúka henni.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Start again to finish the reset.</source>
+        <translation>Ekkert samþykki barst í tæka tíð. Byrjaðu upp á nýtt til að ljúka endurstillingunni.</translation>
+    </message>
+    <message>
+        <source>A reset is already running.</source>
+        <translation>Endurstilling er þegar í gangi.</translation>
+    </message>
+    <message>
+        <source>Your server named no secure page to approve the reset.</source>
+        <translation>Þjónninn þinn tilgreindi enga örugga síðu til að samþykkja endurstillinguna.</translation>
+    </message>
+    <message>
+        <source>The reset was not confirmed.</source>
+        <translation>Endurstillingin var ekki staðfest.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Ekki innskráð.</translation>
+    </message>
+    <message>
+        <source>The reset failed. Start again to finish it.</source>
+        <translation>Endurstillingin mistókst. Byrjaðu upp á nýtt til að ljúka henni.</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetPage</name>
+    <message>
+        <source>Done. This device holds a new identity. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Lokið. Þetta tæki hefur nýtt auðkenni. Settu upp nýtt lyklaafrit núna og staðfestu hin tækin þín aftur.</translation>
+    </message>
+    <message>
+        <source>Really reset your identity?</source>
+        <translation>Viltu virkilega endurstilla auðkennið þitt?</translation>
+    </message>
+    <message>
+        <source>Encryption identity</source>
+        <translation>Dulkóðunarauðkenni</translation>
+    </message>
+    <message>
+        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Lyklaafritinu þínu er eytt fyrst. Skilaboð sem þú getur ekki lesið núna verða ólæsileg að eilífu, og allir og öll tæki þurfa að staðfesta þig aftur.</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Endurstilla</translation>
+    </message>
+    <message>
+        <source>Reset identity</source>
+        <translation>Endurstilla auðkenni</translation>
+    </message>
+    <message>
+        <source>Only for when your recovery key is lost and none of your other devices is verified. A reset cannot be undone: the key backup on the server is deleted, encrypted history this device cannot read now is lost, and everybody who verified you sees a warning until they verify you again.</source>
+        <translation>Aðeins fyrir þegar endurheimtulykillinn þinn er týndur og ekkert hinna tækjanna þinna er staðfest. Ekki er hægt að afturkalla endurstillingu: lyklaafritinu á þjóninum er eytt, dulkóðuð saga sem þetta tæki getur ekki lesið núna glatast, og allir sem hafa staðfest þig sjá viðvörun þar til þeir staðfesta þig aftur.</translation>
+    </message>
+    <message>
+        <source>If you still have the recovery key or a verified device, go back and use that instead.</source>
+        <translation>Ef þú ert enn með endurheimtulykilinn eða staðfest tæki, farðu til baka og notaðu það í staðinn.</translation>
+    </message>
+    <message>
+        <source>I understand and want to reset</source>
+        <translation>Ég skil og vil endurstilla</translation>
+    </message>
+    <message>
+        <source>Arms the button below.</source>
+        <translation>Virkjar hnappinn hér fyrir neðan.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Lykilorðið þitt</translation>
+    </message>
+    <message>
+        <source>Approve the reset on your account page in the browser, then come back. This page waits.</source>
+        <translation>Samþykktu endurstillinguna á reikningssíðunni þinni í vafranum og komdu svo aftur. Þessi síða bíður.</translation>
+    </message>
+    <message>
+        <source>Open the account page again</source>
+        <translation>Opna reikningssíðuna aftur</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Stöðva</translation>
+    </message>
+    <message>
+        <source>Set up the key backup</source>
+        <translation>Setja upp lyklaafrit</translation>
     </message>
 </context>
 <context>
@@ -1164,6 +1372,33 @@
     <message>
         <source>The room appears in the list once the server has answered. Joining a large public room can take a moment.</source>
         <translation>Herbergið birtist í listanum um leið og þjónninn hefur svarað. Að ganga inn í stórt opið herbergi getur tekið augnablik.</translation>
+    </message>
+</context>
+<context>
+    <name>KnockRequestsPage</name>
+    <message>
+        <source>Requests to join</source>
+        <translation>Beiðnir um inngöngu</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Endurhlaða</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Samþykkja</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Hafna</translation>
+    </message>
+    <message>
+        <source>Declining</source>
+        <translation>Hafnar</translation>
+    </message>
+    <message>
+        <source>No open requests</source>
+        <translation>Engar opnar beiðnir</translation>
     </message>
 </context>
 <context>
@@ -1659,6 +1894,43 @@
     <message>
         <source>Set power level</source>
         <translation>Stilla valdastig</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n messages removed.</source>
+        <translation>
+            <numerusform>%n skilaboð fjarlægð.</numerusform>
+            <numerusform>%n skilaboð fjarlægð.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n could not be removed.</source>
+        <translation>
+            <numerusform>Ekki tókst að fjarlægja %n.</numerusform>
+            <numerusform>Ekki tókst að fjarlægja %n.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove this person&apos;s recent messages?</source>
+        <translation>Fjarlægja nýleg skilaboð þessa aðila?</translation>
+    </message>
+    <message numerus="yes">
+        <source>Up to %n of their latest messages in this room are removed for everyone. This cannot be undone.</source>
+        <translation>
+            <numerusform>Allt að %n af nýjustu skilaboðum viðkomandi í þessu herbergi eru fjarlægð fyrir alla. Þetta er ekki hægt að afturkalla.</numerusform>
+            <numerusform>Allt að %n af nýjustu skilaboðum viðkomandi í þessu herbergi eru fjarlægð fyrir alla. Þetta er ekki hægt að afturkalla.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Fjarlægja</translation>
+    </message>
+    <message>
+        <source>Removing…</source>
+        <translation>Fjarlægir…</translation>
+    </message>
+    <message>
+        <source>Remove recent messages</source>
+        <translation>Fjarlægja nýleg skilaboð</translation>
     </message>
 </context>
 <context>
@@ -2677,6 +2949,29 @@
     </message>
 </context>
 <context>
+    <name>RemoveDeviceDialog</name>
+    <message>
+        <source>Continue</source>
+        <translation>Halda áfram</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Skrá út</translation>
+    </message>
+    <message>
+        <source>Your account is managed on your server&apos;s account page. It opens in the browser with this device selected; sign it out there.</source>
+        <translation>Reikningnum þínum er stjórnað á reikningssíðu þjónsins. Hún opnast í vafranum með tækið valið; skráðu það út þar.</translation>
+    </message>
+    <message>
+        <source>The device is signed out and loses access to your encrypted messages. Whoever uses it has to sign in again.</source>
+        <translation>Tækið er skráð út og missir aðgang að dulkóðuðu skilaboðunum þínum. Sá sem notar það þarf að skrá sig inn aftur.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Lykilorðið þitt</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -2701,6 +2996,220 @@
     <message>
         <source>Left rooms (%1)</source>
         <translation>Yfirgefnar spjallrásir (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminActions</name>
+    <message>
+        <source>Your role in this room does not allow that.</source>
+        <translation>Hlutverk þitt í þessu herbergi leyfir það ekki.</translation>
+    </message>
+    <message>
+        <source>These lists would shut out your own server. Nobody here could undo that, so nothing was sent.</source>
+        <translation>Þessir listar myndu útiloka þinn eigin þjón. Enginn hér gæti afturkallað það, svo ekkert var sent.</translation>
+    </message>
+    <message>
+        <source>This room or server does not support that.</source>
+        <translation>Þetta herbergi eða þessi þjónn styður það ekki.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current setting, so nothing was changed.</source>
+        <translation>Ekki tókst að spyrja þjóninn um núverandi stillingu, svo engu var breytt.</translation>
+    </message>
+    <message>
+        <source>This address is already taken.</source>
+        <translation>Þetta vistfang er þegar í notkun.</translation>
+    </message>
+    <message>
+        <source>That value is not valid here.</source>
+        <translation>Þetta gildi er ekki gilt hér.</translation>
+    </message>
+    <message>
+        <source>Only a joined room can be changed.</source>
+        <translation>Aðeins er hægt að breyta herbergi sem þú ert í.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Ekki innskráð.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Þjónninn hafnaði beiðninni.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Vistað</translation>
+    </message>
+    <message>
+        <source>The room was upgraded. The old room now points to the new one, and its members are asked to follow.</source>
+        <translation>Herbergið var uppfært. Gamla herbergið vísar nú á það nýja og meðlimir þess eru beðnir um að fylgja.</translation>
+    </message>
+    <message>
+        <source>Invited people only</source>
+        <translation>Aðeins boðnir</translation>
+    </message>
+    <message>
+        <source>Anyone may ask to join</source>
+        <translation>Hver sem er má biðja um inngöngu</translation>
+    </message>
+    <message>
+        <source>Anyone may join</source>
+        <translation>Hver sem er má ganga inn</translation>
+    </message>
+    <message>
+        <source>Members of the space</source>
+        <translation>Meðlimir svæðisins</translation>
+    </message>
+    <message>
+        <source>Members of the space, others may ask</source>
+        <translation>Meðlimir svæðisins, aðrir mega biðja</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Óþekkt</translation>
+    </message>
+    <message>
+        <source>Members, also from before they joined</source>
+        <translation>Meðlimir, líka frá því áður en þeir gengu inn</translation>
+    </message>
+    <message>
+        <source>Members, from their invitation on</source>
+        <translation>Meðlimir, frá boði sínu</translation>
+    </message>
+    <message>
+        <source>Members, from their joining on</source>
+        <translation>Meðlimir, frá komu sinni</translation>
+    </message>
+    <message>
+        <source>Anyone, also without joining</source>
+        <translation>Hver sem er, líka án þess að ganga inn</translation>
+    </message>
+    <message>
+        <source>Let anyone join?</source>
+        <translation>Leyfa öllum að ganga inn?</translation>
+    </message>
+    <message>
+        <source>Anyone who knows the address can join and read what is written from then on, without asking.</source>
+        <translation>Hver sem þekkir vistfangið getur gengið inn og lesið það sem skrifað er upp frá því, án þess að spyrja.</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>Leyfa</translation>
+    </message>
+    <message>
+        <source>Make the history readable for anyone?</source>
+        <translation>Gera söguna læsilega fyrir alla?</translation>
+    </message>
+    <message>
+        <source>Anyone can read new messages without joining, also from outside your server. In an encrypted room only members can decrypt them.</source>
+        <translation>Hver sem er getur lesið ný skilaboð án þess að ganga inn, líka utan þjónsins þíns. Í dulkóðuðu herbergi geta aðeins meðlimir afkóðað þau.</translation>
+    </message>
+    <message>
+        <source>Make readable</source>
+        <translation>Gera læsilega</translation>
+    </message>
+    <message>
+        <source>Upgrade this room?</source>
+        <translation>Uppfæra þetta herbergi?</translation>
+    </message>
+    <message>
+        <source>A new room of version %1 replaces this one. Everybody has to move over, the old room stays as an archive, and this cannot be undone.</source>
+        <translation>Nýtt herbergi af útgáfu %1 kemur í stað þessa. Allir þurfa að flytja sig yfir, gamla herbergið verður eftir sem safn og þetta er ekki hægt að afturkalla.</translation>
+    </message>
+    <message>
+        <source>Upgrade</source>
+        <translation>Uppfæra</translation>
+    </message>
+    <message>
+        <source>Requests to join</source>
+        <translation>Beiðnir um inngöngu</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Aðgangur þjóna</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Endurhlaða</translation>
+    </message>
+    <message>
+        <source>Joining and history</source>
+        <translation>Innganga og saga</translation>
+    </message>
+    <message>
+        <source>Who may join</source>
+        <translation>Hver má ganga inn</translation>
+    </message>
+    <message>
+        <source>Tap to change</source>
+        <translation>Snertu til að breyta</translation>
+    </message>
+    <message>
+        <source>Read only: your role does not allow a change, or the server could not be asked.</source>
+        <translation>Aðeins lestur: hlutverk þitt leyfir ekki breytingu, eða ekki tókst að spyrja þjóninn.</translation>
+    </message>
+    <message>
+        <source>Who reads the history</source>
+        <translation>Hver les söguna</translation>
+    </message>
+    <message>
+        <source>Applies to messages from now on. Older ones keep the rule they were written under.</source>
+        <translation>Gildir um skilaboð héðan í frá. Eldri skilaboð halda þeirri reglu sem gilti þegar þau voru skrifuð.</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>Vistföng</translation>
+    </message>
+    <message>
+        <source>This room has no address. People join it by invitation or through a space.</source>
+        <translation>Þetta herbergi hefur ekkert vistfang. Fólk gengur inn með boði eða í gegnum svæði.</translation>
+    </message>
+    <message>
+        <source>main address</source>
+        <translation>aðalvistfang</translation>
+    </message>
+    <message>
+        <source>Make main address</source>
+        <translation>Gera að aðalvistfangi</translation>
+    </message>
+    <message>
+        <source>Remove address</source>
+        <translation>Fjarlægja vistfang</translation>
+    </message>
+    <message>
+        <source>New address, ends in :%1</source>
+        <translation>Nýtt vistfang, endar á :%1</translation>
+    </message>
+    <message>
+        <source>New address</source>
+        <translation>Nýtt vistfang</translation>
+    </message>
+    <message>
+        <source>Add address</source>
+        <translation>Bæta við vistfangi</translation>
+    </message>
+    <message>
+        <source>Room version</source>
+        <translation>Útgáfa herbergis</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>Útgáfa %1</translation>
+    </message>
+    <message>
+        <source>Upgrade to version</source>
+        <translation>Uppfæra í útgáfu</translation>
+    </message>
+    <message>
+        <source>Upgrade room</source>
+        <translation>Uppfæra herbergi</translation>
+    </message>
+    <message>
+        <source>Only a version your server calls stable is accepted.</source>
+        <translation>Aðeins útgáfa sem þjónninn þinn kallar stöðuga er samþykkt.</translation>
     </message>
 </context>
 <context>
@@ -2895,6 +3404,159 @@
     <message>
         <source>Edit room</source>
         <translation>Breyta herbergi</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeyActions</name>
+    <message>
+        <source>The two passphrases differ.</source>
+        <translation>Lykilsetningarnar tvær eru ólíkar.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The passphrase needs at least %n characters.</source>
+        <translation>
+            <numerusform>Lykilsetningin þarf að vera minnst %n stafur.</numerusform>
+            <numerusform>Lykilsetningin þarf að vera minnst %n stafir.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Enter the passphrase first.</source>
+        <translation>Sláðu fyrst inn lykilsetninguna.</translation>
+    </message>
+    <message>
+        <source>Wrong passphrase, or the file was changed.</source>
+        <translation>Röng lykilsetning, eða skránni hefur verið breytt.</translation>
+    </message>
+    <message>
+        <source>This is not a room key export.</source>
+        <translation>Þetta er ekki útflutningur herbergjalykla.</translation>
+    </message>
+    <message>
+        <source>The file opens with this passphrase but its content is damaged.</source>
+        <translation>Skráin opnast með þessari lykilsetningu en innihald hennar er skemmt.</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a room key export.</source>
+        <translation>Skráin er of stór til að vera útflutningur herbergjalykla.</translation>
+    </message>
+    <message>
+        <source>There are no room keys on this device yet. Nothing was written.</source>
+        <translation>Engir herbergjalyklar eru enn á þessu tæki. Ekkert var skrifað.</translation>
+    </message>
+    <message>
+        <source>An export or import is already running.</source>
+        <translation>Útflutningur eða innflutningur er þegar í gangi.</translation>
+    </message>
+    <message>
+        <source>The written file could not be read back, so it was removed. Nothing was kept.</source>
+        <translation>Ekki tókst að lesa skrifuðu skrána aftur, svo henni var eytt. Ekkert var geymt.</translation>
+    </message>
+    <message>
+        <source>The file could not be written.</source>
+        <translation>Ekki tókst að skrifa skrána.</translation>
+    </message>
+    <message>
+        <source>The file could not be read.</source>
+        <translation>Ekki tókst að lesa skrána.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Ekki innskráð.</translation>
+    </message>
+    <message>
+        <source>The room keys could not be imported.</source>
+        <translation>Ekki tókst að flytja herbergjalyklana inn.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeysPage</name>
+    <message numerus="yes">
+        <source>%n room keys written to %1 in the folder %2. The file opens only with the passphrase.</source>
+        <translation>
+            <numerusform>%n herbergjalykill skrifaður í %1 í möppunni %2. Skráin opnast aðeins með lykilsetningunni.</numerusform>
+            <numerusform>%n herbergjalyklar skrifaðir í %1 í möppunni %2. Skráin opnast aðeins með lykilsetningunni.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n of the room keys in the file were new here.</source>
+        <translation>
+            <numerusform>%n af herbergjalyklunum í skránni var nýr hér.</numerusform>
+            <numerusform>%n af herbergjalyklunum í skránni voru nýir hér.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The file holds %n room keys.</source>
+        <translation>
+            <numerusform>Skráin inniheldur %n herbergjalykil.</numerusform>
+            <numerusform>Skráin inniheldur %n herbergjalykla.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Herbergjalyklar</translation>
+    </message>
+    <message>
+        <source>A room key export is a file with the keys of your encrypted messages, locked with a passphrase you choose. Any Matrix client can read it back. Whoever has the file and the passphrase can read your encrypted history.</source>
+        <translation>Útflutningur herbergjalykla er skrá með lyklum dulkóðuðu skilaboðanna þinna, læst með lykilsetningu sem þú velur. Hvaða Matrix-biðlari sem er getur lesið hana inn aftur. Hver sem hefur skrána og lykilsetninguna getur lesið dulkóðuðu söguna þína.</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Flytja út</translation>
+    </message>
+    <message numerus="yes">
+        <source>Passphrase, at least %n characters</source>
+        <translation>
+            <numerusform>Lykilsetning, minnst %n stafur</numerusform>
+            <numerusform>Lykilsetning, minnst %n stafir</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Passphrase</source>
+        <translation>Lykilsetning</translation>
+    </message>
+    <message>
+        <source>The passphrases differ</source>
+        <translation>Lykilsetningarnar eru ólíkar</translation>
+    </message>
+    <message>
+        <source>Repeat the passphrase</source>
+        <translation>Endurtaktu lykilsetninguna</translation>
+    </message>
+    <message>
+        <source>Export room keys</source>
+        <translation>Flytja herbergjalykla út</translation>
+    </message>
+    <message>
+        <source>The file is written into %1 and read back with the passphrase before it counts. An earlier export is never replaced.</source>
+        <translation>Skráin er skrifuð í %1 og lesin aftur með lykilsetningunni áður en hún telst gild. Eldri útflutningi er aldrei skipt út.</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>Flytja inn</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Skrá</translation>
+    </message>
+    <message>
+        <source>Choose</source>
+        <translation>Velja</translation>
+    </message>
+    <message>
+        <source>Passphrase of the file</source>
+        <translation>Lykilsetning skrárinnar</translation>
+    </message>
+    <message>
+        <source>Import room keys</source>
+        <translation>Flytja herbergjalykla inn</translation>
+    </message>
+    <message>
+        <source>Keys this device already holds stay as they are. Nothing is deleted.</source>
+        <translation>Lyklar sem þetta tæki hefur þegar haldast óbreyttir. Engu er eytt.</translation>
+    </message>
+    <message>
+        <source>Room key export</source>
+        <translation>Útflutningur herbergjalykla</translation>
     </message>
 </context>
 <context>
@@ -3416,6 +4078,14 @@
         <source>Change it anyway?</source>
         <translation>Breyta samt?</translation>
     </message>
+    <message>
+        <source>Access</source>
+        <translation>Aðgangur</translation>
+    </message>
+    <message>
+        <source>Joining, history and addresses</source>
+        <translation>Innganga, saga og vistföng</translation>
+    </message>
 </context>
 <context>
     <name>SearchPage</name>
@@ -3765,6 +4435,57 @@
     <message>
         <source>The server has not taken it for half an hour. Send it again, or discard it.</source>
         <translation>Þjónninn hefur ekki tekið við þessu í hálftíma. Sendu aftur eða fleygðu.</translation>
+    </message>
+</context>
+<context>
+    <name>ServerAclPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Vistað</translation>
+    </message>
+    <message>
+        <source>Change the server access?</source>
+        <translation>Breyta aðgangi þjóna?</translation>
+    </message>
+    <message>
+        <source>Servers left out can no longer take part: their users stop receiving messages and cannot write. Your own server is always kept.</source>
+        <translation>Þjónar sem eru skildir út undan geta ekki lengur tekið þátt: notendur þeirra hætta að fá skilaboð og geta ekki skrifað. Þinn eigin þjónn er alltaf hafður með.</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>Breyta</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Aðgangur þjóna</translation>
+    </message>
+    <message>
+        <source>One server per line. * stands for any run of characters, ? for one. A server must be allowed and not denied to take part.</source>
+        <translation>Einn þjónn í hverri línu. * stendur fyrir hvaða stafaröð sem er, ? fyrir einn staf. Þjónn verður að vera leyfður og ekki bannaður til að taka þátt.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current lists, so they cannot be changed now.</source>
+        <translation>Ekki tókst að spyrja þjóninn um núverandi lista, svo ekki er hægt að breyta þeim núna.</translation>
+    </message>
+    <message>
+        <source>Allowed servers</source>
+        <translation>Leyfðir þjónar</translation>
+    </message>
+    <message>
+        <source>Denied servers</source>
+        <translation>Bannaðir þjónar</translation>
+    </message>
+    <message>
+        <source>Allow servers addressed by IP</source>
+        <translation>Leyfa þjóna sem eru tilgreindir með IP-tölu</translation>
+    </message>
+    <message>
+        <source>Servers without a name are a common way around a deny list.</source>
+        <translation>Þjónar án nafns eru algeng leið fram hjá bannlista.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Vista</translation>
     </message>
 </context>
 <context>

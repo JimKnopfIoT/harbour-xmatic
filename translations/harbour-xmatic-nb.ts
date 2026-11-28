@@ -125,6 +125,10 @@
         <source>Behaviour</source>
         <translation>Oppførsel</translation>
     </message>
+    <message>
+        <source>Devices</source>
+        <translation>Enheter</translation>
+    </message>
 </context>
 <context>
     <name>AddDirectoryServerDialog</name>
@@ -870,6 +874,88 @@
     </message>
 </context>
 <context>
+    <name>DeviceActions</name>
+    <message>
+        <source>This device signs out through the sign-out.</source>
+        <translation>Denne enheten logges ut via den vanlige utloggingen.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password.</source>
+        <translation>Serveren godtok ikke passordet.</translation>
+    </message>
+    <message>
+        <source>Your server wants a confirmation this app cannot give. Sign the device out from another client.</source>
+        <translation>Serveren din krever en bekreftelse som denne appen ikke kan gi. Logg ut enheten fra en annen klient.</translation>
+    </message>
+    <message>
+        <source>Your server names no account page for signing devices out.</source>
+        <translation>Serveren din oppgir ingen kontoside for å logge ut enheter.</translation>
+    </message>
+    <message>
+        <source>The server did not answer in time.</source>
+        <translation>Serveren svarte ikke i tide.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Ikke logget inn.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Serveren avviste forespørselen.</translation>
+    </message>
+</context>
+<context>
+    <name>DevicesPage</name>
+    <message>
+        <source>Never seen</source>
+        <translation>Aldri sett</translation>
+    </message>
+    <message>
+        <source>Last active %1</source>
+        <translation>Sist aktiv %1</translation>
+    </message>
+    <message>
+        <source>Verified</source>
+        <translation>Verifisert</translation>
+    </message>
+    <message>
+        <source>Not verified</source>
+        <translation>Ikke verifisert</translation>
+    </message>
+    <message>
+        <source>No encryption keys</source>
+        <translation>Ingen krypteringsnøkler</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>Enheter</translation>
+    </message>
+    <message>
+        <source>Every device signed in to your account. Sign out the ones you no longer use: each can read your encrypted messages.</source>
+        <translation>Alle enheter som er logget inn på kontoen din. Logg ut dem du ikke lenger bruker: hver av dem kan lese de krypterte meldingene dine.</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Oppdater</translation>
+    </message>
+    <message>
+        <source>This device</source>
+        <translation>Denne enheten</translation>
+    </message>
+    <message>
+        <source>Sign out this device</source>
+        <translation>Logg ut denne enheten</translation>
+    </message>
+    <message>
+        <source>No devices listed</source>
+        <translation>Ingen enheter oppført</translation>
+    </message>
+    <message>
+        <source>Pull down to ask the server again.</source>
+        <translation>Dra ned for å spørre serveren på nytt.</translation>
+    </message>
+</context>
+<context>
     <name>DirectoryPage</name>
     <message>
         <source>Remove this server</source>
@@ -917,6 +1003,14 @@
     <message>
         <source>Public rooms of the chosen directory show up here.</source>
         <translation>Offentlige rom fra den valgte katalogen vises her.</translation>
+    </message>
+    <message>
+        <source>Request sent. The room&apos;s moderators decide; an invitation appears in the chat list.</source>
+        <translation>Forespørselen er sendt. Rommets moderatorer bestemmer; en invitasjon dukker opp i chattelisten.</translation>
+    </message>
+    <message>
+        <source>Ask to join</source>
+        <translation>Be om å bli med</translation>
     </message>
 </context>
 <context>
@@ -1047,6 +1141,18 @@
         <source>Set up cross-signing</source>
         <translation>Sett opp kryssignering</translation>
     </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Romnøkler</translation>
+    </message>
+    <message>
+        <source>Your room keys as a file locked with a passphrase, for a device without the backup, or to read history from another client.</source>
+        <translation>Romnøklene dine som en fil låst med en passfrase, for en enhet uten sikkerhetskopien, eller for å lese historikken fra en annen klient.</translation>
+    </message>
+    <message>
+        <source>Export or import room keys</source>
+        <translation>Eksporter eller importer romnøkler</translation>
+    </message>
 </context>
 <context>
     <name>ErrorLogPage</name>
@@ -1076,6 +1182,108 @@
     <message>
         <source>Forward to</source>
         <translation>Videresend til</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetActions</name>
+    <message>
+        <source>Your server wants your password for this. Nothing has been changed yet.</source>
+        <translation>Serveren din vil ha passordet ditt for dette. Ingenting er endret ennå.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
+        <translation>Serveren godtok ikke passordet. Den gamle nøkkelsikkerhetskopien kan allerede være borte; start på nytt.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
+        <translation>Tilbakestillingen ble stoppet. Den gamle nøkkelsikkerhetskopien kan allerede være borte; start på nytt for å fullføre.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Start again to finish the reset.</source>
+        <translation>Ingen godkjenning kom i tide. Start på nytt for å fullføre tilbakestillingen.</translation>
+    </message>
+    <message>
+        <source>A reset is already running.</source>
+        <translation>En tilbakestilling pågår allerede.</translation>
+    </message>
+    <message>
+        <source>Your server named no secure page to approve the reset.</source>
+        <translation>Serveren din oppga ingen sikker side for å godkjenne tilbakestillingen.</translation>
+    </message>
+    <message>
+        <source>The reset was not confirmed.</source>
+        <translation>Tilbakestillingen ble ikke bekreftet.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Ikke logget inn.</translation>
+    </message>
+    <message>
+        <source>The reset failed. Start again to finish it.</source>
+        <translation>Tilbakestillingen mislyktes. Start på nytt for å fullføre den.</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetPage</name>
+    <message>
+        <source>Done. This device holds a new identity. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Ferdig. Denne enheten har en ny identitet. Sett opp en ny nøkkelsikkerhetskopi nå, og verifiser de andre enhetene dine på nytt.</translation>
+    </message>
+    <message>
+        <source>Really reset your identity?</source>
+        <translation>Vil du virkelig tilbakestille identiteten din?</translation>
+    </message>
+    <message>
+        <source>Encryption identity</source>
+        <translation>Krypteringsidentitet</translation>
+    </message>
+    <message>
+        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Nøkkelsikkerhetskopien din slettes først. Meldinger du ikke kan lese nå, forblir uleselige for godt, og alle personer og enheter må verifisere deg på nytt.</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Tilbakestill</translation>
+    </message>
+    <message>
+        <source>Reset identity</source>
+        <translation>Tilbakestill identitet</translation>
+    </message>
+    <message>
+        <source>Only for when your recovery key is lost and none of your other devices is verified. A reset cannot be undone: the key backup on the server is deleted, encrypted history this device cannot read now is lost, and everybody who verified you sees a warning until they verify you again.</source>
+        <translation>Bare for når gjenopprettingsnøkkelen din er tapt og ingen av de andre enhetene dine er verifisert. En tilbakestilling kan ikke angres: nøkkelsikkerhetskopien på serveren slettes, kryptert historikk som denne enheten ikke kan lese nå, går tapt, og alle som har verifisert deg, ser en advarsel til de verifiserer deg på nytt.</translation>
+    </message>
+    <message>
+        <source>If you still have the recovery key or a verified device, go back and use that instead.</source>
+        <translation>Hvis du fortsatt har gjenopprettingsnøkkelen eller en verifisert enhet, gå tilbake og bruk den i stedet.</translation>
+    </message>
+    <message>
+        <source>I understand and want to reset</source>
+        <translation>Jeg forstår og vil tilbakestille</translation>
+    </message>
+    <message>
+        <source>Arms the button below.</source>
+        <translation>Aktiverer knappen nedenfor.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Passordet ditt</translation>
+    </message>
+    <message>
+        <source>Approve the reset on your account page in the browser, then come back. This page waits.</source>
+        <translation>Godkjenn tilbakestillingen på kontosiden din i nettleseren, og kom så tilbake. Denne siden venter.</translation>
+    </message>
+    <message>
+        <source>Open the account page again</source>
+        <translation>Åpne kontosiden igjen</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Stopp</translation>
+    </message>
+    <message>
+        <source>Set up the key backup</source>
+        <translation>Sett opp nøkkelsikkerhetskopien</translation>
     </message>
 </context>
 <context>
@@ -1164,6 +1372,33 @@
     <message>
         <source>The room appears in the list once the server has answered. Joining a large public room can take a moment.</source>
         <translation>Rommet vises i listen så snart tjeneren har svart. Å bli med i et stort offentlig rom kan ta litt tid.</translation>
+    </message>
+</context>
+<context>
+    <name>KnockRequestsPage</name>
+    <message>
+        <source>Requests to join</source>
+        <translation>Forespørsler om å bli med</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Last inn på nytt</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Godta</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Avvis</translation>
+    </message>
+    <message>
+        <source>Declining</source>
+        <translation>Avviser</translation>
+    </message>
+    <message>
+        <source>No open requests</source>
+        <translation>Ingen åpne forespørsler</translation>
     </message>
 </context>
 <context>
@@ -1659,6 +1894,43 @@
     <message>
         <source>Set power level</source>
         <translation>Angi tilgangsnivå</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n messages removed.</source>
+        <translation>
+            <numerusform>%n melding fjernet.</numerusform>
+            <numerusform>%n meldinger fjernet.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n could not be removed.</source>
+        <translation>
+            <numerusform>%n kunne ikke fjernes.</numerusform>
+            <numerusform>%n kunne ikke fjernes.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove this person&apos;s recent messages?</source>
+        <translation>Fjerne denne personens siste meldinger?</translation>
+    </message>
+    <message numerus="yes">
+        <source>Up to %n of their latest messages in this room are removed for everyone. This cannot be undone.</source>
+        <translation>
+            <numerusform>Opptil %n av personens siste meldinger i dette rommet fjernes for alle. Dette kan ikke angres.</numerusform>
+            <numerusform>Opptil %n av personens siste meldinger i dette rommet fjernes for alle. Dette kan ikke angres.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Fjern</translation>
+    </message>
+    <message>
+        <source>Removing…</source>
+        <translation>Fjerner…</translation>
+    </message>
+    <message>
+        <source>Remove recent messages</source>
+        <translation>Fjern siste meldinger</translation>
     </message>
 </context>
 <context>
@@ -2677,6 +2949,29 @@
     </message>
 </context>
 <context>
+    <name>RemoveDeviceDialog</name>
+    <message>
+        <source>Continue</source>
+        <translation>Fortsett</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Logg ut</translation>
+    </message>
+    <message>
+        <source>Your account is managed on your server&apos;s account page. It opens in the browser with this device selected; sign it out there.</source>
+        <translation>Kontoen din administreres på serverens kontoside. Den åpnes i nettleseren med enheten valgt; logg den ut der.</translation>
+    </message>
+    <message>
+        <source>The device is signed out and loses access to your encrypted messages. Whoever uses it has to sign in again.</source>
+        <translation>Enheten logges ut og mister tilgangen til de krypterte meldingene dine. Den som bruker den, må logge inn på nytt.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Passordet ditt</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -2701,6 +2996,220 @@
     <message>
         <source>Left rooms (%1)</source>
         <translation>Forlatte rom (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminActions</name>
+    <message>
+        <source>Your role in this room does not allow that.</source>
+        <translation>Rollen din i dette rommet tillater ikke det.</translation>
+    </message>
+    <message>
+        <source>These lists would shut out your own server. Nobody here could undo that, so nothing was sent.</source>
+        <translation>Disse listene ville stengt ute din egen server. Ingen her kunne ha angret det, så ingenting ble sendt.</translation>
+    </message>
+    <message>
+        <source>This room or server does not support that.</source>
+        <translation>Dette rommet eller denne serveren støtter ikke det.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current setting, so nothing was changed.</source>
+        <translation>Serveren kunne ikke spørres om gjeldende innstilling, så ingenting ble endret.</translation>
+    </message>
+    <message>
+        <source>This address is already taken.</source>
+        <translation>Denne adressen er allerede tatt.</translation>
+    </message>
+    <message>
+        <source>That value is not valid here.</source>
+        <translation>Verdien er ikke gyldig her.</translation>
+    </message>
+    <message>
+        <source>Only a joined room can be changed.</source>
+        <translation>Bare et rom du har blitt med i, kan endres.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Ikke logget inn.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Serveren avviste forespørselen.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Lagret</translation>
+    </message>
+    <message>
+        <source>The room was upgraded. The old room now points to the new one, and its members are asked to follow.</source>
+        <translation>Rommet ble oppgradert. Det gamle rommet peker nå til det nye, og medlemmene blir bedt om å følge etter.</translation>
+    </message>
+    <message>
+        <source>Invited people only</source>
+        <translation>Bare inviterte</translation>
+    </message>
+    <message>
+        <source>Anyone may ask to join</source>
+        <translation>Alle kan be om å bli med</translation>
+    </message>
+    <message>
+        <source>Anyone may join</source>
+        <translation>Alle kan bli med</translation>
+    </message>
+    <message>
+        <source>Members of the space</source>
+        <translation>Medlemmer av romgruppen</translation>
+    </message>
+    <message>
+        <source>Members of the space, others may ask</source>
+        <translation>Medlemmer av romgruppen, andre kan be om det</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Ukjent</translation>
+    </message>
+    <message>
+        <source>Members, also from before they joined</source>
+        <translation>Medlemmer, også fra før de ble med</translation>
+    </message>
+    <message>
+        <source>Members, from their invitation on</source>
+        <translation>Medlemmer, fra sin invitasjon</translation>
+    </message>
+    <message>
+        <source>Members, from their joining on</source>
+        <translation>Medlemmer, fra de kom til</translation>
+    </message>
+    <message>
+        <source>Anyone, also without joining</source>
+        <translation>Alle, også uten å bli med</translation>
+    </message>
+    <message>
+        <source>Let anyone join?</source>
+        <translation>La alle bli med?</translation>
+    </message>
+    <message>
+        <source>Anyone who knows the address can join and read what is written from then on, without asking.</source>
+        <translation>Alle som kjenner adressen, kan bli med og lese det som skrives fra da av, uten å spørre.</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>Tillat</translation>
+    </message>
+    <message>
+        <source>Make the history readable for anyone?</source>
+        <translation>Gjøre historikken lesbar for alle?</translation>
+    </message>
+    <message>
+        <source>Anyone can read new messages without joining, also from outside your server. In an encrypted room only members can decrypt them.</source>
+        <translation>Alle kan lese nye meldinger uten å bli med, også utenfra serveren din. I et kryptert rom kan bare medlemmer dekryptere dem.</translation>
+    </message>
+    <message>
+        <source>Make readable</source>
+        <translation>Gjør lesbar</translation>
+    </message>
+    <message>
+        <source>Upgrade this room?</source>
+        <translation>Oppgradere dette rommet?</translation>
+    </message>
+    <message>
+        <source>A new room of version %1 replaces this one. Everybody has to move over, the old room stays as an archive, and this cannot be undone.</source>
+        <translation>Et nytt rom med versjon %1 erstatter dette. Alle må flytte over, det gamle rommet blir stående som arkiv, og dette kan ikke angres.</translation>
+    </message>
+    <message>
+        <source>Upgrade</source>
+        <translation>Oppgrader</translation>
+    </message>
+    <message>
+        <source>Requests to join</source>
+        <translation>Forespørsler om å bli med</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Servertilgang</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Last inn på nytt</translation>
+    </message>
+    <message>
+        <source>Joining and history</source>
+        <translation>Medlemskap og historikk</translation>
+    </message>
+    <message>
+        <source>Who may join</source>
+        <translation>Hvem kan bli med</translation>
+    </message>
+    <message>
+        <source>Tap to change</source>
+        <translation>Trykk for å endre</translation>
+    </message>
+    <message>
+        <source>Read only: your role does not allow a change, or the server could not be asked.</source>
+        <translation>Skrivebeskyttet: rollen din tillater ingen endring, eller serveren kunne ikke spørres.</translation>
+    </message>
+    <message>
+        <source>Who reads the history</source>
+        <translation>Hvem kan lese historikken</translation>
+    </message>
+    <message>
+        <source>Applies to messages from now on. Older ones keep the rule they were written under.</source>
+        <translation>Gjelder meldinger fra nå av. Eldre beholder regelen de ble skrevet under.</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>Adresser</translation>
+    </message>
+    <message>
+        <source>This room has no address. People join it by invitation or through a space.</source>
+        <translation>Dette rommet har ingen adresse. Man blir med via invitasjon eller gjennom en romgruppe.</translation>
+    </message>
+    <message>
+        <source>main address</source>
+        <translation>hovedadresse</translation>
+    </message>
+    <message>
+        <source>Make main address</source>
+        <translation>Gjør til hovedadresse</translation>
+    </message>
+    <message>
+        <source>Remove address</source>
+        <translation>Fjern adresse</translation>
+    </message>
+    <message>
+        <source>New address, ends in :%1</source>
+        <translation>Ny adresse, slutter på :%1</translation>
+    </message>
+    <message>
+        <source>New address</source>
+        <translation>Ny adresse</translation>
+    </message>
+    <message>
+        <source>Add address</source>
+        <translation>Legg til adresse</translation>
+    </message>
+    <message>
+        <source>Room version</source>
+        <translation>Romversjon</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>Versjon %1</translation>
+    </message>
+    <message>
+        <source>Upgrade to version</source>
+        <translation>Oppgrader til versjon</translation>
+    </message>
+    <message>
+        <source>Upgrade room</source>
+        <translation>Oppgrader rom</translation>
+    </message>
+    <message>
+        <source>Only a version your server calls stable is accepted.</source>
+        <translation>Bare en versjon serveren din kaller stabil, godtas.</translation>
     </message>
 </context>
 <context>
@@ -2895,6 +3404,159 @@
     <message>
         <source>Edit room</source>
         <translation>Rediger rommet</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeyActions</name>
+    <message>
+        <source>The two passphrases differ.</source>
+        <translation>De to passfrasene er ulike.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The passphrase needs at least %n characters.</source>
+        <translation>
+            <numerusform>Passfrasen må ha minst %n tegn.</numerusform>
+            <numerusform>Passfrasen må ha minst %n tegn.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Enter the passphrase first.</source>
+        <translation>Skriv inn passfrasen først.</translation>
+    </message>
+    <message>
+        <source>Wrong passphrase, or the file was changed.</source>
+        <translation>Feil passfrase, eller filen er endret.</translation>
+    </message>
+    <message>
+        <source>This is not a room key export.</source>
+        <translation>Dette er ikke en eksport av romnøkler.</translation>
+    </message>
+    <message>
+        <source>The file opens with this passphrase but its content is damaged.</source>
+        <translation>Filen åpnes med denne passfrasen, men innholdet er skadet.</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a room key export.</source>
+        <translation>Filen er for stor til å være en eksport av romnøkler.</translation>
+    </message>
+    <message>
+        <source>There are no room keys on this device yet. Nothing was written.</source>
+        <translation>Det finnes ingen romnøkler på denne enheten ennå. Ingenting ble skrevet.</translation>
+    </message>
+    <message>
+        <source>An export or import is already running.</source>
+        <translation>En eksport eller import pågår allerede.</translation>
+    </message>
+    <message>
+        <source>The written file could not be read back, so it was removed. Nothing was kept.</source>
+        <translation>Den skrevne filen kunne ikke leses tilbake og ble derfor fjernet. Ingenting ble beholdt.</translation>
+    </message>
+    <message>
+        <source>The file could not be written.</source>
+        <translation>Filen kunne ikke skrives.</translation>
+    </message>
+    <message>
+        <source>The file could not be read.</source>
+        <translation>Filen kunne ikke leses.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Ikke logget inn.</translation>
+    </message>
+    <message>
+        <source>The room keys could not be imported.</source>
+        <translation>Romnøklene kunne ikke importeres.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeysPage</name>
+    <message numerus="yes">
+        <source>%n room keys written to %1 in the folder %2. The file opens only with the passphrase.</source>
+        <translation>
+            <numerusform>%n romnøkkel skrevet til %1 i mappen %2. Filen åpnes bare med passfrasen.</numerusform>
+            <numerusform>%n romnøkler skrevet til %1 i mappen %2. Filen åpnes bare med passfrasen.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n of the room keys in the file were new here.</source>
+        <translation>
+            <numerusform>%n av romnøklene i filen var ny her.</numerusform>
+            <numerusform>%n av romnøklene i filen var nye her.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The file holds %n room keys.</source>
+        <translation>
+            <numerusform>Filen inneholder %n romnøkkel.</numerusform>
+            <numerusform>Filen inneholder %n romnøkler.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Romnøkler</translation>
+    </message>
+    <message>
+        <source>A room key export is a file with the keys of your encrypted messages, locked with a passphrase you choose. Any Matrix client can read it back. Whoever has the file and the passphrase can read your encrypted history.</source>
+        <translation>En eksport av romnøkler er en fil med nøklene til de krypterte meldingene dine, låst med en passfrase du velger. Enhver Matrix-klient kan lese den inn igjen. Den som har filen og passfrasen, kan lese den krypterte historikken din.</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Eksporter</translation>
+    </message>
+    <message numerus="yes">
+        <source>Passphrase, at least %n characters</source>
+        <translation>
+            <numerusform>Passfrase, minst %n tegn</numerusform>
+            <numerusform>Passfrase, minst %n tegn</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Passphrase</source>
+        <translation>Passfrase</translation>
+    </message>
+    <message>
+        <source>The passphrases differ</source>
+        <translation>Passfrasene er ulike</translation>
+    </message>
+    <message>
+        <source>Repeat the passphrase</source>
+        <translation>Gjenta passfrasen</translation>
+    </message>
+    <message>
+        <source>Export room keys</source>
+        <translation>Eksporter romnøkler</translation>
+    </message>
+    <message>
+        <source>The file is written into %1 and read back with the passphrase before it counts. An earlier export is never replaced.</source>
+        <translation>Filen skrives til %1 og leses tilbake med passfrasen før den teller. En tidligere eksport blir aldri erstattet.</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>Importer</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Fil</translation>
+    </message>
+    <message>
+        <source>Choose</source>
+        <translation>Velg</translation>
+    </message>
+    <message>
+        <source>Passphrase of the file</source>
+        <translation>Filens passfrase</translation>
+    </message>
+    <message>
+        <source>Import room keys</source>
+        <translation>Importer romnøkler</translation>
+    </message>
+    <message>
+        <source>Keys this device already holds stay as they are. Nothing is deleted.</source>
+        <translation>Nøkler denne enheten allerede har, forblir som de er. Ingenting slettes.</translation>
+    </message>
+    <message>
+        <source>Room key export</source>
+        <translation>Eksport av romnøkler</translation>
     </message>
 </context>
 <context>
@@ -3416,6 +4078,14 @@
         <source>Change it anyway?</source>
         <translation>Endre likevel?</translation>
     </message>
+    <message>
+        <source>Access</source>
+        <translation>Tilgang</translation>
+    </message>
+    <message>
+        <source>Joining, history and addresses</source>
+        <translation>Medlemskap, historikk og adresser</translation>
+    </message>
 </context>
 <context>
     <name>SearchPage</name>
@@ -3765,6 +4435,57 @@
     <message>
         <source>The server has not taken it for half an hour. Send it again, or discard it.</source>
         <translation>Serveren har ikke tatt imot det på en halvtime. Send det igjen, eller forkast det.</translation>
+    </message>
+</context>
+<context>
+    <name>ServerAclPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Lagret</translation>
+    </message>
+    <message>
+        <source>Change the server access?</source>
+        <translation>Endre servertilgangen?</translation>
+    </message>
+    <message>
+        <source>Servers left out can no longer take part: their users stop receiving messages and cannot write. Your own server is always kept.</source>
+        <translation>Servere som utelates, kan ikke lenger delta: brukerne deres slutter å motta meldinger og kan ikke skrive. Din egen server beholdes alltid.</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>Endre</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Servertilgang</translation>
+    </message>
+    <message>
+        <source>One server per line. * stands for any run of characters, ? for one. A server must be allowed and not denied to take part.</source>
+        <translation>Én server per linje. * står for en vilkårlig rekke tegn, ? for ett tegn. En server må være tillatt og ikke avvist for å delta.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current lists, so they cannot be changed now.</source>
+        <translation>Serveren kunne ikke spørres om gjeldende lister, så de kan ikke endres nå.</translation>
+    </message>
+    <message>
+        <source>Allowed servers</source>
+        <translation>Tillatte servere</translation>
+    </message>
+    <message>
+        <source>Denied servers</source>
+        <translation>Avviste servere</translation>
+    </message>
+    <message>
+        <source>Allow servers addressed by IP</source>
+        <translation>Tillat servere adressert med IP</translation>
+    </message>
+    <message>
+        <source>Servers without a name are a common way around a deny list.</source>
+        <translation>Servere uten navn er en vanlig måte å omgå en blokkeringsliste på.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Lagre</translation>
     </message>
 </context>
 <context>

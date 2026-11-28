@@ -67,6 +67,12 @@ SOURCES += \
     src/leftrooms.cpp \
     src/pushrules.cpp \
     src/crosssigning.cpp \
+    src/roomkeyactions.cpp \
+    src/deviceactions.cpp \
+    src/draftstore.cpp \
+    src/roomadminactions.cpp \
+    src/identityresetactions.cpp \
+    src/secretpayload.cpp \
     src/spacemarkers.cpp \
     src/linkpreviews.cpp \
     src/mentions.cpp \
@@ -110,6 +116,12 @@ HEADERS += \
     src/leftrooms.h \
     src/pushrules.h \
     src/crosssigning.h \
+    src/roomkeyactions.h \
+    src/deviceactions.h \
+    src/draftstore.h \
+    src/roomadminactions.h \
+    src/identityresetactions.h \
+    src/secretpayload.h \
     src/spacemarkers.h \
     src/linkpreviews.h \
     src/mentions.h \
@@ -363,6 +375,13 @@ DISTFILES += \
     qml/pages/VerificationPage.qml \
     qml/pages/VerifyUserPage.qml \
     qml/pages/EncryptionPage.qml \
+    qml/pages/RoomKeysPage.qml \
+    qml/pages/DevicesPage.qml \
+    qml/pages/RemoveDeviceDialog.qml \
+    qml/pages/RoomAdminPage.qml \
+    qml/pages/ServerAclPage.qml \
+    qml/pages/KnockRequestsPage.qml \
+    qml/pages/IdentityResetPage.qml \
     qml/pages/ErrorLogPage.qml \
     qml/pages/LogoutDialog.qml \
     qml/pages/EncryptStorageDialog.qml \

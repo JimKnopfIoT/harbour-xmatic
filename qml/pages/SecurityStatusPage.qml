@@ -12,6 +12,7 @@ Page {
 
     readonly property string level: SecurityStatus.overall(matrix)
     readonly property bool allGreen: level === SecurityStatus.GREEN
+    property bool resetAttached: false
 
     // Orange or green, never red: the frame is the attention-getter at one colour,
     // and the lamps say which line is a fault. Green once everything is.
@@ -39,7 +40,14 @@ Page {
     }
 
     onLevelChanged: settle()
-    onStatusChanged: settle()
+    onStatusChanged: {
+        settle()
+        // The last way out lies one swipe to the right, on purpose not as a button.
+        if (status === PageStatus.Active && !page.allGreen && pageStack.nextPage(page) === null) {
+            pageStack.pushAttached(Qt.resolvedUrl("IdentityResetPage.qml"))
+            page.resetAttached = true
+        }
+    }
 
     SilicaFlickable {
         id: flick
@@ -71,6 +79,20 @@ Page {
 
             PageHeader {
                 title: qsTr("Security")
+
+                // A faint mark that something lies to the right; it explains nothing.
+                GlassItem {
+                    anchors {
+                        right: parent.right
+                        top: parent.top
+                    }
+                    width: Theme.itemSizeExtraSmall / 2
+                    height: width
+                    radius: 0.22
+                    falloffRadius: 0.18
+                    color: Theme.highlightColor
+                    visible: page.resetAttached
+                }
             }
 
             Label {

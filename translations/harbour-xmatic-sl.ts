@@ -127,6 +127,10 @@
         <source>Behaviour</source>
         <translation>Vedenje</translation>
     </message>
+    <message>
+        <source>Devices</source>
+        <translation>Naprave</translation>
+    </message>
 </context>
 <context>
     <name>AddDirectoryServerDialog</name>
@@ -872,6 +876,88 @@
     </message>
 </context>
 <context>
+    <name>DeviceActions</name>
+    <message>
+        <source>This device signs out through the sign-out.</source>
+        <translation>To napravo odjaviš z običajno odjavo.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password.</source>
+        <translation>Strežnik gesla ni sprejel.</translation>
+    </message>
+    <message>
+        <source>Your server wants a confirmation this app cannot give. Sign the device out from another client.</source>
+        <translation>Tvoj strežnik zahteva potrditev, ki je ta aplikacija ne more dati. Napravo odjavi iz drugega odjemalca.</translation>
+    </message>
+    <message>
+        <source>Your server names no account page for signing devices out.</source>
+        <translation>Tvoj strežnik ne navaja nobene strani računa za odjavo naprav.</translation>
+    </message>
+    <message>
+        <source>The server did not answer in time.</source>
+        <translation>Strežnik ni odgovoril pravočasno.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Nisi prijavljen.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Strežnik je zahtevo zavrnil.</translation>
+    </message>
+</context>
+<context>
+    <name>DevicesPage</name>
+    <message>
+        <source>Never seen</source>
+        <translation>Še nikoli videna</translation>
+    </message>
+    <message>
+        <source>Last active %1</source>
+        <translation>Nazadnje aktivna %1</translation>
+    </message>
+    <message>
+        <source>Verified</source>
+        <translation>Preverjena</translation>
+    </message>
+    <message>
+        <source>Not verified</source>
+        <translation>Ni preverjena</translation>
+    </message>
+    <message>
+        <source>No encryption keys</source>
+        <translation>Ni šifrirnih ključev</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>Naprave</translation>
+    </message>
+    <message>
+        <source>Every device signed in to your account. Sign out the ones you no longer use: each can read your encrypted messages.</source>
+        <translation>Vse naprave, prijavljene v tvoj račun. Odjavi tiste, ki jih ne uporabljaš več: vsaka lahko bere tvoja šifrirana sporočila.</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Osveži</translation>
+    </message>
+    <message>
+        <source>This device</source>
+        <translation>Ta naprava</translation>
+    </message>
+    <message>
+        <source>Sign out this device</source>
+        <translation>Odjavi to napravo</translation>
+    </message>
+    <message>
+        <source>No devices listed</source>
+        <translation>Ni navedenih naprav</translation>
+    </message>
+    <message>
+        <source>Pull down to ask the server again.</source>
+        <translation>Povleci navzdol, da znova vprašaš strežnik.</translation>
+    </message>
+</context>
+<context>
     <name>DirectoryPage</name>
     <message>
         <source>Remove this server</source>
@@ -921,6 +1007,14 @@
     <message>
         <source>Public rooms of the chosen directory show up here.</source>
         <translation>Javne sobe izbranega imenika se pojavijo tukaj.</translation>
+    </message>
+    <message>
+        <source>Request sent. The room&apos;s moderators decide; an invitation appears in the chat list.</source>
+        <translation>Prošnja je poslana. Odločijo moderatorji sobe; povabilo se prikaže na seznamu klepetov.</translation>
+    </message>
+    <message>
+        <source>Ask to join</source>
+        <translation>Prosi za vstop</translation>
     </message>
 </context>
 <context>
@@ -1051,6 +1145,18 @@
         <source>Set up cross-signing</source>
         <translation>Nastavi navzkrižno podpisovanje</translation>
     </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Ključi sob</translation>
+    </message>
+    <message>
+        <source>Your room keys as a file locked with a passphrase, for a device without the backup, or to read history from another client.</source>
+        <translation>Tvoji ključi sob kot datoteka, zaklenjena z geslno frazo – za napravo brez varnostne kopije ali za branje zgodovine iz drugega odjemalca.</translation>
+    </message>
+    <message>
+        <source>Export or import room keys</source>
+        <translation>Izvozi ali uvozi ključe sob</translation>
+    </message>
 </context>
 <context>
     <name>ErrorLogPage</name>
@@ -1080,6 +1186,108 @@
     <message>
         <source>Forward to</source>
         <translation>Posreduj v</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetActions</name>
+    <message>
+        <source>Your server wants your password for this. Nothing has been changed yet.</source>
+        <translation>Tvoj strežnik za to zahteva tvoje geslo. Ničesar še ni spremenjeno.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
+        <translation>Strežnik gesla ni sprejel. Stara varnostna kopija ključev je morda že izbrisana; začni znova.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
+        <translation>Ponastavitev je bila ustavljena. Stara varnostna kopija ključev je morda že izbrisana; začni znova, da jo dokončaš.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Start again to finish the reset.</source>
+        <translation>Odobritev ni prispela pravočasno. Začni znova, da dokončaš ponastavitev.</translation>
+    </message>
+    <message>
+        <source>A reset is already running.</source>
+        <translation>Ponastavitev že poteka.</translation>
+    </message>
+    <message>
+        <source>Your server named no secure page to approve the reset.</source>
+        <translation>Tvoj strežnik ni navedel varne strani za odobritev ponastavitve.</translation>
+    </message>
+    <message>
+        <source>The reset was not confirmed.</source>
+        <translation>Ponastavitev ni bila potrjena.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Nisi prijavljen.</translation>
+    </message>
+    <message>
+        <source>The reset failed. Start again to finish it.</source>
+        <translation>Ponastavitev ni uspela. Začni znova, da jo dokončaš.</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetPage</name>
+    <message>
+        <source>Done. This device holds a new identity. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Končano. Ta naprava ima novo identiteto. Zdaj nastavi novo varnostno kopijo ključev in znova preveri svoje druge naprave.</translation>
+    </message>
+    <message>
+        <source>Really reset your identity?</source>
+        <translation>Res ponastavim identiteto?</translation>
+    </message>
+    <message>
+        <source>Encryption identity</source>
+        <translation>Šifrirna identiteta</translation>
+    </message>
+    <message>
+        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Najprej se izbriše tvoja varnostna kopija ključev. Sporočila, ki jih zdaj ne moreš prebrati, ostanejo za vedno neberljiva, in vsaka oseba in vsaka naprava te mora znova preveriti.</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Ponastavi</translation>
+    </message>
+    <message>
+        <source>Reset identity</source>
+        <translation>Ponastavi identiteto</translation>
+    </message>
+    <message>
+        <source>Only for when your recovery key is lost and none of your other devices is verified. A reset cannot be undone: the key backup on the server is deleted, encrypted history this device cannot read now is lost, and everybody who verified you sees a warning until they verify you again.</source>
+        <translation>Samo za primer, ko je ključ za obnovitev izgubljen in nobena od tvojih drugih naprav ni preverjena. Ponastavitve ni mogoče razveljaviti: varnostna kopija ključev na strežniku se izbriše, šifrirana zgodovina, ki je ta naprava zdaj ne more prebrati, se izgubi, in vsak, ki te je preveril, vidi opozorilo, dokler te ne preveri znova.</translation>
+    </message>
+    <message>
+        <source>If you still have the recovery key or a verified device, go back and use that instead.</source>
+        <translation>Če še imaš ključ za obnovitev ali preverjeno napravo, se vrni in raje uporabi to.</translation>
+    </message>
+    <message>
+        <source>I understand and want to reset</source>
+        <translation>Razumem in želim ponastaviti</translation>
+    </message>
+    <message>
+        <source>Arms the button below.</source>
+        <translation>Odklene spodnji gumb.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Tvoje geslo</translation>
+    </message>
+    <message>
+        <source>Approve the reset on your account page in the browser, then come back. This page waits.</source>
+        <translation>Odobri ponastavitev na strani svojega računa v brskalniku in se nato vrni. Ta stran počaka.</translation>
+    </message>
+    <message>
+        <source>Open the account page again</source>
+        <translation>Znova odpri stran računa</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Ustavi</translation>
+    </message>
+    <message>
+        <source>Set up the key backup</source>
+        <translation>Nastavi varnostno kopijo ključev</translation>
     </message>
 </context>
 <context>
@@ -1168,6 +1376,33 @@
     <message>
         <source>The room appears in the list once the server has answered. Joining a large public room can take a moment.</source>
         <translation>Soba se pojavi na seznamu, brž ko strežnik odgovori. Vstop v veliko javno sobo lahko traja nekaj časa.</translation>
+    </message>
+</context>
+<context>
+    <name>KnockRequestsPage</name>
+    <message>
+        <source>Requests to join</source>
+        <translation>Prošnje za vstop</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Znova naloži</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Sprejmi</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Zavrni</translation>
+    </message>
+    <message>
+        <source>Declining</source>
+        <translation>Zavračanje</translation>
+    </message>
+    <message>
+        <source>No open requests</source>
+        <translation>Ni odprtih prošenj</translation>
     </message>
 </context>
 <context>
@@ -1663,6 +1898,49 @@
     <message>
         <source>Set power level</source>
         <translation>Nastavi raven pooblastil</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n messages removed.</source>
+        <translation>
+            <numerusform>Odstranjeno %n sporočilo.</numerusform>
+            <numerusform>Odstranjeni %n sporočili.</numerusform>
+            <numerusform>Odstranjena %n sporočila.</numerusform>
+            <numerusform>Odstranjenih %n sporočil.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n could not be removed.</source>
+        <translation>
+            <numerusform>%n ni bilo mogoče odstraniti.</numerusform>
+            <numerusform>%n ni bilo mogoče odstraniti.</numerusform>
+            <numerusform>%n ni bilo mogoče odstraniti.</numerusform>
+            <numerusform>%n ni bilo mogoče odstraniti.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove this person&apos;s recent messages?</source>
+        <translation>Odstranim nedavna sporočila te osebe?</translation>
+    </message>
+    <message numerus="yes">
+        <source>Up to %n of their latest messages in this room are removed for everyone. This cannot be undone.</source>
+        <translation>
+            <numerusform>Za vse se odstranijo zadnja sporočila te osebe v tej sobi (največ %n). Tega ni mogoče razveljaviti.</numerusform>
+            <numerusform>Za vse se odstranijo zadnja sporočila te osebe v tej sobi (največ %n). Tega ni mogoče razveljaviti.</numerusform>
+            <numerusform>Za vse se odstranijo zadnja sporočila te osebe v tej sobi (največ %n). Tega ni mogoče razveljaviti.</numerusform>
+            <numerusform>Za vse se odstranijo zadnja sporočila te osebe v tej sobi (največ %n). Tega ni mogoče razveljaviti.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Odstrani</translation>
+    </message>
+    <message>
+        <source>Removing…</source>
+        <translation>Odstranjevanje…</translation>
+    </message>
+    <message>
+        <source>Remove recent messages</source>
+        <translation>Odstrani nedavna sporočila</translation>
     </message>
 </context>
 <context>
@@ -2683,6 +2961,29 @@
     </message>
 </context>
 <context>
+    <name>RemoveDeviceDialog</name>
+    <message>
+        <source>Continue</source>
+        <translation>Nadaljuj</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Odjava</translation>
+    </message>
+    <message>
+        <source>Your account is managed on your server&apos;s account page. It opens in the browser with this device selected; sign it out there.</source>
+        <translation>Tvoj račun se upravlja na strani računa tvojega strežnika. Odpre se v brskalniku z izbrano to napravo; tam jo odjavi.</translation>
+    </message>
+    <message>
+        <source>The device is signed out and loses access to your encrypted messages. Whoever uses it has to sign in again.</source>
+        <translation>Naprava se odjavi in izgubi dostop do tvojih šifriranih sporočil. Kdor jo uporablja, se mora znova prijaviti.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Tvoje geslo</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -2707,6 +3008,220 @@
     <message>
         <source>Left rooms (%1)</source>
         <translation>Zapuščene sobe (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminActions</name>
+    <message>
+        <source>Your role in this room does not allow that.</source>
+        <translation>Tvoja vloga v tej sobi tega ne dovoljuje.</translation>
+    </message>
+    <message>
+        <source>These lists would shut out your own server. Nobody here could undo that, so nothing was sent.</source>
+        <translation>Ti seznami bi izključili tvoj lasten strežnik. Nihče tukaj tega ne bi mogel razveljaviti, zato ni bilo nič poslano.</translation>
+    </message>
+    <message>
+        <source>This room or server does not support that.</source>
+        <translation>Ta soba ali strežnik tega ne podpira.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current setting, so nothing was changed.</source>
+        <translation>Strežnika ni bilo mogoče vprašati za trenutno nastavitev, zato ni bilo nič spremenjeno.</translation>
+    </message>
+    <message>
+        <source>This address is already taken.</source>
+        <translation>Ta naslov je že zaseden.</translation>
+    </message>
+    <message>
+        <source>That value is not valid here.</source>
+        <translation>Ta vrednost tukaj ni veljavna.</translation>
+    </message>
+    <message>
+        <source>Only a joined room can be changed.</source>
+        <translation>Spremeniti je mogoče le sobo, v katero si vstopil.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Nisi prijavljen.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Strežnik je zahtevo zavrnil.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Shranjeno</translation>
+    </message>
+    <message>
+        <source>The room was upgraded. The old room now points to the new one, and its members are asked to follow.</source>
+        <translation>Soba je bila nadgrajena. Stara soba zdaj kaže na novo, njeni člani pa so pozvani, da ji sledijo.</translation>
+    </message>
+    <message>
+        <source>Invited people only</source>
+        <translation>Samo povabljeni</translation>
+    </message>
+    <message>
+        <source>Anyone may ask to join</source>
+        <translation>Vsak lahko prosi za vstop</translation>
+    </message>
+    <message>
+        <source>Anyone may join</source>
+        <translation>Vsak lahko vstopi</translation>
+    </message>
+    <message>
+        <source>Members of the space</source>
+        <translation>Člani prostora</translation>
+    </message>
+    <message>
+        <source>Members of the space, others may ask</source>
+        <translation>Člani prostora, drugi lahko prosijo</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Neznano</translation>
+    </message>
+    <message>
+        <source>Members, also from before they joined</source>
+        <translation>Člani, tudi od pred vstopom</translation>
+    </message>
+    <message>
+        <source>Members, from their invitation on</source>
+        <translation>Člani, od povabila naprej</translation>
+    </message>
+    <message>
+        <source>Members, from their joining on</source>
+        <translation>Člani, od vstopa naprej</translation>
+    </message>
+    <message>
+        <source>Anyone, also without joining</source>
+        <translation>Vsak, tudi brez vstopa</translation>
+    </message>
+    <message>
+        <source>Let anyone join?</source>
+        <translation>Dovolim vstop vsakomur?</translation>
+    </message>
+    <message>
+        <source>Anyone who knows the address can join and read what is written from then on, without asking.</source>
+        <translation>Vsak, ki pozna naslov, lahko brez vprašanja vstopi in bere, kar se napiše od takrat naprej.</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>Dovoli</translation>
+    </message>
+    <message>
+        <source>Make the history readable for anyone?</source>
+        <translation>Naredim zgodovino berljivo za vsakogar?</translation>
+    </message>
+    <message>
+        <source>Anyone can read new messages without joining, also from outside your server. In an encrypted room only members can decrypt them.</source>
+        <translation>Vsak lahko bere nova sporočila brez vstopa, tudi izven tvojega strežnika. V šifrirani sobi jih lahko dešifrirajo le člani.</translation>
+    </message>
+    <message>
+        <source>Make readable</source>
+        <translation>Naredi berljivo</translation>
+    </message>
+    <message>
+        <source>Upgrade this room?</source>
+        <translation>Nadgradim to sobo?</translation>
+    </message>
+    <message>
+        <source>A new room of version %1 replaces this one. Everybody has to move over, the old room stays as an archive, and this cannot be undone.</source>
+        <translation>To sobo nadomesti nova soba različice %1. Vsi se morajo preseliti, stara soba ostane kot arhiv in tega ni mogoče razveljaviti.</translation>
+    </message>
+    <message>
+        <source>Upgrade</source>
+        <translation>Nadgradi</translation>
+    </message>
+    <message>
+        <source>Requests to join</source>
+        <translation>Prošnje za vstop</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Dostop strežnikov</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Znova naloži</translation>
+    </message>
+    <message>
+        <source>Joining and history</source>
+        <translation>Vstop in zgodovina</translation>
+    </message>
+    <message>
+        <source>Who may join</source>
+        <translation>Kdo lahko vstopi</translation>
+    </message>
+    <message>
+        <source>Tap to change</source>
+        <translation>Tapni za spremembo</translation>
+    </message>
+    <message>
+        <source>Read only: your role does not allow a change, or the server could not be asked.</source>
+        <translation>Samo za branje: tvoja vloga ne dovoljuje spremembe ali pa strežnika ni bilo mogoče vprašati.</translation>
+    </message>
+    <message>
+        <source>Who reads the history</source>
+        <translation>Kdo bere zgodovino</translation>
+    </message>
+    <message>
+        <source>Applies to messages from now on. Older ones keep the rule they were written under.</source>
+        <translation>Velja za sporočila od zdaj naprej. Starejša obdržijo pravilo, po katerem so bila napisana.</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>Naslovi</translation>
+    </message>
+    <message>
+        <source>This room has no address. People join it by invitation or through a space.</source>
+        <translation>Ta soba nima naslova. Vanjo se vstopi s povabilom ali prek prostora.</translation>
+    </message>
+    <message>
+        <source>main address</source>
+        <translation>glavni naslov</translation>
+    </message>
+    <message>
+        <source>Make main address</source>
+        <translation>Nastavi kot glavni naslov</translation>
+    </message>
+    <message>
+        <source>Remove address</source>
+        <translation>Odstrani naslov</translation>
+    </message>
+    <message>
+        <source>New address, ends in :%1</source>
+        <translation>Nov naslov, konča se s :%1</translation>
+    </message>
+    <message>
+        <source>New address</source>
+        <translation>Nov naslov</translation>
+    </message>
+    <message>
+        <source>Add address</source>
+        <translation>Dodaj naslov</translation>
+    </message>
+    <message>
+        <source>Room version</source>
+        <translation>Različica sobe</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>Različica %1</translation>
+    </message>
+    <message>
+        <source>Upgrade to version</source>
+        <translation>Nadgradi na različico</translation>
+    </message>
+    <message>
+        <source>Upgrade room</source>
+        <translation>Nadgradi sobo</translation>
+    </message>
+    <message>
+        <source>Only a version your server calls stable is accepted.</source>
+        <translation>Sprejeta je le različica, ki jo tvoj strežnik označuje kot stabilno.</translation>
     </message>
 </context>
 <context>
@@ -2901,6 +3416,169 @@
     <message>
         <source>Edit room</source>
         <translation>Uredi sobo</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeyActions</name>
+    <message>
+        <source>The two passphrases differ.</source>
+        <translation>Geslni frazi se razlikujeta.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The passphrase needs at least %n characters.</source>
+        <translation>
+            <numerusform>Geslna fraza mora imeti vsaj %n znak.</numerusform>
+            <numerusform>Geslna fraza mora imeti vsaj %n znaka.</numerusform>
+            <numerusform>Geslna fraza mora imeti vsaj %n znake.</numerusform>
+            <numerusform>Geslna fraza mora imeti vsaj %n znakov.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Enter the passphrase first.</source>
+        <translation>Najprej vnesi geslno frazo.</translation>
+    </message>
+    <message>
+        <source>Wrong passphrase, or the file was changed.</source>
+        <translation>Napačna geslna fraza ali pa je bila datoteka spremenjena.</translation>
+    </message>
+    <message>
+        <source>This is not a room key export.</source>
+        <translation>To ni izvoz ključev sob.</translation>
+    </message>
+    <message>
+        <source>The file opens with this passphrase but its content is damaged.</source>
+        <translation>Datoteka se s to geslno frazo odpre, vendar je njena vsebina poškodovana.</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a room key export.</source>
+        <translation>Datoteka je prevelika, da bi bila izvoz ključev sob.</translation>
+    </message>
+    <message>
+        <source>There are no room keys on this device yet. Nothing was written.</source>
+        <translation>Na tej napravi še ni ključev sob. Nič ni bilo zapisano.</translation>
+    </message>
+    <message>
+        <source>An export or import is already running.</source>
+        <translation>Izvoz ali uvoz že poteka.</translation>
+    </message>
+    <message>
+        <source>The written file could not be read back, so it was removed. Nothing was kept.</source>
+        <translation>Zapisane datoteke ni bilo mogoče prebrati nazaj, zato je bila odstranjena. Nič ni bilo ohranjeno.</translation>
+    </message>
+    <message>
+        <source>The file could not be written.</source>
+        <translation>Datoteke ni bilo mogoče zapisati.</translation>
+    </message>
+    <message>
+        <source>The file could not be read.</source>
+        <translation>Datoteke ni bilo mogoče prebrati.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Nisi prijavljen.</translation>
+    </message>
+    <message>
+        <source>The room keys could not be imported.</source>
+        <translation>Ključev sob ni bilo mogoče uvoziti.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeysPage</name>
+    <message numerus="yes">
+        <source>%n room keys written to %1 in the folder %2. The file opens only with the passphrase.</source>
+        <translation>
+            <numerusform>V %1 v mapi %2 je zapisan %n ključ sobe. Datoteka se odpre samo z geslno frazo.</numerusform>
+            <numerusform>V %1 v mapi %2 sta zapisana %n ključa sob. Datoteka se odpre samo z geslno frazo.</numerusform>
+            <numerusform>V %1 v mapi %2 so zapisani %n ključi sob. Datoteka se odpre samo z geslno frazo.</numerusform>
+            <numerusform>V %1 v mapi %2 je zapisanih %n ključev sob. Datoteka se odpre samo z geslno frazo.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n of the room keys in the file were new here.</source>
+        <translation>
+            <numerusform>%n ključ sobe iz datoteke je bil tu nov.</numerusform>
+            <numerusform>%n ključa sob iz datoteke sta bila tu nova.</numerusform>
+            <numerusform>%n ključi sob iz datoteke so bili tu novi.</numerusform>
+            <numerusform>%n ključev sob iz datoteke je bilo tu novih.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The file holds %n room keys.</source>
+        <translation>
+            <numerusform>Datoteka vsebuje %n ključ sobe.</numerusform>
+            <numerusform>Datoteka vsebuje %n ključa sob.</numerusform>
+            <numerusform>Datoteka vsebuje %n ključe sob.</numerusform>
+            <numerusform>Datoteka vsebuje %n ključev sob.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Ključi sob</translation>
+    </message>
+    <message>
+        <source>A room key export is a file with the keys of your encrypted messages, locked with a passphrase you choose. Any Matrix client can read it back. Whoever has the file and the passphrase can read your encrypted history.</source>
+        <translation>Izvoz ključev sob je datoteka s ključi tvojih šifriranih sporočil, zaklenjena z geslno frazo, ki jo izbereš sam. Vsak odjemalec Matrix jo lahko prebere nazaj. Kdor ima datoteko in geslno frazo, lahko bere tvojo šifrirano zgodovino.</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Izvoz</translation>
+    </message>
+    <message numerus="yes">
+        <source>Passphrase, at least %n characters</source>
+        <translation>
+            <numerusform>Geslna fraza, vsaj %n znak</numerusform>
+            <numerusform>Geslna fraza, vsaj %n znaka</numerusform>
+            <numerusform>Geslna fraza, vsaj %n znake</numerusform>
+            <numerusform>Geslna fraza, vsaj %n znakov</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Passphrase</source>
+        <translation>Geslna fraza</translation>
+    </message>
+    <message>
+        <source>The passphrases differ</source>
+        <translation>Geslni frazi se razlikujeta</translation>
+    </message>
+    <message>
+        <source>Repeat the passphrase</source>
+        <translation>Ponovi geslno frazo</translation>
+    </message>
+    <message>
+        <source>Export room keys</source>
+        <translation>Izvozi ključe sob</translation>
+    </message>
+    <message>
+        <source>The file is written into %1 and read back with the passphrase before it counts. An earlier export is never replaced.</source>
+        <translation>Datoteka se zapiše v %1 in se, preden velja, prebere nazaj z geslno frazo. Prejšnji izvoz se nikoli ne nadomesti.</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>Uvoz</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Datoteka</translation>
+    </message>
+    <message>
+        <source>Choose</source>
+        <translation>Izberi</translation>
+    </message>
+    <message>
+        <source>Passphrase of the file</source>
+        <translation>Geslna fraza datoteke</translation>
+    </message>
+    <message>
+        <source>Import room keys</source>
+        <translation>Uvozi ključe sob</translation>
+    </message>
+    <message>
+        <source>Keys this device already holds stay as they are. Nothing is deleted.</source>
+        <translation>Ključi, ki jih ta naprava že ima, ostanejo nespremenjeni. Nič se ne izbriše.</translation>
+    </message>
+    <message>
+        <source>Room key export</source>
+        <translation>Izvoz ključev sob</translation>
     </message>
 </context>
 <context>
@@ -3424,6 +4102,14 @@
         <source>Change it anyway?</source>
         <translation>Vseeno spremenim?</translation>
     </message>
+    <message>
+        <source>Access</source>
+        <translation>Dostop</translation>
+    </message>
+    <message>
+        <source>Joining, history and addresses</source>
+        <translation>Vstop, zgodovina in naslovi</translation>
+    </message>
 </context>
 <context>
     <name>SearchPage</name>
@@ -3773,6 +4459,57 @@
     <message>
         <source>The server has not taken it for half an hour. Send it again, or discard it.</source>
         <translation>Strežnik tega že pol ure ni sprejel. Pošlji znova ali zavrzi.</translation>
+    </message>
+</context>
+<context>
+    <name>ServerAclPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Shranjeno</translation>
+    </message>
+    <message>
+        <source>Change the server access?</source>
+        <translation>Spremenim dostop strežnikov?</translation>
+    </message>
+    <message>
+        <source>Servers left out can no longer take part: their users stop receiving messages and cannot write. Your own server is always kept.</source>
+        <translation>Izpuščeni strežniki ne morejo več sodelovati: njihovi uporabniki ne prejemajo več sporočil in ne morejo pisati. Tvoj lastni strežnik je vedno ohranjen.</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>Spremeni</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Dostop strežnikov</translation>
+    </message>
+    <message>
+        <source>One server per line. * stands for any run of characters, ? for one. A server must be allowed and not denied to take part.</source>
+        <translation>En strežnik na vrstico. * pomeni poljubno zaporedje znakov, ? en znak. Da strežnik lahko sodeluje, mora biti dovoljen in ne sme biti zavrnjen.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current lists, so they cannot be changed now.</source>
+        <translation>Strežnika ni bilo mogoče vprašati za trenutne sezname, zato jih zdaj ni mogoče spremeniti.</translation>
+    </message>
+    <message>
+        <source>Allowed servers</source>
+        <translation>Dovoljeni strežniki</translation>
+    </message>
+    <message>
+        <source>Denied servers</source>
+        <translation>Zavrnjeni strežniki</translation>
+    </message>
+    <message>
+        <source>Allow servers addressed by IP</source>
+        <translation>Dovoli strežnike, naslovljene z IP</translation>
+    </message>
+    <message>
+        <source>Servers without a name are a common way around a deny list.</source>
+        <translation>Strežniki brez imena so pogost način za izogibanje seznamu zavrnitev.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Shrani</translation>
     </message>
 </context>
 <context>

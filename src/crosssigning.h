@@ -27,8 +27,8 @@ public:
 
 signals:
     void changed();
-    /// Sent with a wiped payload, like the sign-in.
-    void commandReady(const QString &command, const QJsonObject &arguments);
+    /// The password travels apart from any QJson object; the bridge wipes it.
+    void commandReady(const QString &command, const QString &password);
     void refused(const QString &message);
     /// Another client had created the identity meanwhile; it was kept.
     void alreadyThere();

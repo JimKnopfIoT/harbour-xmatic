@@ -39,6 +39,10 @@ fn summarize(room: &RoomDescription) -> Value {
         "members": room.joined_members,
         "avatar": room.avatar_url.as_ref().map(|url| url.to_string()),
         "canJoin": matches!(room.join_rule, matrix_sdk::ruma::room::JoinRuleKind::Public),
+        "canKnock": matches!(
+            room.join_rule,
+            matrix_sdk::ruma::room::JoinRuleKind::Knock | matrix_sdk::ruma::room::JoinRuleKind::KnockRestricted
+        ),
     })
 }
 

@@ -1,5 +1,7 @@
 #include "crosssigning.h"
 
+#include "secretpayload.h"
+
 CrossSigning::CrossSigning(QObject *parent)
     : QObject(parent)
 {
@@ -11,9 +13,8 @@ void CrossSigning::setUp(const QString &password)
         emit refused(tr("Enter your password first."));
         return;
     }
-    QJsonObject arguments;
-    arguments.insert(QStringLiteral("password"), password);
-    emit commandReady(QStringLiteral("crossSigning.setup"), arguments);
+    emit commandReady(QStringLiteral("crossSigning.setup"), password);
+    SecretPayload::wipe(password);
 }
 
 void CrossSigning::noteNeedsPassword()

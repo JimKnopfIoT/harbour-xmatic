@@ -11,6 +11,28 @@ Page {
 
     // The `member.profile` answer, or null while loading.
     property var profile: null
+    property string redactNote: ""
+
+    Connections {
+        target: matrix.roomAdmin
+        onRedacted: page.redactNote = refused > 0
+                    ? qsTr("%n messages removed.", "", count) + " " + qsTr("%n could not be removed.", "", refused)
+                    : qsTr("%n messages removed.", "", count)
+        onFailed: if (command === "roomAdmin.redactRecent") page.redactNote = message
+    }
+
+    function confirmRedactRecent() {
+        var dialog = pageStack.push(Qt.resolvedUrl("ConfirmDialog.qml"), {
+            question: qsTr("Remove this person's recent messages?"),
+            subject: (page.profile && page.profile.displayName) || page.userId,
+            explanation: qsTr("Up to %n of their latest messages in this room are removed for everyone. This cannot be undone.", "", 100),
+            acceptLabel: qsTr("Remove")
+        })
+        dialog.accepted.connect(function() {
+            page.redactNote = qsTr("Removing…")
+            matrix.roomAdmin.redactRecent(page.roomId, page.userId)
+        })
+    }
     readonly property bool loaded: profile !== null
     // Page-local, because matrix.lastError is global: a slow download
     // elsewhere would otherwise read as a failed ban.
@@ -157,6 +179,12 @@ Page {
             }
 
             MenuItem {
+                text: qsTr("Remove recent messages")
+                visible: page.loaded && profile.canRedactRecent === true
+                onClicked: page.confirmRedactRecent()
+            }
+
+            MenuItem {
                 text: qsTr("Make moderator")
                 visible: page.loaded && profile.canSetPower && profile.power < 50
                          && profile.ownPower >= 50
@@ -245,6 +273,16 @@ Page {
             PageHeader {
                 title: page.loaded && profile.displayName.length > 0
                        ? profile.displayName : page.userId
+            }
+
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * Theme.horizontalPageMargin
+                wrapMode: Text.Wrap
+                visible: page.redactNote.length > 0
+                font.pixelSize: Theme.fontSizeSmall
+                color: Theme.highlightColor
+                text: page.redactNote
             }
 
             // Failed actions would otherwise fail silently.

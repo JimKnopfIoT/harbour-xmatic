@@ -15,6 +15,7 @@ QHash<int, QByteArray> DirectoryModel::roleNames() const
     names.insert(MembersRole, "members");
     names.insert(AvatarRole, "avatar");
     names.insert(CanJoinRole, "canJoin");
+    names.insert(CanKnockRole, "canKnock");
     return names;
 }
 

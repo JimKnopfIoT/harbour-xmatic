@@ -39,6 +39,13 @@ Page {
     // children are created late, so nothing outside may reach in.
     property string selectedServer: ""
     property string searchPattern: ""
+    property string knockNote: ""
+
+    Connections {
+        target: matrix.roomAdmin
+        onKnocked: page.knockNote = qsTr("Request sent. The room's moderators decide; an invitation appears in the chat list.")
+        onFailed: if (command === "roomAdmin.knock") page.knockNote = message
+    }
     // The combo box registers itself here — ids inside the header component
     // cannot be resolved from outside it, only the other way around.
     property Item serverBoxItem: null
@@ -101,6 +108,16 @@ Page {
 
             PageHeader {
                 title: qsTr("Discover rooms")
+            }
+
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * Theme.horizontalPageMargin
+                wrapMode: Text.Wrap
+                visible: page.knockNote.length > 0
+                font.pixelSize: Theme.fontSizeSmall
+                color: Theme.highlightColor
+                text: page.knockNote
             }
 
             ComboBox {
@@ -212,7 +229,16 @@ Page {
 
             menu: ContextMenu {
                 MenuItem {
+                    text: qsTr("Ask to join")
+                    visible: !model.canJoin && model.canKnock === true
+                    onClicked: {
+                        var target = model.alias.length > 0 ? model.alias : model.id
+                        matrix.roomAdmin.knock(target)
+                    }
+                }
+                MenuItem {
                     text: model.canJoin ? qsTr("Join") : qsTr("Join (invitation required)")
+                    visible: model.canJoin || model.canKnock !== true
                     enabled: model.canJoin
                     onClicked: {
                         var target = model.alias.length > 0 ? model.alias : model.id

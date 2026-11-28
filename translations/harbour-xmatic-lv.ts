@@ -85,9 +85,9 @@
     <message numerus="yes">
         <source>%n recipient(s) will warn again</source>
         <translation>
-            <numerusform>%n adresātu brīdinās atkal</numerusform>
             <numerusform>%n adresāts brīdinās atkal</numerusform>
             <numerusform>%n adresāti brīdinās atkal</numerusform>
+            <numerusform>%n adresātu brīdinās atkal</numerusform>
         </translation>
     </message>
     <message>
@@ -125,6 +125,10 @@
     <message>
         <source>Behaviour</source>
         <translation>Uzvedība</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>Ierīces</translation>
     </message>
 </context>
 <context>
@@ -871,6 +875,88 @@
     </message>
 </context>
 <context>
+    <name>DeviceActions</name>
+    <message>
+        <source>This device signs out through the sign-out.</source>
+        <translation>Šī ierīce izrakstās ar parasto atteikšanos.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password.</source>
+        <translation>Serveris nepieņēma paroli.</translation>
+    </message>
+    <message>
+        <source>Your server wants a confirmation this app cannot give. Sign the device out from another client.</source>
+        <translation>Tavs serveris prasa apstiprinājumu, ko šī lietotne nevar dot. Izraksti ierīci no cita klienta.</translation>
+    </message>
+    <message>
+        <source>Your server names no account page for signing devices out.</source>
+        <translation>Tavs serveris nenorāda konta lapu ierīču izrakstīšanai.</translation>
+    </message>
+    <message>
+        <source>The server did not answer in time.</source>
+        <translation>Serveris neatbildēja laikā.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Nav pieteicies.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Serveris noraidīja pieprasījumu.</translation>
+    </message>
+</context>
+<context>
+    <name>DevicesPage</name>
+    <message>
+        <source>Never seen</source>
+        <translation>Nekad nav redzēta</translation>
+    </message>
+    <message>
+        <source>Last active %1</source>
+        <translation>Pēdējo reizi aktīva %1</translation>
+    </message>
+    <message>
+        <source>Verified</source>
+        <translation>Apstiprināta</translation>
+    </message>
+    <message>
+        <source>Not verified</source>
+        <translation>Nav apstiprināta</translation>
+    </message>
+    <message>
+        <source>No encryption keys</source>
+        <translation>Nav šifrēšanas atslēgu</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>Ierīces</translation>
+    </message>
+    <message>
+        <source>Every device signed in to your account. Sign out the ones you no longer use: each can read your encrypted messages.</source>
+        <translation>Visas ierīces, kas pieteikušās tavā kontā. Izraksti tās, kuras vairs neizmanto: katra no tām var lasīt tavas šifrētās ziņas.</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Atsvaidzināt</translation>
+    </message>
+    <message>
+        <source>This device</source>
+        <translation>Šī ierīce</translation>
+    </message>
+    <message>
+        <source>Sign out this device</source>
+        <translation>Izrakstīt šo ierīci</translation>
+    </message>
+    <message>
+        <source>No devices listed</source>
+        <translation>Nav nevienas ierīces</translation>
+    </message>
+    <message>
+        <source>Pull down to ask the server again.</source>
+        <translation>Pavelc uz leju, lai vēlreiz pajautātu serverim.</translation>
+    </message>
+</context>
+<context>
     <name>DirectoryPage</name>
     <message>
         <source>Remove this server</source>
@@ -895,9 +981,9 @@
     <message numerus="yes">
         <source>%n member(s)</source>
         <translation>
-            <numerusform>%n dalībnieku</numerusform>
             <numerusform>%n dalībnieks</numerusform>
             <numerusform>%n dalībnieki</numerusform>
+            <numerusform>%n dalībnieku</numerusform>
         </translation>
     </message>
     <message>
@@ -919,6 +1005,14 @@
     <message>
         <source>Public rooms of the chosen directory show up here.</source>
         <translation>Izvēlētā kataloga publiskās istabas parādās šeit.</translation>
+    </message>
+    <message>
+        <source>Request sent. The room&apos;s moderators decide; an invitation appears in the chat list.</source>
+        <translation>Pieprasījums nosūtīts. Lemj istabas moderatori; ielūgums parādīsies tērzēšanu sarakstā.</translation>
+    </message>
+    <message>
+        <source>Ask to join</source>
+        <translation>Lūgt pievienoties</translation>
     </message>
 </context>
 <context>
@@ -1049,6 +1143,18 @@
         <source>Set up cross-signing</source>
         <translation>Iestatīt šķērsparakstīšanu</translation>
     </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Istabu atslēgas</translation>
+    </message>
+    <message>
+        <source>Your room keys as a file locked with a passphrase, for a device without the backup, or to read history from another client.</source>
+        <translation>Tavas istabu atslēgas kā ar paroles frāzi aizslēgts fails – ierīcei bez dublējuma vai lai lasītu vēsturi citā klientā.</translation>
+    </message>
+    <message>
+        <source>Export or import room keys</source>
+        <translation>Eksportēt vai importēt istabu atslēgas</translation>
+    </message>
 </context>
 <context>
     <name>ErrorLogPage</name>
@@ -1078,6 +1184,108 @@
     <message>
         <source>Forward to</source>
         <translation>Pārsūtīt uz</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetActions</name>
+    <message>
+        <source>Your server wants your password for this. Nothing has been changed yet.</source>
+        <translation>Tavs serveris šim prasa tavu paroli. Pagaidām nekas nav mainīts.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
+        <translation>Serveris nepieņēma paroli. Vecais atslēgu dublējums, iespējams, jau ir dzēsts; sāc no jauna.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
+        <translation>Atiestatīšana tika apturēta. Vecais atslēgu dublējums, iespējams, jau ir dzēsts; sāc no jauna, lai to pabeigtu.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Start again to finish the reset.</source>
+        <translation>Apstiprinājums nepienāca laikā. Sāc no jauna, lai pabeigtu atiestatīšanu.</translation>
+    </message>
+    <message>
+        <source>A reset is already running.</source>
+        <translation>Atiestatīšana jau notiek.</translation>
+    </message>
+    <message>
+        <source>Your server named no secure page to approve the reset.</source>
+        <translation>Tavs serveris nenorādīja drošu lapu atiestatīšanas apstiprināšanai.</translation>
+    </message>
+    <message>
+        <source>The reset was not confirmed.</source>
+        <translation>Atiestatīšana netika apstiprināta.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Nav pieteicies.</translation>
+    </message>
+    <message>
+        <source>The reset failed. Start again to finish it.</source>
+        <translation>Atiestatīšana neizdevās. Sāc no jauna, lai to pabeigtu.</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetPage</name>
+    <message>
+        <source>Done. This device holds a new identity. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Gatavs. Šai ierīcei ir jauna identitāte. Tagad iestati jaunu atslēgu dublējumu un vēlreiz apstiprini savas pārējās ierīces.</translation>
+    </message>
+    <message>
+        <source>Really reset your identity?</source>
+        <translation>Tiešām atiestatīt tavu identitāti?</translation>
+    </message>
+    <message>
+        <source>Encryption identity</source>
+        <translation>Šifrēšanas identitāte</translation>
+    </message>
+    <message>
+        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Vispirms tiek dzēsts tavs atslēgu dublējums. Ziņas, kuras tagad nevari izlasīt, paliek nelasāmas uz visiem laikiem, un katrai personai un ierīcei tevi būs jāapstiprina no jauna.</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Atiestatīt</translation>
+    </message>
+    <message>
+        <source>Reset identity</source>
+        <translation>Atiestatīt identitāti</translation>
+    </message>
+    <message>
+        <source>Only for when your recovery key is lost and none of your other devices is verified. A reset cannot be undone: the key backup on the server is deleted, encrypted history this device cannot read now is lost, and everybody who verified you sees a warning until they verify you again.</source>
+        <translation>Tikai gadījumam, ja atkopšanas atslēga ir pazaudēta un neviena no tavām pārējām ierīcēm nav apstiprināta. Atiestatīšanu nevar atsaukt: atslēgu dublējums serverī tiek dzēsts, šifrētā vēsture, ko šī ierīce tagad nevar izlasīt, tiek zaudēta, un visi, kas tevi apstiprinājuši, redz brīdinājumu, līdz tevi apstiprinās no jauna.</translation>
+    </message>
+    <message>
+        <source>If you still have the recovery key or a verified device, go back and use that instead.</source>
+        <translation>Ja tev vēl ir atkopšanas atslēga vai apstiprināta ierīce, ej atpakaļ un izmanto to.</translation>
+    </message>
+    <message>
+        <source>I understand and want to reset</source>
+        <translation>Es saprotu un vēlos atiestatīt</translation>
+    </message>
+    <message>
+        <source>Arms the button below.</source>
+        <translation>Aktivizē zemāk esošo pogu.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Tava parole</translation>
+    </message>
+    <message>
+        <source>Approve the reset on your account page in the browser, then come back. This page waits.</source>
+        <translation>Apstiprini atiestatīšanu savā konta lapā pārlūkā un tad atgriezies. Šī lapa gaida.</translation>
+    </message>
+    <message>
+        <source>Open the account page again</source>
+        <translation>Vēlreiz atvērt konta lapu</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Apturēt</translation>
+    </message>
+    <message>
+        <source>Set up the key backup</source>
+        <translation>Iestatīt atslēgu dublējumu</translation>
     </message>
 </context>
 <context>
@@ -1166,6 +1374,33 @@
     <message>
         <source>The room appears in the list once the server has answered. Joining a large public room can take a moment.</source>
         <translation>Istaba parādās sarakstā, tiklīdz serveris atbild. Pievienošanās lielai publiskai istabai var aizņemt brīdi.</translation>
+    </message>
+</context>
+<context>
+    <name>KnockRequestsPage</name>
+    <message>
+        <source>Requests to join</source>
+        <translation>Pievienošanās pieprasījumi</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Ielādēt no jauna</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Pieņemt</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Noraidīt</translation>
+    </message>
+    <message>
+        <source>Declining</source>
+        <translation>Noraida</translation>
+    </message>
+    <message>
+        <source>No open requests</source>
+        <translation>Nav atvērtu pieprasījumu</translation>
     </message>
 </context>
 <context>
@@ -1661,6 +1896,46 @@
     <message>
         <source>Set power level</source>
         <translation>Iestatīt pilnvaru līmeni</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n messages removed.</source>
+        <translation>
+            <numerusform>Noņemta %n ziņa.</numerusform>
+            <numerusform>Noņemtas %n ziņas.</numerusform>
+            <numerusform>Noņemts %n ziņu.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n could not be removed.</source>
+        <translation>
+            <numerusform>%n neizdevās noņemt.</numerusform>
+            <numerusform>%n neizdevās noņemt.</numerusform>
+            <numerusform>%n neizdevās noņemt.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove this person&apos;s recent messages?</source>
+        <translation>Noņemt šīs personas jaunākās ziņas?</translation>
+    </message>
+    <message numerus="yes">
+        <source>Up to %n of their latest messages in this room are removed for everyone. This cannot be undone.</source>
+        <translation>
+            <numerusform>Visiem tiks noņemta līdz %n viņa jaunākā ziņa šajā istabā. To nevar atsaukt.</numerusform>
+            <numerusform>Visiem tiks noņemtas līdz %n viņa jaunākās ziņas šajā istabā. To nevar atsaukt.</numerusform>
+            <numerusform>Visiem tiks noņemts līdz %n viņa jaunāko ziņu šajā istabā. To nevar atsaukt.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Noņemt</translation>
+    </message>
+    <message>
+        <source>Removing…</source>
+        <translation>Noņem…</translation>
+    </message>
+    <message>
+        <source>Remove recent messages</source>
+        <translation>Noņemt jaunākās ziņas</translation>
     </message>
 </context>
 <context>
@@ -2160,9 +2435,9 @@
     <message numerus="yes">
         <source>%n vote(s)</source>
         <translation>
-            <numerusform>%n balsu</numerusform>
             <numerusform>%n balss</numerusform>
             <numerusform>%n balsis</numerusform>
+            <numerusform>%n balsu</numerusform>
         </translation>
     </message>
     <message>
@@ -2680,6 +2955,29 @@
     </message>
 </context>
 <context>
+    <name>RemoveDeviceDialog</name>
+    <message>
+        <source>Continue</source>
+        <translation>Turpināt</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Izrakstīt</translation>
+    </message>
+    <message>
+        <source>Your account is managed on your server&apos;s account page. It opens in the browser with this device selected; sign it out there.</source>
+        <translation>Tavs konts tiek pārvaldīts tava servera konta lapā. Tā atveras pārlūkā ar atlasītu šo ierīci; izraksti to tur.</translation>
+    </message>
+    <message>
+        <source>The device is signed out and loses access to your encrypted messages. Whoever uses it has to sign in again.</source>
+        <translation>Ierīce tiek izrakstīta un zaudē piekļuvi tavām šifrētajām ziņām. Tam, kas to lieto, būs jāpiesakās no jauna.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Tava parole</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -2704,6 +3002,220 @@
     <message>
         <source>Left rooms (%1)</source>
         <translation>Pamestās istabas (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminActions</name>
+    <message>
+        <source>Your role in this room does not allow that.</source>
+        <translation>Tava loma šajā istabā to neļauj.</translation>
+    </message>
+    <message>
+        <source>These lists would shut out your own server. Nobody here could undo that, so nothing was sent.</source>
+        <translation>Šie saraksti izslēgtu tavu paša serveri. Neviens šeit to nevarētu atsaukt, tāpēc nekas netika nosūtīts.</translation>
+    </message>
+    <message>
+        <source>This room or server does not support that.</source>
+        <translation>Šī istaba vai serveris to neatbalsta.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current setting, so nothing was changed.</source>
+        <translation>Neizdevās serverim pajautāt par pašreizējo iestatījumu, tāpēc nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>This address is already taken.</source>
+        <translation>Šī adrese jau ir aizņemta.</translation>
+    </message>
+    <message>
+        <source>That value is not valid here.</source>
+        <translation>Šī vērtība šeit nav derīga.</translation>
+    </message>
+    <message>
+        <source>Only a joined room can be changed.</source>
+        <translation>Mainīt var tikai istabu, kurai esi pievienojies.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Nav pieteicies.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Serveris noraidīja pieprasījumu.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Saglabāts</translation>
+    </message>
+    <message>
+        <source>The room was upgraded. The old room now points to the new one, and its members are asked to follow.</source>
+        <translation>Istaba ir jaunināta. Vecā istaba tagad norāda uz jauno, un tās dalībnieki tiek aicināti pāriet.</translation>
+    </message>
+    <message>
+        <source>Invited people only</source>
+        <translation>Tikai ielūgtie</translation>
+    </message>
+    <message>
+        <source>Anyone may ask to join</source>
+        <translation>Ikviens var lūgt pievienoties</translation>
+    </message>
+    <message>
+        <source>Anyone may join</source>
+        <translation>Ikviens var pievienoties</translation>
+    </message>
+    <message>
+        <source>Members of the space</source>
+        <translation>Telpas dalībnieki</translation>
+    </message>
+    <message>
+        <source>Members of the space, others may ask</source>
+        <translation>Telpas dalībnieki, citi var lūgt</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Nezināms</translation>
+    </message>
+    <message>
+        <source>Members, also from before they joined</source>
+        <translation>Dalībnieki, arī no laika pirms pievienošanās</translation>
+    </message>
+    <message>
+        <source>Members, from their invitation on</source>
+        <translation>Dalībnieki, no sava ielūguma</translation>
+    </message>
+    <message>
+        <source>Members, from their joining on</source>
+        <translation>Dalībnieki, no savas pievienošanās</translation>
+    </message>
+    <message>
+        <source>Anyone, also without joining</source>
+        <translation>Ikviens, arī bez pievienošanās</translation>
+    </message>
+    <message>
+        <source>Let anyone join?</source>
+        <translation>Ļaut pievienoties ikvienam?</translation>
+    </message>
+    <message>
+        <source>Anyone who knows the address can join and read what is written from then on, without asking.</source>
+        <translation>Ikviens, kas zina adresi, var pievienoties bez jautāšanas un lasīt to, kas rakstīts no tā brīža.</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>Atļaut</translation>
+    </message>
+    <message>
+        <source>Make the history readable for anyone?</source>
+        <translation>Padarīt vēsturi lasāmu ikvienam?</translation>
+    </message>
+    <message>
+        <source>Anyone can read new messages without joining, also from outside your server. In an encrypted room only members can decrypt them.</source>
+        <translation>Ikviens var lasīt jaunās ziņas bez pievienošanās, arī ārpus tava servera. Šifrētā istabā tās atšifrēt var tikai dalībnieki.</translation>
+    </message>
+    <message>
+        <source>Make readable</source>
+        <translation>Padarīt lasāmu</translation>
+    </message>
+    <message>
+        <source>Upgrade this room?</source>
+        <translation>Jaunināt šo istabu?</translation>
+    </message>
+    <message>
+        <source>A new room of version %1 replaces this one. Everybody has to move over, the old room stays as an archive, and this cannot be undone.</source>
+        <translation>Šo istabu aizstāj jauna %1. versijas istaba. Visiem jāpāriet, vecā istaba paliek kā arhīvs, un to nevar atsaukt.</translation>
+    </message>
+    <message>
+        <source>Upgrade</source>
+        <translation>Jaunināt</translation>
+    </message>
+    <message>
+        <source>Requests to join</source>
+        <translation>Pievienošanās pieprasījumi</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Serveru piekļuve</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Ielādēt no jauna</translation>
+    </message>
+    <message>
+        <source>Joining and history</source>
+        <translation>Pievienošanās un vēsture</translation>
+    </message>
+    <message>
+        <source>Who may join</source>
+        <translation>Kas var pievienoties</translation>
+    </message>
+    <message>
+        <source>Tap to change</source>
+        <translation>Pieskaries, lai mainītu</translation>
+    </message>
+    <message>
+        <source>Read only: your role does not allow a change, or the server could not be asked.</source>
+        <translation>Tikai lasāms: tava loma neļauj mainīt, vai neizdevās pajautāt serverim.</translation>
+    </message>
+    <message>
+        <source>Who reads the history</source>
+        <translation>Kas lasa vēsturi</translation>
+    </message>
+    <message>
+        <source>Applies to messages from now on. Older ones keep the rule they were written under.</source>
+        <translation>Attiecas uz ziņām no šī brīža. Vecākās saglabā noteikumu, ar kādu tās tika rakstītas.</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>Adreses</translation>
+    </message>
+    <message>
+        <source>This room has no address. People join it by invitation or through a space.</source>
+        <translation>Šai istabai nav adreses. Tai pievienojas ar ielūgumu vai caur telpu.</translation>
+    </message>
+    <message>
+        <source>main address</source>
+        <translation>galvenā adrese</translation>
+    </message>
+    <message>
+        <source>Make main address</source>
+        <translation>Padarīt par galveno adresi</translation>
+    </message>
+    <message>
+        <source>Remove address</source>
+        <translation>Noņemt adresi</translation>
+    </message>
+    <message>
+        <source>New address, ends in :%1</source>
+        <translation>Jauna adrese, beidzas ar :%1</translation>
+    </message>
+    <message>
+        <source>New address</source>
+        <translation>Jauna adrese</translation>
+    </message>
+    <message>
+        <source>Add address</source>
+        <translation>Pievienot adresi</translation>
+    </message>
+    <message>
+        <source>Room version</source>
+        <translation>Istabas versija</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>Versija %1</translation>
+    </message>
+    <message>
+        <source>Upgrade to version</source>
+        <translation>Jaunināt uz versiju</translation>
+    </message>
+    <message>
+        <source>Upgrade room</source>
+        <translation>Jaunināt istabu</translation>
+    </message>
+    <message>
+        <source>Only a version your server calls stable is accepted.</source>
+        <translation>Tiek pieņemta tikai versija, ko tavs serveris sauc par stabilu.</translation>
     </message>
 </context>
 <context>
@@ -2898,6 +3410,164 @@
     <message>
         <source>Edit room</source>
         <translation>Rediģēt istabu</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeyActions</name>
+    <message>
+        <source>The two passphrases differ.</source>
+        <translation>Abas paroles frāzes atšķiras.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The passphrase needs at least %n characters.</source>
+        <translation>
+            <numerusform>Paroles frāzei vajag vismaz %n rakstzīmi.</numerusform>
+            <numerusform>Paroles frāzei vajag vismaz %n rakstzīmes.</numerusform>
+            <numerusform>Paroles frāzei vajag vismaz %n rakstzīmju.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Enter the passphrase first.</source>
+        <translation>Vispirms ievadi paroles frāzi.</translation>
+    </message>
+    <message>
+        <source>Wrong passphrase, or the file was changed.</source>
+        <translation>Nepareiza paroles frāze, vai fails ir mainīts.</translation>
+    </message>
+    <message>
+        <source>This is not a room key export.</source>
+        <translation>Tas nav istabu atslēgu eksports.</translation>
+    </message>
+    <message>
+        <source>The file opens with this passphrase but its content is damaged.</source>
+        <translation>Fails atveras ar šo paroles frāzi, bet tā saturs ir bojāts.</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a room key export.</source>
+        <translation>Fails ir pārāk liels, lai būtu istabu atslēgu eksports.</translation>
+    </message>
+    <message>
+        <source>There are no room keys on this device yet. Nothing was written.</source>
+        <translation>Šajā ierīcē vēl nav istabu atslēgu. Nekas netika ierakstīts.</translation>
+    </message>
+    <message>
+        <source>An export or import is already running.</source>
+        <translation>Eksports vai imports jau notiek.</translation>
+    </message>
+    <message>
+        <source>The written file could not be read back, so it was removed. Nothing was kept.</source>
+        <translation>Ierakstīto failu neizdevās nolasīt atpakaļ, tāpēc tas tika noņemts. Nekas netika saglabāts.</translation>
+    </message>
+    <message>
+        <source>The file could not be written.</source>
+        <translation>Failu neizdevās ierakstīt.</translation>
+    </message>
+    <message>
+        <source>The file could not be read.</source>
+        <translation>Failu neizdevās nolasīt.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Nav pieteicies.</translation>
+    </message>
+    <message>
+        <source>The room keys could not be imported.</source>
+        <translation>Istabu atslēgas neizdevās importēt.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeysPage</name>
+    <message numerus="yes">
+        <source>%n room keys written to %1 in the folder %2. The file opens only with the passphrase.</source>
+        <translation>
+            <numerusform>%n istabas atslēga ierakstīta failā %1 mapē %2. Fails atveras tikai ar paroles frāzi.</numerusform>
+            <numerusform>%n istabu atslēgas ierakstītas failā %1 mapē %2. Fails atveras tikai ar paroles frāzi.</numerusform>
+            <numerusform>%n istabu atslēgu ierakstīts failā %1 mapē %2. Fails atveras tikai ar paroles frāzi.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n of the room keys in the file were new here.</source>
+        <translation>
+            <numerusform>%n no faila istabu atslēgām šeit bija jauna.</numerusform>
+            <numerusform>%n no faila istabu atslēgām šeit bija jaunas.</numerusform>
+            <numerusform>%n no faila istabu atslēgām šeit bija jaunas.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The file holds %n room keys.</source>
+        <translation>
+            <numerusform>Failā ir %n istabas atslēga.</numerusform>
+            <numerusform>Failā ir %n istabu atslēgas.</numerusform>
+            <numerusform>Failā ir %n istabu atslēgu.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Istabu atslēgas</translation>
+    </message>
+    <message>
+        <source>A room key export is a file with the keys of your encrypted messages, locked with a passphrase you choose. Any Matrix client can read it back. Whoever has the file and the passphrase can read your encrypted history.</source>
+        <translation>Istabu atslēgu eksports ir fails ar tavu šifrēto ziņu atslēgām, aizslēgts ar paša izvēlētu paroles frāzi. Jebkurš Matrix klients var to nolasīt atpakaļ. Kam ir fails un paroles frāze, tas var lasīt tavu šifrēto vēsturi.</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Eksportēt</translation>
+    </message>
+    <message numerus="yes">
+        <source>Passphrase, at least %n characters</source>
+        <translation>
+            <numerusform>Paroles frāze, vismaz %n rakstzīme</numerusform>
+            <numerusform>Paroles frāze, vismaz %n rakstzīmes</numerusform>
+            <numerusform>Paroles frāze, vismaz %n rakstzīmju</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Passphrase</source>
+        <translation>Paroles frāze</translation>
+    </message>
+    <message>
+        <source>The passphrases differ</source>
+        <translation>Paroles frāzes atšķiras</translation>
+    </message>
+    <message>
+        <source>Repeat the passphrase</source>
+        <translation>Atkārto paroles frāzi</translation>
+    </message>
+    <message>
+        <source>Export room keys</source>
+        <translation>Eksportēt istabu atslēgas</translation>
+    </message>
+    <message>
+        <source>The file is written into %1 and read back with the passphrase before it counts. An earlier export is never replaced.</source>
+        <translation>Fails tiek ierakstīts mapē %1 un, pirms tas tiek ieskaitīts, nolasīts atpakaļ ar paroles frāzi. Agrāks eksports nekad netiek aizstāts.</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>Importēt</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Fails</translation>
+    </message>
+    <message>
+        <source>Choose</source>
+        <translation>Izvēlēties</translation>
+    </message>
+    <message>
+        <source>Passphrase of the file</source>
+        <translation>Faila paroles frāze</translation>
+    </message>
+    <message>
+        <source>Import room keys</source>
+        <translation>Importēt istabu atslēgas</translation>
+    </message>
+    <message>
+        <source>Keys this device already holds stay as they are. Nothing is deleted.</source>
+        <translation>Atslēgas, kas šai ierīcei jau ir, paliek nemainīgas. Nekas netiek dzēsts.</translation>
+    </message>
+    <message>
+        <source>Room key export</source>
+        <translation>Istabu atslēgu eksports</translation>
     </message>
 </context>
 <context>
@@ -3168,9 +3838,9 @@
     <message numerus="yes">
         <source>%n pinned message(s)</source>
         <translation>
-            <numerusform>%n piesprausto ziņu</numerusform>
             <numerusform>%n piesprausta ziņa</numerusform>
             <numerusform>%n piespraustas ziņas</numerusform>
+            <numerusform>%n piesprausto ziņu</numerusform>
         </translation>
     </message>
     <message>
@@ -3419,6 +4089,14 @@
     <message>
         <source>Change it anyway?</source>
         <translation>Tomēr mainīt?</translation>
+    </message>
+    <message>
+        <source>Access</source>
+        <translation>Piekļuve</translation>
+    </message>
+    <message>
+        <source>Joining, history and addresses</source>
+        <translation>Pievienošanās, vēsture un adreses</translation>
     </message>
 </context>
 <context>
@@ -3772,6 +4450,57 @@
     </message>
 </context>
 <context>
+    <name>ServerAclPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Saglabāts</translation>
+    </message>
+    <message>
+        <source>Change the server access?</source>
+        <translation>Mainīt serveru piekļuvi?</translation>
+    </message>
+    <message>
+        <source>Servers left out can no longer take part: their users stop receiving messages and cannot write. Your own server is always kept.</source>
+        <translation>Neiekļautie serveri vairs nevar piedalīties: to lietotāji vairs nesaņem ziņas un nevar rakstīt. Tavs paša serveris vienmēr tiek paturēts.</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>Mainīt</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Serveru piekļuve</translation>
+    </message>
+    <message>
+        <source>One server per line. * stands for any run of characters, ? for one. A server must be allowed and not denied to take part.</source>
+        <translation>Viens serveris katrā rindā. * apzīmē jebkuru rakstzīmju virkni, ? – vienu rakstzīmi. Lai piedalītos, serverim jābūt atļautam un neaizliegtam.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current lists, so they cannot be changed now.</source>
+        <translation>Neizdevās serverim pajautāt par pašreizējiem sarakstiem, tāpēc tos tagad nevar mainīt.</translation>
+    </message>
+    <message>
+        <source>Allowed servers</source>
+        <translation>Atļautie serveri</translation>
+    </message>
+    <message>
+        <source>Denied servers</source>
+        <translation>Aizliegtie serveri</translation>
+    </message>
+    <message>
+        <source>Allow servers addressed by IP</source>
+        <translation>Atļaut serverus, kas norādīti ar IP adresi</translation>
+    </message>
+    <message>
+        <source>Servers without a name are a common way around a deny list.</source>
+        <translation>Serveri bez nosaukuma ir izplatīts veids, kā apiet aizliegumu sarakstu.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Saglabāt</translation>
+    </message>
+</context>
+<context>
     <name>SessionLockedPage</name>
     <message>
         <source>Sign out and delete local data</source>
@@ -4029,9 +4758,9 @@
     <message numerus="yes">
         <source>%n member(s)</source>
         <translation>
-            <numerusform>%n dalībnieku</numerusform>
             <numerusform>%n dalībnieks</numerusform>
             <numerusform>%n dalībnieki</numerusform>
+            <numerusform>%n dalībnieku</numerusform>
         </translation>
     </message>
     <message>
@@ -4270,9 +4999,9 @@
     <message numerus="yes">
         <source>%n unverified device(s)</source>
         <translation>
-            <numerusform>%n neapstiprinātu ierīci</numerusform>
             <numerusform>%n neapstiprināta ierīce</numerusform>
             <numerusform>%n neapstiprinātas ierīces</numerusform>
+            <numerusform>%n neapstiprinātu ierīci</numerusform>
         </translation>
     </message>
     <message>
@@ -4520,17 +5249,17 @@
     <message numerus="yes">
         <source>%n mention(s)</source>
         <translation>
-            <numerusform>%n pieminējumu</numerusform>
             <numerusform>%n pieminējums</numerusform>
             <numerusform>%n pieminējumi</numerusform>
+            <numerusform>%n pieminējumu</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n new message(s)</source>
         <translation>
-            <numerusform>%n jaunu ziņu</numerusform>
             <numerusform>%n jauna ziņa</numerusform>
             <numerusform>%n jaunas ziņas</numerusform>
+            <numerusform>%n jaunu ziņu</numerusform>
         </translation>
     </message>
     <message>

@@ -195,8 +195,34 @@ Page {
     Component.onCompleted: {
         matrix.openThread(roomId, rootEventId)
         refreshRecipients()
+        composer.text = matrix.drafts.text(roomId, rootEventId)
+        if (composer.text.length === 0) {
+            matrix.drafts.load(roomId, rootEventId)
+        }
     }
-    Component.onDestruction: matrix.closeThread(page.rootEventId)
+    Component.onDestruction: {
+        Qt.inputMethod.commit()
+        page.noteDraft()
+        matrix.drafts.flush()
+        matrix.closeThread(page.rootEventId)
+    }
+
+    /// The thread's own draft, beside the room's; an edit is not one.
+    function noteDraft() {
+        if (page.editingEventId.length === 0) {
+            matrix.drafts.keep(roomId, composer.text, rootEventId)
+        }
+    }
+
+    Connections {
+        target: matrix.drafts
+        onLoaded: {
+            if (roomId === page.roomId && threadRoot === page.rootEventId
+                    && page.editingEventId.length === 0 && composer.text.length === 0) {
+                composer.text = text
+            }
+        }
+    }
 
     Connections {
         target: matrix
@@ -255,6 +281,9 @@ Page {
     onAppForegroundChanged: {
         if (!appForeground && activeRemorse && activeRemorse.pending) {
             activeRemorse.cancel()
+        }
+        if (!appForeground) {
+            matrix.drafts.flush()
         }
     }
 
@@ -517,6 +546,7 @@ Page {
             placeholderText: page.editingEventId.length > 0 ? qsTr("New text")
                                                             : qsTr("Reply in thread")
             onSubmitted: page.submit()
+            onTextChanged: page.noteDraft()
             onAttachRequested: threadAttachments.pick()
             onEmojiRequested: page.pickEmoji()
         }

@@ -124,6 +124,10 @@
         <source>Behaviour</source>
         <translation>رفتار</translation>
     </message>
+    <message>
+        <source>Devices</source>
+        <translation>دستگاه‌ها</translation>
+    </message>
 </context>
 <context>
     <name>AddDirectoryServerDialog</name>
@@ -869,6 +873,88 @@
     </message>
 </context>
 <context>
+    <name>DeviceActions</name>
+    <message>
+        <source>This device signs out through the sign-out.</source>
+        <translation>خروج این دستگاه از راه «خروج» انجام می‌شود.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password.</source>
+        <translation>کارساز گذرواژه را نپذیرفت.</translation>
+    </message>
+    <message>
+        <source>Your server wants a confirmation this app cannot give. Sign the device out from another client.</source>
+        <translation>کارسازت تأییدی می‌خواهد که این برنامه نمی‌تواند بدهد. دستگاه را از کلاینت دیگری خارج کن.</translation>
+    </message>
+    <message>
+        <source>Your server names no account page for signing devices out.</source>
+        <translation>کارسازت هیچ صفحهٔ حسابی برای خارج کردن دستگاه‌ها معرفی نمی‌کند.</translation>
+    </message>
+    <message>
+        <source>The server did not answer in time.</source>
+        <translation>کارساز به‌موقع پاسخ نداد.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>وارد نشده‌ای.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>کارساز درخواست را رد کرد.</translation>
+    </message>
+</context>
+<context>
+    <name>DevicesPage</name>
+    <message>
+        <source>Never seen</source>
+        <translation>هرگز دیده نشده</translation>
+    </message>
+    <message>
+        <source>Last active %1</source>
+        <translation>آخرین فعالیت %1</translation>
+    </message>
+    <message>
+        <source>Verified</source>
+        <translation>تأییدشده</translation>
+    </message>
+    <message>
+        <source>Not verified</source>
+        <translation>تأییدنشده</translation>
+    </message>
+    <message>
+        <source>No encryption keys</source>
+        <translation>بدون کلید رمزگذاری</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>دستگاه‌ها</translation>
+    </message>
+    <message>
+        <source>Every device signed in to your account. Sign out the ones you no longer use: each can read your encrypted messages.</source>
+        <translation>همهٔ دستگاه‌هایی که به حسابت وارد شده‌اند. آن‌هایی را که دیگر به کار نمی‌بری خارج کن: هر کدام می‌تواند پیام‌های رمزگذاری‌شده‌ات را بخواند.</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>نوسازی</translation>
+    </message>
+    <message>
+        <source>This device</source>
+        <translation>این دستگاه</translation>
+    </message>
+    <message>
+        <source>Sign out this device</source>
+        <translation>خارج کردن این دستگاه</translation>
+    </message>
+    <message>
+        <source>No devices listed</source>
+        <translation>دستگاهی فهرست نشده</translation>
+    </message>
+    <message>
+        <source>Pull down to ask the server again.</source>
+        <translation>برای پرسیدن دوباره از کارساز، به پایین بکش.</translation>
+    </message>
+</context>
+<context>
     <name>DirectoryPage</name>
     <message>
         <source>Remove this server</source>
@@ -915,6 +1001,14 @@
     <message>
         <source>Public rooms of the chosen directory show up here.</source>
         <translation>اتاق‌های عمومی فهرست برگزیده این‌جا نمایان می‌شوند.</translation>
+    </message>
+    <message>
+        <source>Request sent. The room&apos;s moderators decide; an invitation appears in the chat list.</source>
+        <translation>درخواست فرستاده شد. ناظم‌های اتاق تصمیم می‌گیرند؛ دعوت در فهرست گفتگوها پدیدار می‌شود.</translation>
+    </message>
+    <message>
+        <source>Ask to join</source>
+        <translation>درخواست پیوستن</translation>
     </message>
 </context>
 <context>
@@ -1045,6 +1139,18 @@
         <source>Set up cross-signing</source>
         <translation>راه‌اندازی امضای متقابل</translation>
     </message>
+    <message>
+        <source>Room keys</source>
+        <translation>کلیدهای اتاق</translation>
+    </message>
+    <message>
+        <source>Your room keys as a file locked with a passphrase, for a device without the backup, or to read history from another client.</source>
+        <translation>کلیدهای اتاقت در پرونده‌ای قفل‌شده با عبارت عبور، برای دستگاهی بی‌پشتیبان یا برای خواندن تاریخچه در کلاینتی دیگر.</translation>
+    </message>
+    <message>
+        <source>Export or import room keys</source>
+        <translation>برون‌بری یا درون‌ریزی کلیدهای اتاق</translation>
+    </message>
 </context>
 <context>
     <name>ErrorLogPage</name>
@@ -1074,6 +1180,108 @@
     <message>
         <source>Forward to</source>
         <translation>هدایت به</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetActions</name>
+    <message>
+        <source>Your server wants your password for this. Nothing has been changed yet.</source>
+        <translation>کارسازت برای این کار گذرواژه‌ات را می‌خواهد. هنوز چیزی تغییر نکرده است.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
+        <translation>کارساز گذرواژه را نپذیرفت. پشتیبان کلید قدیمی ممکن است دیگر از میان رفته باشد؛ از نو شروع کن.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
+        <translation>بازنشانی متوقف شد. پشتیبان کلید قدیمی ممکن است دیگر از میان رفته باشد؛ برای تمام کردن از نو شروع کن.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Start again to finish the reset.</source>
+        <translation>تأییدی به‌موقع نرسید. برای تمام کردن بازنشانی از نو شروع کن.</translation>
+    </message>
+    <message>
+        <source>A reset is already running.</source>
+        <translation>یک بازنشانی هم‌اکنون در جریان است.</translation>
+    </message>
+    <message>
+        <source>Your server named no secure page to approve the reset.</source>
+        <translation>کارسازت هیچ صفحهٔ امنی برای تأیید بازنشانی معرفی نکرد.</translation>
+    </message>
+    <message>
+        <source>The reset was not confirmed.</source>
+        <translation>بازنشانی تأیید نشد.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>وارد نشده‌ای.</translation>
+    </message>
+    <message>
+        <source>The reset failed. Start again to finish it.</source>
+        <translation>بازنشانی ناموفق بود. برای تمام کردنش از نو شروع کن.</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetPage</name>
+    <message>
+        <source>Done. This device holds a new identity. Set up a new key backup now and verify your other devices again.</source>
+        <translation>انجام شد. این دستگاه اکنون هویت تازه‌ای دارد. همین حالا پشتیبان کلید تازه‌ای برپا کن و دستگاه‌های دیگرت را دوباره تأیید کن.</translation>
+    </message>
+    <message>
+        <source>Really reset your identity?</source>
+        <translation>واقعاً هویتت را بازنشانی می‌کنی؟</translation>
+    </message>
+    <message>
+        <source>Encryption identity</source>
+        <translation>هویت رمزگذاری</translation>
+    </message>
+    <message>
+        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>نخست پشتیبان کلیدت حذف می‌شود. پیام‌هایی که اکنون نمی‌توانی بخوانی برای همیشه ناخوانا می‌مانند، و هر شخص و هر دستگاه باید دوباره تو را تأیید کند.</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>بازنشانی</translation>
+    </message>
+    <message>
+        <source>Reset identity</source>
+        <translation>بازنشانی هویت</translation>
+    </message>
+    <message>
+        <source>Only for when your recovery key is lost and none of your other devices is verified. A reset cannot be undone: the key backup on the server is deleted, encrypted history this device cannot read now is lost, and everybody who verified you sees a warning until they verify you again.</source>
+        <translation>فقط برای وقتی که کلید بازیابی‌ات گم شده و هیچ‌یک از دستگاه‌های دیگرت تأیید نشده است. بازنشانی بازگشت‌ناپذیر است: پشتیبان کلید روی کارساز حذف می‌شود، تاریخچهٔ رمزگذاری‌شده‌ای که این دستگاه اکنون نمی‌تواند بخواند از دست می‌رود، و هر کس تو را تأیید کرده تا وقتی دوباره تأییدت کند هشداری می‌بیند.</translation>
+    </message>
+    <message>
+        <source>If you still have the recovery key or a verified device, go back and use that instead.</source>
+        <translation>اگر هنوز کلید بازیابی یا دستگاهی تأییدشده داری، برگرد و به‌جای این از آن استفاده کن.</translation>
+    </message>
+    <message>
+        <source>I understand and want to reset</source>
+        <translation>می‌فهمم و می‌خواهم بازنشانی کنم</translation>
+    </message>
+    <message>
+        <source>Arms the button below.</source>
+        <translation>دکمهٔ زیر را فعال می‌کند.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>گذرواژه‌ات</translation>
+    </message>
+    <message>
+        <source>Approve the reset on your account page in the browser, then come back. This page waits.</source>
+        <translation>بازنشانی را در صفحهٔ حسابت در مرورگر تأیید کن، سپس برگرد. این صفحه منتظر می‌ماند.</translation>
+    </message>
+    <message>
+        <source>Open the account page again</source>
+        <translation>باز کردن دوبارهٔ صفحهٔ حساب</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>توقف</translation>
+    </message>
+    <message>
+        <source>Set up the key backup</source>
+        <translation>برپاسازی پشتیبان کلید</translation>
     </message>
 </context>
 <context>
@@ -1162,6 +1370,33 @@
     <message>
         <source>The room appears in the list once the server has answered. Joining a large public room can take a moment.</source>
         <translation>همین که کارساز پاسخ داد، اتاق در فهرست پدیدار می‌شود. پیوستن به یک اتاق عمومی بزرگ ممکن است کمی طول بکشد.</translation>
+    </message>
+</context>
+<context>
+    <name>KnockRequestsPage</name>
+    <message>
+        <source>Requests to join</source>
+        <translation>درخواست‌های پیوستن</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>بارگیری دوباره</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>پذیرش</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>رد</translation>
+    </message>
+    <message>
+        <source>Declining</source>
+        <translation>در حال رد</translation>
+    </message>
+    <message>
+        <source>No open requests</source>
+        <translation>درخواست بازی نیست</translation>
     </message>
 </context>
 <context>
@@ -1657,6 +1892,40 @@
     <message>
         <source>Set power level</source>
         <translation>تنظیم سطح دسترسی</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n messages removed.</source>
+        <translation>
+            <numerusform>%n پیام برداشته شد.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n could not be removed.</source>
+        <translation>
+            <numerusform>%n مورد برداشته نشد.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove this person&apos;s recent messages?</source>
+        <translation>پیام‌های اخیر این شخص برداشته شود؟</translation>
+    </message>
+    <message numerus="yes">
+        <source>Up to %n of their latest messages in this room are removed for everyone. This cannot be undone.</source>
+        <translation>
+            <numerusform>حداکثر %n پیام از تازه‌ترین پیام‌های او در این اتاق برای همه برداشته می‌شود. این کار بازگشت‌ناپذیر است.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>برداشتن</translation>
+    </message>
+    <message>
+        <source>Removing…</source>
+        <translation>در حال برداشتن…</translation>
+    </message>
+    <message>
+        <source>Remove recent messages</source>
+        <translation>برداشتن پیام‌های اخیر</translation>
     </message>
 </context>
 <context>
@@ -2674,6 +2943,29 @@
     </message>
 </context>
 <context>
+    <name>RemoveDeviceDialog</name>
+    <message>
+        <source>Continue</source>
+        <translation>ادامه</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>خروج</translation>
+    </message>
+    <message>
+        <source>Your account is managed on your server&apos;s account page. It opens in the browser with this device selected; sign it out there.</source>
+        <translation>حسابت در صفحهٔ حساب کارسازت مدیریت می‌شود. این صفحه در مرورگر باز می‌شود و این دستگاه در آن انتخاب شده است؛ آن‌جا خارجش کن.</translation>
+    </message>
+    <message>
+        <source>The device is signed out and loses access to your encrypted messages. Whoever uses it has to sign in again.</source>
+        <translation>دستگاه خارج می‌شود و دسترسی‌اش به پیام‌های رمزگذاری‌شده‌ات را از دست می‌دهد. هر کس از آن استفاده کند باید دوباره وارد شود.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>گذرواژه‌ات</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -2698,6 +2990,220 @@
     <message>
         <source>Left rooms (%1)</source>
         <translation>اتاق‌های ترک‌شده (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminActions</name>
+    <message>
+        <source>Your role in this room does not allow that.</source>
+        <translation>نقش تو در این اتاق اجازهٔ این کار را نمی‌دهد.</translation>
+    </message>
+    <message>
+        <source>These lists would shut out your own server. Nobody here could undo that, so nothing was sent.</source>
+        <translation>این فهرست‌ها کارساز خودت را بیرون می‌گذارند. هیچ‌کس این‌جا نمی‌تواند آن را برگرداند، پس چیزی فرستاده نشد.</translation>
+    </message>
+    <message>
+        <source>This room or server does not support that.</source>
+        <translation>این اتاق یا کارساز از این کار پشتیبانی نمی‌کند.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current setting, so nothing was changed.</source>
+        <translation>نشد از کارساز دربارهٔ تنظیم کنونی پرسید، پس چیزی تغییر نکرد.</translation>
+    </message>
+    <message>
+        <source>This address is already taken.</source>
+        <translation>این نشانی پیش‌تر گرفته شده است.</translation>
+    </message>
+    <message>
+        <source>That value is not valid here.</source>
+        <translation>این مقدار این‌جا معتبر نیست.</translation>
+    </message>
+    <message>
+        <source>Only a joined room can be changed.</source>
+        <translation>فقط اتاقی که به آن پیوسته‌ای قابل تغییر است.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>وارد نشده‌ای.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>کارساز درخواست را رد کرد.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>ذخیره شد</translation>
+    </message>
+    <message>
+        <source>The room was upgraded. The old room now points to the new one, and its members are asked to follow.</source>
+        <translation>اتاق ارتقا یافت. اتاق قدیمی اکنون به اتاق تازه اشاره می‌کند و از اعضایش خواسته می‌شود که به آن بروند.</translation>
+    </message>
+    <message>
+        <source>Invited people only</source>
+        <translation>فقط دعوت‌شدگان</translation>
+    </message>
+    <message>
+        <source>Anyone may ask to join</source>
+        <translation>هر کسی می‌تواند درخواست پیوستن بدهد</translation>
+    </message>
+    <message>
+        <source>Anyone may join</source>
+        <translation>هر کسی می‌تواند بپیوندد</translation>
+    </message>
+    <message>
+        <source>Members of the space</source>
+        <translation>اعضای Space</translation>
+    </message>
+    <message>
+        <source>Members of the space, others may ask</source>
+        <translation>اعضای Space، دیگران می‌توانند درخواست بدهند</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>ناشناخته</translation>
+    </message>
+    <message>
+        <source>Members, also from before they joined</source>
+        <translation>اعضا، حتی از پیش از پیوستنشان</translation>
+    </message>
+    <message>
+        <source>Members, from their invitation on</source>
+        <translation>اعضا، از زمان دعوتشان</translation>
+    </message>
+    <message>
+        <source>Members, from their joining on</source>
+        <translation>اعضا، از زمان پیوستنشان</translation>
+    </message>
+    <message>
+        <source>Anyone, also without joining</source>
+        <translation>هر کسی، حتی بدون پیوستن</translation>
+    </message>
+    <message>
+        <source>Let anyone join?</source>
+        <translation>به هر کسی اجازهٔ پیوستن داده شود؟</translation>
+    </message>
+    <message>
+        <source>Anyone who knows the address can join and read what is written from then on, without asking.</source>
+        <translation>هر کس نشانی را بداند می‌تواند بی‌درخواست بپیوندد و آنچه از آن پس نوشته می‌شود را بخواند.</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>اجازه دادن</translation>
+    </message>
+    <message>
+        <source>Make the history readable for anyone?</source>
+        <translation>تاریخچه برای همه خواندنی شود؟</translation>
+    </message>
+    <message>
+        <source>Anyone can read new messages without joining, also from outside your server. In an encrypted room only members can decrypt them.</source>
+        <translation>هر کسی بدون پیوستن می‌تواند پیام‌های تازه را بخواند، حتی از بیرون کارسازت. در اتاق رمزگذاری‌شده فقط اعضا می‌توانند آن‌ها را رمزگشایی کنند.</translation>
+    </message>
+    <message>
+        <source>Make readable</source>
+        <translation>خواندنی کن</translation>
+    </message>
+    <message>
+        <source>Upgrade this room?</source>
+        <translation>این اتاق ارتقا یابد؟</translation>
+    </message>
+    <message>
+        <source>A new room of version %1 replaces this one. Everybody has to move over, the old room stays as an archive, and this cannot be undone.</source>
+        <translation>اتاق تازه‌ای با نسخهٔ %1 جای این اتاق را می‌گیرد. همه باید به آن بروند، اتاق قدیمی به‌عنوان بایگانی می‌ماند، و این کار بازگشت‌ناپذیر است.</translation>
+    </message>
+    <message>
+        <source>Upgrade</source>
+        <translation>ارتقا</translation>
+    </message>
+    <message>
+        <source>Requests to join</source>
+        <translation>درخواست‌های پیوستن</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>دسترسی کارسازها</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>بارگیری دوباره</translation>
+    </message>
+    <message>
+        <source>Joining and history</source>
+        <translation>پیوستن و تاریخچه</translation>
+    </message>
+    <message>
+        <source>Who may join</source>
+        <translation>چه کسی می‌تواند بپیوندد</translation>
+    </message>
+    <message>
+        <source>Tap to change</source>
+        <translation>برای تغییر بزن</translation>
+    </message>
+    <message>
+        <source>Read only: your role does not allow a change, or the server could not be asked.</source>
+        <translation>فقط خواندنی: نقشت اجازهٔ تغییر نمی‌دهد، یا نشد از کارساز پرسید.</translation>
+    </message>
+    <message>
+        <source>Who reads the history</source>
+        <translation>چه کسی تاریخچه را می‌خواند</translation>
+    </message>
+    <message>
+        <source>Applies to messages from now on. Older ones keep the rule they were written under.</source>
+        <translation>بر پیام‌های از این پس اعمال می‌شود. پیام‌های قدیمی‌تر قاعده‌ای را که زیر آن نوشته شده‌اند نگه می‌دارند.</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>نشانی‌ها</translation>
+    </message>
+    <message>
+        <source>This room has no address. People join it by invitation or through a space.</source>
+        <translation>این اتاق نشانی ندارد. دیگران با دعوت یا از راه یک Space به آن می‌پیوندند.</translation>
+    </message>
+    <message>
+        <source>main address</source>
+        <translation>نشانی اصلی</translation>
+    </message>
+    <message>
+        <source>Make main address</source>
+        <translation>نشانی اصلی کن</translation>
+    </message>
+    <message>
+        <source>Remove address</source>
+        <translation>برداشتن نشانی</translation>
+    </message>
+    <message>
+        <source>New address, ends in :%1</source>
+        <translation>نشانی تازه، پایان با :%1</translation>
+    </message>
+    <message>
+        <source>New address</source>
+        <translation>نشانی تازه</translation>
+    </message>
+    <message>
+        <source>Add address</source>
+        <translation>افزودن نشانی</translation>
+    </message>
+    <message>
+        <source>Room version</source>
+        <translation>نسخهٔ اتاق</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>نسخهٔ %1</translation>
+    </message>
+    <message>
+        <source>Upgrade to version</source>
+        <translation>ارتقا به نسخهٔ</translation>
+    </message>
+    <message>
+        <source>Upgrade room</source>
+        <translation>ارتقای اتاق</translation>
+    </message>
+    <message>
+        <source>Only a version your server calls stable is accepted.</source>
+        <translation>فقط نسخه‌ای پذیرفته می‌شود که کارسازت آن را پایدار می‌داند.</translation>
     </message>
 </context>
 <context>
@@ -2892,6 +3398,154 @@
     <message>
         <source>Edit room</source>
         <translation>ویرایش اتاق</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeyActions</name>
+    <message>
+        <source>The two passphrases differ.</source>
+        <translation>دو عبارت عبور یکسان نیستند.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The passphrase needs at least %n characters.</source>
+        <translation>
+            <numerusform>عبارت عبور دست‌کم %n نویسه لازم دارد.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Enter the passphrase first.</source>
+        <translation>نخست عبارت عبور را وارد کن.</translation>
+    </message>
+    <message>
+        <source>Wrong passphrase, or the file was changed.</source>
+        <translation>عبارت عبور نادرست است، یا پرونده تغییر کرده است.</translation>
+    </message>
+    <message>
+        <source>This is not a room key export.</source>
+        <translation>این یک برون‌بری کلیدهای اتاق نیست.</translation>
+    </message>
+    <message>
+        <source>The file opens with this passphrase but its content is damaged.</source>
+        <translation>پرونده با این عبارت عبور باز می‌شود اما محتوایش آسیب دیده است.</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a room key export.</source>
+        <translation>پرونده بزرگ‌تر از آن است که برون‌بری کلیدهای اتاق باشد.</translation>
+    </message>
+    <message>
+        <source>There are no room keys on this device yet. Nothing was written.</source>
+        <translation>هنوز هیچ کلید اتاقی روی این دستگاه نیست. چیزی نوشته نشد.</translation>
+    </message>
+    <message>
+        <source>An export or import is already running.</source>
+        <translation>یک برون‌بری یا درون‌ریزی هم‌اکنون در جریان است.</translation>
+    </message>
+    <message>
+        <source>The written file could not be read back, so it was removed. Nothing was kept.</source>
+        <translation>پروندهٔ نوشته‌شده دوباره خوانده نشد، پس برداشته شد. چیزی نگه داشته نشد.</translation>
+    </message>
+    <message>
+        <source>The file could not be written.</source>
+        <translation>نشد پرونده را نوشت.</translation>
+    </message>
+    <message>
+        <source>The file could not be read.</source>
+        <translation>نشد پرونده را خواند.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>وارد نشده‌ای.</translation>
+    </message>
+    <message>
+        <source>The room keys could not be imported.</source>
+        <translation>نشد کلیدهای اتاق را درون‌ریزی کرد.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeysPage</name>
+    <message numerus="yes">
+        <source>%n room keys written to %1 in the folder %2. The file opens only with the passphrase.</source>
+        <translation>
+            <numerusform>%n کلید اتاق در %1 در پوشهٔ %2 نوشته شد. پرونده فقط با عبارت عبور باز می‌شود.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n of the room keys in the file were new here.</source>
+        <translation>
+            <numerusform>%n کلید از کلیدهای اتاقِ پرونده این‌جا تازه بود.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The file holds %n room keys.</source>
+        <translation>
+            <numerusform>پرونده %n کلید اتاق دارد.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Room keys</source>
+        <translation>کلیدهای اتاق</translation>
+    </message>
+    <message>
+        <source>A room key export is a file with the keys of your encrypted messages, locked with a passphrase you choose. Any Matrix client can read it back. Whoever has the file and the passphrase can read your encrypted history.</source>
+        <translation>برون‌بری کلیدهای اتاق پرونده‌ای است با کلیدهای پیام‌های رمزگذاری‌شده‌ات، قفل‌شده با عبارت عبوری که خودت برمی‌گزینی. هر کلاینت Matrix می‌تواند دوباره آن را بخواند. هر کس پرونده و عبارت عبور را با هم داشته باشد می‌تواند تاریخچهٔ رمزگذاری‌شده‌ات را بخواند.</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>برون‌بری</translation>
+    </message>
+    <message numerus="yes">
+        <source>Passphrase, at least %n characters</source>
+        <translation>
+            <numerusform>عبارت عبور، دست‌کم %n نویسه</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Passphrase</source>
+        <translation>عبارت عبور</translation>
+    </message>
+    <message>
+        <source>The passphrases differ</source>
+        <translation>عبارت‌های عبور یکسان نیستند</translation>
+    </message>
+    <message>
+        <source>Repeat the passphrase</source>
+        <translation>تکرار عبارت عبور</translation>
+    </message>
+    <message>
+        <source>Export room keys</source>
+        <translation>برون‌بری کلیدهای اتاق</translation>
+    </message>
+    <message>
+        <source>The file is written into %1 and read back with the passphrase before it counts. An earlier export is never replaced.</source>
+        <translation>پرونده در %1 نوشته می‌شود و پیش از آنکه به حساب آید با عبارت عبور دوباره خوانده می‌شود. هیچ برون‌بری پیشینی هرگز جایگزین نمی‌شود.</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>درون‌ریزی</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>پرونده</translation>
+    </message>
+    <message>
+        <source>Choose</source>
+        <translation>انتخاب</translation>
+    </message>
+    <message>
+        <source>Passphrase of the file</source>
+        <translation>عبارت عبور پرونده</translation>
+    </message>
+    <message>
+        <source>Import room keys</source>
+        <translation>درون‌ریزی کلیدهای اتاق</translation>
+    </message>
+    <message>
+        <source>Keys this device already holds stay as they are. Nothing is deleted.</source>
+        <translation>کلیدهایی که این دستگاه از پیش دارد همان‌طور می‌مانند. چیزی حذف نمی‌شود.</translation>
+    </message>
+    <message>
+        <source>Room key export</source>
+        <translation>برون‌بری کلیدهای اتاق</translation>
     </message>
 </context>
 <context>
@@ -3412,6 +4066,14 @@
         <source>Change it anyway?</source>
         <translation>با این حال تغییر کند؟</translation>
     </message>
+    <message>
+        <source>Access</source>
+        <translation>دسترسی</translation>
+    </message>
+    <message>
+        <source>Joining, history and addresses</source>
+        <translation>پیوستن، تاریخچه و نشانی‌ها</translation>
+    </message>
 </context>
 <context>
     <name>SearchPage</name>
@@ -3761,6 +4423,57 @@
     <message>
         <source>The server has not taken it for half an hour. Send it again, or discard it.</source>
         <translation>سرور نیم ساعت است آن را نپذیرفته. دوباره بفرست یا کنارش بگذار.</translation>
+    </message>
+</context>
+<context>
+    <name>ServerAclPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>ذخیره شد</translation>
+    </message>
+    <message>
+        <source>Change the server access?</source>
+        <translation>دسترسی کارسازها تغییر کند؟</translation>
+    </message>
+    <message>
+        <source>Servers left out can no longer take part: their users stop receiving messages and cannot write. Your own server is always kept.</source>
+        <translation>کارسازهایی که کنار گذاشته شوند دیگر نمی‌توانند شرکت کنند: کاربرانشان دیگر پیامی دریافت نمی‌کنند و نمی‌توانند بنویسند. کارساز خودت همیشه نگه داشته می‌شود.</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>تغییر</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>دسترسی کارسازها</translation>
+    </message>
+    <message>
+        <source>One server per line. * stands for any run of characters, ? for one. A server must be allowed and not denied to take part.</source>
+        <translation>یک کارساز در هر خط. * به‌جای هر رشته‌ای از نویسه‌ها می‌نشیند، ? به‌جای یک نویسه. کارساز برای شرکت باید مجاز باشد و رد نشده باشد.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current lists, so they cannot be changed now.</source>
+        <translation>نشد از کارساز دربارهٔ فهرست‌های کنونی پرسید، پس اکنون نمی‌توان آن‌ها را تغییر داد.</translation>
+    </message>
+    <message>
+        <source>Allowed servers</source>
+        <translation>کارسازهای مجاز</translation>
+    </message>
+    <message>
+        <source>Denied servers</source>
+        <translation>کارسازهای ردشده</translation>
+    </message>
+    <message>
+        <source>Allow servers addressed by IP</source>
+        <translation>اجازه به کارسازهای دارای نشانی IP</translation>
+    </message>
+    <message>
+        <source>Servers without a name are a common way around a deny list.</source>
+        <translation>کارسازهای بی‌نام راهی رایج برای دور زدن فهرست رد هستند.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>ذخیره</translation>
     </message>
 </context>
 <context>

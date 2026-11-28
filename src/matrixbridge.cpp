@@ -1,4 +1,5 @@
 #include "matrixbridge.h"
+#include "secretpayload.h"
 #include "pushwake.h"
 
 #include "emojistore.h"
@@ -274,11 +275,53 @@ MatrixBridge::MatrixBridge(const QString &dataDirectory,
     // src/crosssigning.cpp: a password, so the payload is wiped like the sign-in's.
     m_crossSigning = new CrossSigning(this);
     connect(m_crossSigning, &CrossSigning::commandReady, this,
-            [this](const QString &command, const QJsonObject &arguments) {
+            [this](const QString &command, const QString &password) {
                 setLastError(QString());
-                send(command, arguments, true);
+                sendSecret(command, QJsonObject(), "password", password);
             });
     connect(m_crossSigning, &CrossSigning::refused, this, &MatrixBridge::setLastError);
+    // src/identityresetactions.cpp: the new identity, password apart from QJson.
+    m_identityReset = new IdentityResetActions(this);
+    connect(m_identityReset, &IdentityResetActions::commandReady, this,
+            [this](const QString &command, const QJsonObject &arguments) {
+                send(command, arguments);
+            });
+    connect(m_identityReset, &IdentityResetActions::secretCommandReady, this,
+            [this](const QString &command, const QJsonObject &arguments, const QString &password) {
+                sendSecret(command, arguments, "password", password);
+            });
+    // src/roomadminactions.cpp: join rule, addresses, access, upgrade, knocks.
+    m_roomAdmin = new RoomAdminActions(this);
+    connect(m_roomAdmin, &RoomAdminActions::commandReady, this,
+            [this](const QString &command, const QJsonObject &arguments) {
+                send(command, arguments);
+            });
+    // src/draftstore.cpp: unsent text, written only into an encrypted store.
+    m_drafts = new DraftStore(this);
+    connect(m_drafts, &DraftStore::commandReady, this,
+            [this](const QString &command, const QJsonObject &arguments) {
+                send(command, arguments);
+            });
+    connect(m_drafts, &DraftStore::secretCommandReady, this,
+            [this](const QString &command, const QJsonObject &arguments, const QString &text) {
+                sendSecret(command, arguments, "text", text);
+            });
+    // src/deviceactions.cpp: the account's devices; a password goes apart from QJson.
+    m_devices = new DeviceActions(this);
+    connect(m_devices, &DeviceActions::commandReady, this,
+            [this](const QString &command, const QJsonObject &arguments) {
+                send(command, arguments);
+            });
+    connect(m_devices, &DeviceActions::secretCommandReady, this,
+            [this](const QString &command, const QJsonObject &arguments, const QString &password) {
+                sendSecret(command, arguments, "password", password);
+            });
+    // src/roomkeyactions.cpp: export and import, the passphrase apart from QJson.
+    m_roomKeys = new RoomKeyActions(this);
+    connect(m_roomKeys, &RoomKeyActions::secretCommandReady, this,
+            [this](const QString &command, const QJsonObject &arguments, const QString &passphrase) {
+                sendSecret(command, arguments, "passphrase", passphrase);
+            });
     connect(m_crossSigning, &CrossSigning::alreadyThere, this, [this]() {
         setLastError(tr("Another app has set up cross-signing for this account meanwhile. Verify this device from there."));
     });
@@ -550,6 +593,33 @@ quint64 MatrixBridge::send(const QString &command, const QJsonObject &arguments,
         // The buffer held a password and the core has its own copy.
         payload.fill('\0');
     }
+    return id;
+}
+
+quint64 MatrixBridge::sendSecret(const QString &command, const QJsonObject &arguments,
+                                 const char *field, const QString &secret)
+{
+    if (!m_core) {
+        setLastError(tr("The protocol core is not available."));
+        return 0;
+    }
+
+    const quint64 id = m_nextId++;
+    QJsonObject message = arguments;
+    message.insert(QStringLiteral("id"), static_cast<double>(id));
+    message.insert(QStringLiteral("cmd"), command);
+
+    PendingCommand entry;
+    entry.command = command;
+    entry.sentAt = m_uptime.elapsed();
+    m_pending.insert(id, entry);
+    emit busyChanged();
+    updateStallWatch();
+
+    // src/secretpayload.cpp: one buffer holds the secret, and it is wiped here.
+    QByteArray payload = SecretPayload::build(message, field, secret);
+    xm_core_send(m_core, payload.constData());
+    SecretPayload::wipe(payload);
     return id;
 }
 
@@ -836,8 +906,8 @@ void MatrixBridge::startPasswordLogin(const QString &homeserver,
     QJsonObject arguments;
     arguments.insert(QStringLiteral("homeserver"), trimmedServer);
     arguments.insert(QStringLiteral("user"), trimmedUser);
-    arguments.insert(QStringLiteral("password"), password);
-    send(QStringLiteral("login.password"), arguments, true);
+    sendSecret(QStringLiteral("login.password"), arguments, "password", password);
+    SecretPayload::wipe(password);
 }
 
 void MatrixBridge::startDeviceCodeLogin(const QString &homeserver)
@@ -883,23 +953,6 @@ void MatrixBridge::logout()
     m_calls->forgetRelays();
     m_push->forget();
     send(QStringLiteral("logout"));
-}
-
-void MatrixBridge::setDraft(const QString &roomId, const QString &text)
-{
-    if (roomId.isEmpty()) {
-        return;
-    }
-    if (text.isEmpty()) {
-        m_drafts.remove(roomId);
-        return;
-    }
-    m_drafts.insert(roomId, text);
-}
-
-QString MatrixBridge::draft(const QString &roomId) const
-{
-    return m_drafts.value(roomId);
 }
 
 void MatrixBridge::startRoomList()
@@ -2189,11 +2242,12 @@ void MatrixBridge::recoverKeys(const QString &key)
     }
     setLastError(QString());
 
-    QJsonObject arguments;
-    arguments.insert(QStringLiteral("key"), key.trimmed());
     // Like the login password: the recovery key unlocks the whole backup, so the
     // payload must not stay on the heap.
-    send(QStringLiteral("encryption.recover"), arguments, true);
+    const QString trimmed = key.trimmed();
+    sendSecret(QStringLiteral("encryption.recover"), QJsonObject(), "key", trimmed);
+    SecretPayload::wipe(trimmed);
+    SecretPayload::wipe(key);
 }
 
 void MatrixBridge::enableKeyBackup()
@@ -2820,6 +2874,12 @@ void MatrixBridge::handleReply(const QJsonObject &message)
             setLoginRunning(false);
             emit loginFailed(error);
         }
+        if (m_roomKeys->deliverError(command, error) || m_devices->deliverError(command, error)
+                || m_drafts->deliverError(command, error)
+                || m_roomAdmin->deliverError(command, error)
+                || m_identityReset->deliverError(command, error)) {
+            return;
+        }
         if (command == QLatin1String("member.profile")) {
             emit memberProfileFailed(error);
         }
@@ -3025,6 +3085,12 @@ bool MatrixBridge::replyLogin(const QString &command, const QJsonObject &data)
     if (command == QLatin1String("login.password")) {
         // The session.changed event that follows this reply carries the
         // whole outcome; nothing to do here.
+        return true;
+    }
+
+    if (m_roomKeys->deliver(command, data) || m_devices->deliver(command, data)
+            || m_drafts->deliver(command, data) || m_roomAdmin->deliver(command, data)
+            || m_identityReset->deliver(command, data)) {
         return true;
     }
 
@@ -4007,6 +4073,11 @@ bool MatrixBridge::eventSession(const QString &name, const QJsonObject &data)
         return true;
     }
 
+    if (name == QLatin1String("identity.resetApproval")) {
+        m_identityReset->noteApproval(data.value(QStringLiteral("url")).toString());
+        return true;
+    }
+
     if (name == QLatin1String("crossSigning.needsPassword")) {
         m_crossSigning->noteNeedsPassword();
         return true;
@@ -4124,10 +4195,14 @@ bool MatrixBridge::eventSession(const QString &name, const QJsonObject &data)
             }
             // Unsent drafts and transcripts belong to the account that left,
             // whether it signed out or expired.
-            m_drafts.clear();
+            m_drafts->clear();
             m_transcripts->clear();
             m_spaceMarkers->clear();
             m_crossSigning->reset();
+            m_roomKeys->reset();
+            m_devices->clear();
+            m_roomAdmin->clear();
+            m_identityReset->reset();
             m_pushRules->clear();
         }
         // A rebuild restarts only what a standing page asked for; a new session's pages ask anew.

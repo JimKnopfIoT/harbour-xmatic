@@ -5272,7 +5272,7 @@ dependencies = [
 
 [[package]]
 name = "xmatic-core"
-version = "0.48.0"
+version = "0.48.1"
 dependencies = [
  "base64 0.22.1",
  "futures-util",

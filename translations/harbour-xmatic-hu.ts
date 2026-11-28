@@ -124,6 +124,10 @@
         <source>Behaviour</source>
         <translation>Viselkedés</translation>
     </message>
+    <message>
+        <source>Devices</source>
+        <translation>Eszközök</translation>
+    </message>
 </context>
 <context>
     <name>AddDirectoryServerDialog</name>
@@ -869,6 +873,88 @@
     </message>
 </context>
 <context>
+    <name>DeviceActions</name>
+    <message>
+        <source>This device signs out through the sign-out.</source>
+        <translation>Ez az eszköz a szokásos kijelentkezéssel jelentkezik ki.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password.</source>
+        <translation>A kiszolgáló nem fogadta el a jelszót.</translation>
+    </message>
+    <message>
+        <source>Your server wants a confirmation this app cannot give. Sign the device out from another client.</source>
+        <translation>A kiszolgálód olyan megerősítést kér, amelyet ez az alkalmazás nem tud megadni. Jelentkeztesd ki az eszközt egy másik kliensből.</translation>
+    </message>
+    <message>
+        <source>Your server names no account page for signing devices out.</source>
+        <translation>A kiszolgálód nem ad meg fiókoldalt az eszközök kijelentkeztetéséhez.</translation>
+    </message>
+    <message>
+        <source>The server did not answer in time.</source>
+        <translation>A kiszolgáló nem válaszolt időben.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Nem vagy bejelentkezve.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>A kiszolgáló elutasította a kérést.</translation>
+    </message>
+</context>
+<context>
+    <name>DevicesPage</name>
+    <message>
+        <source>Never seen</source>
+        <translation>Még sosem volt aktív</translation>
+    </message>
+    <message>
+        <source>Last active %1</source>
+        <translation>Utoljára aktív: %1</translation>
+    </message>
+    <message>
+        <source>Verified</source>
+        <translation>Ellenőrizve</translation>
+    </message>
+    <message>
+        <source>Not verified</source>
+        <translation>Nincs ellenőrizve</translation>
+    </message>
+    <message>
+        <source>No encryption keys</source>
+        <translation>Nincsenek titkosítási kulcsok</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>Eszközök</translation>
+    </message>
+    <message>
+        <source>Every device signed in to your account. Sign out the ones you no longer use: each can read your encrypted messages.</source>
+        <translation>Minden eszköz, amely be van jelentkezve a fiókodba. Jelentkeztesd ki azokat, amelyeket már nem használsz: mindegyik olvashatja a titkosított üzeneteidet.</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Frissítés</translation>
+    </message>
+    <message>
+        <source>This device</source>
+        <translation>Ez az eszköz</translation>
+    </message>
+    <message>
+        <source>Sign out this device</source>
+        <translation>Az eszköz kijelentkeztetése</translation>
+    </message>
+    <message>
+        <source>No devices listed</source>
+        <translation>Nincsenek listázott eszközök</translation>
+    </message>
+    <message>
+        <source>Pull down to ask the server again.</source>
+        <translation>Húzd le, hogy újra megkérdezd a kiszolgálót.</translation>
+    </message>
+</context>
+<context>
     <name>DirectoryPage</name>
     <message>
         <source>Remove this server</source>
@@ -915,6 +1001,14 @@
     <message>
         <source>Public rooms of the chosen directory show up here.</source>
         <translation>A kiválasztott katalógus nyilvános szobái itt jelennek meg.</translation>
+    </message>
+    <message>
+        <source>Request sent. The room&apos;s moderators decide; an invitation appears in the chat list.</source>
+        <translation>A kérés elment. A szoba moderátorai döntenek; a meghívó a csevegőlistában jelenik meg.</translation>
+    </message>
+    <message>
+        <source>Ask to join</source>
+        <translation>Belépés kérése</translation>
     </message>
 </context>
 <context>
@@ -1045,6 +1139,18 @@
         <source>Set up cross-signing</source>
         <translation>Keresztaláírás beállítása</translation>
     </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Szobakulcsok</translation>
+    </message>
+    <message>
+        <source>Your room keys as a file locked with a passphrase, for a device without the backup, or to read history from another client.</source>
+        <translation>A szobakulcsaid jelmondattal zárolt fájlként, kulcsmentés nélküli eszközhöz, vagy hogy egy másik kliensben olvashasd az előzményeket.</translation>
+    </message>
+    <message>
+        <source>Export or import room keys</source>
+        <translation>Szobakulcsok exportálása vagy importálása</translation>
+    </message>
 </context>
 <context>
     <name>ErrorLogPage</name>
@@ -1074,6 +1180,108 @@
     <message>
         <source>Forward to</source>
         <translation>Továbbítás ide</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetActions</name>
+    <message>
+        <source>Your server wants your password for this. Nothing has been changed yet.</source>
+        <translation>A kiszolgálód ehhez a jelszavadat kéri. Még semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
+        <translation>A kiszolgáló nem fogadta el a jelszót. A régi kulcsmentés már törlődhetett; kezdd újra.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
+        <translation>A visszaállítás leállt. A régi kulcsmentés már törlődhetett; kezdd újra a befejezéshez.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Start again to finish the reset.</source>
+        <translation>Nem érkezett jóváhagyás időben. Kezdd újra a visszaállítás befejezéséhez.</translation>
+    </message>
+    <message>
+        <source>A reset is already running.</source>
+        <translation>Már fut egy visszaállítás.</translation>
+    </message>
+    <message>
+        <source>Your server named no secure page to approve the reset.</source>
+        <translation>A kiszolgálód nem adott meg biztonságos oldalt a visszaállítás jóváhagyásához.</translation>
+    </message>
+    <message>
+        <source>The reset was not confirmed.</source>
+        <translation>A visszaállítás nem lett megerősítve.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Nem vagy bejelentkezve.</translation>
+    </message>
+    <message>
+        <source>The reset failed. Start again to finish it.</source>
+        <translation>A visszaállítás nem sikerült. Kezdd újra a befejezéshez.</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetPage</name>
+    <message>
+        <source>Done. This device holds a new identity. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Kész. Ennek az eszköznek új személyazonossága van. Állíts be most új kulcsmentést, és ellenőrizd újra a többi eszközödet.</translation>
+    </message>
+    <message>
+        <source>Really reset your identity?</source>
+        <translation>Tényleg visszaállítod a személyazonosságodat?</translation>
+    </message>
+    <message>
+        <source>Encryption identity</source>
+        <translation>Titkosítási személyazonosság</translation>
+    </message>
+    <message>
+        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Először a kulcsmentésed törlődik. Azok az üzenetek, amelyeket most nem tudsz elolvasni, végleg olvashatatlanok maradnak, és minden személynek és eszköznek újra ellenőriznie kell téged.</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Visszaállítás</translation>
+    </message>
+    <message>
+        <source>Reset identity</source>
+        <translation>Személyazonosság visszaállítása</translation>
+    </message>
+    <message>
+        <source>Only for when your recovery key is lost and none of your other devices is verified. A reset cannot be undone: the key backup on the server is deleted, encrypted history this device cannot read now is lost, and everybody who verified you sees a warning until they verify you again.</source>
+        <translation>Csak arra az esetre, ha elveszett a helyreállítási kulcsod, és egyik másik eszközöd sincs ellenőrizve. A visszaállítás nem vonható vissza: a kiszolgálón lévő kulcsmentés törlődik, az a titkosított előzmény, amelyet ez az eszköz most nem tud elolvasni, elvész, és mindenki, aki ellenőrzött téged, figyelmeztetést lát, amíg újra nem ellenőriz.</translation>
+    </message>
+    <message>
+        <source>If you still have the recovery key or a verified device, go back and use that instead.</source>
+        <translation>Ha még megvan a helyreállítási kulcsod vagy egy ellenőrzött eszközöd, lépj vissza, és azt használd.</translation>
+    </message>
+    <message>
+        <source>I understand and want to reset</source>
+        <translation>Megértettem, és vissza akarom állítani</translation>
+    </message>
+    <message>
+        <source>Arms the button below.</source>
+        <translation>Élesíti a lenti gombot.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>A jelszavad</translation>
+    </message>
+    <message>
+        <source>Approve the reset on your account page in the browser, then come back. This page waits.</source>
+        <translation>Hagyd jóvá a visszaállítást a fiókoldaladon a böngészőben, aztán gyere vissza. Ez az oldal vár.</translation>
+    </message>
+    <message>
+        <source>Open the account page again</source>
+        <translation>Fiókoldal újbóli megnyitása</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Leállítás</translation>
+    </message>
+    <message>
+        <source>Set up the key backup</source>
+        <translation>Kulcsmentés beállítása</translation>
     </message>
 </context>
 <context>
@@ -1162,6 +1370,33 @@
     <message>
         <source>The room appears in the list once the server has answered. Joining a large public room can take a moment.</source>
         <translation>A szoba megjelenik a listában, amint a kiszolgáló válaszolt. Egy nagy nyilvános szobába belépni eltarthat egy ideig.</translation>
+    </message>
+</context>
+<context>
+    <name>KnockRequestsPage</name>
+    <message>
+        <source>Requests to join</source>
+        <translation>Belépési kérelmek</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Újratöltés</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Fogadás</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Elutasítás</translation>
+    </message>
+    <message>
+        <source>Declining</source>
+        <translation>Elutasítás folyamatban</translation>
+    </message>
+    <message>
+        <source>No open requests</source>
+        <translation>Nincs nyitott kérelem</translation>
     </message>
 </context>
 <context>
@@ -1657,6 +1892,40 @@
     <message>
         <source>Set power level</source>
         <translation>Jogosultsági szint beállítása</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n messages removed.</source>
+        <translation>
+            <numerusform>%n üzenet eltávolítva.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n could not be removed.</source>
+        <translation>
+            <numerusform>%n nem távolítható el.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove this person&apos;s recent messages?</source>
+        <translation>Eltávolítod ennek a személynek a legutóbbi üzeneteit?</translation>
+    </message>
+    <message numerus="yes">
+        <source>Up to %n of their latest messages in this room are removed for everyone. This cannot be undone.</source>
+        <translation>
+            <numerusform>A szobában írt legutóbbi üzenetei közül legfeljebb %n mindenkinél eltávolításra kerül. Ez nem vonható vissza.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Eltávolítás</translation>
+    </message>
+    <message>
+        <source>Removing…</source>
+        <translation>Eltávolítás…</translation>
+    </message>
+    <message>
+        <source>Remove recent messages</source>
+        <translation>Legutóbbi üzenetek eltávolítása</translation>
     </message>
 </context>
 <context>
@@ -2674,6 +2943,29 @@
     </message>
 </context>
 <context>
+    <name>RemoveDeviceDialog</name>
+    <message>
+        <source>Continue</source>
+        <translation>Tovább</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Kijelentkezés</translation>
+    </message>
+    <message>
+        <source>Your account is managed on your server&apos;s account page. It opens in the browser with this device selected; sign it out there.</source>
+        <translation>A fiókodat a kiszolgálód fiókoldalán kezeled. Ez a böngészőben nyílik meg, ezzel az eszközzel kiválasztva; ott jelentkeztesd ki.</translation>
+    </message>
+    <message>
+        <source>The device is signed out and loses access to your encrypted messages. Whoever uses it has to sign in again.</source>
+        <translation>Az eszköz kijelentkezik, és elveszíti a hozzáférést a titkosított üzeneteidhez. Aki használja, annak újra be kell jelentkeznie.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>A jelszavad</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -2698,6 +2990,220 @@
     <message>
         <source>Left rooms (%1)</source>
         <translation>Elhagyott szobák (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminActions</name>
+    <message>
+        <source>Your role in this room does not allow that.</source>
+        <translation>A szerepköröd ebben a szobában ezt nem engedi.</translation>
+    </message>
+    <message>
+        <source>These lists would shut out your own server. Nobody here could undo that, so nothing was sent.</source>
+        <translation>Ezek a listák a saját kiszolgálódat is kizárnák. Itt senki sem tudná ezt visszacsinálni, ezért semmi sem lett elküldve.</translation>
+    </message>
+    <message>
+        <source>This room or server does not support that.</source>
+        <translation>Ez a szoba vagy kiszolgáló ezt nem támogatja.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current setting, so nothing was changed.</source>
+        <translation>Nem sikerült megkérdezni a kiszolgálót a jelenlegi beállításról, ezért semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>This address is already taken.</source>
+        <translation>Ez a cím már foglalt.</translation>
+    </message>
+    <message>
+        <source>That value is not valid here.</source>
+        <translation>Ez az érték itt nem érvényes.</translation>
+    </message>
+    <message>
+        <source>Only a joined room can be changed.</source>
+        <translation>Csak olyan szoba módosítható, amelybe beléptél.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Nem vagy bejelentkezve.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>A kiszolgáló elutasította a kérést.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Mentve</translation>
+    </message>
+    <message>
+        <source>The room was upgraded. The old room now points to the new one, and its members are asked to follow.</source>
+        <translation>A szoba frissítve lett. A régi szoba most az újra mutat, és a tagjait arra kéri, hogy kövessék.</translation>
+    </message>
+    <message>
+        <source>Invited people only</source>
+        <translation>Csak meghívottak</translation>
+    </message>
+    <message>
+        <source>Anyone may ask to join</source>
+        <translation>Bárki kérheti a belépést</translation>
+    </message>
+    <message>
+        <source>Anyone may join</source>
+        <translation>Bárki beléphet</translation>
+    </message>
+    <message>
+        <source>Members of the space</source>
+        <translation>A tér tagjai</translation>
+    </message>
+    <message>
+        <source>Members of the space, others may ask</source>
+        <translation>A tér tagjai, mások kérhetik</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Ismeretlen</translation>
+    </message>
+    <message>
+        <source>Members, also from before they joined</source>
+        <translation>Tagok, a belépésük előttről is</translation>
+    </message>
+    <message>
+        <source>Members, from their invitation on</source>
+        <translation>Tagok, a meghívásuktól kezdve</translation>
+    </message>
+    <message>
+        <source>Members, from their joining on</source>
+        <translation>Tagok, a belépésüktől kezdve</translation>
+    </message>
+    <message>
+        <source>Anyone, also without joining</source>
+        <translation>Bárki, belépés nélkül is</translation>
+    </message>
+    <message>
+        <source>Let anyone join?</source>
+        <translation>Bárki beléphessen?</translation>
+    </message>
+    <message>
+        <source>Anyone who knows the address can join and read what is written from then on, without asking.</source>
+        <translation>Aki ismeri a címet, kérdezés nélkül beléphet, és olvashatja, amit onnantól írnak.</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>Engedélyezés</translation>
+    </message>
+    <message>
+        <source>Make the history readable for anyone?</source>
+        <translation>Bárki számára olvashatóvá teszed az előzményeket?</translation>
+    </message>
+    <message>
+        <source>Anyone can read new messages without joining, also from outside your server. In an encrypted room only members can decrypt them.</source>
+        <translation>Bárki olvashatja az új üzeneteket belépés nélkül, a kiszolgálódon kívülről is. Titkosított szobában csak a tagok tudják visszafejteni őket.</translation>
+    </message>
+    <message>
+        <source>Make readable</source>
+        <translation>Olvashatóvá tétel</translation>
+    </message>
+    <message>
+        <source>Upgrade this room?</source>
+        <translation>Frissíted ezt a szobát?</translation>
+    </message>
+    <message>
+        <source>A new room of version %1 replaces this one. Everybody has to move over, the old room stays as an archive, and this cannot be undone.</source>
+        <translation>Egy új, %1-es verziójú szoba váltja fel ezt. Mindenkinek át kell költöznie, a régi szoba archívumként megmarad, és ez nem vonható vissza.</translation>
+    </message>
+    <message>
+        <source>Upgrade</source>
+        <translation>Frissítés</translation>
+    </message>
+    <message>
+        <source>Requests to join</source>
+        <translation>Belépési kérelmek</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Kiszolgálók hozzáférése</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Újratöltés</translation>
+    </message>
+    <message>
+        <source>Joining and history</source>
+        <translation>Belépés és előzmények</translation>
+    </message>
+    <message>
+        <source>Who may join</source>
+        <translation>Ki léphet be</translation>
+    </message>
+    <message>
+        <source>Tap to change</source>
+        <translation>Koppints a módosításhoz</translation>
+    </message>
+    <message>
+        <source>Read only: your role does not allow a change, or the server could not be asked.</source>
+        <translation>Csak olvasható: a szerepköröd nem enged módosítást, vagy nem sikerült megkérdezni a kiszolgálót.</translation>
+    </message>
+    <message>
+        <source>Who reads the history</source>
+        <translation>Ki olvassa az előzményeket</translation>
+    </message>
+    <message>
+        <source>Applies to messages from now on. Older ones keep the rule they were written under.</source>
+        <translation>A mostantól írt üzenetekre vonatkozik. A régebbiekre az a szabály érvényes, amely alatt írták őket.</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>Címek</translation>
+    </message>
+    <message>
+        <source>This room has no address. People join it by invitation or through a space.</source>
+        <translation>Ennek a szobának nincs címe. Meghívással vagy egy téren keresztül lehet belépni.</translation>
+    </message>
+    <message>
+        <source>main address</source>
+        <translation>fő cím</translation>
+    </message>
+    <message>
+        <source>Make main address</source>
+        <translation>Legyen a fő cím</translation>
+    </message>
+    <message>
+        <source>Remove address</source>
+        <translation>Cím eltávolítása</translation>
+    </message>
+    <message>
+        <source>New address, ends in :%1</source>
+        <translation>Új cím, végződése :%1</translation>
+    </message>
+    <message>
+        <source>New address</source>
+        <translation>Új cím</translation>
+    </message>
+    <message>
+        <source>Add address</source>
+        <translation>Cím hozzáadása</translation>
+    </message>
+    <message>
+        <source>Room version</source>
+        <translation>Szobaverzió</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>%1. verzió</translation>
+    </message>
+    <message>
+        <source>Upgrade to version</source>
+        <translation>Frissítés erre a verzióra</translation>
+    </message>
+    <message>
+        <source>Upgrade room</source>
+        <translation>Szoba frissítése</translation>
+    </message>
+    <message>
+        <source>Only a version your server calls stable is accepted.</source>
+        <translation>Csak olyan verzió fogadható el, amelyet a kiszolgálód stabilnak nevez.</translation>
     </message>
 </context>
 <context>
@@ -2892,6 +3398,154 @@
     <message>
         <source>Edit room</source>
         <translation>Szoba szerkesztése</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeyActions</name>
+    <message>
+        <source>The two passphrases differ.</source>
+        <translation>A két jelmondat eltér.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The passphrase needs at least %n characters.</source>
+        <translation>
+            <numerusform>A jelmondatnak legalább %n karakterből kell állnia.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Enter the passphrase first.</source>
+        <translation>Előbb add meg a jelmondatot.</translation>
+    </message>
+    <message>
+        <source>Wrong passphrase, or the file was changed.</source>
+        <translation>Hibás jelmondat, vagy a fájl módosult.</translation>
+    </message>
+    <message>
+        <source>This is not a room key export.</source>
+        <translation>Ez nem szobakulcs-exportfájl.</translation>
+    </message>
+    <message>
+        <source>The file opens with this passphrase but its content is damaged.</source>
+        <translation>A fájl megnyílik ezzel a jelmondattal, de a tartalma sérült.</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a room key export.</source>
+        <translation>A fájl túl nagy ahhoz, hogy szobakulcs-exportfájl legyen.</translation>
+    </message>
+    <message>
+        <source>There are no room keys on this device yet. Nothing was written.</source>
+        <translation>Ezen az eszközön még nincsenek szobakulcsok. Semmi sem lett kiírva.</translation>
+    </message>
+    <message>
+        <source>An export or import is already running.</source>
+        <translation>Már fut egy exportálás vagy importálás.</translation>
+    </message>
+    <message>
+        <source>The written file could not be read back, so it was removed. Nothing was kept.</source>
+        <translation>A kiírt fájlt nem sikerült visszaolvasni, ezért el lett távolítva. Semmi sem maradt meg.</translation>
+    </message>
+    <message>
+        <source>The file could not be written.</source>
+        <translation>A fájlt nem sikerült kiírni.</translation>
+    </message>
+    <message>
+        <source>The file could not be read.</source>
+        <translation>A fájlt nem sikerült beolvasni.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Nem vagy bejelentkezve.</translation>
+    </message>
+    <message>
+        <source>The room keys could not be imported.</source>
+        <translation>A szobakulcsokat nem sikerült importálni.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeysPage</name>
+    <message numerus="yes">
+        <source>%n room keys written to %1 in the folder %2. The file opens only with the passphrase.</source>
+        <translation>
+            <numerusform>%n szobakulcs kiírva ide: %1, a(z) %2 mappába. A fájl csak a jelmondattal nyitható meg.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n of the room keys in the file were new here.</source>
+        <translation>
+            <numerusform>A fájlban lévő szobakulcsok közül %n új volt itt.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The file holds %n room keys.</source>
+        <translation>
+            <numerusform>A fájl %n szobakulcsot tartalmaz.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Szobakulcsok</translation>
+    </message>
+    <message>
+        <source>A room key export is a file with the keys of your encrypted messages, locked with a passphrase you choose. Any Matrix client can read it back. Whoever has the file and the passphrase can read your encrypted history.</source>
+        <translation>A szobakulcs-export egy fájl a titkosított üzeneteid kulcsaival, egy általad választott jelmondattal zárolva. Bármely Matrix kliens vissza tudja olvasni. Akinél megvan a fájl és a jelmondat, olvashatja a titkosított előzményeidet.</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exportálás</translation>
+    </message>
+    <message numerus="yes">
+        <source>Passphrase, at least %n characters</source>
+        <translation>
+            <numerusform>Jelmondat, legalább %n karakter</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Passphrase</source>
+        <translation>Jelmondat</translation>
+    </message>
+    <message>
+        <source>The passphrases differ</source>
+        <translation>A jelmondatok eltérnek</translation>
+    </message>
+    <message>
+        <source>Repeat the passphrase</source>
+        <translation>Jelmondat ismét</translation>
+    </message>
+    <message>
+        <source>Export room keys</source>
+        <translation>Szobakulcsok exportálása</translation>
+    </message>
+    <message>
+        <source>The file is written into %1 and read back with the passphrase before it counts. An earlier export is never replaced.</source>
+        <translation>A fájl ide kerül: %1, és csak akkor számít elkészültnek, ha a jelmondattal visszaolvasható. Egy korábbi exportot sosem ír felül.</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>Importálás</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Fájl</translation>
+    </message>
+    <message>
+        <source>Choose</source>
+        <translation>Kiválasztás</translation>
+    </message>
+    <message>
+        <source>Passphrase of the file</source>
+        <translation>A fájl jelmondata</translation>
+    </message>
+    <message>
+        <source>Import room keys</source>
+        <translation>Szobakulcsok importálása</translation>
+    </message>
+    <message>
+        <source>Keys this device already holds stay as they are. Nothing is deleted.</source>
+        <translation>Az eszközön már meglévő kulcsok változatlanok maradnak. Semmi sem törlődik.</translation>
+    </message>
+    <message>
+        <source>Room key export</source>
+        <translation>Szobakulcs-export</translation>
     </message>
 </context>
 <context>
@@ -3412,6 +4066,14 @@
         <source>Change it anyway?</source>
         <translation>Mégis módosítod?</translation>
     </message>
+    <message>
+        <source>Access</source>
+        <translation>Hozzáférés</translation>
+    </message>
+    <message>
+        <source>Joining, history and addresses</source>
+        <translation>Belépés, előzmények és címek</translation>
+    </message>
 </context>
 <context>
     <name>SearchPage</name>
@@ -3761,6 +4423,57 @@
     <message>
         <source>The server has not taken it for half an hour. Send it again, or discard it.</source>
         <translation>A szerver fél órája nem fogadta el. Küldd el újra, vagy vesd el.</translation>
+    </message>
+</context>
+<context>
+    <name>ServerAclPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Mentve</translation>
+    </message>
+    <message>
+        <source>Change the server access?</source>
+        <translation>Módosítod a kiszolgálók hozzáférését?</translation>
+    </message>
+    <message>
+        <source>Servers left out can no longer take part: their users stop receiving messages and cannot write. Your own server is always kept.</source>
+        <translation>A kihagyott kiszolgálók többé nem vehetnek részt: a felhasználóik nem kapnak több üzenetet, és nem írhatnak. A saját kiszolgálód mindig megmarad.</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>Módosítás</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Kiszolgálók hozzáférése</translation>
+    </message>
+    <message>
+        <source>One server per line. * stands for any run of characters, ? for one. A server must be allowed and not denied to take part.</source>
+        <translation>Soronként egy kiszolgáló. A * tetszőleges karaktersorozatot jelent, a ? egyetlen karaktert. Egy kiszolgáló akkor vehet részt, ha engedélyezett és nincs tiltva.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current lists, so they cannot be changed now.</source>
+        <translation>Nem sikerült megkérdezni a kiszolgálót a jelenlegi listákról, ezért most nem módosíthatók.</translation>
+    </message>
+    <message>
+        <source>Allowed servers</source>
+        <translation>Engedélyezett kiszolgálók</translation>
+    </message>
+    <message>
+        <source>Denied servers</source>
+        <translation>Tiltott kiszolgálók</translation>
+    </message>
+    <message>
+        <source>Allow servers addressed by IP</source>
+        <translation>IP-címmel megadott kiszolgálók engedélyezése</translation>
+    </message>
+    <message>
+        <source>Servers without a name are a common way around a deny list.</source>
+        <translation>A név nélküli kiszolgálók gyakori módjai egy tiltólista megkerülésének.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Mentés</translation>
     </message>
 </context>
 <context>

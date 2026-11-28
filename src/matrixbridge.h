@@ -33,6 +33,11 @@
 #include "leftrooms.h"
 #include "pushrules.h"
 #include "crosssigning.h"
+#include "roomkeyactions.h"
+#include "deviceactions.h"
+#include "draftstore.h"
+#include "roomadminactions.h"
+#include "identityresetactions.h"
 #include "spacemarkers.h"
 #include "voicetranscripts.h"
 #include "voicerecorder.h"
@@ -133,6 +138,11 @@ class MatrixBridge : public QObject
     Q_PROPERTY(QObject *bans READ bans CONSTANT)
     Q_PROPERTY(QObject *pushRules READ pushRules CONSTANT)
     Q_PROPERTY(QObject *crossSigning READ crossSigning CONSTANT)
+    Q_PROPERTY(QObject *roomKeys READ roomKeys CONSTANT)
+    Q_PROPERTY(QObject *devices READ devices CONSTANT)
+    Q_PROPERTY(QObject *drafts READ drafts CONSTANT)
+    Q_PROPERTY(QObject *roomAdmin READ roomAdmin CONSTANT)
+    Q_PROPERTY(QObject *identityReset READ identityReset CONSTANT)
     Q_PROPERTY(QObject *mentions READ mentions CONSTANT)
     Q_PROPERTY(QObject *transcripts READ transcripts CONSTANT)
     Q_PROPERTY(QString openRoomId READ openRoomId NOTIFY openRoomChanged)
@@ -267,6 +277,11 @@ public:
     QObject *bans() { return m_bans; }
     QObject *pushRules() { return m_pushRules; }
     QObject *crossSigning() { return m_crossSigning; }
+    QObject *roomKeys() { return m_roomKeys; }
+    QObject *devices() { return m_devices; }
+    QObject *drafts() { return m_drafts; }
+    QObject *roomAdmin() { return m_roomAdmin; }
+    QObject *identityReset() { return m_identityReset; }
     QObject *mentions() { return m_mentions; }
     QObject *transcripts() { return m_transcripts; }
     QString openRoomId() const { return m_openRoomId; }
@@ -431,11 +446,6 @@ public:
     /// Follows a room upgrade: joins the room that replaced this one, if
     /// needed, and answers with `successorReady` so the UI can open it.
     Q_INVOKABLE void followSuccessor(const QString &roomId);
-
-    /// Unsent message text, kept for as long as the app runs and never written to
-    /// disk - a draft is message text and the settings file is unencrypted.
-    Q_INVOKABLE void setDraft(const QString &roomId, const QString &text);
-    Q_INVOKABLE QString draft(const QString &roomId) const;
 
     /// Asks for everything the room-info page shows; the answer arrives as
     /// `roomInfoReady`. Read from local state, so it comes back at once.
@@ -970,6 +980,10 @@ private:
     quint64 send(const QString &command,
                  const QJsonObject &arguments = QJsonObject(),
                  bool wipePayload = false);
+    /// `send` for a command with one secret field, which never passes through
+    /// QJson; see src/secretpayload.h.
+    quint64 sendSecret(const QString &command, const QJsonObject &arguments,
+                       const char *field, const QString &secret);
     void applySession(const QJsonObject &data);
     /// Hands the privacy page's call rules to the core, which enforces them
     /// before anything rings.
@@ -1089,6 +1103,11 @@ private:
     BanList *m_bans = nullptr;
     PushRules *m_pushRules = nullptr;
     CrossSigning *m_crossSigning = nullptr;
+    RoomKeyActions *m_roomKeys = nullptr;
+    DeviceActions *m_devices = nullptr;
+    DraftStore *m_drafts = nullptr;
+    RoomAdminActions *m_roomAdmin = nullptr;
+    IdentityResetActions *m_identityReset = nullptr;
     Mentions *m_mentions = nullptr;
     VoiceTranscripts *m_transcripts = nullptr;
     TimelineModel m_timeline;
@@ -1124,8 +1143,6 @@ private:
     /// Transaction ids of messages whose failure was already reported, so a
     /// row that is rewritten does not repeat itself in the journal.
     QSet<QString> m_reportedSendFailures;
-    /// Unsent message text per room. Memory only, cleared on sign-out.
-    QHash<QString, QString> m_drafts;
     QString m_openRoomId;
     /// The room actually on screen; see setVisibleRoom.
     QString m_visibleRoomId;

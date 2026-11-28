@@ -55,6 +55,8 @@ pub struct Paths {
     /// Tantivy index per room. Beside the store rather than in the cache:
     /// expensive to rebuild, and it holds message text.
     pub search_index: PathBuf,
+    /// Staging for key export and import, 0700, emptied after each run.
+    pub key_scratch: PathBuf,
 }
 
 impl Paths {
@@ -72,6 +74,7 @@ impl Paths {
             ],
             push_owned: data_dir.join("push-pushers.json"),
             search_index: data_dir.join("search"),
+            key_scratch: data_dir.join("keyscratch"),
         }
     }
 

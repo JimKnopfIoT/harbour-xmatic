@@ -126,6 +126,10 @@
         <source>Behaviour</source>
         <translation>Comportament</translation>
     </message>
+    <message>
+        <source>Devices</source>
+        <translation>Dispozitive</translation>
+    </message>
 </context>
 <context>
     <name>AddDirectoryServerDialog</name>
@@ -871,6 +875,88 @@
     </message>
 </context>
 <context>
+    <name>DeviceActions</name>
+    <message>
+        <source>This device signs out through the sign-out.</source>
+        <translation>Acest dispozitiv se deconectează prin deconectarea obișnuită.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password.</source>
+        <translation>Serverul nu a acceptat parola.</translation>
+    </message>
+    <message>
+        <source>Your server wants a confirmation this app cannot give. Sign the device out from another client.</source>
+        <translation>Serverul tău cere o confirmare pe care această aplicație nu o poate da. Deconectează dispozitivul dintr-un alt client.</translation>
+    </message>
+    <message>
+        <source>Your server names no account page for signing devices out.</source>
+        <translation>Serverul tău nu indică nicio pagină de cont pentru deconectarea dispozitivelor.</translation>
+    </message>
+    <message>
+        <source>The server did not answer in time.</source>
+        <translation>Serverul nu a răspuns la timp.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Neautentificat.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Serverul a refuzat cererea.</translation>
+    </message>
+</context>
+<context>
+    <name>DevicesPage</name>
+    <message>
+        <source>Never seen</source>
+        <translation>Nevăzut niciodată</translation>
+    </message>
+    <message>
+        <source>Last active %1</source>
+        <translation>Activ ultima dată %1</translation>
+    </message>
+    <message>
+        <source>Verified</source>
+        <translation>Verificat</translation>
+    </message>
+    <message>
+        <source>Not verified</source>
+        <translation>Neverificat</translation>
+    </message>
+    <message>
+        <source>No encryption keys</source>
+        <translation>Fără chei de criptare</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>Dispozitive</translation>
+    </message>
+    <message>
+        <source>Every device signed in to your account. Sign out the ones you no longer use: each can read your encrypted messages.</source>
+        <translation>Toate dispozitivele autentificate în contul tău. Deconectează-le pe cele pe care nu le mai folosești: fiecare îți poate citi mesajele criptate.</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Reîmprospătează</translation>
+    </message>
+    <message>
+        <source>This device</source>
+        <translation>Acest dispozitiv</translation>
+    </message>
+    <message>
+        <source>Sign out this device</source>
+        <translation>Deconectează acest dispozitiv</translation>
+    </message>
+    <message>
+        <source>No devices listed</source>
+        <translation>Niciun dispozitiv listat</translation>
+    </message>
+    <message>
+        <source>Pull down to ask the server again.</source>
+        <translation>Trage în jos pentru a întreba din nou serverul.</translation>
+    </message>
+</context>
+<context>
     <name>DirectoryPage</name>
     <message>
         <source>Remove this server</source>
@@ -919,6 +1005,14 @@
     <message>
         <source>Public rooms of the chosen directory show up here.</source>
         <translation>Camerele publice ale directorului ales apar aici.</translation>
+    </message>
+    <message>
+        <source>Request sent. The room&apos;s moderators decide; an invitation appears in the chat list.</source>
+        <translation>Cerere trimisă. Moderatorii camerei decid; o invitație va apărea în lista de conversații.</translation>
+    </message>
+    <message>
+        <source>Ask to join</source>
+        <translation>Cere să intri</translation>
     </message>
 </context>
 <context>
@@ -1049,6 +1143,18 @@
         <source>Set up cross-signing</source>
         <translation>Configurează semnarea încrucișată</translation>
     </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Cheile camerelor</translation>
+    </message>
+    <message>
+        <source>Your room keys as a file locked with a passphrase, for a device without the backup, or to read history from another client.</source>
+        <translation>Cheile camerelor tale într-un fișier protejat cu o frază de acces, pentru un dispozitiv fără copia de rezervă sau pentru a citi istoricul dintr-un alt client.</translation>
+    </message>
+    <message>
+        <source>Export or import room keys</source>
+        <translation>Exportă sau importă cheile camerelor</translation>
+    </message>
 </context>
 <context>
     <name>ErrorLogPage</name>
@@ -1078,6 +1184,108 @@
     <message>
         <source>Forward to</source>
         <translation>Redirecționează către</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetActions</name>
+    <message>
+        <source>Your server wants your password for this. Nothing has been changed yet.</source>
+        <translation>Serverul tău îți cere parola pentru asta. Încă nu s-a schimbat nimic.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
+        <translation>Serverul nu a acceptat parola. Vechea copie de rezervă a cheilor poate fi deja ștearsă; începe din nou.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
+        <translation>Resetarea a fost oprită. Vechea copie de rezervă a cheilor poate fi deja ștearsă; începe din nou pentru a o finaliza.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Start again to finish the reset.</source>
+        <translation>Nicio aprobare nu a sosit la timp. Începe din nou pentru a finaliza resetarea.</translation>
+    </message>
+    <message>
+        <source>A reset is already running.</source>
+        <translation>O resetare este deja în curs.</translation>
+    </message>
+    <message>
+        <source>Your server named no secure page to approve the reset.</source>
+        <translation>Serverul tău nu a indicat nicio pagină securizată pentru aprobarea resetării.</translation>
+    </message>
+    <message>
+        <source>The reset was not confirmed.</source>
+        <translation>Resetarea nu a fost confirmată.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Neautentificat.</translation>
+    </message>
+    <message>
+        <source>The reset failed. Start again to finish it.</source>
+        <translation>Resetarea a eșuat. Începe din nou pentru a o finaliza.</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetPage</name>
+    <message>
+        <source>Done. This device holds a new identity. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Gata. Acest dispozitiv are o identitate nouă. Configurează acum o nouă copie de rezervă a cheilor și verifică din nou celelalte dispozitive ale tale.</translation>
+    </message>
+    <message>
+        <source>Really reset your identity?</source>
+        <translation>Sigur îți resetezi identitatea?</translation>
+    </message>
+    <message>
+        <source>Encryption identity</source>
+        <translation>Identitate de criptare</translation>
+    </message>
+    <message>
+        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Mai întâi se șterge copia de rezervă a cheilor tale. Mesajele pe care nu le poți citi acum rămân ilizibile pentru totdeauna, iar fiecare persoană și fiecare dispozitiv va trebui să te verifice din nou.</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Resetează</translation>
+    </message>
+    <message>
+        <source>Reset identity</source>
+        <translation>Resetează identitatea</translation>
+    </message>
+    <message>
+        <source>Only for when your recovery key is lost and none of your other devices is verified. A reset cannot be undone: the key backup on the server is deleted, encrypted history this device cannot read now is lost, and everybody who verified you sees a warning until they verify you again.</source>
+        <translation>Doar pentru cazul în care ți-ai pierdut cheia de recuperare și niciunul dintre celelalte dispozitive ale tale nu este verificat. O resetare nu poate fi anulată: copia de rezervă a cheilor de pe server se șterge, istoricul criptat pe care acest dispozitiv nu îl poate citi acum se pierde, iar toți cei care te-au verificat văd un avertisment până când te verifică din nou.</translation>
+    </message>
+    <message>
+        <source>If you still have the recovery key or a verified device, go back and use that instead.</source>
+        <translation>Dacă mai ai cheia de recuperare sau un dispozitiv verificat, întoarce-te și folosește-le pe acelea.</translation>
+    </message>
+    <message>
+        <source>I understand and want to reset</source>
+        <translation>Înțeleg și vreau să resetez</translation>
+    </message>
+    <message>
+        <source>Arms the button below.</source>
+        <translation>Activează butonul de mai jos.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Parola ta</translation>
+    </message>
+    <message>
+        <source>Approve the reset on your account page in the browser, then come back. This page waits.</source>
+        <translation>Aprobă resetarea pe pagina contului tău în browser, apoi revino. Această pagină așteaptă.</translation>
+    </message>
+    <message>
+        <source>Open the account page again</source>
+        <translation>Deschide din nou pagina contului</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Oprește</translation>
+    </message>
+    <message>
+        <source>Set up the key backup</source>
+        <translation>Configurează copia de rezervă a cheilor</translation>
     </message>
 </context>
 <context>
@@ -1166,6 +1374,33 @@
     <message>
         <source>The room appears in the list once the server has answered. Joining a large public room can take a moment.</source>
         <translation>Camera apare în listă de îndată ce serverul a răspuns. Intrarea într-o cameră publică mare poate dura un moment.</translation>
+    </message>
+</context>
+<context>
+    <name>KnockRequestsPage</name>
+    <message>
+        <source>Requests to join</source>
+        <translation>Cereri de intrare</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Reîncarcă</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Acceptă</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Respinge</translation>
+    </message>
+    <message>
+        <source>Declining</source>
+        <translation>Se respinge</translation>
+    </message>
+    <message>
+        <source>No open requests</source>
+        <translation>Nicio cerere deschisă</translation>
     </message>
 </context>
 <context>
@@ -1661,6 +1896,46 @@
     <message>
         <source>Set power level</source>
         <translation>Setează nivelul de putere</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n messages removed.</source>
+        <translation>
+            <numerusform>%n mesaj eliminat.</numerusform>
+            <numerusform>%n mesaje eliminate.</numerusform>
+            <numerusform>%n de mesaje eliminate.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n could not be removed.</source>
+        <translation>
+            <numerusform>%n nu a putut fi eliminat.</numerusform>
+            <numerusform>%n nu au putut fi eliminate.</numerusform>
+            <numerusform>%n nu au putut fi eliminate.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove this person&apos;s recent messages?</source>
+        <translation>Elimini mesajele recente ale acestei persoane?</translation>
+    </message>
+    <message numerus="yes">
+        <source>Up to %n of their latest messages in this room are removed for everyone. This cannot be undone.</source>
+        <translation>
+            <numerusform>Până la %n dintre ultimele sale mesaje din această cameră este eliminat pentru toată lumea. Acțiunea nu poate fi anulată.</numerusform>
+            <numerusform>Până la %n dintre ultimele sale mesaje din această cameră sunt eliminate pentru toată lumea. Acțiunea nu poate fi anulată.</numerusform>
+            <numerusform>Până la %n dintre ultimele sale mesaje din această cameră sunt eliminate pentru toată lumea. Acțiunea nu poate fi anulată.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Elimină</translation>
+    </message>
+    <message>
+        <source>Removing…</source>
+        <translation>Se elimină…</translation>
+    </message>
+    <message>
+        <source>Remove recent messages</source>
+        <translation>Elimină mesajele recente</translation>
     </message>
 </context>
 <context>
@@ -2680,6 +2955,29 @@
     </message>
 </context>
 <context>
+    <name>RemoveDeviceDialog</name>
+    <message>
+        <source>Continue</source>
+        <translation>Continuă</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Deconectare</translation>
+    </message>
+    <message>
+        <source>Your account is managed on your server&apos;s account page. It opens in the browser with this device selected; sign it out there.</source>
+        <translation>Contul tău este gestionat pe pagina de cont a serverului tău. Se deschide în browser cu acest dispozitiv selectat; deconectează-l acolo.</translation>
+    </message>
+    <message>
+        <source>The device is signed out and loses access to your encrypted messages. Whoever uses it has to sign in again.</source>
+        <translation>Dispozitivul este deconectat și pierde accesul la mesajele tale criptate. Cine îl folosește va trebui să se autentifice din nou.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Parola ta</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -2704,6 +3002,220 @@
     <message>
         <source>Left rooms (%1)</source>
         <translation>Camere părăsite (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminActions</name>
+    <message>
+        <source>Your role in this room does not allow that.</source>
+        <translation>Rolul tău în această cameră nu permite asta.</translation>
+    </message>
+    <message>
+        <source>These lists would shut out your own server. Nobody here could undo that, so nothing was sent.</source>
+        <translation>Aceste liste ar exclude propriul tău server. Nimeni de aici nu ar putea anula asta, așa că nu s-a trimis nimic.</translation>
+    </message>
+    <message>
+        <source>This room or server does not support that.</source>
+        <translation>Această cameră sau acest server nu acceptă asta.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current setting, so nothing was changed.</source>
+        <translation>Serverul nu a putut fi întrebat despre setarea actuală, așa că nu s-a schimbat nimic.</translation>
+    </message>
+    <message>
+        <source>This address is already taken.</source>
+        <translation>Această adresă este deja ocupată.</translation>
+    </message>
+    <message>
+        <source>That value is not valid here.</source>
+        <translation>Valoarea nu este validă aici.</translation>
+    </message>
+    <message>
+        <source>Only a joined room can be changed.</source>
+        <translation>Doar o cameră în care ai intrat poate fi modificată.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Neautentificat.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Serverul a refuzat cererea.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Salvat</translation>
+    </message>
+    <message>
+        <source>The room was upgraded. The old room now points to the new one, and its members are asked to follow.</source>
+        <translation>Camera a fost actualizată. Vechea cameră trimite acum la cea nouă, iar membrii ei sunt rugați să o urmeze.</translation>
+    </message>
+    <message>
+        <source>Invited people only</source>
+        <translation>Doar persoanele invitate</translation>
+    </message>
+    <message>
+        <source>Anyone may ask to join</source>
+        <translation>Oricine poate cere să intre</translation>
+    </message>
+    <message>
+        <source>Anyone may join</source>
+        <translation>Oricine poate intra</translation>
+    </message>
+    <message>
+        <source>Members of the space</source>
+        <translation>Membrii spațiului</translation>
+    </message>
+    <message>
+        <source>Members of the space, others may ask</source>
+        <translation>Membrii spațiului, ceilalți pot cere</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Necunoscut</translation>
+    </message>
+    <message>
+        <source>Members, also from before they joined</source>
+        <translation>Membrii, inclusiv de dinainte de intrarea lor</translation>
+    </message>
+    <message>
+        <source>Members, from their invitation on</source>
+        <translation>Membrii, de la invitația lor</translation>
+    </message>
+    <message>
+        <source>Members, from their joining on</source>
+        <translation>Membrii, de la intrarea lor</translation>
+    </message>
+    <message>
+        <source>Anyone, also without joining</source>
+        <translation>Oricine, chiar și fără a intra</translation>
+    </message>
+    <message>
+        <source>Let anyone join?</source>
+        <translation>Permiți oricui să intre?</translation>
+    </message>
+    <message>
+        <source>Anyone who knows the address can join and read what is written from then on, without asking.</source>
+        <translation>Oricine cunoaște adresa poate intra și citi ce se scrie de atunci înainte, fără să ceară.</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>Permite</translation>
+    </message>
+    <message>
+        <source>Make the history readable for anyone?</source>
+        <translation>Faci istoricul lizibil pentru oricine?</translation>
+    </message>
+    <message>
+        <source>Anyone can read new messages without joining, also from outside your server. In an encrypted room only members can decrypt them.</source>
+        <translation>Oricine poate citi mesajele noi fără a intra, inclusiv din afara serverului tău. Într-o cameră criptată doar membrii le pot decripta.</translation>
+    </message>
+    <message>
+        <source>Make readable</source>
+        <translation>Fă lizibil</translation>
+    </message>
+    <message>
+        <source>Upgrade this room?</source>
+        <translation>Actualizezi această cameră?</translation>
+    </message>
+    <message>
+        <source>A new room of version %1 replaces this one. Everybody has to move over, the old room stays as an archive, and this cannot be undone.</source>
+        <translation>O cameră nouă cu versiunea %1 o înlocuiește pe aceasta. Toată lumea trebuie să se mute, vechea cameră rămâne ca arhivă, iar acțiunea nu poate fi anulată.</translation>
+    </message>
+    <message>
+        <source>Upgrade</source>
+        <translation>Actualizează</translation>
+    </message>
+    <message>
+        <source>Requests to join</source>
+        <translation>Cereri de intrare</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Accesul serverelor</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Reîncarcă</translation>
+    </message>
+    <message>
+        <source>Joining and history</source>
+        <translation>Intrare și istoric</translation>
+    </message>
+    <message>
+        <source>Who may join</source>
+        <translation>Cine poate intra</translation>
+    </message>
+    <message>
+        <source>Tap to change</source>
+        <translation>Atinge pentru a schimba</translation>
+    </message>
+    <message>
+        <source>Read only: your role does not allow a change, or the server could not be asked.</source>
+        <translation>Doar citire: rolul tău nu permite o schimbare sau serverul nu a putut fi întrebat.</translation>
+    </message>
+    <message>
+        <source>Who reads the history</source>
+        <translation>Cine citește istoricul</translation>
+    </message>
+    <message>
+        <source>Applies to messages from now on. Older ones keep the rule they were written under.</source>
+        <translation>Se aplică mesajelor de acum înainte. Cele mai vechi păstrează regula sub care au fost scrise.</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>Adrese</translation>
+    </message>
+    <message>
+        <source>This room has no address. People join it by invitation or through a space.</source>
+        <translation>Această cameră nu are adresă. Se intră prin invitație sau printr-un spațiu.</translation>
+    </message>
+    <message>
+        <source>main address</source>
+        <translation>adresă principală</translation>
+    </message>
+    <message>
+        <source>Make main address</source>
+        <translation>Fă adresă principală</translation>
+    </message>
+    <message>
+        <source>Remove address</source>
+        <translation>Elimină adresa</translation>
+    </message>
+    <message>
+        <source>New address, ends in :%1</source>
+        <translation>Adresă nouă, se termină cu :%1</translation>
+    </message>
+    <message>
+        <source>New address</source>
+        <translation>Adresă nouă</translation>
+    </message>
+    <message>
+        <source>Add address</source>
+        <translation>Adaugă adresa</translation>
+    </message>
+    <message>
+        <source>Room version</source>
+        <translation>Versiunea camerei</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>Versiunea %1</translation>
+    </message>
+    <message>
+        <source>Upgrade to version</source>
+        <translation>Actualizează la versiunea</translation>
+    </message>
+    <message>
+        <source>Upgrade room</source>
+        <translation>Actualizează camera</translation>
+    </message>
+    <message>
+        <source>Only a version your server calls stable is accepted.</source>
+        <translation>Se acceptă doar o versiune pe care serverul tău o declară stabilă.</translation>
     </message>
 </context>
 <context>
@@ -2898,6 +3410,164 @@
     <message>
         <source>Edit room</source>
         <translation>Editează camera</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeyActions</name>
+    <message>
+        <source>The two passphrases differ.</source>
+        <translation>Cele două fraze de acces diferă.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The passphrase needs at least %n characters.</source>
+        <translation>
+            <numerusform>Fraza de acces trebuie să aibă cel puțin %n caracter.</numerusform>
+            <numerusform>Fraza de acces trebuie să aibă cel puțin %n caractere.</numerusform>
+            <numerusform>Fraza de acces trebuie să aibă cel puțin %n de caractere.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Enter the passphrase first.</source>
+        <translation>Introdu mai întâi fraza de acces.</translation>
+    </message>
+    <message>
+        <source>Wrong passphrase, or the file was changed.</source>
+        <translation>Frază de acces greșită sau fișierul a fost modificat.</translation>
+    </message>
+    <message>
+        <source>This is not a room key export.</source>
+        <translation>Acesta nu este un export de chei ale camerelor.</translation>
+    </message>
+    <message>
+        <source>The file opens with this passphrase but its content is damaged.</source>
+        <translation>Fișierul se deschide cu această frază de acces, dar conținutul lui este deteriorat.</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a room key export.</source>
+        <translation>Fișierul este prea mare pentru a fi un export de chei ale camerelor.</translation>
+    </message>
+    <message>
+        <source>There are no room keys on this device yet. Nothing was written.</source>
+        <translation>Pe acest dispozitiv nu există încă chei ale camerelor. Nu s-a scris nimic.</translation>
+    </message>
+    <message>
+        <source>An export or import is already running.</source>
+        <translation>Un export sau un import este deja în curs.</translation>
+    </message>
+    <message>
+        <source>The written file could not be read back, so it was removed. Nothing was kept.</source>
+        <translation>Fișierul scris nu a putut fi recitit, așa că a fost eliminat. Nu s-a păstrat nimic.</translation>
+    </message>
+    <message>
+        <source>The file could not be written.</source>
+        <translation>Fișierul nu a putut fi scris.</translation>
+    </message>
+    <message>
+        <source>The file could not be read.</source>
+        <translation>Fișierul nu a putut fi citit.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Neautentificat.</translation>
+    </message>
+    <message>
+        <source>The room keys could not be imported.</source>
+        <translation>Cheile camerelor nu au putut fi importate.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeysPage</name>
+    <message numerus="yes">
+        <source>%n room keys written to %1 in the folder %2. The file opens only with the passphrase.</source>
+        <translation>
+            <numerusform>%n cheie de cameră scrisă în %1 în dosarul %2. Fișierul se deschide doar cu fraza de acces.</numerusform>
+            <numerusform>%n chei de camere scrise în %1 în dosarul %2. Fișierul se deschide doar cu fraza de acces.</numerusform>
+            <numerusform>%n de chei de camere scrise în %1 în dosarul %2. Fișierul se deschide doar cu fraza de acces.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n of the room keys in the file were new here.</source>
+        <translation>
+            <numerusform>%n dintre cheile camerelor din fișier era nouă aici.</numerusform>
+            <numerusform>%n dintre cheile camerelor din fișier erau noi aici.</numerusform>
+            <numerusform>%n dintre cheile camerelor din fișier erau noi aici.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The file holds %n room keys.</source>
+        <translation>
+            <numerusform>Fișierul conține %n cheie de cameră.</numerusform>
+            <numerusform>Fișierul conține %n chei de camere.</numerusform>
+            <numerusform>Fișierul conține %n de chei de camere.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Cheile camerelor</translation>
+    </message>
+    <message>
+        <source>A room key export is a file with the keys of your encrypted messages, locked with a passphrase you choose. Any Matrix client can read it back. Whoever has the file and the passphrase can read your encrypted history.</source>
+        <translation>Un export de chei ale camerelor este un fișier cu cheile mesajelor tale criptate, protejat cu o frază de acces pe care o alegi tu. Orice client Matrix îl poate importa înapoi. Oricine are fișierul și fraza de acces îți poate citi istoricul criptat.</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exportă</translation>
+    </message>
+    <message numerus="yes">
+        <source>Passphrase, at least %n characters</source>
+        <translation>
+            <numerusform>Frază de acces, cel puțin %n caracter</numerusform>
+            <numerusform>Frază de acces, cel puțin %n caractere</numerusform>
+            <numerusform>Frază de acces, cel puțin %n de caractere</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Passphrase</source>
+        <translation>Frază de acces</translation>
+    </message>
+    <message>
+        <source>The passphrases differ</source>
+        <translation>Frazele de acces diferă</translation>
+    </message>
+    <message>
+        <source>Repeat the passphrase</source>
+        <translation>Repetă fraza de acces</translation>
+    </message>
+    <message>
+        <source>Export room keys</source>
+        <translation>Exportă cheile camerelor</translation>
+    </message>
+    <message>
+        <source>The file is written into %1 and read back with the passphrase before it counts. An earlier export is never replaced.</source>
+        <translation>Fișierul este scris în %1 și recitit cu fraza de acces înainte de a fi considerat valid. Un export anterior nu este înlocuit niciodată.</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>Importă</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Fișier</translation>
+    </message>
+    <message>
+        <source>Choose</source>
+        <translation>Alege</translation>
+    </message>
+    <message>
+        <source>Passphrase of the file</source>
+        <translation>Fraza de acces a fișierului</translation>
+    </message>
+    <message>
+        <source>Import room keys</source>
+        <translation>Importă cheile camerelor</translation>
+    </message>
+    <message>
+        <source>Keys this device already holds stay as they are. Nothing is deleted.</source>
+        <translation>Cheile pe care acest dispozitiv le are deja rămân neschimbate. Nu se șterge nimic.</translation>
+    </message>
+    <message>
+        <source>Room key export</source>
+        <translation>Export de chei ale camerelor</translation>
     </message>
 </context>
 <context>
@@ -3420,6 +4090,14 @@
         <source>Change it anyway?</source>
         <translation>Schimbi totuși?</translation>
     </message>
+    <message>
+        <source>Access</source>
+        <translation>Acces</translation>
+    </message>
+    <message>
+        <source>Joining, history and addresses</source>
+        <translation>Intrare, istoric și adrese</translation>
+    </message>
 </context>
 <context>
     <name>SearchPage</name>
@@ -3769,6 +4447,57 @@
     <message>
         <source>The server has not taken it for half an hour. Send it again, or discard it.</source>
         <translation>Serverul nu l-a acceptat de o jumătate de oră. Trimite-l din nou sau renunță la el.</translation>
+    </message>
+</context>
+<context>
+    <name>ServerAclPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Salvat</translation>
+    </message>
+    <message>
+        <source>Change the server access?</source>
+        <translation>Schimbi accesul serverelor?</translation>
+    </message>
+    <message>
+        <source>Servers left out can no longer take part: their users stop receiving messages and cannot write. Your own server is always kept.</source>
+        <translation>Serverele lăsate pe dinafară nu mai pot participa: utilizatorii lor nu mai primesc mesaje și nu pot scrie. Propriul tău server este păstrat întotdeauna.</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>Schimbă</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Accesul serverelor</translation>
+    </message>
+    <message>
+        <source>One server per line. * stands for any run of characters, ? for one. A server must be allowed and not denied to take part.</source>
+        <translation>Un server pe linie. * înseamnă orice șir de caractere, ? un singur caracter. Un server trebuie să fie permis și nu interzis pentru a participa.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current lists, so they cannot be changed now.</source>
+        <translation>Serverul nu a putut fi întrebat despre listele actuale, așa că acestea nu pot fi schimbate acum.</translation>
+    </message>
+    <message>
+        <source>Allowed servers</source>
+        <translation>Servere permise</translation>
+    </message>
+    <message>
+        <source>Denied servers</source>
+        <translation>Servere interzise</translation>
+    </message>
+    <message>
+        <source>Allow servers addressed by IP</source>
+        <translation>Permite serverele adresate prin IP</translation>
+    </message>
+    <message>
+        <source>Servers without a name are a common way around a deny list.</source>
+        <translation>Serverele fără nume sunt o metodă obișnuită de a ocoli o listă de interdicție.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Salvează</translation>
     </message>
 </context>
 <context>

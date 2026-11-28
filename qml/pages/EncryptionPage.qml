@@ -39,13 +39,13 @@ Page {
     /// Sends the key and wipes the field: a recovery key on screen is one in a
     /// screenshot, in the switcher and in whatever the input method kept.
     function useRecoveryKey(key) {
-        matrix.recoverKeys(key)
         // A pasted key still sits in the clipboard, where the next app can read it.
-        // Cleared only when it is demonstrably this key - the clipboard is the user's.
+        // Cleared only when it is demonstrably this key; asked before the bridge wipes it.
         if (Clipboard.hasText && Clipboard.text === key) {
             Clipboard.text = ""
         }
         recoveryField.text = ""
+        matrix.recoverKeys(key)
         recoveryField.focus = false
     }
 
@@ -59,9 +59,12 @@ Page {
 
     /// Sends the password once and wipes the field, like the sign-in.
     function setUpCrossSigning() {
-        matrix.crossSigning.setUp(crossSigningPassword.text)
+        // Out of the field before the bridge wipes it: the field shares the buffer.
+        var password = crossSigningPassword.text
         crossSigningPassword.text = ""
         crossSigningPassword.focus = false
+        matrix.crossSigning.setUp(password)
+        password = ""
     }
 
     SilicaFlickable {
@@ -260,6 +263,25 @@ Page {
                     label: qsTr("Copy")
                     onClicked: Clipboard.text = page.generatedKey
                 }
+            }
+
+            SectionHeader {
+                text: qsTr("Room keys")
+            }
+
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * Theme.horizontalPageMargin
+                wrapMode: Text.Wrap
+                font.pixelSize: Theme.fontSizeExtraSmall
+                color: Theme.secondaryColor
+                text: qsTr("Your room keys as a file locked with a passphrase, for a device without the backup, or to read history from another client.")
+            }
+
+            WrapButton {
+                anchors.horizontalCenter: parent.horizontalCenter
+                label: qsTr("Export or import room keys")
+                onClicked: pageStack.push(Qt.resolvedUrl("RoomKeysPage.qml"))
             }
 
             Label {

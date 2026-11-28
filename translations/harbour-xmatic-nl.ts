@@ -125,6 +125,10 @@
         <source>Behaviour</source>
         <translation>Gedrag</translation>
     </message>
+    <message>
+        <source>Devices</source>
+        <translation>Apparaten</translation>
+    </message>
 </context>
 <context>
     <name>AddDirectoryServerDialog</name>
@@ -870,6 +874,88 @@
     </message>
 </context>
 <context>
+    <name>DeviceActions</name>
+    <message>
+        <source>This device signs out through the sign-out.</source>
+        <translation>Dit apparaat meld je af via het gewone afmelden.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password.</source>
+        <translation>De server heeft het wachtwoord niet geaccepteerd.</translation>
+    </message>
+    <message>
+        <source>Your server wants a confirmation this app cannot give. Sign the device out from another client.</source>
+        <translation>Je server wil een bevestiging die deze app niet kan geven. Meld het apparaat af vanuit een andere client.</translation>
+    </message>
+    <message>
+        <source>Your server names no account page for signing devices out.</source>
+        <translation>Je server noemt geen accountpagina om apparaten af te melden.</translation>
+    </message>
+    <message>
+        <source>The server did not answer in time.</source>
+        <translation>De server heeft niet op tijd geantwoord.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Niet aangemeld.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>De server heeft het verzoek geweigerd.</translation>
+    </message>
+</context>
+<context>
+    <name>DevicesPage</name>
+    <message>
+        <source>Never seen</source>
+        <translation>Nooit gezien</translation>
+    </message>
+    <message>
+        <source>Last active %1</source>
+        <translation>Laatst actief %1</translation>
+    </message>
+    <message>
+        <source>Verified</source>
+        <translation>Geverifieerd</translation>
+    </message>
+    <message>
+        <source>Not verified</source>
+        <translation>Niet geverifieerd</translation>
+    </message>
+    <message>
+        <source>No encryption keys</source>
+        <translation>Geen versleutelingssleutels</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>Apparaten</translation>
+    </message>
+    <message>
+        <source>Every device signed in to your account. Sign out the ones you no longer use: each can read your encrypted messages.</source>
+        <translation>Alle apparaten die bij je account zijn aangemeld. Meld de apparaten af die je niet meer gebruikt: elk ervan kan je versleutelde berichten lezen.</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Vernieuwen</translation>
+    </message>
+    <message>
+        <source>This device</source>
+        <translation>Dit apparaat</translation>
+    </message>
+    <message>
+        <source>Sign out this device</source>
+        <translation>Dit apparaat afmelden</translation>
+    </message>
+    <message>
+        <source>No devices listed</source>
+        <translation>Geen apparaten gevonden</translation>
+    </message>
+    <message>
+        <source>Pull down to ask the server again.</source>
+        <translation>Trek omlaag om de server opnieuw te vragen.</translation>
+    </message>
+</context>
+<context>
     <name>DirectoryPage</name>
     <message>
         <source>Remove this server</source>
@@ -917,6 +1003,14 @@
     <message>
         <source>Public rooms of the chosen directory show up here.</source>
         <translation>Openbare kamers van het gekozen adresboek verschijnen hier.</translation>
+    </message>
+    <message>
+        <source>Request sent. The room&apos;s moderators decide; an invitation appears in the chat list.</source>
+        <translation>Verzoek verzonden. De moderators van de kamer beslissen; een uitnodiging verschijnt in de chatlijst.</translation>
+    </message>
+    <message>
+        <source>Ask to join</source>
+        <translation>Vragen om deel te nemen</translation>
     </message>
 </context>
 <context>
@@ -1047,6 +1141,18 @@
         <source>Set up cross-signing</source>
         <translation>Kruislingse ondertekening instellen</translation>
     </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Kamersleutels</translation>
+    </message>
+    <message>
+        <source>Your room keys as a file locked with a passphrase, for a device without the backup, or to read history from another client.</source>
+        <translation>Je kamersleutels als bestand, beveiligd met een wachtzin, voor een apparaat zonder de back-up of om de geschiedenis vanuit een andere client te lezen.</translation>
+    </message>
+    <message>
+        <source>Export or import room keys</source>
+        <translation>Kamersleutels exporteren of importeren</translation>
+    </message>
 </context>
 <context>
     <name>ErrorLogPage</name>
@@ -1076,6 +1182,108 @@
     <message>
         <source>Forward to</source>
         <translation>Doorsturen naar</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetActions</name>
+    <message>
+        <source>Your server wants your password for this. Nothing has been changed yet.</source>
+        <translation>Je server wil hiervoor je wachtwoord. Er is nog niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
+        <translation>De server heeft het wachtwoord niet geaccepteerd. De oude sleutelback-up is mogelijk al weg; begin opnieuw.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
+        <translation>Het resetten is gestopt. De oude sleutelback-up is mogelijk al weg; begin opnieuw om het af te ronden.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Start again to finish the reset.</source>
+        <translation>Er kwam niet op tijd een goedkeuring. Begin opnieuw om het resetten af te ronden.</translation>
+    </message>
+    <message>
+        <source>A reset is already running.</source>
+        <translation>Er loopt al een reset.</translation>
+    </message>
+    <message>
+        <source>Your server named no secure page to approve the reset.</source>
+        <translation>Je server noemde geen beveiligde pagina om de reset goed te keuren.</translation>
+    </message>
+    <message>
+        <source>The reset was not confirmed.</source>
+        <translation>De reset is niet bevestigd.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Niet aangemeld.</translation>
+    </message>
+    <message>
+        <source>The reset failed. Start again to finish it.</source>
+        <translation>De reset is mislukt. Begin opnieuw om hem af te ronden.</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetPage</name>
+    <message>
+        <source>Done. This device holds a new identity. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Klaar. Dit apparaat heeft een nieuwe identiteit. Stel nu een nieuwe sleutelback-up in en verifieer je andere apparaten opnieuw.</translation>
+    </message>
+    <message>
+        <source>Really reset your identity?</source>
+        <translation>Je identiteit echt resetten?</translation>
+    </message>
+    <message>
+        <source>Encryption identity</source>
+        <translation>Versleutelingsidentiteit</translation>
+    </message>
+    <message>
+        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Eerst wordt je sleutelback-up verwijderd. Berichten die je nu niet kunt lezen, blijven voorgoed onleesbaar, en iedere persoon en elk apparaat moet je opnieuw verifiëren.</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Resetten</translation>
+    </message>
+    <message>
+        <source>Reset identity</source>
+        <translation>Identiteit resetten</translation>
+    </message>
+    <message>
+        <source>Only for when your recovery key is lost and none of your other devices is verified. A reset cannot be undone: the key backup on the server is deleted, encrypted history this device cannot read now is lost, and everybody who verified you sees a warning until they verify you again.</source>
+        <translation>Alleen voor als je herstelsleutel kwijt is en geen van je andere apparaten geverifieerd is. Een reset kan niet ongedaan worden gemaakt: de sleutelback-up op de server wordt verwijderd, versleutelde geschiedenis die dit apparaat nu niet kan lezen gaat verloren, en iedereen die jou heeft geverifieerd ziet een waarschuwing tot die je opnieuw verifieert.</translation>
+    </message>
+    <message>
+        <source>If you still have the recovery key or a verified device, go back and use that instead.</source>
+        <translation>Heb je de herstelsleutel of een geverifieerd apparaat nog, ga dan terug en gebruik dat.</translation>
+    </message>
+    <message>
+        <source>I understand and want to reset</source>
+        <translation>Ik begrijp het en wil resetten</translation>
+    </message>
+    <message>
+        <source>Arms the button below.</source>
+        <translation>Schakelt de knop hieronder in.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Je wachtwoord</translation>
+    </message>
+    <message>
+        <source>Approve the reset on your account page in the browser, then come back. This page waits.</source>
+        <translation>Keur de reset goed op je accountpagina in de browser en kom dan terug. Deze pagina wacht.</translation>
+    </message>
+    <message>
+        <source>Open the account page again</source>
+        <translation>Accountpagina opnieuw openen</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Stoppen</translation>
+    </message>
+    <message>
+        <source>Set up the key backup</source>
+        <translation>Sleutelback-up instellen</translation>
     </message>
 </context>
 <context>
@@ -1164,6 +1372,33 @@
     <message>
         <source>The room appears in the list once the server has answered. Joining a large public room can take a moment.</source>
         <translation>De kamer verschijnt in de lijst zodra de server heeft geantwoord. Deelnemen aan een grote openbare kamer kan even duren.</translation>
+    </message>
+</context>
+<context>
+    <name>KnockRequestsPage</name>
+    <message>
+        <source>Requests to join</source>
+        <translation>Deelnameverzoeken</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Opnieuw laden</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Accepteren</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Weigeren</translation>
+    </message>
+    <message>
+        <source>Declining</source>
+        <translation>Bezig met weigeren</translation>
+    </message>
+    <message>
+        <source>No open requests</source>
+        <translation>Geen openstaande verzoeken</translation>
     </message>
 </context>
 <context>
@@ -1659,6 +1894,43 @@
     <message>
         <source>Set power level</source>
         <translation>Machtsniveau instellen</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n messages removed.</source>
+        <translation>
+            <numerusform>%n bericht verwijderd.</numerusform>
+            <numerusform>%n berichten verwijderd.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n could not be removed.</source>
+        <translation>
+            <numerusform>%n kon niet worden verwijderd.</numerusform>
+            <numerusform>%n konden niet worden verwijderd.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove this person&apos;s recent messages?</source>
+        <translation>Recente berichten van deze persoon verwijderen?</translation>
+    </message>
+    <message numerus="yes">
+        <source>Up to %n of their latest messages in this room are removed for everyone. This cannot be undone.</source>
+        <translation>
+            <numerusform>Maximaal %n van de laatste berichten van deze persoon in deze kamer wordt voor iedereen verwijderd. Dit kan niet ongedaan worden gemaakt.</numerusform>
+            <numerusform>Maximaal %n van de laatste berichten van deze persoon in deze kamer worden voor iedereen verwijderd. Dit kan niet ongedaan worden gemaakt.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Verwijderen</translation>
+    </message>
+    <message>
+        <source>Removing…</source>
+        <translation>Bezig met verwijderen…</translation>
+    </message>
+    <message>
+        <source>Remove recent messages</source>
+        <translation>Recente berichten verwijderen</translation>
     </message>
 </context>
 <context>
@@ -2677,6 +2949,29 @@
     </message>
 </context>
 <context>
+    <name>RemoveDeviceDialog</name>
+    <message>
+        <source>Continue</source>
+        <translation>Doorgaan</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Afmelden</translation>
+    </message>
+    <message>
+        <source>Your account is managed on your server&apos;s account page. It opens in the browser with this device selected; sign it out there.</source>
+        <translation>Je account wordt beheerd op de accountpagina van je server. Die opent in de browser met dit apparaat geselecteerd; meld het daar af.</translation>
+    </message>
+    <message>
+        <source>The device is signed out and loses access to your encrypted messages. Whoever uses it has to sign in again.</source>
+        <translation>Het apparaat wordt afgemeld en verliest de toegang tot je versleutelde berichten. Wie het gebruikt, moet zich opnieuw aanmelden.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Je wachtwoord</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -2701,6 +2996,220 @@
     <message>
         <source>Left rooms (%1)</source>
         <translation>Verlaten ruimtes (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminActions</name>
+    <message>
+        <source>Your role in this room does not allow that.</source>
+        <translation>Je rol in deze kamer staat dat niet toe.</translation>
+    </message>
+    <message>
+        <source>These lists would shut out your own server. Nobody here could undo that, so nothing was sent.</source>
+        <translation>Deze lijsten zouden je eigen server buitensluiten. Niemand hier zou dat ongedaan kunnen maken, dus er is niets verzonden.</translation>
+    </message>
+    <message>
+        <source>This room or server does not support that.</source>
+        <translation>Deze kamer of server ondersteunt dat niet.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current setting, so nothing was changed.</source>
+        <translation>De server kon niet naar de huidige instelling worden gevraagd, dus er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>This address is already taken.</source>
+        <translation>Dit adres is al in gebruik.</translation>
+    </message>
+    <message>
+        <source>That value is not valid here.</source>
+        <translation>Die waarde is hier niet geldig.</translation>
+    </message>
+    <message>
+        <source>Only a joined room can be changed.</source>
+        <translation>Alleen een kamer waaraan je deelneemt kan worden gewijzigd.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Niet aangemeld.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>De server heeft het verzoek geweigerd.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Opgeslagen</translation>
+    </message>
+    <message>
+        <source>The room was upgraded. The old room now points to the new one, and its members are asked to follow.</source>
+        <translation>De kamer is geüpgraded. De oude kamer verwijst nu naar de nieuwe, en haar leden wordt gevraagd mee te gaan.</translation>
+    </message>
+    <message>
+        <source>Invited people only</source>
+        <translation>Alleen uitgenodigde personen</translation>
+    </message>
+    <message>
+        <source>Anyone may ask to join</source>
+        <translation>Iedereen mag vragen om deel te nemen</translation>
+    </message>
+    <message>
+        <source>Anyone may join</source>
+        <translation>Iedereen mag deelnemen</translation>
+    </message>
+    <message>
+        <source>Members of the space</source>
+        <translation>Leden van de space</translation>
+    </message>
+    <message>
+        <source>Members of the space, others may ask</source>
+        <translation>Leden van de space, anderen mogen het vragen</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Onbekend</translation>
+    </message>
+    <message>
+        <source>Members, also from before they joined</source>
+        <translation>Leden, ook van vóór hun deelname</translation>
+    </message>
+    <message>
+        <source>Members, from their invitation on</source>
+        <translation>Leden, vanaf hun uitnodiging</translation>
+    </message>
+    <message>
+        <source>Members, from their joining on</source>
+        <translation>Leden, vanaf hun deelname</translation>
+    </message>
+    <message>
+        <source>Anyone, also without joining</source>
+        <translation>Iedereen, ook zonder deel te nemen</translation>
+    </message>
+    <message>
+        <source>Let anyone join?</source>
+        <translation>Iedereen laten deelnemen?</translation>
+    </message>
+    <message>
+        <source>Anyone who knows the address can join and read what is written from then on, without asking.</source>
+        <translation>Iedereen die het adres kent, kan deelnemen en lezen wat er vanaf dan wordt geschreven, zonder te vragen.</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>Toestaan</translation>
+    </message>
+    <message>
+        <source>Make the history readable for anyone?</source>
+        <translation>De geschiedenis voor iedereen leesbaar maken?</translation>
+    </message>
+    <message>
+        <source>Anyone can read new messages without joining, also from outside your server. In an encrypted room only members can decrypt them.</source>
+        <translation>Iedereen kan nieuwe berichten lezen zonder deel te nemen, ook van buiten je server. In een versleutelde kamer kunnen alleen leden ze ontsleutelen.</translation>
+    </message>
+    <message>
+        <source>Make readable</source>
+        <translation>Leesbaar maken</translation>
+    </message>
+    <message>
+        <source>Upgrade this room?</source>
+        <translation>Deze kamer upgraden?</translation>
+    </message>
+    <message>
+        <source>A new room of version %1 replaces this one. Everybody has to move over, the old room stays as an archive, and this cannot be undone.</source>
+        <translation>Een nieuwe kamer met versie %1 vervangt deze. Iedereen moet overstappen, de oude kamer blijft als archief bestaan, en dit kan niet ongedaan worden gemaakt.</translation>
+    </message>
+    <message>
+        <source>Upgrade</source>
+        <translation>Upgraden</translation>
+    </message>
+    <message>
+        <source>Requests to join</source>
+        <translation>Deelnameverzoeken</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Servertoegang</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Opnieuw laden</translation>
+    </message>
+    <message>
+        <source>Joining and history</source>
+        <translation>Deelname en geschiedenis</translation>
+    </message>
+    <message>
+        <source>Who may join</source>
+        <translation>Wie mag deelnemen</translation>
+    </message>
+    <message>
+        <source>Tap to change</source>
+        <translation>Tik om te wijzigen</translation>
+    </message>
+    <message>
+        <source>Read only: your role does not allow a change, or the server could not be asked.</source>
+        <translation>Alleen-lezen: je rol staat geen wijziging toe, of de server kon niet worden gevraagd.</translation>
+    </message>
+    <message>
+        <source>Who reads the history</source>
+        <translation>Wie de geschiedenis leest</translation>
+    </message>
+    <message>
+        <source>Applies to messages from now on. Older ones keep the rule they were written under.</source>
+        <translation>Geldt voor berichten vanaf nu. Oudere houden de regel waaronder ze zijn geschreven.</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>Adressen</translation>
+    </message>
+    <message>
+        <source>This room has no address. People join it by invitation or through a space.</source>
+        <translation>Deze kamer heeft geen adres. Je neemt deel via een uitnodiging of via een space.</translation>
+    </message>
+    <message>
+        <source>main address</source>
+        <translation>hoofdadres</translation>
+    </message>
+    <message>
+        <source>Make main address</source>
+        <translation>Hoofdadres maken</translation>
+    </message>
+    <message>
+        <source>Remove address</source>
+        <translation>Adres verwijderen</translation>
+    </message>
+    <message>
+        <source>New address, ends in :%1</source>
+        <translation>Nieuw adres, eindigt op :%1</translation>
+    </message>
+    <message>
+        <source>New address</source>
+        <translation>Nieuw adres</translation>
+    </message>
+    <message>
+        <source>Add address</source>
+        <translation>Adres toevoegen</translation>
+    </message>
+    <message>
+        <source>Room version</source>
+        <translation>Kamerversie</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>Versie %1</translation>
+    </message>
+    <message>
+        <source>Upgrade to version</source>
+        <translation>Upgraden naar versie</translation>
+    </message>
+    <message>
+        <source>Upgrade room</source>
+        <translation>Kamer upgraden</translation>
+    </message>
+    <message>
+        <source>Only a version your server calls stable is accepted.</source>
+        <translation>Alleen een versie die je server stabiel noemt, wordt geaccepteerd.</translation>
     </message>
 </context>
 <context>
@@ -2895,6 +3404,159 @@
     <message>
         <source>Edit room</source>
         <translation>Kamer bewerken</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeyActions</name>
+    <message>
+        <source>The two passphrases differ.</source>
+        <translation>De twee wachtzinnen verschillen.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The passphrase needs at least %n characters.</source>
+        <translation>
+            <numerusform>De wachtzin moet minstens %n teken lang zijn.</numerusform>
+            <numerusform>De wachtzin moet minstens %n tekens lang zijn.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Enter the passphrase first.</source>
+        <translation>Voer eerst de wachtzin in.</translation>
+    </message>
+    <message>
+        <source>Wrong passphrase, or the file was changed.</source>
+        <translation>Verkeerde wachtzin, of het bestand is gewijzigd.</translation>
+    </message>
+    <message>
+        <source>This is not a room key export.</source>
+        <translation>Dit is geen export van kamersleutels.</translation>
+    </message>
+    <message>
+        <source>The file opens with this passphrase but its content is damaged.</source>
+        <translation>Het bestand opent met deze wachtzin, maar de inhoud is beschadigd.</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a room key export.</source>
+        <translation>Het bestand is te groot om een export van kamersleutels te zijn.</translation>
+    </message>
+    <message>
+        <source>There are no room keys on this device yet. Nothing was written.</source>
+        <translation>Er staan nog geen kamersleutels op dit apparaat. Er is niets geschreven.</translation>
+    </message>
+    <message>
+        <source>An export or import is already running.</source>
+        <translation>Er loopt al een export of import.</translation>
+    </message>
+    <message>
+        <source>The written file could not be read back, so it was removed. Nothing was kept.</source>
+        <translation>Het geschreven bestand kon niet worden teruggelezen en is daarom verwijderd. Er is niets bewaard.</translation>
+    </message>
+    <message>
+        <source>The file could not be written.</source>
+        <translation>Het bestand kon niet worden geschreven.</translation>
+    </message>
+    <message>
+        <source>The file could not be read.</source>
+        <translation>Het bestand kon niet worden gelezen.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Niet aangemeld.</translation>
+    </message>
+    <message>
+        <source>The room keys could not be imported.</source>
+        <translation>De kamersleutels konden niet worden geïmporteerd.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeysPage</name>
+    <message numerus="yes">
+        <source>%n room keys written to %1 in the folder %2. The file opens only with the passphrase.</source>
+        <translation>
+            <numerusform>%n kamersleutel geschreven naar %1 in de map %2. Het bestand opent alleen met de wachtzin.</numerusform>
+            <numerusform>%n kamersleutels geschreven naar %1 in de map %2. Het bestand opent alleen met de wachtzin.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n of the room keys in the file were new here.</source>
+        <translation>
+            <numerusform>%n van de kamersleutels in het bestand was hier nieuw.</numerusform>
+            <numerusform>%n van de kamersleutels in het bestand waren hier nieuw.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The file holds %n room keys.</source>
+        <translation>
+            <numerusform>Het bestand bevat %n kamersleutel.</numerusform>
+            <numerusform>Het bestand bevat %n kamersleutels.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Kamersleutels</translation>
+    </message>
+    <message>
+        <source>A room key export is a file with the keys of your encrypted messages, locked with a passphrase you choose. Any Matrix client can read it back. Whoever has the file and the passphrase can read your encrypted history.</source>
+        <translation>Een export van kamersleutels is een bestand met de sleutels van je versleutelde berichten, beveiligd met een wachtzin die je zelf kiest. Elke Matrix-client kan het weer inlezen. Wie het bestand en de wachtzin heeft, kan je versleutelde geschiedenis lezen.</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exporteren</translation>
+    </message>
+    <message numerus="yes">
+        <source>Passphrase, at least %n characters</source>
+        <translation>
+            <numerusform>Wachtzin, minstens %n teken</numerusform>
+            <numerusform>Wachtzin, minstens %n tekens</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Passphrase</source>
+        <translation>Wachtzin</translation>
+    </message>
+    <message>
+        <source>The passphrases differ</source>
+        <translation>De wachtzinnen verschillen</translation>
+    </message>
+    <message>
+        <source>Repeat the passphrase</source>
+        <translation>Herhaal de wachtzin</translation>
+    </message>
+    <message>
+        <source>Export room keys</source>
+        <translation>Kamersleutels exporteren</translation>
+    </message>
+    <message>
+        <source>The file is written into %1 and read back with the passphrase before it counts. An earlier export is never replaced.</source>
+        <translation>Het bestand wordt in %1 geschreven en met de wachtzin teruggelezen voordat het telt. Een eerdere export wordt nooit vervangen.</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>Importeren</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Bestand</translation>
+    </message>
+    <message>
+        <source>Choose</source>
+        <translation>Kiezen</translation>
+    </message>
+    <message>
+        <source>Passphrase of the file</source>
+        <translation>Wachtzin van het bestand</translation>
+    </message>
+    <message>
+        <source>Import room keys</source>
+        <translation>Kamersleutels importeren</translation>
+    </message>
+    <message>
+        <source>Keys this device already holds stay as they are. Nothing is deleted.</source>
+        <translation>Sleutels die dit apparaat al heeft, blijven zoals ze zijn. Er wordt niets verwijderd.</translation>
+    </message>
+    <message>
+        <source>Room key export</source>
+        <translation>Export van kamersleutels</translation>
     </message>
 </context>
 <context>
@@ -3416,6 +4078,14 @@
         <source>Change it anyway?</source>
         <translation>Toch wijzigen?</translation>
     </message>
+    <message>
+        <source>Access</source>
+        <translation>Toegang</translation>
+    </message>
+    <message>
+        <source>Joining, history and addresses</source>
+        <translation>Deelname, geschiedenis en adressen</translation>
+    </message>
 </context>
 <context>
     <name>SearchPage</name>
@@ -3765,6 +4435,57 @@
     <message>
         <source>The server has not taken it for half an hour. Send it again, or discard it.</source>
         <translation>De server heeft het al een half uur niet aangenomen. Verstuur het opnieuw of verwijder het.</translation>
+    </message>
+</context>
+<context>
+    <name>ServerAclPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Opgeslagen</translation>
+    </message>
+    <message>
+        <source>Change the server access?</source>
+        <translation>Servertoegang wijzigen?</translation>
+    </message>
+    <message>
+        <source>Servers left out can no longer take part: their users stop receiving messages and cannot write. Your own server is always kept.</source>
+        <translation>Servers die buiten de lijst vallen, kunnen niet meer meedoen: hun gebruikers ontvangen geen berichten meer en kunnen niet schrijven. Je eigen server blijft altijd behouden.</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>Wijzigen</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Servertoegang</translation>
+    </message>
+    <message>
+        <source>One server per line. * stands for any run of characters, ? for one. A server must be allowed and not denied to take part.</source>
+        <translation>Eén server per regel. * staat voor een willekeurige reeks tekens, ? voor één teken. Een server moet toegestaan en niet geweigerd zijn om mee te doen.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current lists, so they cannot be changed now.</source>
+        <translation>De server kon niet naar de huidige lijsten worden gevraagd, dus ze kunnen nu niet worden gewijzigd.</translation>
+    </message>
+    <message>
+        <source>Allowed servers</source>
+        <translation>Toegestane servers</translation>
+    </message>
+    <message>
+        <source>Denied servers</source>
+        <translation>Geweigerde servers</translation>
+    </message>
+    <message>
+        <source>Allow servers addressed by IP</source>
+        <translation>Servers toestaan die via een IP-adres worden aangesproken</translation>
+    </message>
+    <message>
+        <source>Servers without a name are a common way around a deny list.</source>
+        <translation>Servers zonder naam zijn een gangbare manier om een weigerlijst te omzeilen.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Opslaan</translation>
     </message>
 </context>
 <context>

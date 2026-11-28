@@ -597,6 +597,186 @@ pub enum Command {
     #[serde(rename = "encryption.recover")]
     EncryptionRecover { id: u64, key: Secret },
 
+    /// A new cross-signing identity; see core/src/identityreset.rs. `confirm`
+    /// must carry the page's fixed word, `password` a password account's.
+    #[serde(rename = "identity.reset")]
+    IdentityReset {
+        id: u64,
+        confirm: String,
+        #[serde(default)]
+        password: Option<Secret>,
+    },
+
+    /// Stops a reset that waits for the account page's approval.
+    #[serde(rename = "identity.resetCancel")]
+    IdentityResetCancel { id: u64 },
+
+    /// Join rule, history, addresses, server ACL and what may be changed;
+    /// see core/src/roomadmin.rs.
+    #[serde(rename = "roomAdmin.load")]
+    RoomAdminLoad {
+        id: u64,
+        #[serde(rename = "roomId")]
+        room_id: String,
+    },
+
+    /// `rule` as on the wire; `spaces` for the restricted ones.
+    #[serde(rename = "roomAdmin.setJoinRule")]
+    RoomAdminSetJoinRule {
+        id: u64,
+        #[serde(rename = "roomId")]
+        room_id: String,
+        rule: String,
+        #[serde(default)]
+        spaces: Vec<String>,
+    },
+
+    #[serde(rename = "roomAdmin.setHistory")]
+    RoomAdminSetHistory {
+        id: u64,
+        #[serde(rename = "roomId")]
+        room_id: String,
+        visibility: String,
+    },
+
+    /// A new address on the own server, listed in the room.
+    #[serde(rename = "roomAdmin.addAlias")]
+    RoomAdminAddAlias {
+        id: u64,
+        #[serde(rename = "roomId")]
+        room_id: String,
+        #[serde(rename = "localPart")]
+        local_part: String,
+    },
+
+    #[serde(rename = "roomAdmin.removeAlias")]
+    RoomAdminRemoveAlias {
+        id: u64,
+        #[serde(rename = "roomId")]
+        room_id: String,
+        alias: String,
+    },
+
+    #[serde(rename = "roomAdmin.setCanonical")]
+    RoomAdminSetCanonical {
+        id: u64,
+        #[serde(rename = "roomId")]
+        room_id: String,
+        alias: String,
+    },
+
+    /// Refused where it would shut out the own server.
+    #[serde(rename = "roomAdmin.setServerAcl")]
+    RoomAdminSetServerAcl {
+        id: u64,
+        #[serde(rename = "roomId")]
+        room_id: String,
+        allow: Vec<String>,
+        deny: Vec<String>,
+        #[serde(default, rename = "allowIpLiterals")]
+        allow_ip_literals: bool,
+    },
+
+    /// Replaces the room by a new one of `version`; answered with its id.
+    #[serde(rename = "roomAdmin.upgrade")]
+    RoomAdminUpgrade {
+        id: u64,
+        #[serde(rename = "roomId")]
+        room_id: String,
+        version: String,
+    },
+
+    /// Open requests to join.
+    #[serde(rename = "roomAdmin.knocks")]
+    RoomAdminKnocks {
+        id: u64,
+        #[serde(rename = "roomId")]
+        room_id: String,
+    },
+
+    /// Accept invites, decline removes the request.
+    #[serde(rename = "roomAdmin.answerKnock")]
+    RoomAdminAnswerKnock {
+        id: u64,
+        #[serde(rename = "roomId")]
+        room_id: String,
+        #[serde(rename = "userId")]
+        user_id: String,
+        accept: bool,
+        #[serde(default)]
+        reason: Option<String>,
+    },
+
+    /// Asks to join a room whose rule is knock; `target` is an id or an address.
+    #[serde(rename = "roomAdmin.knock")]
+    RoomAdminKnock {
+        id: u64,
+        target: String,
+        #[serde(default)]
+        reason: Option<String>,
+        #[serde(default)]
+        via: Vec<String>,
+    },
+
+    /// Removes one person's recent messages; never one's own here.
+    #[serde(rename = "roomAdmin.redactRecent")]
+    RoomAdminRedactRecent {
+        id: u64,
+        #[serde(rename = "roomId")]
+        room_id: String,
+        #[serde(rename = "userId")]
+        user_id: String,
+        #[serde(default)]
+        reason: Option<String>,
+    },
+
+    /// Keeps the unsent text of a room or thread; empty removes it. `seq`
+    /// orders saves that race; see core/src/drafts.rs.
+    #[serde(rename = "draft.save")]
+    DraftSave {
+        id: u64,
+        #[serde(rename = "roomId")]
+        room_id: String,
+        #[serde(default, rename = "threadRoot")]
+        thread_root: String,
+        text: Secret,
+        seq: u64,
+    },
+
+    /// The kept unsent text of a room or thread, "" where there is none.
+    #[serde(rename = "draft.load")]
+    DraftLoad {
+        id: u64,
+        #[serde(rename = "roomId")]
+        room_id: String,
+        #[serde(default, rename = "threadRoot")]
+        thread_root: String,
+    },
+
+    /// The account's devices; see core/src/devices.rs.
+    #[serde(rename = "devices.list")]
+    DevicesList { id: u64 },
+
+    /// Signs one other device out. A password account answers the server's
+    /// check with `password`; an OAuth account gets its account page instead.
+    #[serde(rename = "devices.remove")]
+    DevicesRemove {
+        id: u64,
+        #[serde(rename = "deviceId")]
+        device_id: String,
+        #[serde(default)]
+        password: Option<Secret>,
+    },
+
+    /// Write every room key into a new passphrase-encrypted file in
+    /// `directory`, named after `stem`; see core/src/roomkeys.rs.
+    #[serde(rename = "keys.export")]
+    KeysExport { id: u64, passphrase: Secret, directory: String, stem: String },
+
+    /// Read room keys from an export file; newer keys already held stay.
+    #[serde(rename = "keys.import")]
+    KeysImport { id: u64, passphrase: Secret, path: String },
+
     /// Set up key backup and return the new recovery key.
     #[serde(rename = "encryption.enableBackup")]
     EncryptionEnableBackup { id: u64 },
@@ -1389,6 +1569,26 @@ impl Command {
             | Command::RoomSettingsSetAvatar { id, .. }
             | Command::RoomSettingsRemoveAvatar { id, .. }
             | Command::PollStart { id, .. }
+            | Command::KeysExport { id, .. }
+            | Command::DevicesList { id }
+            | Command::DraftSave { id, .. }
+            | Command::IdentityReset { id, .. }
+            | Command::IdentityResetCancel { id }
+            | Command::RoomAdminLoad { id, .. }
+            | Command::RoomAdminSetJoinRule { id, .. }
+            | Command::RoomAdminSetHistory { id, .. }
+            | Command::RoomAdminAddAlias { id, .. }
+            | Command::RoomAdminRemoveAlias { id, .. }
+            | Command::RoomAdminSetCanonical { id, .. }
+            | Command::RoomAdminSetServerAcl { id, .. }
+            | Command::RoomAdminUpgrade { id, .. }
+            | Command::RoomAdminKnocks { id, .. }
+            | Command::RoomAdminAnswerKnock { id, .. }
+            | Command::RoomAdminKnock { id, .. }
+            | Command::RoomAdminRedactRecent { id, .. }
+            | Command::DraftLoad { id, .. }
+            | Command::DevicesRemove { id, .. }
+            | Command::KeysImport { id, .. }
             | Command::PollVote { id, .. }
             | Command::PollEnd { id, .. }
             | Command::QueueStuck { id, .. }

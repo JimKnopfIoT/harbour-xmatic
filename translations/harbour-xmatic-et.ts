@@ -125,6 +125,10 @@
         <source>Behaviour</source>
         <translation>Käitumine</translation>
     </message>
+    <message>
+        <source>Devices</source>
+        <translation>Seadmed</translation>
+    </message>
 </context>
 <context>
     <name>AddDirectoryServerDialog</name>
@@ -870,6 +874,88 @@
     </message>
 </context>
 <context>
+    <name>DeviceActions</name>
+    <message>
+        <source>This device signs out through the sign-out.</source>
+        <translation>See seade logitakse välja tavalise väljalogimisega.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password.</source>
+        <translation>Server ei aktsepteerinud parooli.</translation>
+    </message>
+    <message>
+        <source>Your server wants a confirmation this app cannot give. Sign the device out from another client.</source>
+        <translation>Sinu server nõuab kinnitust, mida see rakendus anda ei saa. Logi seade välja mõnest teisest kliendist.</translation>
+    </message>
+    <message>
+        <source>Your server names no account page for signing devices out.</source>
+        <translation>Sinu server ei nimeta kontolehte seadmete väljalogimiseks.</translation>
+    </message>
+    <message>
+        <source>The server did not answer in time.</source>
+        <translation>Server ei vastanud õigel ajal.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Pole sisse logitud.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Server lükkas päringu tagasi.</translation>
+    </message>
+</context>
+<context>
+    <name>DevicesPage</name>
+    <message>
+        <source>Never seen</source>
+        <translation>Pole kunagi nähtud</translation>
+    </message>
+    <message>
+        <source>Last active %1</source>
+        <translation>Viimati aktiivne %1</translation>
+    </message>
+    <message>
+        <source>Verified</source>
+        <translation>Kinnitatud</translation>
+    </message>
+    <message>
+        <source>Not verified</source>
+        <translation>Kinnitamata</translation>
+    </message>
+    <message>
+        <source>No encryption keys</source>
+        <translation>Krüptimisvõtmeid pole</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>Seadmed</translation>
+    </message>
+    <message>
+        <source>Every device signed in to your account. Sign out the ones you no longer use: each can read your encrypted messages.</source>
+        <translation>Kõik sinu kontole sisse logitud seadmed. Logi välja need, mida sa enam ei kasuta: igaüks neist saab lugeda sinu krüptitud sõnumeid.</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Värskenda</translation>
+    </message>
+    <message>
+        <source>This device</source>
+        <translation>See seade</translation>
+    </message>
+    <message>
+        <source>Sign out this device</source>
+        <translation>Logi see seade välja</translation>
+    </message>
+    <message>
+        <source>No devices listed</source>
+        <translation>Seadmeid pole</translation>
+    </message>
+    <message>
+        <source>Pull down to ask the server again.</source>
+        <translation>Tõmba alla, et serverilt uuesti küsida.</translation>
+    </message>
+</context>
+<context>
     <name>DirectoryPage</name>
     <message>
         <source>Remove this server</source>
@@ -917,6 +1003,14 @@
     <message>
         <source>Public rooms of the chosen directory show up here.</source>
         <translation>Valitud kataloogi avalikud toad ilmuvad siia.</translation>
+    </message>
+    <message>
+        <source>Request sent. The room&apos;s moderators decide; an invitation appears in the chat list.</source>
+        <translation>Taotlus saadetud. Toa moderaatorid otsustavad; kutse ilmub vestlusloendisse.</translation>
+    </message>
+    <message>
+        <source>Ask to join</source>
+        <translation>Palu liitumist</translation>
     </message>
 </context>
 <context>
@@ -1047,6 +1141,18 @@
         <source>Set up cross-signing</source>
         <translation>Seadista ristallkirjastamine</translation>
     </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Toavõtmed</translation>
+    </message>
+    <message>
+        <source>Your room keys as a file locked with a passphrase, for a device without the backup, or to read history from another client.</source>
+        <translation>Sinu toavõtmed paroolifraasiga lukustatud failina – seadmele, millel pole varukoopiat, või ajaloo lugemiseks teises kliendis.</translation>
+    </message>
+    <message>
+        <source>Export or import room keys</source>
+        <translation>Ekspordi või impordi toavõtmed</translation>
+    </message>
 </context>
 <context>
     <name>ErrorLogPage</name>
@@ -1076,6 +1182,108 @@
     <message>
         <source>Forward to</source>
         <translation>Edasta</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetActions</name>
+    <message>
+        <source>Your server wants your password for this. Nothing has been changed yet.</source>
+        <translation>Sinu server tahab selleks sinu parooli. Midagi pole veel muudetud.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
+        <translation>Server ei aktsepteerinud parooli. Vana võtmete varukoopia võib juba kadunud olla; alusta uuesti.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
+        <translation>Lähtestamine peatati. Vana võtmete varukoopia võib juba kadunud olla; alusta uuesti, et see lõpetada.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Start again to finish the reset.</source>
+        <translation>Kinnitust ei tulnud õigel ajal. Alusta uuesti, et lähtestamine lõpetada.</translation>
+    </message>
+    <message>
+        <source>A reset is already running.</source>
+        <translation>Lähtestamine juba käib.</translation>
+    </message>
+    <message>
+        <source>Your server named no secure page to approve the reset.</source>
+        <translation>Sinu server ei nimetanud turvalist lehte lähtestamise kinnitamiseks.</translation>
+    </message>
+    <message>
+        <source>The reset was not confirmed.</source>
+        <translation>Lähtestamist ei kinnitatud.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Pole sisse logitud.</translation>
+    </message>
+    <message>
+        <source>The reset failed. Start again to finish it.</source>
+        <translation>Lähtestamine ebaõnnestus. Alusta uuesti, et see lõpetada.</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetPage</name>
+    <message>
+        <source>Done. This device holds a new identity. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Valmis. Sellel seadmel on uus identiteet. Seadista nüüd uus võtmete varukoopia ja kinnita oma teised seadmed uuesti.</translation>
+    </message>
+    <message>
+        <source>Really reset your identity?</source>
+        <translation>Kas tõesti lähtestada oma identiteet?</translation>
+    </message>
+    <message>
+        <source>Encryption identity</source>
+        <translation>Krüptimisidentiteet</translation>
+    </message>
+    <message>
+        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Esmalt kustutatakse sinu võtmete varukoopia. Sõnumid, mida sa praegu lugeda ei saa, jäävad jäädavalt loetamatuks, ja iga inimene ning seade peab sind uuesti kinnitama.</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Lähtesta</translation>
+    </message>
+    <message>
+        <source>Reset identity</source>
+        <translation>Lähtesta identiteet</translation>
+    </message>
+    <message>
+        <source>Only for when your recovery key is lost and none of your other devices is verified. A reset cannot be undone: the key backup on the server is deleted, encrypted history this device cannot read now is lost, and everybody who verified you sees a warning until they verify you again.</source>
+        <translation>Ainult juhuks, kui su taastevõti on kadunud ja ükski su teistest seadmetest pole kinnitatud. Lähtestamist ei saa tagasi võtta: serveris olev võtmete varukoopia kustutatakse, krüptitud ajalugu, mida see seade praegu lugeda ei saa, läheb kaotsi, ja kõik, kes on sind kinnitanud, näevad hoiatust, kuni nad sind uuesti kinnitavad.</translation>
+    </message>
+    <message>
+        <source>If you still have the recovery key or a verified device, go back and use that instead.</source>
+        <translation>Kui sul on veel taastevõti või kinnitatud seade, mine tagasi ja kasuta hoopis seda.</translation>
+    </message>
+    <message>
+        <source>I understand and want to reset</source>
+        <translation>Saan aru ja tahan lähtestada</translation>
+    </message>
+    <message>
+        <source>Arms the button below.</source>
+        <translation>Aktiveerib alloleva nupu.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Sinu parool</translation>
+    </message>
+    <message>
+        <source>Approve the reset on your account page in the browser, then come back. This page waits.</source>
+        <translation>Kinnita lähtestamine oma kontolehel brauseris ja tule siis tagasi. See leht ootab.</translation>
+    </message>
+    <message>
+        <source>Open the account page again</source>
+        <translation>Ava kontoleht uuesti</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Peata</translation>
+    </message>
+    <message>
+        <source>Set up the key backup</source>
+        <translation>Seadista võtmete varukoopia</translation>
     </message>
 </context>
 <context>
@@ -1164,6 +1372,33 @@
     <message>
         <source>The room appears in the list once the server has answered. Joining a large public room can take a moment.</source>
         <translation>Tuba ilmub nimekirja niipea, kui server on vastanud. Suure avaliku toaga liitumine võib võtta hetke.</translation>
+    </message>
+</context>
+<context>
+    <name>KnockRequestsPage</name>
+    <message>
+        <source>Requests to join</source>
+        <translation>Liitumistaotlused</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Laadi uuesti</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Nõustu</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Keeldu</translation>
+    </message>
+    <message>
+        <source>Declining</source>
+        <translation>Keeldumine</translation>
+    </message>
+    <message>
+        <source>No open requests</source>
+        <translation>Avatud taotlusi pole</translation>
     </message>
 </context>
 <context>
@@ -1659,6 +1894,43 @@
     <message>
         <source>Set power level</source>
         <translation>Määra õiguste tase</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n messages removed.</source>
+        <translation>
+            <numerusform>%n sõnum eemaldatud.</numerusform>
+            <numerusform>%n sõnumit eemaldatud.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n could not be removed.</source>
+        <translation>
+            <numerusform>%n jäi eemaldamata.</numerusform>
+            <numerusform>%n jäi eemaldamata.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove this person&apos;s recent messages?</source>
+        <translation>Kas eemaldada selle inimese viimased sõnumid?</translation>
+    </message>
+    <message numerus="yes">
+        <source>Up to %n of their latest messages in this room are removed for everyone. This cannot be undone.</source>
+        <translation>
+            <numerusform>Kuni %n tema viimast sõnumit selles toas eemaldatakse kõigi jaoks. Seda ei saa tagasi võtta.</numerusform>
+            <numerusform>Kuni %n tema viimast sõnumit selles toas eemaldatakse kõigi jaoks. Seda ei saa tagasi võtta.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Eemalda</translation>
+    </message>
+    <message>
+        <source>Removing…</source>
+        <translation>Eemaldamine…</translation>
+    </message>
+    <message>
+        <source>Remove recent messages</source>
+        <translation>Eemalda viimased sõnumid</translation>
     </message>
 </context>
 <context>
@@ -2677,6 +2949,29 @@
     </message>
 </context>
 <context>
+    <name>RemoveDeviceDialog</name>
+    <message>
+        <source>Continue</source>
+        <translation>Jätka</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Logi välja</translation>
+    </message>
+    <message>
+        <source>Your account is managed on your server&apos;s account page. It opens in the browser with this device selected; sign it out there.</source>
+        <translation>Sinu kontot hallatakse serveri kontolehel. See avaneb brauseris, seade valitud; logi see seal välja.</translation>
+    </message>
+    <message>
+        <source>The device is signed out and loses access to your encrypted messages. Whoever uses it has to sign in again.</source>
+        <translation>Seade logitakse välja ja see kaotab juurdepääsu sinu krüptitud sõnumitele. Kes seda kasutab, peab uuesti sisse logima.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Sinu parool</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -2701,6 +2996,220 @@
     <message>
         <source>Left rooms (%1)</source>
         <translation>Lahkutud jututoad (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminActions</name>
+    <message>
+        <source>Your role in this room does not allow that.</source>
+        <translation>Sinu roll selles toas ei luba seda.</translation>
+    </message>
+    <message>
+        <source>These lists would shut out your own server. Nobody here could undo that, so nothing was sent.</source>
+        <translation>Need loendid sulgeksid välja sinu enda serveri. Keegi siin ei saaks seda tagasi võtta, seega ei saadetud midagi.</translation>
+    </message>
+    <message>
+        <source>This room or server does not support that.</source>
+        <translation>See tuba või server ei toeta seda.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current setting, so nothing was changed.</source>
+        <translation>Serverilt ei saanud praegust seadet küsida, seega ei muudetud midagi.</translation>
+    </message>
+    <message>
+        <source>This address is already taken.</source>
+        <translation>See aadress on juba võetud.</translation>
+    </message>
+    <message>
+        <source>That value is not valid here.</source>
+        <translation>See väärtus ei kehti siin.</translation>
+    </message>
+    <message>
+        <source>Only a joined room can be changed.</source>
+        <translation>Muuta saab ainult tuba, millega oled liitunud.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Pole sisse logitud.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Server lükkas päringu tagasi.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Salvestatud</translation>
+    </message>
+    <message>
+        <source>The room was upgraded. The old room now points to the new one, and its members are asked to follow.</source>
+        <translation>Tuba uuendati. Vana tuba viitab nüüd uuele ja selle liikmetel palutakse järgneda.</translation>
+    </message>
+    <message>
+        <source>Invited people only</source>
+        <translation>Ainult kutsutud</translation>
+    </message>
+    <message>
+        <source>Anyone may ask to join</source>
+        <translation>Igaüks võib liitumist paluda</translation>
+    </message>
+    <message>
+        <source>Anyone may join</source>
+        <translation>Igaüks võib liituda</translation>
+    </message>
+    <message>
+        <source>Members of the space</source>
+        <translation>Ruumi liikmed</translation>
+    </message>
+    <message>
+        <source>Members of the space, others may ask</source>
+        <translation>Ruumi liikmed, teised võivad paluda</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Teadmata</translation>
+    </message>
+    <message>
+        <source>Members, also from before they joined</source>
+        <translation>Liikmed, ka ajast enne liitumist</translation>
+    </message>
+    <message>
+        <source>Members, from their invitation on</source>
+        <translation>Liikmed, alates oma kutsest</translation>
+    </message>
+    <message>
+        <source>Members, from their joining on</source>
+        <translation>Liikmed, alates oma liitumisest</translation>
+    </message>
+    <message>
+        <source>Anyone, also without joining</source>
+        <translation>Igaüks, ka liitumata</translation>
+    </message>
+    <message>
+        <source>Let anyone join?</source>
+        <translation>Kas lubada kõigil liituda?</translation>
+    </message>
+    <message>
+        <source>Anyone who knows the address can join and read what is written from then on, without asking.</source>
+        <translation>Igaüks, kes aadressi teab, saab liituda ja lugeda sellest hetkest kirjutatut, ilma küsimata.</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>Luba</translation>
+    </message>
+    <message>
+        <source>Make the history readable for anyone?</source>
+        <translation>Kas teha ajalugu kõigile loetavaks?</translation>
+    </message>
+    <message>
+        <source>Anyone can read new messages without joining, also from outside your server. In an encrypted room only members can decrypt them.</source>
+        <translation>Igaüks saab uusi sõnumeid lugeda liitumata, ka väljastpoolt sinu serverit. Krüptitud toas saavad neid dekrüptida ainult liikmed.</translation>
+    </message>
+    <message>
+        <source>Make readable</source>
+        <translation>Tee loetavaks</translation>
+    </message>
+    <message>
+        <source>Upgrade this room?</source>
+        <translation>Kas uuendada see tuba?</translation>
+    </message>
+    <message>
+        <source>A new room of version %1 replaces this one. Everybody has to move over, the old room stays as an archive, and this cannot be undone.</source>
+        <translation>Uus tuba versiooniga %1 asendab selle. Kõik peavad üle kolima, vana tuba jääb arhiiviks ja seda ei saa tagasi võtta.</translation>
+    </message>
+    <message>
+        <source>Upgrade</source>
+        <translation>Uuenda</translation>
+    </message>
+    <message>
+        <source>Requests to join</source>
+        <translation>Liitumistaotlused</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Serverite juurdepääs</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Laadi uuesti</translation>
+    </message>
+    <message>
+        <source>Joining and history</source>
+        <translation>Liitumine ja ajalugu</translation>
+    </message>
+    <message>
+        <source>Who may join</source>
+        <translation>Kes võib liituda</translation>
+    </message>
+    <message>
+        <source>Tap to change</source>
+        <translation>Puuduta muutmiseks</translation>
+    </message>
+    <message>
+        <source>Read only: your role does not allow a change, or the server could not be asked.</source>
+        <translation>Ainult lugemiseks: sinu roll ei luba muudatust või serverilt ei saanud küsida.</translation>
+    </message>
+    <message>
+        <source>Who reads the history</source>
+        <translation>Kes loeb ajalugu</translation>
+    </message>
+    <message>
+        <source>Applies to messages from now on. Older ones keep the rule they were written under.</source>
+        <translation>Kehtib sõnumitele nüüdsest. Vanemad jäävad selle reegli juurde, mille ajal need kirjutati.</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>Aadressid</translation>
+    </message>
+    <message>
+        <source>This room has no address. People join it by invitation or through a space.</source>
+        <translation>Sellel toal pole aadressi. Sellega liitutakse kutse kaudu või ruumi kaudu.</translation>
+    </message>
+    <message>
+        <source>main address</source>
+        <translation>peamine aadress</translation>
+    </message>
+    <message>
+        <source>Make main address</source>
+        <translation>Tee peamiseks aadressiks</translation>
+    </message>
+    <message>
+        <source>Remove address</source>
+        <translation>Eemalda aadress</translation>
+    </message>
+    <message>
+        <source>New address, ends in :%1</source>
+        <translation>Uus aadress, lõpeb :%1</translation>
+    </message>
+    <message>
+        <source>New address</source>
+        <translation>Uus aadress</translation>
+    </message>
+    <message>
+        <source>Add address</source>
+        <translation>Lisa aadress</translation>
+    </message>
+    <message>
+        <source>Room version</source>
+        <translation>Toa versioon</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>Versioon %1</translation>
+    </message>
+    <message>
+        <source>Upgrade to version</source>
+        <translation>Uuenda versioonile</translation>
+    </message>
+    <message>
+        <source>Upgrade room</source>
+        <translation>Uuenda tuba</translation>
+    </message>
+    <message>
+        <source>Only a version your server calls stable is accepted.</source>
+        <translation>Aktsepteeritakse ainult versiooni, mida sinu server nimetab stabiilseks.</translation>
     </message>
 </context>
 <context>
@@ -2895,6 +3404,159 @@
     <message>
         <source>Edit room</source>
         <translation>Muuda tuba</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeyActions</name>
+    <message>
+        <source>The two passphrases differ.</source>
+        <translation>Kaks paroolifraasi erinevad.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The passphrase needs at least %n characters.</source>
+        <translation>
+            <numerusform>Paroolifraasis peab olema vähemalt %n märk.</numerusform>
+            <numerusform>Paroolifraasis peab olema vähemalt %n märki.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Enter the passphrase first.</source>
+        <translation>Sisesta esmalt paroolifraas.</translation>
+    </message>
+    <message>
+        <source>Wrong passphrase, or the file was changed.</source>
+        <translation>Vale paroolifraas või faili on muudetud.</translation>
+    </message>
+    <message>
+        <source>This is not a room key export.</source>
+        <translation>See ei ole toavõtmete eksport.</translation>
+    </message>
+    <message>
+        <source>The file opens with this passphrase but its content is damaged.</source>
+        <translation>Fail avaneb selle paroolifraasiga, kuid selle sisu on kahjustatud.</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a room key export.</source>
+        <translation>Fail on toavõtmete ekspordiks liiga suur.</translation>
+    </message>
+    <message>
+        <source>There are no room keys on this device yet. Nothing was written.</source>
+        <translation>Selles seadmes pole veel toavõtmeid. Midagi ei kirjutatud.</translation>
+    </message>
+    <message>
+        <source>An export or import is already running.</source>
+        <translation>Eksport või import juba käib.</translation>
+    </message>
+    <message>
+        <source>The written file could not be read back, so it was removed. Nothing was kept.</source>
+        <translation>Kirjutatud faili ei saanud tagasi lugeda, seega see eemaldati. Midagi ei säilitatud.</translation>
+    </message>
+    <message>
+        <source>The file could not be written.</source>
+        <translation>Faili ei saanud kirjutada.</translation>
+    </message>
+    <message>
+        <source>The file could not be read.</source>
+        <translation>Faili ei saanud lugeda.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Pole sisse logitud.</translation>
+    </message>
+    <message>
+        <source>The room keys could not be imported.</source>
+        <translation>Toavõtmeid ei saanud importida.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeysPage</name>
+    <message numerus="yes">
+        <source>%n room keys written to %1 in the folder %2. The file opens only with the passphrase.</source>
+        <translation>
+            <numerusform>%n toavõti kirjutati faili %1 kaustas %2. Fail avaneb ainult paroolifraasiga.</numerusform>
+            <numerusform>%n toavõtit kirjutati faili %1 kaustas %2. Fail avaneb ainult paroolifraasiga.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n of the room keys in the file were new here.</source>
+        <translation>
+            <numerusform>%n faili toavõtmetest oli siin uus.</numerusform>
+            <numerusform>%n faili toavõtmetest olid siin uued.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The file holds %n room keys.</source>
+        <translation>
+            <numerusform>Failis on %n toavõti.</numerusform>
+            <numerusform>Failis on %n toavõtit.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Toavõtmed</translation>
+    </message>
+    <message>
+        <source>A room key export is a file with the keys of your encrypted messages, locked with a passphrase you choose. Any Matrix client can read it back. Whoever has the file and the passphrase can read your encrypted history.</source>
+        <translation>Toavõtmete eksport on fail sinu krüptitud sõnumite võtmetega, lukustatud sinu valitud paroolifraasiga. Iga Matrixi klient saab selle tagasi lugeda. Kellel on fail ja paroolifraas, see saab lugeda sinu krüptitud ajalugu.</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Ekspordi</translation>
+    </message>
+    <message numerus="yes">
+        <source>Passphrase, at least %n characters</source>
+        <translation>
+            <numerusform>Paroolifraas, vähemalt %n märk</numerusform>
+            <numerusform>Paroolifraas, vähemalt %n märki</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Passphrase</source>
+        <translation>Paroolifraas</translation>
+    </message>
+    <message>
+        <source>The passphrases differ</source>
+        <translation>Paroolifraasid erinevad</translation>
+    </message>
+    <message>
+        <source>Repeat the passphrase</source>
+        <translation>Korda paroolifraasi</translation>
+    </message>
+    <message>
+        <source>Export room keys</source>
+        <translation>Ekspordi toavõtmed</translation>
+    </message>
+    <message>
+        <source>The file is written into %1 and read back with the passphrase before it counts. An earlier export is never replaced.</source>
+        <translation>Fail kirjutatakse kausta %1 ja loetakse paroolifraasiga tagasi, enne kui see arvesse läheb. Varasemat eksporti ei asendata kunagi.</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>Impordi</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Fail</translation>
+    </message>
+    <message>
+        <source>Choose</source>
+        <translation>Vali</translation>
+    </message>
+    <message>
+        <source>Passphrase of the file</source>
+        <translation>Faili paroolifraas</translation>
+    </message>
+    <message>
+        <source>Import room keys</source>
+        <translation>Impordi toavõtmed</translation>
+    </message>
+    <message>
+        <source>Keys this device already holds stay as they are. Nothing is deleted.</source>
+        <translation>Võtmed, mis sellel seadmel juba on, jäävad nii, nagu on. Midagi ei kustutata.</translation>
+    </message>
+    <message>
+        <source>Room key export</source>
+        <translation>Toavõtmete eksport</translation>
     </message>
 </context>
 <context>
@@ -3416,6 +4078,14 @@
         <source>Change it anyway?</source>
         <translation>Kas muuta ikkagi?</translation>
     </message>
+    <message>
+        <source>Access</source>
+        <translation>Juurdepääs</translation>
+    </message>
+    <message>
+        <source>Joining, history and addresses</source>
+        <translation>Liitumine, ajalugu ja aadressid</translation>
+    </message>
 </context>
 <context>
     <name>SearchPage</name>
@@ -3765,6 +4435,57 @@
     <message>
         <source>The server has not taken it for half an hour. Send it again, or discard it.</source>
         <translation>Server pole seda pool tundi vastu võtnud. Saada see uuesti või loobu sellest.</translation>
+    </message>
+</context>
+<context>
+    <name>ServerAclPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Salvestatud</translation>
+    </message>
+    <message>
+        <source>Change the server access?</source>
+        <translation>Kas muuta serverite juurdepääsu?</translation>
+    </message>
+    <message>
+        <source>Servers left out can no longer take part: their users stop receiving messages and cannot write. Your own server is always kept.</source>
+        <translation>Välja jäetud serverid ei saa enam osaleda: nende kasutajad ei saa enam sõnumeid ega saa kirjutada. Sinu enda server jääb alati alles.</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>Muuda</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Serverite juurdepääs</translation>
+    </message>
+    <message>
+        <source>One server per line. * stands for any run of characters, ? for one. A server must be allowed and not denied to take part.</source>
+        <translation>Üks server rea kohta. * tähistab mis tahes märgijada, ? üht märki. Osalemiseks peab server olema lubatud ja mitte keelatud.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current lists, so they cannot be changed now.</source>
+        <translation>Serverilt ei saanud praeguseid loendeid küsida, seega ei saa neid praegu muuta.</translation>
+    </message>
+    <message>
+        <source>Allowed servers</source>
+        <translation>Lubatud serverid</translation>
+    </message>
+    <message>
+        <source>Denied servers</source>
+        <translation>Keelatud serverid</translation>
+    </message>
+    <message>
+        <source>Allow servers addressed by IP</source>
+        <translation>Luba IP-aadressiga määratud serverid</translation>
+    </message>
+    <message>
+        <source>Servers without a name are a common way around a deny list.</source>
+        <translation>Nimeta serverid on levinud viis keeluloendist mööda hiilida.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Salvesta</translation>
     </message>
 </context>
 <context>

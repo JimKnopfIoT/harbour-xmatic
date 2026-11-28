@@ -34,6 +34,7 @@
 #include "voicedecode.h"
 #include "languagesettings.h"
 #include "readingpositions.h"
+#include "draftstore.h"
 #include "matrixbridge.h"
 #include "outgoingimage.h"
 #include "secretskeeper.h"
@@ -257,6 +258,13 @@ int main(int argc, char *argv[])
     // The wipe the privacy page offers, on the way out. A killed process never
     // gets here; the bridge therefore also clears leftovers at start.
     QObject::connect(app.data(), &QGuiApplication::aboutToQuit, &bridge, [&bridge, &settings]() {
+        // A draft typed in the last moment; the core writes it on its own threads.
+        auto *drafts = qobject_cast<DraftStore *>(bridge.drafts());
+        if (drafts && drafts->flush()) {
+            QEventLoop wait;
+            QTimer::singleShot(500, &wait, &QEventLoop::quit);
+            wait.exec();
+        }
         // A call left running would hold the other side in it until its watch gives
         // up. The core sends on its own threads; a second lets the hangup leave.
         auto *calls = qobject_cast<CallEngine *>(bridge.calls());

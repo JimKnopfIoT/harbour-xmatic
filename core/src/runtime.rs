@@ -35,6 +35,11 @@ use crate::media;
 use crate::members;
 use crate::mention;
 use crate::recovery;
+use crate::roomkeys;
+use crate::devices;
+use crate::drafts;
+use crate::roomadmin;
+use crate::identityreset;
 use crate::roomlist::{self, RoomListHandle};
 use crate::session::{self, Paths, StoredSession};
 use crate::search;
@@ -823,6 +828,40 @@ async fn handle(state: Arc<State>, command: Command) {
         // core/src/leftrooms.rs.
         Command::LeftRoomsList { .. } | Command::LeftRoomsForget { .. } => {
             leftrooms::handle(command, state.client().await, &state.sink).await
+        }
+        // core/src/identityreset.rs.
+        Command::IdentityReset { .. } | Command::IdentityResetCancel { .. } => {
+            identityreset::handle(command, state.client().await, &state.sink).await
+        }
+        // core/src/roomadmin.rs.
+        Command::RoomAdminLoad { .. }
+        | Command::RoomAdminSetJoinRule { .. }
+        | Command::RoomAdminSetHistory { .. }
+        | Command::RoomAdminAddAlias { .. }
+        | Command::RoomAdminRemoveAlias { .. }
+        | Command::RoomAdminSetCanonical { .. }
+        | Command::RoomAdminSetServerAcl { .. }
+        | Command::RoomAdminUpgrade { .. }
+        | Command::RoomAdminKnocks { .. }
+        | Command::RoomAdminAnswerKnock { .. }
+        | Command::RoomAdminKnock { .. }
+        | Command::RoomAdminRedactRecent { .. } => {
+            roomadmin::handle(command, state.client().await, &state.sink).await
+        }
+        // core/src/drafts.rs: written only into an encrypted store.
+        Command::DraftSave { .. } | Command::DraftLoad { .. } => {
+            let key = state.store_key();
+            let encrypted = session::storage_state(&state.paths, key.as_ref()).store_encrypted;
+            drafts::handle(command, state.client().await, encrypted, &state.sink).await
+        }
+        // core/src/devices.rs.
+        Command::DevicesList { .. } | Command::DevicesRemove { .. } => {
+            devices::handle(command, state.client().await, &state.sink).await
+        }
+        // core/src/roomkeys.rs.
+        Command::KeysExport { .. } | Command::KeysImport { .. } => {
+            let scratch = state.paths.key_scratch.clone();
+            roomkeys::handle(command, state.client().await, scratch, &state.sink).await
         }
         // core/src/pushrules.rs.
         Command::PushRulesGet { .. } | Command::PushRulesSet { .. } => {

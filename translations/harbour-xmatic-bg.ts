@@ -125,6 +125,10 @@
         <source>Behaviour</source>
         <translation>Поведение</translation>
     </message>
+    <message>
+        <source>Devices</source>
+        <translation>Устройства</translation>
+    </message>
 </context>
 <context>
     <name>AddDirectoryServerDialog</name>
@@ -870,6 +874,88 @@
     </message>
 </context>
 <context>
+    <name>DeviceActions</name>
+    <message>
+        <source>This device signs out through the sign-out.</source>
+        <translation>Това устройство излиза чрез обичайния изход.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password.</source>
+        <translation>Сървърът не прие паролата.</translation>
+    </message>
+    <message>
+        <source>Your server wants a confirmation this app cannot give. Sign the device out from another client.</source>
+        <translation>Сървърът ти иска потвърждение, което това приложение не може да даде. Изведи устройството от профила чрез друг клиент.</translation>
+    </message>
+    <message>
+        <source>Your server names no account page for signing devices out.</source>
+        <translation>Сървърът ти не посочва страница на профила за извеждане на устройства.</translation>
+    </message>
+    <message>
+        <source>The server did not answer in time.</source>
+        <translation>Сървърът не отговори навреме.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Не си влязъл.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Сървърът отказа заявката.</translation>
+    </message>
+</context>
+<context>
+    <name>DevicesPage</name>
+    <message>
+        <source>Never seen</source>
+        <translation>Никога не е виждано</translation>
+    </message>
+    <message>
+        <source>Last active %1</source>
+        <translation>Последна активност %1</translation>
+    </message>
+    <message>
+        <source>Verified</source>
+        <translation>Потвърдено</translation>
+    </message>
+    <message>
+        <source>Not verified</source>
+        <translation>Непотвърдено</translation>
+    </message>
+    <message>
+        <source>No encryption keys</source>
+        <translation>Няма ключове за шифроване</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>Устройства</translation>
+    </message>
+    <message>
+        <source>Every device signed in to your account. Sign out the ones you no longer use: each can read your encrypted messages.</source>
+        <translation>Всички устройства, влезли в профила ти. Изведи тези, които вече не използваш: всяко от тях може да чете шифрованите ти съобщения.</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Опресни</translation>
+    </message>
+    <message>
+        <source>This device</source>
+        <translation>Това устройство</translation>
+    </message>
+    <message>
+        <source>Sign out this device</source>
+        <translation>Изведи това устройство</translation>
+    </message>
+    <message>
+        <source>No devices listed</source>
+        <translation>Няма изброени устройства</translation>
+    </message>
+    <message>
+        <source>Pull down to ask the server again.</source>
+        <translation>Дръпни надолу, за да попиташ сървъра отново.</translation>
+    </message>
+</context>
+<context>
     <name>DirectoryPage</name>
     <message>
         <source>Remove this server</source>
@@ -917,6 +1003,14 @@
     <message>
         <source>Public rooms of the chosen directory show up here.</source>
         <translation>Публичните стаи от избрания каталог се появяват тук.</translation>
+    </message>
+    <message>
+        <source>Request sent. The room&apos;s moderators decide; an invitation appears in the chat list.</source>
+        <translation>Заявката е изпратена. Решават модераторите на стаята; поканата ще се появи в списъка с чатове.</translation>
+    </message>
+    <message>
+        <source>Ask to join</source>
+        <translation>Поискай да влезеш</translation>
     </message>
 </context>
 <context>
@@ -1047,6 +1141,18 @@
         <source>Set up cross-signing</source>
         <translation>Настрой кръстосано подписване</translation>
     </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Ключове за стаи</translation>
+    </message>
+    <message>
+        <source>Your room keys as a file locked with a passphrase, for a device without the backup, or to read history from another client.</source>
+        <translation>Ключовете ти за стаи като файл, заключен с кодова фраза, за устройство без резервното копие или за да четеш историята в друг клиент.</translation>
+    </message>
+    <message>
+        <source>Export or import room keys</source>
+        <translation>Експорт или импорт на ключове за стаи</translation>
+    </message>
 </context>
 <context>
     <name>ErrorLogPage</name>
@@ -1076,6 +1182,108 @@
     <message>
         <source>Forward to</source>
         <translation>Препрати на</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetActions</name>
+    <message>
+        <source>Your server wants your password for this. Nothing has been changed yet.</source>
+        <translation>Сървърът ти иска паролата ти за това. Все още нищо не е променено.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
+        <translation>Сървърът не прие паролата. Старото резервно копие на ключове може вече да е изтрито; започни отначало.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
+        <translation>Нулирането беше спряно. Старото резервно копие на ключове може вече да е изтрито; започни отначало, за да го довършиш.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Start again to finish the reset.</source>
+        <translation>Не пристигна одобрение навреме. Започни отначало, за да довършиш нулирането.</translation>
+    </message>
+    <message>
+        <source>A reset is already running.</source>
+        <translation>Вече тече нулиране.</translation>
+    </message>
+    <message>
+        <source>Your server named no secure page to approve the reset.</source>
+        <translation>Сървърът ти не посочи защитена страница за одобряване на нулирането.</translation>
+    </message>
+    <message>
+        <source>The reset was not confirmed.</source>
+        <translation>Нулирането не беше потвърдено.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Не си влязъл.</translation>
+    </message>
+    <message>
+        <source>The reset failed. Start again to finish it.</source>
+        <translation>Нулирането не успя. Започни отначало, за да го довършиш.</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetPage</name>
+    <message>
+        <source>Done. This device holds a new identity. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Готово. Това устройство има нова идентичност. Настрой сега ново резервно копие на ключове и потвърди отново другите си устройства.</translation>
+    </message>
+    <message>
+        <source>Really reset your identity?</source>
+        <translation>Наистина ли да нулираш идентичността си?</translation>
+    </message>
+    <message>
+        <source>Encryption identity</source>
+        <translation>Идентичност за шифроване</translation>
+    </message>
+    <message>
+        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Първо се изтрива резервното ти копие на ключове. Съобщенията, които сега не можеш да прочетеш, остават нечетими завинаги, и всеки човек и всяко устройство трябва да те потвърди отново.</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Нулирай</translation>
+    </message>
+    <message>
+        <source>Reset identity</source>
+        <translation>Нулиране на идентичността</translation>
+    </message>
+    <message>
+        <source>Only for when your recovery key is lost and none of your other devices is verified. A reset cannot be undone: the key backup on the server is deleted, encrypted history this device cannot read now is lost, and everybody who verified you sees a warning until they verify you again.</source>
+        <translation>Само ако ключът ти за възстановяване е изгубен и нито едно от другите ти устройства не е потвърдено. Нулирането не може да бъде отменено: резервното копие на ключове на сървъра се изтрива, шифрованата история, която това устройство сега не може да прочете, се губи, и всеки, който те е потвърдил, вижда предупреждение, докато не те потвърди отново.</translation>
+    </message>
+    <message>
+        <source>If you still have the recovery key or a verified device, go back and use that instead.</source>
+        <translation>Ако все още имаш ключа за възстановяване или потвърдено устройство, върни се и използвай него.</translation>
+    </message>
+    <message>
+        <source>I understand and want to reset</source>
+        <translation>Разбирам и искам да нулирам</translation>
+    </message>
+    <message>
+        <source>Arms the button below.</source>
+        <translation>Активира бутона по-долу.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Паролата ти</translation>
+    </message>
+    <message>
+        <source>Approve the reset on your account page in the browser, then come back. This page waits.</source>
+        <translation>Одобри нулирането на страницата на профила си в браузъра и после се върни. Тази страница чака.</translation>
+    </message>
+    <message>
+        <source>Open the account page again</source>
+        <translation>Отвори отново страницата на профила</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Спри</translation>
+    </message>
+    <message>
+        <source>Set up the key backup</source>
+        <translation>Настрой резервно копие на ключове</translation>
     </message>
 </context>
 <context>
@@ -1164,6 +1372,33 @@
     <message>
         <source>The room appears in the list once the server has answered. Joining a large public room can take a moment.</source>
         <translation>Стаята се появява в списъка, щом сървърът отговори. Влизането в голяма публична стая може да отнеме малко време.</translation>
+    </message>
+</context>
+<context>
+    <name>KnockRequestsPage</name>
+    <message>
+        <source>Requests to join</source>
+        <translation>Заявки за влизане</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Презареди</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Приеми</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Откажи</translation>
+    </message>
+    <message>
+        <source>Declining</source>
+        <translation>Отказва се</translation>
+    </message>
+    <message>
+        <source>No open requests</source>
+        <translation>Няма отворени заявки</translation>
     </message>
 </context>
 <context>
@@ -1659,6 +1894,43 @@
     <message>
         <source>Set power level</source>
         <translation>Задай ниво на правомощия</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n messages removed.</source>
+        <translation>
+            <numerusform>%n съобщение е премахнато.</numerusform>
+            <numerusform>%n съобщения са премахнати.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n could not be removed.</source>
+        <translation>
+            <numerusform>%n не можа да бъде премахнато.</numerusform>
+            <numerusform>%n не можаха да бъдат премахнати.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove this person&apos;s recent messages?</source>
+        <translation>Да се премахнат ли скорошните съобщения на този човек?</translation>
+    </message>
+    <message numerus="yes">
+        <source>Up to %n of their latest messages in this room are removed for everyone. This cannot be undone.</source>
+        <translation>
+            <numerusform>До %n от последните му съобщения в тази стая се премахва за всички. Това не може да бъде отменено.</numerusform>
+            <numerusform>До %n от последните му съобщения в тази стая се премахват за всички. Това не може да бъде отменено.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Премахване</translation>
+    </message>
+    <message>
+        <source>Removing…</source>
+        <translation>Премахва се…</translation>
+    </message>
+    <message>
+        <source>Remove recent messages</source>
+        <translation>Премахни скорошните съобщения</translation>
     </message>
 </context>
 <context>
@@ -2677,6 +2949,29 @@
     </message>
 </context>
 <context>
+    <name>RemoveDeviceDialog</name>
+    <message>
+        <source>Continue</source>
+        <translation>Продължи</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Изход</translation>
+    </message>
+    <message>
+        <source>Your account is managed on your server&apos;s account page. It opens in the browser with this device selected; sign it out there.</source>
+        <translation>Профилът ти се управлява на страницата на профила в сървъра ти. Тя се отваря в браузъра с избрано това устройство; изведи го оттам.</translation>
+    </message>
+    <message>
+        <source>The device is signed out and loses access to your encrypted messages. Whoever uses it has to sign in again.</source>
+        <translation>Устройството излиза от профила и губи достъп до шифрованите ти съобщения. Който го използва, трябва да влезе отново.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Паролата ти</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -2701,6 +2996,220 @@
     <message>
         <source>Left rooms (%1)</source>
         <translation>Напуснати стаи (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminActions</name>
+    <message>
+        <source>Your role in this room does not allow that.</source>
+        <translation>Ролята ти в тази стая не позволява това.</translation>
+    </message>
+    <message>
+        <source>These lists would shut out your own server. Nobody here could undo that, so nothing was sent.</source>
+        <translation>Тези списъци биха изключили собствения ти сървър. Никой тук не би могъл да отмени това, затова нищо не беше изпратено.</translation>
+    </message>
+    <message>
+        <source>This room or server does not support that.</source>
+        <translation>Тази стая или сървър не поддържа това.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current setting, so nothing was changed.</source>
+        <translation>Сървърът не можа да бъде попитан за текущата настройка, затова нищо не беше променено.</translation>
+    </message>
+    <message>
+        <source>This address is already taken.</source>
+        <translation>Този адрес вече е зает.</translation>
+    </message>
+    <message>
+        <source>That value is not valid here.</source>
+        <translation>Тази стойност не е валидна тук.</translation>
+    </message>
+    <message>
+        <source>Only a joined room can be changed.</source>
+        <translation>Може да се променя само стая, в която си влязъл.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Не си влязъл.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Сървърът отказа заявката.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Запазено</translation>
+    </message>
+    <message>
+        <source>The room was upgraded. The old room now points to the new one, and its members are asked to follow.</source>
+        <translation>Стаята беше надградена. Старата стая вече сочи към новата, а членовете ѝ са поканени да я последват.</translation>
+    </message>
+    <message>
+        <source>Invited people only</source>
+        <translation>Само поканени хора</translation>
+    </message>
+    <message>
+        <source>Anyone may ask to join</source>
+        <translation>Всеки може да поиска да влезе</translation>
+    </message>
+    <message>
+        <source>Anyone may join</source>
+        <translation>Всеки може да влезе</translation>
+    </message>
+    <message>
+        <source>Members of the space</source>
+        <translation>Членовете на пространството</translation>
+    </message>
+    <message>
+        <source>Members of the space, others may ask</source>
+        <translation>Членовете на пространството, другите могат да поискат</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Неизвестно</translation>
+    </message>
+    <message>
+        <source>Members, also from before they joined</source>
+        <translation>Членовете, също и отпреди да влязат</translation>
+    </message>
+    <message>
+        <source>Members, from their invitation on</source>
+        <translation>Членовете, от поканата им нататък</translation>
+    </message>
+    <message>
+        <source>Members, from their joining on</source>
+        <translation>Членовете, от влизането им нататък</translation>
+    </message>
+    <message>
+        <source>Anyone, also without joining</source>
+        <translation>Всеки, и без да влиза</translation>
+    </message>
+    <message>
+        <source>Let anyone join?</source>
+        <translation>Да може ли всеки да влиза?</translation>
+    </message>
+    <message>
+        <source>Anyone who knows the address can join and read what is written from then on, without asking.</source>
+        <translation>Всеки, който знае адреса, може да влезе и да чете написаното оттогава нататък, без да пита.</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>Разреши</translation>
+    </message>
+    <message>
+        <source>Make the history readable for anyone?</source>
+        <translation>Историята да е четима за всеки?</translation>
+    </message>
+    <message>
+        <source>Anyone can read new messages without joining, also from outside your server. In an encrypted room only members can decrypt them.</source>
+        <translation>Всеки може да чете новите съобщения, без да влиза, също и извън твоя сървър. В шифрована стая само членовете могат да ги дешифрират.</translation>
+    </message>
+    <message>
+        <source>Make readable</source>
+        <translation>Направи четима</translation>
+    </message>
+    <message>
+        <source>Upgrade this room?</source>
+        <translation>Да се надгради ли тази стая?</translation>
+    </message>
+    <message>
+        <source>A new room of version %1 replaces this one. Everybody has to move over, the old room stays as an archive, and this cannot be undone.</source>
+        <translation>Нова стая с версия %1 заменя тази. Всички трябва да се преместят, старата стая остава като архив и това не може да бъде отменено.</translation>
+    </message>
+    <message>
+        <source>Upgrade</source>
+        <translation>Надгради</translation>
+    </message>
+    <message>
+        <source>Requests to join</source>
+        <translation>Заявки за влизане</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Достъп на сървъри</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Презареди</translation>
+    </message>
+    <message>
+        <source>Joining and history</source>
+        <translation>Влизане и история</translation>
+    </message>
+    <message>
+        <source>Who may join</source>
+        <translation>Кой може да влиза</translation>
+    </message>
+    <message>
+        <source>Tap to change</source>
+        <translation>Докосни, за да промениш</translation>
+    </message>
+    <message>
+        <source>Read only: your role does not allow a change, or the server could not be asked.</source>
+        <translation>Само за четене: ролята ти не позволява промяна или сървърът не можа да бъде попитан.</translation>
+    </message>
+    <message>
+        <source>Who reads the history</source>
+        <translation>Кой чете историята</translation>
+    </message>
+    <message>
+        <source>Applies to messages from now on. Older ones keep the rule they were written under.</source>
+        <translation>Важи за съобщенията отсега нататък. По-старите запазват правилото, при което са написани.</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>Адреси</translation>
+    </message>
+    <message>
+        <source>This room has no address. People join it by invitation or through a space.</source>
+        <translation>Тази стая няма адрес. В нея се влиза с покана или през пространство.</translation>
+    </message>
+    <message>
+        <source>main address</source>
+        <translation>основен адрес</translation>
+    </message>
+    <message>
+        <source>Make main address</source>
+        <translation>Направи основен адрес</translation>
+    </message>
+    <message>
+        <source>Remove address</source>
+        <translation>Премахни адреса</translation>
+    </message>
+    <message>
+        <source>New address, ends in :%1</source>
+        <translation>Нов адрес, завършва на :%1</translation>
+    </message>
+    <message>
+        <source>New address</source>
+        <translation>Нов адрес</translation>
+    </message>
+    <message>
+        <source>Add address</source>
+        <translation>Добави адрес</translation>
+    </message>
+    <message>
+        <source>Room version</source>
+        <translation>Версия на стаята</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>Версия %1</translation>
+    </message>
+    <message>
+        <source>Upgrade to version</source>
+        <translation>Надгради до версия</translation>
+    </message>
+    <message>
+        <source>Upgrade room</source>
+        <translation>Надгради стаята</translation>
+    </message>
+    <message>
+        <source>Only a version your server calls stable is accepted.</source>
+        <translation>Приема се само версия, която сървърът ти обявява за стабилна.</translation>
     </message>
 </context>
 <context>
@@ -2895,6 +3404,159 @@
     <message>
         <source>Edit room</source>
         <translation>Редактиране на стаята</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeyActions</name>
+    <message>
+        <source>The two passphrases differ.</source>
+        <translation>Двете кодови фрази се различават.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The passphrase needs at least %n characters.</source>
+        <translation>
+            <numerusform>Кодовата фраза трябва да има поне %n знак.</numerusform>
+            <numerusform>Кодовата фраза трябва да има поне %n знака.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Enter the passphrase first.</source>
+        <translation>Първо въведи кодовата фраза.</translation>
+    </message>
+    <message>
+        <source>Wrong passphrase, or the file was changed.</source>
+        <translation>Грешна кодова фраза или файлът е бил променен.</translation>
+    </message>
+    <message>
+        <source>This is not a room key export.</source>
+        <translation>Това не е експорт на ключове за стаи.</translation>
+    </message>
+    <message>
+        <source>The file opens with this passphrase but its content is damaged.</source>
+        <translation>Файлът се отваря с тази кодова фраза, но съдържанието му е повредено.</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a room key export.</source>
+        <translation>Файлът е твърде голям, за да е експорт на ключове за стаи.</translation>
+    </message>
+    <message>
+        <source>There are no room keys on this device yet. Nothing was written.</source>
+        <translation>На това устройство все още няма ключове за стаи. Нищо не беше записано.</translation>
+    </message>
+    <message>
+        <source>An export or import is already running.</source>
+        <translation>Вече тече експорт или импорт.</translation>
+    </message>
+    <message>
+        <source>The written file could not be read back, so it was removed. Nothing was kept.</source>
+        <translation>Записаният файл не можа да бъде прочетен обратно, затова беше премахнат. Нищо не е запазено.</translation>
+    </message>
+    <message>
+        <source>The file could not be written.</source>
+        <translation>Файлът не можа да бъде записан.</translation>
+    </message>
+    <message>
+        <source>The file could not be read.</source>
+        <translation>Файлът не можа да бъде прочетен.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Не си влязъл.</translation>
+    </message>
+    <message>
+        <source>The room keys could not be imported.</source>
+        <translation>Ключовете за стаи не можаха да бъдат импортирани.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeysPage</name>
+    <message numerus="yes">
+        <source>%n room keys written to %1 in the folder %2. The file opens only with the passphrase.</source>
+        <translation>
+            <numerusform>%n ключ за стая е записан в %1 в папката %2. Файлът се отваря само с кодовата фраза.</numerusform>
+            <numerusform>%n ключа за стаи са записани в %1 в папката %2. Файлът се отваря само с кодовата фраза.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n of the room keys in the file were new here.</source>
+        <translation>
+            <numerusform>%n от ключовете за стаи във файла беше нов тук.</numerusform>
+            <numerusform>%n от ключовете за стаи във файла бяха нови тук.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The file holds %n room keys.</source>
+        <translation>
+            <numerusform>Файлът съдържа %n ключ за стая.</numerusform>
+            <numerusform>Файлът съдържа %n ключа за стаи.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Ключове за стаи</translation>
+    </message>
+    <message>
+        <source>A room key export is a file with the keys of your encrypted messages, locked with a passphrase you choose. Any Matrix client can read it back. Whoever has the file and the passphrase can read your encrypted history.</source>
+        <translation>Експортът на ключове за стаи е файл с ключовете на шифрованите ти съобщения, заключен с кодова фраза, която избираш ти. Всеки Matrix клиент може да го прочете обратно. Който има файла и кодовата фраза, може да чете шифрованата ти история.</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Експорт</translation>
+    </message>
+    <message numerus="yes">
+        <source>Passphrase, at least %n characters</source>
+        <translation>
+            <numerusform>Кодова фраза, поне %n знак</numerusform>
+            <numerusform>Кодова фраза, поне %n знака</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Passphrase</source>
+        <translation>Кодова фраза</translation>
+    </message>
+    <message>
+        <source>The passphrases differ</source>
+        <translation>Кодовите фрази се различават</translation>
+    </message>
+    <message>
+        <source>Repeat the passphrase</source>
+        <translation>Повтори кодовата фраза</translation>
+    </message>
+    <message>
+        <source>Export room keys</source>
+        <translation>Експортирай ключовете за стаи</translation>
+    </message>
+    <message>
+        <source>The file is written into %1 and read back with the passphrase before it counts. An earlier export is never replaced.</source>
+        <translation>Файлът се записва в %1 и се прочита обратно с кодовата фраза, преди да се зачете. По-ранен експорт никога не се заменя.</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>Импорт</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Файл</translation>
+    </message>
+    <message>
+        <source>Choose</source>
+        <translation>Избери</translation>
+    </message>
+    <message>
+        <source>Passphrase of the file</source>
+        <translation>Кодова фраза на файла</translation>
+    </message>
+    <message>
+        <source>Import room keys</source>
+        <translation>Импортирай ключовете за стаи</translation>
+    </message>
+    <message>
+        <source>Keys this device already holds stay as they are. Nothing is deleted.</source>
+        <translation>Ключовете, които това устройство вече има, остават непроменени. Нищо не се изтрива.</translation>
+    </message>
+    <message>
+        <source>Room key export</source>
+        <translation>Експорт на ключове за стаи</translation>
     </message>
 </context>
 <context>
@@ -3416,6 +4078,14 @@
         <source>Change it anyway?</source>
         <translation>Да се промени ли въпреки това?</translation>
     </message>
+    <message>
+        <source>Access</source>
+        <translation>Достъп</translation>
+    </message>
+    <message>
+        <source>Joining, history and addresses</source>
+        <translation>Влизане, история и адреси</translation>
+    </message>
 </context>
 <context>
     <name>SearchPage</name>
@@ -3765,6 +4435,57 @@
     <message>
         <source>The server has not taken it for half an hour. Send it again, or discard it.</source>
         <translation>Сървърът не го е приел от половин час. Изпрати го отново или го откажи.</translation>
+    </message>
+</context>
+<context>
+    <name>ServerAclPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Запазено</translation>
+    </message>
+    <message>
+        <source>Change the server access?</source>
+        <translation>Да се промени ли достъпът на сървъри?</translation>
+    </message>
+    <message>
+        <source>Servers left out can no longer take part: their users stop receiving messages and cannot write. Your own server is always kept.</source>
+        <translation>Сървърите, които не са включени, вече не могат да участват: потребителите им спират да получават съобщения и не могат да пишат. Собственият ти сървър винаги се запазва.</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>Промени</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Достъп на сървъри</translation>
+    </message>
+    <message>
+        <source>One server per line. * stands for any run of characters, ? for one. A server must be allowed and not denied to take part.</source>
+        <translation>По един сървър на ред. * означава произволна поредица от знаци, ? – един знак. За да участва, сървърът трябва да е разрешен и да не е забранен.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current lists, so they cannot be changed now.</source>
+        <translation>Сървърът не можа да бъде попитан за текущите списъци, затова те не могат да бъдат променени сега.</translation>
+    </message>
+    <message>
+        <source>Allowed servers</source>
+        <translation>Разрешени сървъри</translation>
+    </message>
+    <message>
+        <source>Denied servers</source>
+        <translation>Забранени сървъри</translation>
+    </message>
+    <message>
+        <source>Allow servers addressed by IP</source>
+        <translation>Разреши сървъри, адресирани с IP</translation>
+    </message>
+    <message>
+        <source>Servers without a name are a common way around a deny list.</source>
+        <translation>Сървърите без име са често срещан начин за заобикаляне на списък със забрани.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Запази</translation>
     </message>
 </context>
 <context>

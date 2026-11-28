@@ -125,6 +125,10 @@
         <source>Behaviour</source>
         <translation>Toiminta</translation>
     </message>
+    <message>
+        <source>Devices</source>
+        <translation>Laitteet</translation>
+    </message>
 </context>
 <context>
     <name>AddDirectoryServerDialog</name>
@@ -870,6 +874,88 @@
     </message>
 </context>
 <context>
+    <name>DeviceActions</name>
+    <message>
+        <source>This device signs out through the sign-out.</source>
+        <translation>Tämä laite kirjataan ulos tavallisella uloskirjautumisella.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password.</source>
+        <translation>Palvelin ei hyväksynyt salasanaa.</translation>
+    </message>
+    <message>
+        <source>Your server wants a confirmation this app cannot give. Sign the device out from another client.</source>
+        <translation>Palvelimesi vaatii vahvistuksen, jota tämä sovellus ei voi antaa. Kirjaa laite ulos toisesta asiakasohjelmasta.</translation>
+    </message>
+    <message>
+        <source>Your server names no account page for signing devices out.</source>
+        <translation>Palvelimesi ei ilmoita tilisivua laitteiden uloskirjaamiseen.</translation>
+    </message>
+    <message>
+        <source>The server did not answer in time.</source>
+        <translation>Palvelin ei vastannut ajoissa.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Et ole kirjautunut sisään.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Palvelin hylkäsi pyynnön.</translation>
+    </message>
+</context>
+<context>
+    <name>DevicesPage</name>
+    <message>
+        <source>Never seen</source>
+        <translation>Ei koskaan nähty</translation>
+    </message>
+    <message>
+        <source>Last active %1</source>
+        <translation>Viimeksi aktiivinen %1</translation>
+    </message>
+    <message>
+        <source>Verified</source>
+        <translation>Varmennettu</translation>
+    </message>
+    <message>
+        <source>Not verified</source>
+        <translation>Ei varmennettu</translation>
+    </message>
+    <message>
+        <source>No encryption keys</source>
+        <translation>Ei salausavaimia</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>Laitteet</translation>
+    </message>
+    <message>
+        <source>Every device signed in to your account. Sign out the ones you no longer use: each can read your encrypted messages.</source>
+        <translation>Kaikki tilillesi kirjautuneet laitteet. Kirjaa ulos ne, joita et enää käytä: jokainen niistä voi lukea salattuja viestejäsi.</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Päivitä</translation>
+    </message>
+    <message>
+        <source>This device</source>
+        <translation>Tämä laite</translation>
+    </message>
+    <message>
+        <source>Sign out this device</source>
+        <translation>Kirjaa tämä laite ulos</translation>
+    </message>
+    <message>
+        <source>No devices listed</source>
+        <translation>Ei laitteita</translation>
+    </message>
+    <message>
+        <source>Pull down to ask the server again.</source>
+        <translation>Vedä alas kysyäksesi palvelimelta uudelleen.</translation>
+    </message>
+</context>
+<context>
     <name>DirectoryPage</name>
     <message>
         <source>Remove this server</source>
@@ -917,6 +1003,14 @@
     <message>
         <source>Public rooms of the chosen directory show up here.</source>
         <translation>Valitun hakemiston julkiset huoneet näkyvät täällä.</translation>
+    </message>
+    <message>
+        <source>Request sent. The room&apos;s moderators decide; an invitation appears in the chat list.</source>
+        <translation>Pyyntö lähetetty. Huoneen valvojat päättävät; kutsu ilmestyy keskusteluluetteloon.</translation>
+    </message>
+    <message>
+        <source>Ask to join</source>
+        <translation>Pyydä pääsyä</translation>
     </message>
 </context>
 <context>
@@ -1047,6 +1141,18 @@
         <source>Set up cross-signing</source>
         <translation>Ota ristiinvarmennus käyttöön</translation>
     </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Huoneavaimet</translation>
+    </message>
+    <message>
+        <source>Your room keys as a file locked with a passphrase, for a device without the backup, or to read history from another client.</source>
+        <translation>Huoneavaimesi tunnuslauseella lukittuna tiedostona – laitteelle, jolla ei ole varmuuskopiota, tai historian lukemiseen toisessa asiakasohjelmassa.</translation>
+    </message>
+    <message>
+        <source>Export or import room keys</source>
+        <translation>Vie tai tuo huoneavaimet</translation>
+    </message>
 </context>
 <context>
     <name>ErrorLogPage</name>
@@ -1076,6 +1182,108 @@
     <message>
         <source>Forward to</source>
         <translation>Välitä kohteeseen</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetActions</name>
+    <message>
+        <source>Your server wants your password for this. Nothing has been changed yet.</source>
+        <translation>Palvelimesi pyytää tähän salasanaasi. Mitään ei ole vielä muutettu.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
+        <translation>Palvelin ei hyväksynyt salasanaa. Vanha avainten varmuuskopio voi olla jo poistettu; aloita alusta.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
+        <translation>Nollaus keskeytettiin. Vanha avainten varmuuskopio voi olla jo poistettu; aloita alusta viedäksesi sen loppuun.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Start again to finish the reset.</source>
+        <translation>Hyväksyntää ei tullut ajoissa. Aloita alusta viedäksesi nollauksen loppuun.</translation>
+    </message>
+    <message>
+        <source>A reset is already running.</source>
+        <translation>Nollaus on jo käynnissä.</translation>
+    </message>
+    <message>
+        <source>Your server named no secure page to approve the reset.</source>
+        <translation>Palvelimesi ei ilmoittanut suojattua sivua nollauksen hyväksymiseen.</translation>
+    </message>
+    <message>
+        <source>The reset was not confirmed.</source>
+        <translation>Nollausta ei vahvistettu.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Et ole kirjautunut sisään.</translation>
+    </message>
+    <message>
+        <source>The reset failed. Start again to finish it.</source>
+        <translation>Nollaus epäonnistui. Aloita alusta viedäksesi sen loppuun.</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetPage</name>
+    <message>
+        <source>Done. This device holds a new identity. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Valmis. Tällä laitteella on uusi identiteetti. Ota nyt käyttöön uusi avainten varmuuskopio ja varmenna muut laitteesi uudelleen.</translation>
+    </message>
+    <message>
+        <source>Really reset your identity?</source>
+        <translation>Nollataanko identiteettisi todella?</translation>
+    </message>
+    <message>
+        <source>Encryption identity</source>
+        <translation>Salausidentiteetti</translation>
+    </message>
+    <message>
+        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Avainten varmuuskopio poistetaan ensin. Viestit, joita et nyt pysty lukemaan, jäävät lopullisesti lukukelvottomiksi, ja jokaisen henkilön ja laitteen on varmennettava sinut uudelleen.</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Nollaa</translation>
+    </message>
+    <message>
+        <source>Reset identity</source>
+        <translation>Nollaa identiteetti</translation>
+    </message>
+    <message>
+        <source>Only for when your recovery key is lost and none of your other devices is verified. A reset cannot be undone: the key backup on the server is deleted, encrypted history this device cannot read now is lost, and everybody who verified you sees a warning until they verify you again.</source>
+        <translation>Vain tilanteeseen, jossa palautusavaimesi on kadonnut eikä mikään muista laitteistasi ole varmennettu. Nollausta ei voi perua: palvelimella oleva avainten varmuuskopio poistetaan, salattu historia, jota tämä laite ei nyt pysty lukemaan, menetetään, ja jokainen sinut varmentanut näkee varoituksen, kunnes varmentaa sinut uudelleen.</translation>
+    </message>
+    <message>
+        <source>If you still have the recovery key or a verified device, go back and use that instead.</source>
+        <translation>Jos sinulla on vielä palautusavain tai varmennettu laite, palaa takaisin ja käytä sitä.</translation>
+    </message>
+    <message>
+        <source>I understand and want to reset</source>
+        <translation>Ymmärrän ja haluan nollata</translation>
+    </message>
+    <message>
+        <source>Arms the button below.</source>
+        <translation>Ottaa alla olevan painikkeen käyttöön.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Salasanasi</translation>
+    </message>
+    <message>
+        <source>Approve the reset on your account page in the browser, then come back. This page waits.</source>
+        <translation>Hyväksy nollaus tilisivullasi selaimessa ja palaa sitten takaisin. Tämä sivu odottaa.</translation>
+    </message>
+    <message>
+        <source>Open the account page again</source>
+        <translation>Avaa tilisivu uudelleen</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Pysäytä</translation>
+    </message>
+    <message>
+        <source>Set up the key backup</source>
+        <translation>Ota avainten varmuuskopio käyttöön</translation>
     </message>
 </context>
 <context>
@@ -1164,6 +1372,33 @@
     <message>
         <source>The room appears in the list once the server has answered. Joining a large public room can take a moment.</source>
         <translation>Huone ilmestyy luetteloon heti kun palvelin on vastannut. Suureen julkiseen huoneeseen liittyminen voi kestää hetken.</translation>
+    </message>
+</context>
+<context>
+    <name>KnockRequestsPage</name>
+    <message>
+        <source>Requests to join</source>
+        <translation>Liittymispyynnöt</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Lataa uudelleen</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Hyväksy</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Hylkää</translation>
+    </message>
+    <message>
+        <source>Declining</source>
+        <translation>Hylätään</translation>
+    </message>
+    <message>
+        <source>No open requests</source>
+        <translation>Ei avoimia pyyntöjä</translation>
     </message>
 </context>
 <context>
@@ -1659,6 +1894,43 @@
     <message>
         <source>Set power level</source>
         <translation>Aseta oikeustaso</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n messages removed.</source>
+        <translation>
+            <numerusform>%n viesti poistettu.</numerusform>
+            <numerusform>%n viestiä poistettu.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n could not be removed.</source>
+        <translation>
+            <numerusform>%n viesti jäi poistamatta.</numerusform>
+            <numerusform>%n viestiä jäi poistamatta.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove this person&apos;s recent messages?</source>
+        <translation>Poistetaanko tämän henkilön viimeaikaiset viestit?</translation>
+    </message>
+    <message numerus="yes">
+        <source>Up to %n of their latest messages in this room are removed for everyone. This cannot be undone.</source>
+        <translation>
+            <numerusform>Enintään %n hänen viimeisimmistä viesteistään tässä huoneessa poistetaan kaikilta. Tätä ei voi perua.</numerusform>
+            <numerusform>Enintään %n hänen viimeisimmistä viesteistään tässä huoneessa poistetaan kaikilta. Tätä ei voi perua.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Poista</translation>
+    </message>
+    <message>
+        <source>Removing…</source>
+        <translation>Poistetaan…</translation>
+    </message>
+    <message>
+        <source>Remove recent messages</source>
+        <translation>Poista viimeaikaiset viestit</translation>
     </message>
 </context>
 <context>
@@ -2677,6 +2949,29 @@
     </message>
 </context>
 <context>
+    <name>RemoveDeviceDialog</name>
+    <message>
+        <source>Continue</source>
+        <translation>Jatka</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Kirjaa ulos</translation>
+    </message>
+    <message>
+        <source>Your account is managed on your server&apos;s account page. It opens in the browser with this device selected; sign it out there.</source>
+        <translation>Tiliäsi hallitaan palvelimesi tilisivulla. Se avautuu selaimessa kyseinen laite valittuna; kirjaa laite ulos siellä.</translation>
+    </message>
+    <message>
+        <source>The device is signed out and loses access to your encrypted messages. Whoever uses it has to sign in again.</source>
+        <translation>Laite kirjataan ulos, ja se menettää pääsyn salattuihin viesteihisi. Sen käyttäjän on kirjauduttava uudelleen sisään.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Salasanasi</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -2701,6 +2996,220 @@
     <message>
         <source>Left rooms (%1)</source>
         <translation>Poistutut huoneet (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminActions</name>
+    <message>
+        <source>Your role in this room does not allow that.</source>
+        <translation>Roolisi tässä huoneessa ei salli sitä.</translation>
+    </message>
+    <message>
+        <source>These lists would shut out your own server. Nobody here could undo that, so nothing was sent.</source>
+        <translation>Nämä luettelot sulkisivat oman palvelimesi ulos. Kukaan täällä ei voisi perua sitä, joten mitään ei lähetetty.</translation>
+    </message>
+    <message>
+        <source>This room or server does not support that.</source>
+        <translation>Tämä huone tai palvelin ei tue sitä.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current setting, so nothing was changed.</source>
+        <translation>Palvelimelta ei voitu kysyä nykyistä asetusta, joten mitään ei muutettu.</translation>
+    </message>
+    <message>
+        <source>This address is already taken.</source>
+        <translation>Tämä osoite on jo varattu.</translation>
+    </message>
+    <message>
+        <source>That value is not valid here.</source>
+        <translation>Arvo ei kelpaa tässä.</translation>
+    </message>
+    <message>
+        <source>Only a joined room can be changed.</source>
+        <translation>Vain huonetta, johon olet liittynyt, voi muuttaa.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Et ole kirjautunut sisään.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Palvelin hylkäsi pyynnön.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Tallennettu</translation>
+    </message>
+    <message>
+        <source>The room was upgraded. The old room now points to the new one, and its members are asked to follow.</source>
+        <translation>Huone päivitettiin. Vanha huone osoittaa nyt uuteen, ja sen jäseniä pyydetään siirtymään.</translation>
+    </message>
+    <message>
+        <source>Invited people only</source>
+        <translation>Vain kutsutut</translation>
+    </message>
+    <message>
+        <source>Anyone may ask to join</source>
+        <translation>Kuka tahansa voi pyytää pääsyä</translation>
+    </message>
+    <message>
+        <source>Anyone may join</source>
+        <translation>Kuka tahansa voi liittyä</translation>
+    </message>
+    <message>
+        <source>Members of the space</source>
+        <translation>Spacen jäsenet</translation>
+    </message>
+    <message>
+        <source>Members of the space, others may ask</source>
+        <translation>Spacen jäsenet, muut voivat pyytää</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Tuntematon</translation>
+    </message>
+    <message>
+        <source>Members, also from before they joined</source>
+        <translation>Jäsenet, myös ajalta ennen liittymistään</translation>
+    </message>
+    <message>
+        <source>Members, from their invitation on</source>
+        <translation>Jäsenet, kutsustaan alkaen</translation>
+    </message>
+    <message>
+        <source>Members, from their joining on</source>
+        <translation>Jäsenet, liittymisestään alkaen</translation>
+    </message>
+    <message>
+        <source>Anyone, also without joining</source>
+        <translation>Kuka tahansa, myös liittymättä</translation>
+    </message>
+    <message>
+        <source>Let anyone join?</source>
+        <translation>Sallitaanko kaikkien liittyä?</translation>
+    </message>
+    <message>
+        <source>Anyone who knows the address can join and read what is written from then on, without asking.</source>
+        <translation>Kuka tahansa osoitteen tunteva voi liittyä ja lukea siitä lähtien kirjoitetut viestit kysymättä.</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>Salli</translation>
+    </message>
+    <message>
+        <source>Make the history readable for anyone?</source>
+        <translation>Tehdäänkö historiasta kaikkien luettava?</translation>
+    </message>
+    <message>
+        <source>Anyone can read new messages without joining, also from outside your server. In an encrypted room only members can decrypt them.</source>
+        <translation>Kuka tahansa voi lukea uudet viestit liittymättä, myös oman palvelimesi ulkopuolelta. Salatussa huoneessa vain jäsenet voivat purkaa niiden salauksen.</translation>
+    </message>
+    <message>
+        <source>Make readable</source>
+        <translation>Tee luettavaksi</translation>
+    </message>
+    <message>
+        <source>Upgrade this room?</source>
+        <translation>Päivitetäänkö tämä huone?</translation>
+    </message>
+    <message>
+        <source>A new room of version %1 replaces this one. Everybody has to move over, the old room stays as an archive, and this cannot be undone.</source>
+        <translation>Uusi huone, versio %1, korvaa tämän. Kaikkien on siirryttävä, vanha huone jää arkistoksi, eikä tätä voi perua.</translation>
+    </message>
+    <message>
+        <source>Upgrade</source>
+        <translation>Päivitä</translation>
+    </message>
+    <message>
+        <source>Requests to join</source>
+        <translation>Liittymispyynnöt</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Palvelinten pääsy</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Lataa uudelleen</translation>
+    </message>
+    <message>
+        <source>Joining and history</source>
+        <translation>Liittyminen ja historia</translation>
+    </message>
+    <message>
+        <source>Who may join</source>
+        <translation>Kuka voi liittyä</translation>
+    </message>
+    <message>
+        <source>Tap to change</source>
+        <translation>Muuta napauttamalla</translation>
+    </message>
+    <message>
+        <source>Read only: your role does not allow a change, or the server could not be asked.</source>
+        <translation>Vain luku: roolisi ei salli muutosta, tai palvelimelta ei voitu kysyä.</translation>
+    </message>
+    <message>
+        <source>Who reads the history</source>
+        <translation>Kuka voi lukea historiaa</translation>
+    </message>
+    <message>
+        <source>Applies to messages from now on. Older ones keep the rule they were written under.</source>
+        <translation>Koskee tästä eteenpäin kirjoitettavia viestejä. Vanhemmat noudattavat sääntöä, jonka aikana ne kirjoitettiin.</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>Osoitteet</translation>
+    </message>
+    <message>
+        <source>This room has no address. People join it by invitation or through a space.</source>
+        <translation>Tällä huoneella ei ole osoitetta. Siihen liitytään kutsulla tai spacen kautta.</translation>
+    </message>
+    <message>
+        <source>main address</source>
+        <translation>pääosoite</translation>
+    </message>
+    <message>
+        <source>Make main address</source>
+        <translation>Tee pääosoitteeksi</translation>
+    </message>
+    <message>
+        <source>Remove address</source>
+        <translation>Poista osoite</translation>
+    </message>
+    <message>
+        <source>New address, ends in :%1</source>
+        <translation>Uusi osoite, päättyy :%1</translation>
+    </message>
+    <message>
+        <source>New address</source>
+        <translation>Uusi osoite</translation>
+    </message>
+    <message>
+        <source>Add address</source>
+        <translation>Lisää osoite</translation>
+    </message>
+    <message>
+        <source>Room version</source>
+        <translation>Huoneen versio</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>Versio %1</translation>
+    </message>
+    <message>
+        <source>Upgrade to version</source>
+        <translation>Päivitä versioon</translation>
+    </message>
+    <message>
+        <source>Upgrade room</source>
+        <translation>Päivitä huone</translation>
+    </message>
+    <message>
+        <source>Only a version your server calls stable is accepted.</source>
+        <translation>Vain versio, jonka palvelimesi ilmoittaa vakaaksi, hyväksytään.</translation>
     </message>
 </context>
 <context>
@@ -2895,6 +3404,159 @@
     <message>
         <source>Edit room</source>
         <translation>Muokkaa huonetta</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeyActions</name>
+    <message>
+        <source>The two passphrases differ.</source>
+        <translation>Tunnuslauseet eroavat toisistaan.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The passphrase needs at least %n characters.</source>
+        <translation>
+            <numerusform>Tunnuslauseessa on oltava vähintään %n merkki.</numerusform>
+            <numerusform>Tunnuslauseessa on oltava vähintään %n merkkiä.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Enter the passphrase first.</source>
+        <translation>Anna ensin tunnuslause.</translation>
+    </message>
+    <message>
+        <source>Wrong passphrase, or the file was changed.</source>
+        <translation>Väärä tunnuslause, tai tiedostoa on muutettu.</translation>
+    </message>
+    <message>
+        <source>This is not a room key export.</source>
+        <translation>Tämä ei ole huoneavainten vientitiedosto.</translation>
+    </message>
+    <message>
+        <source>The file opens with this passphrase but its content is damaged.</source>
+        <translation>Tiedosto aukeaa tällä tunnuslauseella, mutta sen sisältö on vioittunut.</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a room key export.</source>
+        <translation>Tiedosto on liian suuri ollakseen huoneavainten vientitiedosto.</translation>
+    </message>
+    <message>
+        <source>There are no room keys on this device yet. Nothing was written.</source>
+        <translation>Tällä laitteella ei ole vielä huoneavaimia. Mitään ei kirjoitettu.</translation>
+    </message>
+    <message>
+        <source>An export or import is already running.</source>
+        <translation>Vienti tai tuonti on jo käynnissä.</translation>
+    </message>
+    <message>
+        <source>The written file could not be read back, so it was removed. Nothing was kept.</source>
+        <translation>Kirjoitettua tiedostoa ei voitu lukea takaisin, joten se poistettiin. Mitään ei säilytetty.</translation>
+    </message>
+    <message>
+        <source>The file could not be written.</source>
+        <translation>Tiedostoa ei voitu kirjoittaa.</translation>
+    </message>
+    <message>
+        <source>The file could not be read.</source>
+        <translation>Tiedostoa ei voitu lukea.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Et ole kirjautunut sisään.</translation>
+    </message>
+    <message>
+        <source>The room keys could not be imported.</source>
+        <translation>Huoneavaimia ei voitu tuoda.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeysPage</name>
+    <message numerus="yes">
+        <source>%n room keys written to %1 in the folder %2. The file opens only with the passphrase.</source>
+        <translation>
+            <numerusform>%n huoneavain kirjoitettu tiedostoon %1 kansiossa %2. Tiedosto aukeaa vain tunnuslauseella.</numerusform>
+            <numerusform>%n huoneavainta kirjoitettu tiedostoon %1 kansiossa %2. Tiedosto aukeaa vain tunnuslauseella.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n of the room keys in the file were new here.</source>
+        <translation>
+            <numerusform>%n tiedoston huoneavaimista oli täällä uusi.</numerusform>
+            <numerusform>%n tiedoston huoneavaimista oli täällä uusia.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The file holds %n room keys.</source>
+        <translation>
+            <numerusform>Tiedostossa on %n huoneavain.</numerusform>
+            <numerusform>Tiedostossa on %n huoneavainta.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Huoneavaimet</translation>
+    </message>
+    <message>
+        <source>A room key export is a file with the keys of your encrypted messages, locked with a passphrase you choose. Any Matrix client can read it back. Whoever has the file and the passphrase can read your encrypted history.</source>
+        <translation>Huoneavainten vientitiedosto sisältää salattujen viestiesi avaimet, ja se on lukittu valitsemallasi tunnuslauseella. Mikä tahansa Matrix-asiakasohjelma voi lukea sen takaisin. Jokainen, jolla on tiedosto ja tunnuslause, voi lukea salatun historiasi.</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Vie</translation>
+    </message>
+    <message numerus="yes">
+        <source>Passphrase, at least %n characters</source>
+        <translation>
+            <numerusform>Tunnuslause, vähintään %n merkki</numerusform>
+            <numerusform>Tunnuslause, vähintään %n merkkiä</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Passphrase</source>
+        <translation>Tunnuslause</translation>
+    </message>
+    <message>
+        <source>The passphrases differ</source>
+        <translation>Tunnuslauseet eroavat</translation>
+    </message>
+    <message>
+        <source>Repeat the passphrase</source>
+        <translation>Toista tunnuslause</translation>
+    </message>
+    <message>
+        <source>Export room keys</source>
+        <translation>Vie huoneavaimet</translation>
+    </message>
+    <message>
+        <source>The file is written into %1 and read back with the passphrase before it counts. An earlier export is never replaced.</source>
+        <translation>Tiedosto kirjoitetaan kansioon %1 ja luetaan takaisin tunnuslauseella, ennen kuin se hyväksytään. Aiempaa vientiä ei koskaan korvata.</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>Tuo</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Tiedosto</translation>
+    </message>
+    <message>
+        <source>Choose</source>
+        <translation>Valitse</translation>
+    </message>
+    <message>
+        <source>Passphrase of the file</source>
+        <translation>Tiedoston tunnuslause</translation>
+    </message>
+    <message>
+        <source>Import room keys</source>
+        <translation>Tuo huoneavaimet</translation>
+    </message>
+    <message>
+        <source>Keys this device already holds stay as they are. Nothing is deleted.</source>
+        <translation>Avaimet, jotka tällä laitteella jo on, pysyvät ennallaan. Mitään ei poisteta.</translation>
+    </message>
+    <message>
+        <source>Room key export</source>
+        <translation>Huoneavainten vienti</translation>
     </message>
 </context>
 <context>
@@ -3416,6 +4078,14 @@
         <source>Change it anyway?</source>
         <translation>Muutetaanko silti?</translation>
     </message>
+    <message>
+        <source>Access</source>
+        <translation>Pääsy</translation>
+    </message>
+    <message>
+        <source>Joining, history and addresses</source>
+        <translation>Liittyminen, historia ja osoitteet</translation>
+    </message>
 </context>
 <context>
     <name>SearchPage</name>
@@ -3765,6 +4435,57 @@
     <message>
         <source>The server has not taken it for half an hour. Send it again, or discard it.</source>
         <translation>Palvelin ei ole ottanut sitä vastaan puoleen tuntiin. Lähetä se uudelleen tai hylkää se.</translation>
+    </message>
+</context>
+<context>
+    <name>ServerAclPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Tallennettu</translation>
+    </message>
+    <message>
+        <source>Change the server access?</source>
+        <translation>Muutetaanko palvelinten pääsyä?</translation>
+    </message>
+    <message>
+        <source>Servers left out can no longer take part: their users stop receiving messages and cannot write. Your own server is always kept.</source>
+        <translation>Pois jätetyt palvelimet eivät voi enää osallistua: niiden käyttäjät eivät enää saa viestejä eivätkä voi kirjoittaa. Oma palvelimesi säilyy aina mukana.</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>Muuta</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Palvelinten pääsy</translation>
+    </message>
+    <message>
+        <source>One server per line. * stands for any run of characters, ? for one. A server must be allowed and not denied to take part.</source>
+        <translation>Yksi palvelin riviä kohden. * tarkoittaa mitä tahansa merkkijonoa, ? yhtä merkkiä. Palvelimen on oltava sallittu eikä estetty, jotta se voi osallistua.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current lists, so they cannot be changed now.</source>
+        <translation>Palvelimelta ei voitu kysyä nykyisiä luetteloita, joten niitä ei voi nyt muuttaa.</translation>
+    </message>
+    <message>
+        <source>Allowed servers</source>
+        <translation>Sallitut palvelimet</translation>
+    </message>
+    <message>
+        <source>Denied servers</source>
+        <translation>Estetyt palvelimet</translation>
+    </message>
+    <message>
+        <source>Allow servers addressed by IP</source>
+        <translation>Salli IP-osoitteella osoitetut palvelimet</translation>
+    </message>
+    <message>
+        <source>Servers without a name are a common way around a deny list.</source>
+        <translation>Nimettömät palvelimet ovat yleinen tapa kiertää estoluettelo.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Tallenna</translation>
     </message>
 </context>
 <context>

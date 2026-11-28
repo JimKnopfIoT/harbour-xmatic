@@ -324,6 +324,20 @@ Page {
                 color: Theme.errorColor
                 text: page.errorText
             }
+
+            SectionHeader {
+                text: qsTr("Access")
+                visible: page.loaded
+            }
+
+            WrapButton {
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: column.buttonWidth
+                visible: page.loaded
+                label: qsTr("Joining, history and addresses")
+                onClicked: pageStack.push(Qt.resolvedUrl("RoomAdminPage.qml"),
+                                          { roomId: page.roomId, roomName: page.roomName })
+            }
         }
     }
 

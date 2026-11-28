@@ -124,6 +124,10 @@
         <source>Behaviour</source>
         <translation>動作</translation>
     </message>
+    <message>
+        <source>Devices</source>
+        <translation>デバイス</translation>
+    </message>
 </context>
 <context>
     <name>AddDirectoryServerDialog</name>
@@ -869,6 +873,88 @@
     </message>
 </context>
 <context>
+    <name>DeviceActions</name>
+    <message>
+        <source>This device signs out through the sign-out.</source>
+        <translation>このデバイスはサインアウトの操作でサインアウトします。</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password.</source>
+        <translation>サーバーがパスワードを受け付けませんでした。</translation>
+    </message>
+    <message>
+        <source>Your server wants a confirmation this app cannot give. Sign the device out from another client.</source>
+        <translation>サーバーがこのアプリでは行えない確認を求めています。別のクライアントからデバイスをサインアウトしてください。</translation>
+    </message>
+    <message>
+        <source>Your server names no account page for signing devices out.</source>
+        <translation>サーバーはデバイスをサインアウトするためのアカウントページを示していません。</translation>
+    </message>
+    <message>
+        <source>The server did not answer in time.</source>
+        <translation>サーバーが時間内に応答しませんでした。</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>サインインしていません。</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>サーバーがリクエストを拒否しました。</translation>
+    </message>
+</context>
+<context>
+    <name>DevicesPage</name>
+    <message>
+        <source>Never seen</source>
+        <translation>使用履歴なし</translation>
+    </message>
+    <message>
+        <source>Last active %1</source>
+        <translation>最終アクティブ %1</translation>
+    </message>
+    <message>
+        <source>Verified</source>
+        <translation>検証済み</translation>
+    </message>
+    <message>
+        <source>Not verified</source>
+        <translation>未検証</translation>
+    </message>
+    <message>
+        <source>No encryption keys</source>
+        <translation>暗号鍵なし</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>デバイス</translation>
+    </message>
+    <message>
+        <source>Every device signed in to your account. Sign out the ones you no longer use: each can read your encrypted messages.</source>
+        <translation>アカウントにサインインしているすべてのデバイスです。使わなくなったものはサインアウトしてください。どのデバイスも暗号化されたメッセージを読めます。</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>更新</translation>
+    </message>
+    <message>
+        <source>This device</source>
+        <translation>このデバイス</translation>
+    </message>
+    <message>
+        <source>Sign out this device</source>
+        <translation>このデバイスをサインアウト</translation>
+    </message>
+    <message>
+        <source>No devices listed</source>
+        <translation>デバイスがありません</translation>
+    </message>
+    <message>
+        <source>Pull down to ask the server again.</source>
+        <translation>引き下ろすとサーバーにもう一度問い合わせます。</translation>
+    </message>
+</context>
+<context>
     <name>DirectoryPage</name>
     <message>
         <source>Remove this server</source>
@@ -915,6 +1001,14 @@
     <message>
         <source>Public rooms of the chosen directory show up here.</source>
         <translation>選んだディレクトリの公開ルームがここに表示されます。</translation>
+    </message>
+    <message>
+        <source>Request sent. The room&apos;s moderators decide; an invitation appears in the chat list.</source>
+        <translation>リクエストを送信しました。ルームのモデレーターが判断します。招待はチャット一覧に表示されます。</translation>
+    </message>
+    <message>
+        <source>Ask to join</source>
+        <translation>参加をリクエスト</translation>
     </message>
 </context>
 <context>
@@ -1045,6 +1139,18 @@
         <source>Set up cross-signing</source>
         <translation>クロス署名を設定</translation>
     </message>
+    <message>
+        <source>Room keys</source>
+        <translation>ルーム鍵</translation>
+    </message>
+    <message>
+        <source>Your room keys as a file locked with a passphrase, for a device without the backup, or to read history from another client.</source>
+        <translation>ルーム鍵をパスフレーズで保護したファイルにします。バックアップのないデバイスで使うときや、別のクライアントで履歴を読むときのためです。</translation>
+    </message>
+    <message>
+        <source>Export or import room keys</source>
+        <translation>ルーム鍵のエクスポート/インポート</translation>
+    </message>
 </context>
 <context>
     <name>ErrorLogPage</name>
@@ -1074,6 +1180,108 @@
     <message>
         <source>Forward to</source>
         <translation>転送先</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetActions</name>
+    <message>
+        <source>Your server wants your password for this. Nothing has been changed yet.</source>
+        <translation>この操作にはサーバーがパスワードを求めています。まだ何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
+        <translation>サーバーがパスワードを受け付けませんでした。古い鍵のバックアップはすでに削除されている可能性があります。最初からやり直してください。</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
+        <translation>リセットは中断されました。古い鍵のバックアップはすでに削除されている可能性があります。完了するには最初からやり直してください。</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Start again to finish the reset.</source>
+        <translation>時間内に承認が届きませんでした。リセットを完了するには最初からやり直してください。</translation>
+    </message>
+    <message>
+        <source>A reset is already running.</source>
+        <translation>リセットはすでに実行中です。</translation>
+    </message>
+    <message>
+        <source>Your server named no secure page to approve the reset.</source>
+        <translation>サーバーはリセットを承認するための安全なページを示していません。</translation>
+    </message>
+    <message>
+        <source>The reset was not confirmed.</source>
+        <translation>リセットは確認されませんでした。</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>サインインしていません。</translation>
+    </message>
+    <message>
+        <source>The reset failed. Start again to finish it.</source>
+        <translation>リセットに失敗しました。完了するには最初からやり直してください。</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetPage</name>
+    <message>
+        <source>Done. This device holds a new identity. Set up a new key backup now and verify your other devices again.</source>
+        <translation>完了しました。このデバイスは新しい ID を持っています。いますぐ新しい鍵のバックアップを設定し、ほかのデバイスをもう一度検証してください。</translation>
+    </message>
+    <message>
+        <source>Really reset your identity?</source>
+        <translation>本当に ID をリセットしますか?</translation>
+    </message>
+    <message>
+        <source>Encryption identity</source>
+        <translation>暗号化 ID</translation>
+    </message>
+    <message>
+        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>最初に鍵のバックアップが削除されます。いま読めないメッセージは永久に読めないままになり、すべての人とデバイスがあなたを再度検証する必要があります。</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>リセット</translation>
+    </message>
+    <message>
+        <source>Reset identity</source>
+        <translation>ID をリセット</translation>
+    </message>
+    <message>
+        <source>Only for when your recovery key is lost and none of your other devices is verified. A reset cannot be undone: the key backup on the server is deleted, encrypted history this device cannot read now is lost, and everybody who verified you sees a warning until they verify you again.</source>
+        <translation>復旧キーを失い、ほかのデバイスがどれも検証されていない場合に限ります。リセットは元に戻せません。サーバー上の鍵のバックアップは削除され、このデバイスがいま読めない暗号化された履歴は失われ、あなたを検証した人には再度検証するまで警告が表示されます。</translation>
+    </message>
+    <message>
+        <source>If you still have the recovery key or a verified device, go back and use that instead.</source>
+        <translation>復旧キーまたは検証済みのデバイスがまだある場合は、戻ってそちらを使ってください。</translation>
+    </message>
+    <message>
+        <source>I understand and want to reset</source>
+        <translation>理解したうえでリセットします</translation>
+    </message>
+    <message>
+        <source>Arms the button below.</source>
+        <translation>下のボタンを有効にします。</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>パスワード</translation>
+    </message>
+    <message>
+        <source>Approve the reset on your account page in the browser, then come back. This page waits.</source>
+        <translation>ブラウザーのアカウントページでリセットを承認してから戻ってください。このページは待機します。</translation>
+    </message>
+    <message>
+        <source>Open the account page again</source>
+        <translation>アカウントページをもう一度開く</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>中止</translation>
+    </message>
+    <message>
+        <source>Set up the key backup</source>
+        <translation>鍵のバックアップを設定</translation>
     </message>
 </context>
 <context>
@@ -1162,6 +1370,33 @@
     <message>
         <source>The room appears in the list once the server has answered. Joining a large public room can take a moment.</source>
         <translation>サーバーが応答するとルームが一覧に現れます。大きな公開ルームへの参加は少し時間がかかることがあります。</translation>
+    </message>
+</context>
+<context>
+    <name>KnockRequestsPage</name>
+    <message>
+        <source>Requests to join</source>
+        <translation>参加リクエスト</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>再読み込み</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>承認</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>拒否</translation>
+    </message>
+    <message>
+        <source>Declining</source>
+        <translation>拒否しています</translation>
+    </message>
+    <message>
+        <source>No open requests</source>
+        <translation>未処理のリクエストはありません</translation>
     </message>
 </context>
 <context>
@@ -1657,6 +1892,40 @@
     <message>
         <source>Set power level</source>
         <translation>権限レベルを設定</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n messages removed.</source>
+        <translation>
+            <numerusform>%n 件のメッセージを削除しました。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n could not be removed.</source>
+        <translation>
+            <numerusform>%n 件は削除できませんでした。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove this person&apos;s recent messages?</source>
+        <translation>この人の最近のメッセージを削除しますか?</translation>
+    </message>
+    <message numerus="yes">
+        <source>Up to %n of their latest messages in this room are removed for everyone. This cannot be undone.</source>
+        <translation>
+            <numerusform>このルームでのこの人の最新メッセージ最大 %n 件が、全員の画面から削除されます。元に戻せません。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Removing…</source>
+        <translation>削除しています…</translation>
+    </message>
+    <message>
+        <source>Remove recent messages</source>
+        <translation>最近のメッセージを削除</translation>
     </message>
 </context>
 <context>
@@ -2674,6 +2943,29 @@
     </message>
 </context>
 <context>
+    <name>RemoveDeviceDialog</name>
+    <message>
+        <source>Continue</source>
+        <translation>続行</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>サインアウト</translation>
+    </message>
+    <message>
+        <source>Your account is managed on your server&apos;s account page. It opens in the browser with this device selected; sign it out there.</source>
+        <translation>アカウントはサーバーのアカウントページで管理されています。このデバイスを選択した状態でブラウザーで開くので、そこでサインアウトしてください。</translation>
+    </message>
+    <message>
+        <source>The device is signed out and loses access to your encrypted messages. Whoever uses it has to sign in again.</source>
+        <translation>デバイスはサインアウトされ、暗号化されたメッセージにアクセスできなくなります。使用する人は再度サインインする必要があります。</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>パスワード</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -2698,6 +2990,220 @@
     <message>
         <source>Left rooms (%1)</source>
         <translation>退出したルーム (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminActions</name>
+    <message>
+        <source>Your role in this room does not allow that.</source>
+        <translation>このルームでのあなたの役割では、それはできません。</translation>
+    </message>
+    <message>
+        <source>These lists would shut out your own server. Nobody here could undo that, so nothing was sent.</source>
+        <translation>このリストではあなた自身のサーバーが締め出されます。ここでは誰も元に戻せないため、何も送信しませんでした。</translation>
+    </message>
+    <message>
+        <source>This room or server does not support that.</source>
+        <translation>このルームまたはサーバーはそれに対応していません。</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current setting, so nothing was changed.</source>
+        <translation>サーバーに現在の設定を問い合わせできなかったため、何も変更しませんでした。</translation>
+    </message>
+    <message>
+        <source>This address is already taken.</source>
+        <translation>このアドレスはすでに使われています。</translation>
+    </message>
+    <message>
+        <source>That value is not valid here.</source>
+        <translation>この値はここでは無効です。</translation>
+    </message>
+    <message>
+        <source>Only a joined room can be changed.</source>
+        <translation>変更できるのは参加済みのルームだけです。</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>サインインしていません。</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>サーバーがリクエストを拒否しました。</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>保存しました</translation>
+    </message>
+    <message>
+        <source>The room was upgraded. The old room now points to the new one, and its members are asked to follow.</source>
+        <translation>ルームをアップグレードしました。古いルームは新しいルームを指し、メンバーには移動が求められます。</translation>
+    </message>
+    <message>
+        <source>Invited people only</source>
+        <translation>招待された人のみ</translation>
+    </message>
+    <message>
+        <source>Anyone may ask to join</source>
+        <translation>誰でも参加をリクエストできる</translation>
+    </message>
+    <message>
+        <source>Anyone may join</source>
+        <translation>誰でも参加できる</translation>
+    </message>
+    <message>
+        <source>Members of the space</source>
+        <translation>Space のメンバー</translation>
+    </message>
+    <message>
+        <source>Members of the space, others may ask</source>
+        <translation>Space のメンバー (ほかの人はリクエスト可)</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>不明</translation>
+    </message>
+    <message>
+        <source>Members, also from before they joined</source>
+        <translation>メンバー (参加前の分も)</translation>
+    </message>
+    <message>
+        <source>Members, from their invitation on</source>
+        <translation>メンバー (招待された時点から)</translation>
+    </message>
+    <message>
+        <source>Members, from their joining on</source>
+        <translation>メンバー (参加した時点から)</translation>
+    </message>
+    <message>
+        <source>Anyone, also without joining</source>
+        <translation>誰でも (参加しなくても)</translation>
+    </message>
+    <message>
+        <source>Let anyone join?</source>
+        <translation>誰でも参加できるようにしますか?</translation>
+    </message>
+    <message>
+        <source>Anyone who knows the address can join and read what is written from then on, without asking.</source>
+        <translation>アドレスを知っている人なら誰でも、許可を求めずに参加し、それ以降に書かれた内容を読めます。</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>許可</translation>
+    </message>
+    <message>
+        <source>Make the history readable for anyone?</source>
+        <translation>履歴を誰でも読めるようにしますか?</translation>
+    </message>
+    <message>
+        <source>Anyone can read new messages without joining, also from outside your server. In an encrypted room only members can decrypt them.</source>
+        <translation>誰でも参加せずに新しいメッセージを読めます。あなたのサーバーの外からも読めます。暗号化されたルームでは、復号できるのはメンバーだけです。</translation>
+    </message>
+    <message>
+        <source>Make readable</source>
+        <translation>読めるようにする</translation>
+    </message>
+    <message>
+        <source>Upgrade this room?</source>
+        <translation>このルームをアップグレードしますか?</translation>
+    </message>
+    <message>
+        <source>A new room of version %1 replaces this one. Everybody has to move over, the old room stays as an archive, and this cannot be undone.</source>
+        <translation>バージョン %1 の新しいルームがこのルームに置き換わります。全員が移動する必要があり、古いルームはアーカイブとして残ります。元に戻せません。</translation>
+    </message>
+    <message>
+        <source>Upgrade</source>
+        <translation>アップグレード</translation>
+    </message>
+    <message>
+        <source>Requests to join</source>
+        <translation>参加リクエスト</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>サーバーアクセス</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>再読み込み</translation>
+    </message>
+    <message>
+        <source>Joining and history</source>
+        <translation>参加と履歴</translation>
+    </message>
+    <message>
+        <source>Who may join</source>
+        <translation>参加できる人</translation>
+    </message>
+    <message>
+        <source>Tap to change</source>
+        <translation>タップして変更</translation>
+    </message>
+    <message>
+        <source>Read only: your role does not allow a change, or the server could not be asked.</source>
+        <translation>読み取り専用: あなたの役割では変更できないか、サーバーに問い合わせできませんでした。</translation>
+    </message>
+    <message>
+        <source>Who reads the history</source>
+        <translation>履歴を読める人</translation>
+    </message>
+    <message>
+        <source>Applies to messages from now on. Older ones keep the rule they were written under.</source>
+        <translation>今後のメッセージに適用されます。以前のメッセージは書かれたときのルールのままです。</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>アドレス</translation>
+    </message>
+    <message>
+        <source>This room has no address. People join it by invitation or through a space.</source>
+        <translation>このルームにはアドレスがありません。招待または Space を通じて参加します。</translation>
+    </message>
+    <message>
+        <source>main address</source>
+        <translation>メインアドレス</translation>
+    </message>
+    <message>
+        <source>Make main address</source>
+        <translation>メインアドレスにする</translation>
+    </message>
+    <message>
+        <source>Remove address</source>
+        <translation>アドレスを削除</translation>
+    </message>
+    <message>
+        <source>New address, ends in :%1</source>
+        <translation>新しいアドレス (末尾は :%1)</translation>
+    </message>
+    <message>
+        <source>New address</source>
+        <translation>新しいアドレス</translation>
+    </message>
+    <message>
+        <source>Add address</source>
+        <translation>アドレスを追加</translation>
+    </message>
+    <message>
+        <source>Room version</source>
+        <translation>ルームバージョン</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>バージョン %1</translation>
+    </message>
+    <message>
+        <source>Upgrade to version</source>
+        <translation>アップグレード先のバージョン</translation>
+    </message>
+    <message>
+        <source>Upgrade room</source>
+        <translation>ルームをアップグレード</translation>
+    </message>
+    <message>
+        <source>Only a version your server calls stable is accepted.</source>
+        <translation>サーバーが安定版としているバージョンのみ受け付けます。</translation>
     </message>
 </context>
 <context>
@@ -2892,6 +3398,154 @@
     <message>
         <source>Edit room</source>
         <translation>ルームを編集</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeyActions</name>
+    <message>
+        <source>The two passphrases differ.</source>
+        <translation>2 つのパスフレーズが一致しません。</translation>
+    </message>
+    <message numerus="yes">
+        <source>The passphrase needs at least %n characters.</source>
+        <translation>
+            <numerusform>パスフレーズは %n 文字以上必要です。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Enter the passphrase first.</source>
+        <translation>先にパスフレーズを入力してください。</translation>
+    </message>
+    <message>
+        <source>Wrong passphrase, or the file was changed.</source>
+        <translation>パスフレーズが違うか、ファイルが変更されています。</translation>
+    </message>
+    <message>
+        <source>This is not a room key export.</source>
+        <translation>これはルーム鍵のエクスポートではありません。</translation>
+    </message>
+    <message>
+        <source>The file opens with this passphrase but its content is damaged.</source>
+        <translation>このパスフレーズでファイルは開けますが、内容が壊れています。</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a room key export.</source>
+        <translation>ファイルが大きすぎるため、ルーム鍵のエクスポートではありません。</translation>
+    </message>
+    <message>
+        <source>There are no room keys on this device yet. Nothing was written.</source>
+        <translation>このデバイスにはまだルーム鍵がありません。何も書き込みませんでした。</translation>
+    </message>
+    <message>
+        <source>An export or import is already running.</source>
+        <translation>エクスポートまたはインポートがすでに実行中です。</translation>
+    </message>
+    <message>
+        <source>The written file could not be read back, so it was removed. Nothing was kept.</source>
+        <translation>書き込んだファイルを読み戻せなかったため、削除しました。何も残っていません。</translation>
+    </message>
+    <message>
+        <source>The file could not be written.</source>
+        <translation>ファイルを書き込めませんでした。</translation>
+    </message>
+    <message>
+        <source>The file could not be read.</source>
+        <translation>ファイルを読み込めませんでした。</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>サインインしていません。</translation>
+    </message>
+    <message>
+        <source>The room keys could not be imported.</source>
+        <translation>ルーム鍵をインポートできませんでした。</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeysPage</name>
+    <message numerus="yes">
+        <source>%n room keys written to %1 in the folder %2. The file opens only with the passphrase.</source>
+        <translation>
+            <numerusform>%n 個のルーム鍵をフォルダー %2 の %1 に書き込みました。このファイルはパスフレーズがないと開けません。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n of the room keys in the file were new here.</source>
+        <translation>
+            <numerusform>ファイル内のルーム鍵のうち %n 個がこのデバイスにとって新しいものでした。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The file holds %n room keys.</source>
+        <translation>
+            <numerusform>このファイルには %n 個のルーム鍵が含まれています。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Room keys</source>
+        <translation>ルーム鍵</translation>
+    </message>
+    <message>
+        <source>A room key export is a file with the keys of your encrypted messages, locked with a passphrase you choose. Any Matrix client can read it back. Whoever has the file and the passphrase can read your encrypted history.</source>
+        <translation>ルーム鍵のエクスポートは、暗号化されたメッセージの鍵を収めたファイルで、あなたが選んだパスフレーズで保護されます。どの Matrix クライアントでも読み戻せます。ファイルとパスフレーズの両方を持つ人は誰でも、あなたの暗号化された履歴を読めます。</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>エクスポート</translation>
+    </message>
+    <message numerus="yes">
+        <source>Passphrase, at least %n characters</source>
+        <translation>
+            <numerusform>パスフレーズ (%n 文字以上)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Passphrase</source>
+        <translation>パスフレーズ</translation>
+    </message>
+    <message>
+        <source>The passphrases differ</source>
+        <translation>パスフレーズが一致しません</translation>
+    </message>
+    <message>
+        <source>Repeat the passphrase</source>
+        <translation>パスフレーズをもう一度入力</translation>
+    </message>
+    <message>
+        <source>Export room keys</source>
+        <translation>ルーム鍵をエクスポート</translation>
+    </message>
+    <message>
+        <source>The file is written into %1 and read back with the passphrase before it counts. An earlier export is never replaced.</source>
+        <translation>ファイルは %1 に書き込まれ、パスフレーズで読み戻せた時点で完了となります。以前のエクスポートが上書きされることはありません。</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>インポート</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>ファイル</translation>
+    </message>
+    <message>
+        <source>Choose</source>
+        <translation>選択</translation>
+    </message>
+    <message>
+        <source>Passphrase of the file</source>
+        <translation>ファイルのパスフレーズ</translation>
+    </message>
+    <message>
+        <source>Import room keys</source>
+        <translation>ルーム鍵をインポート</translation>
+    </message>
+    <message>
+        <source>Keys this device already holds stay as they are. Nothing is deleted.</source>
+        <translation>このデバイスがすでに持っている鍵はそのまま残ります。何も削除されません。</translation>
+    </message>
+    <message>
+        <source>Room key export</source>
+        <translation>ルーム鍵のエクスポート</translation>
     </message>
 </context>
 <context>
@@ -3412,6 +4066,14 @@
         <source>Change it anyway?</source>
         <translation>それでも変更しますか？</translation>
     </message>
+    <message>
+        <source>Access</source>
+        <translation>アクセス</translation>
+    </message>
+    <message>
+        <source>Joining, history and addresses</source>
+        <translation>参加、履歴、アドレス</translation>
+    </message>
 </context>
 <context>
     <name>SearchPage</name>
@@ -3761,6 +4423,57 @@
     <message>
         <source>The server has not taken it for half an hour. Send it again, or discard it.</source>
         <translation>サーバーが30分間受け付けていません。再送するか破棄してください。</translation>
+    </message>
+</context>
+<context>
+    <name>ServerAclPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>保存しました</translation>
+    </message>
+    <message>
+        <source>Change the server access?</source>
+        <translation>サーバーアクセスを変更しますか?</translation>
+    </message>
+    <message>
+        <source>Servers left out can no longer take part: their users stop receiving messages and cannot write. Your own server is always kept.</source>
+        <translation>対象外になったサーバーは参加できなくなります。そのユーザーはメッセージを受け取れず、書き込みもできません。あなた自身のサーバーは常に残されます。</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>変更</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>サーバーアクセス</translation>
+    </message>
+    <message>
+        <source>One server per line. * stands for any run of characters, ? for one. A server must be allowed and not denied to take part.</source>
+        <translation>1 行に 1 サーバー。* は任意の長さの文字列、? は 1 文字を表します。参加するには、サーバーが許可されていて、かつ拒否されていない必要があります。</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current lists, so they cannot be changed now.</source>
+        <translation>サーバーに現在のリストを問い合わせできなかったため、いまは変更できません。</translation>
+    </message>
+    <message>
+        <source>Allowed servers</source>
+        <translation>許可するサーバー</translation>
+    </message>
+    <message>
+        <source>Denied servers</source>
+        <translation>拒否するサーバー</translation>
+    </message>
+    <message>
+        <source>Allow servers addressed by IP</source>
+        <translation>IP で指定されたサーバーを許可</translation>
+    </message>
+    <message>
+        <source>Servers without a name are a common way around a deny list.</source>
+        <translation>名前のないサーバーは、拒否リストを回避するよくある手段です。</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>保存</translation>
     </message>
 </context>
 <context>

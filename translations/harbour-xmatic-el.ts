@@ -125,6 +125,10 @@
         <source>Behaviour</source>
         <translation>Συμπεριφορά</translation>
     </message>
+    <message>
+        <source>Devices</source>
+        <translation>Συσκευές</translation>
+    </message>
 </context>
 <context>
     <name>AddDirectoryServerDialog</name>
@@ -870,6 +874,88 @@
     </message>
 </context>
 <context>
+    <name>DeviceActions</name>
+    <message>
+        <source>This device signs out through the sign-out.</source>
+        <translation>Αυτή η συσκευή αποσυνδέεται μέσω της κανονικής αποσύνδεσης.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password.</source>
+        <translation>Ο διακομιστής δεν δέχτηκε τον κωδικό.</translation>
+    </message>
+    <message>
+        <source>Your server wants a confirmation this app cannot give. Sign the device out from another client.</source>
+        <translation>Ο διακομιστής σου ζητά επιβεβαίωση που αυτή η εφαρμογή δεν μπορεί να δώσει. Αποσύνδεσε τη συσκευή από άλλο πελάτη.</translation>
+    </message>
+    <message>
+        <source>Your server names no account page for signing devices out.</source>
+        <translation>Ο διακομιστής σου δεν δηλώνει σελίδα λογαριασμού για αποσύνδεση συσκευών.</translation>
+    </message>
+    <message>
+        <source>The server did not answer in time.</source>
+        <translation>Ο διακομιστής δεν απάντησε εγκαίρως.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Δεν έχεις συνδεθεί.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Ο διακομιστής απέρριψε το αίτημα.</translation>
+    </message>
+</context>
+<context>
+    <name>DevicesPage</name>
+    <message>
+        <source>Never seen</source>
+        <translation>Δεν εμφανίστηκε ποτέ</translation>
+    </message>
+    <message>
+        <source>Last active %1</source>
+        <translation>Τελευταία δραστηριότητα %1</translation>
+    </message>
+    <message>
+        <source>Verified</source>
+        <translation>Επαληθευμένη</translation>
+    </message>
+    <message>
+        <source>Not verified</source>
+        <translation>Μη επαληθευμένη</translation>
+    </message>
+    <message>
+        <source>No encryption keys</source>
+        <translation>Χωρίς κλειδιά κρυπτογράφησης</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>Συσκευές</translation>
+    </message>
+    <message>
+        <source>Every device signed in to your account. Sign out the ones you no longer use: each can read your encrypted messages.</source>
+        <translation>Όλες οι συσκευές που είναι συνδεδεμένες στον λογαριασμό σου. Αποσύνδεσε όσες δεν χρησιμοποιείς πια: η καθεμία μπορεί να διαβάσει τα κρυπτογραφημένα μηνύματά σου.</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Ανανέωση</translation>
+    </message>
+    <message>
+        <source>This device</source>
+        <translation>Αυτή η συσκευή</translation>
+    </message>
+    <message>
+        <source>Sign out this device</source>
+        <translation>Αποσύνδεση αυτής της συσκευής</translation>
+    </message>
+    <message>
+        <source>No devices listed</source>
+        <translation>Δεν υπάρχουν συσκευές</translation>
+    </message>
+    <message>
+        <source>Pull down to ask the server again.</source>
+        <translation>Τράβηξε προς τα κάτω για να ρωτήσεις ξανά τον διακομιστή.</translation>
+    </message>
+</context>
+<context>
     <name>DirectoryPage</name>
     <message>
         <source>Remove this server</source>
@@ -917,6 +1003,14 @@
     <message>
         <source>Public rooms of the chosen directory show up here.</source>
         <translation>Τα δημόσια δωμάτια του επιλεγμένου καταλόγου εμφανίζονται εδώ.</translation>
+    </message>
+    <message>
+        <source>Request sent. The room&apos;s moderators decide; an invitation appears in the chat list.</source>
+        <translation>Το αίτημα στάλθηκε. Αποφασίζουν οι συντονιστές του δωματίου· μια πρόσκληση θα εμφανιστεί στη λίστα συνομιλιών.</translation>
+    </message>
+    <message>
+        <source>Ask to join</source>
+        <translation>Αίτημα εισόδου</translation>
     </message>
 </context>
 <context>
@@ -1047,6 +1141,18 @@
         <source>Set up cross-signing</source>
         <translation>Ρύθμιση διασταυρωμένης υπογραφής</translation>
     </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Κλειδιά δωματίων</translation>
+    </message>
+    <message>
+        <source>Your room keys as a file locked with a passphrase, for a device without the backup, or to read history from another client.</source>
+        <translation>Τα κλειδιά δωματίων σου ως αρχείο κλειδωμένο με φράση πρόσβασης, για συσκευή χωρίς το αντίγραφο ασφαλείας ή για να διαβάσεις το ιστορικό σε άλλο πελάτη.</translation>
+    </message>
+    <message>
+        <source>Export or import room keys</source>
+        <translation>Εξαγωγή ή εισαγωγή κλειδιών δωματίων</translation>
+    </message>
 </context>
 <context>
     <name>ErrorLogPage</name>
@@ -1076,6 +1182,108 @@
     <message>
         <source>Forward to</source>
         <translation>Προώθηση σε</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetActions</name>
+    <message>
+        <source>Your server wants your password for this. Nothing has been changed yet.</source>
+        <translation>Ο διακομιστής σου ζητά τον κωδικό σου για αυτό. Δεν έχει αλλάξει τίποτα ακόμη.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
+        <translation>Ο διακομιστής δεν δέχτηκε τον κωδικό. Το παλιό αντίγραφο κλειδιών μπορεί να έχει ήδη διαγραφεί· ξεκίνα από την αρχή.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
+        <translation>Η επαναφορά διακόπηκε. Το παλιό αντίγραφο κλειδιών μπορεί να έχει ήδη διαγραφεί· ξεκίνα ξανά για να την ολοκληρώσεις.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Start again to finish the reset.</source>
+        <translation>Δεν ήρθε έγκριση εγκαίρως. Ξεκίνα ξανά για να ολοκληρώσεις την επαναφορά.</translation>
+    </message>
+    <message>
+        <source>A reset is already running.</source>
+        <translation>Μια επαναφορά εκτελείται ήδη.</translation>
+    </message>
+    <message>
+        <source>Your server named no secure page to approve the reset.</source>
+        <translation>Ο διακομιστής σου δεν έδωσε ασφαλή σελίδα για την έγκριση της επαναφοράς.</translation>
+    </message>
+    <message>
+        <source>The reset was not confirmed.</source>
+        <translation>Η επαναφορά δεν επιβεβαιώθηκε.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Δεν έχεις συνδεθεί.</translation>
+    </message>
+    <message>
+        <source>The reset failed. Start again to finish it.</source>
+        <translation>Η επαναφορά απέτυχε. Ξεκίνα ξανά για να την ολοκληρώσεις.</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetPage</name>
+    <message>
+        <source>Done. This device holds a new identity. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Έγινε. Αυτή η συσκευή έχει νέα ταυτότητα. Ρύθμισε τώρα νέο αντίγραφο κλειδιών και επαλήθευσε ξανά τις άλλες συσκευές σου.</translation>
+    </message>
+    <message>
+        <source>Really reset your identity?</source>
+        <translation>Σίγουρα επαναφορά της ταυτότητάς σου;</translation>
+    </message>
+    <message>
+        <source>Encryption identity</source>
+        <translation>Ταυτότητα κρυπτογράφησης</translation>
+    </message>
+    <message>
+        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Πρώτα διαγράφεται το αντίγραφο κλειδιών σου. Τα μηνύματα που δεν μπορείς να διαβάσεις τώρα μένουν μη αναγνώσιμα για πάντα, και κάθε άτομο και κάθε συσκευή πρέπει να σε επαληθεύσει ξανά.</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Επαναφορά</translation>
+    </message>
+    <message>
+        <source>Reset identity</source>
+        <translation>Επαναφορά ταυτότητας</translation>
+    </message>
+    <message>
+        <source>Only for when your recovery key is lost and none of your other devices is verified. A reset cannot be undone: the key backup on the server is deleted, encrypted history this device cannot read now is lost, and everybody who verified you sees a warning until they verify you again.</source>
+        <translation>Μόνο για την περίπτωση που έχεις χάσει το κλειδί ανάκτησης και καμία από τις άλλες συσκευές σου δεν είναι επαληθευμένη. Η επαναφορά δεν αναιρείται: το αντίγραφο κλειδιών στον διακομιστή διαγράφεται, το κρυπτογραφημένο ιστορικό που αυτή η συσκευή δεν μπορεί να διαβάσει τώρα χάνεται, και όποιος σε έχει επαληθεύσει βλέπει προειδοποίηση μέχρι να σε επαληθεύσει ξανά.</translation>
+    </message>
+    <message>
+        <source>If you still have the recovery key or a verified device, go back and use that instead.</source>
+        <translation>Αν έχεις ακόμη το κλειδί ανάκτησης ή μια επαληθευμένη συσκευή, γύρνα πίσω και χρησιμοποίησε αυτό.</translation>
+    </message>
+    <message>
+        <source>I understand and want to reset</source>
+        <translation>Καταλαβαίνω και θέλω επαναφορά</translation>
+    </message>
+    <message>
+        <source>Arms the button below.</source>
+        <translation>Ενεργοποιεί το κουμπί παρακάτω.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Ο κωδικός σου</translation>
+    </message>
+    <message>
+        <source>Approve the reset on your account page in the browser, then come back. This page waits.</source>
+        <translation>Ενέκρινε την επαναφορά στη σελίδα του λογαριασμού σου στον περιηγητή και μετά γύρνα πίσω. Αυτή η σελίδα περιμένει.</translation>
+    </message>
+    <message>
+        <source>Open the account page again</source>
+        <translation>Άνοιγμα ξανά της σελίδας λογαριασμού</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Διακοπή</translation>
+    </message>
+    <message>
+        <source>Set up the key backup</source>
+        <translation>Ρύθμιση αντιγράφου κλειδιών</translation>
     </message>
 </context>
 <context>
@@ -1164,6 +1372,33 @@
     <message>
         <source>The room appears in the list once the server has answered. Joining a large public room can take a moment.</source>
         <translation>Το δωμάτιο εμφανίζεται στη λίστα μόλις απαντήσει ο διακομιστής. Η είσοδος σε μεγάλο δημόσιο δωμάτιο μπορεί να πάρει λίγη ώρα.</translation>
+    </message>
+</context>
+<context>
+    <name>KnockRequestsPage</name>
+    <message>
+        <source>Requests to join</source>
+        <translation>Αιτήματα εισόδου</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Επαναφόρτωση</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Αποδοχή</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Απόρριψη</translation>
+    </message>
+    <message>
+        <source>Declining</source>
+        <translation>Γίνεται απόρριψη</translation>
+    </message>
+    <message>
+        <source>No open requests</source>
+        <translation>Κανένα ανοιχτό αίτημα</translation>
     </message>
 </context>
 <context>
@@ -1659,6 +1894,43 @@
     <message>
         <source>Set power level</source>
         <translation>Ορισμός επιπέδου δικαιωμάτων</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n messages removed.</source>
+        <translation>
+            <numerusform>%n μήνυμα αφαιρέθηκε.</numerusform>
+            <numerusform>%n μηνύματα αφαιρέθηκαν.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n could not be removed.</source>
+        <translation>
+            <numerusform>%n δεν μπόρεσε να αφαιρεθεί.</numerusform>
+            <numerusform>%n δεν μπόρεσαν να αφαιρεθούν.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove this person&apos;s recent messages?</source>
+        <translation>Αφαίρεση των πρόσφατων μηνυμάτων αυτού του ατόμου;</translation>
+    </message>
+    <message numerus="yes">
+        <source>Up to %n of their latest messages in this room are removed for everyone. This cannot be undone.</source>
+        <translation>
+            <numerusform>Έως %n από τα τελευταία του μηνύματα σε αυτό το δωμάτιο αφαιρείται για όλους. Αυτό δεν αναιρείται.</numerusform>
+            <numerusform>Έως %n από τα τελευταία του μηνύματα σε αυτό το δωμάτιο αφαιρούνται για όλους. Αυτό δεν αναιρείται.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Αφαίρεση</translation>
+    </message>
+    <message>
+        <source>Removing…</source>
+        <translation>Γίνεται αφαίρεση…</translation>
+    </message>
+    <message>
+        <source>Remove recent messages</source>
+        <translation>Αφαίρεση πρόσφατων μηνυμάτων</translation>
     </message>
 </context>
 <context>
@@ -2677,6 +2949,29 @@
     </message>
 </context>
 <context>
+    <name>RemoveDeviceDialog</name>
+    <message>
+        <source>Continue</source>
+        <translation>Συνέχεια</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Αποσύνδεση</translation>
+    </message>
+    <message>
+        <source>Your account is managed on your server&apos;s account page. It opens in the browser with this device selected; sign it out there.</source>
+        <translation>Η διαχείριση του λογαριασμού σου γίνεται στη σελίδα λογαριασμού του διακομιστή σου. Ανοίγει στον περιηγητή με επιλεγμένη αυτή τη συσκευή· αποσύνδεσέ την εκεί.</translation>
+    </message>
+    <message>
+        <source>The device is signed out and loses access to your encrypted messages. Whoever uses it has to sign in again.</source>
+        <translation>Η συσκευή αποσυνδέεται και χάνει την πρόσβαση στα κρυπτογραφημένα μηνύματά σου. Όποιος τη χρησιμοποιεί πρέπει να συνδεθεί ξανά.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Ο κωδικός σου</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -2701,6 +2996,220 @@
     <message>
         <source>Left rooms (%1)</source>
         <translation>Δωμάτια που άφησες (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminActions</name>
+    <message>
+        <source>Your role in this room does not allow that.</source>
+        <translation>Ο ρόλος σου σε αυτό το δωμάτιο δεν το επιτρέπει.</translation>
+    </message>
+    <message>
+        <source>These lists would shut out your own server. Nobody here could undo that, so nothing was sent.</source>
+        <translation>Αυτές οι λίστες θα απέκλειαν τον δικό σου διακομιστή. Κανείς εδώ δεν θα μπορούσε να το αναιρέσει, γι&apos; αυτό δεν στάλθηκε τίποτα.</translation>
+    </message>
+    <message>
+        <source>This room or server does not support that.</source>
+        <translation>Αυτό το δωμάτιο ή ο διακομιστής δεν το υποστηρίζει.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current setting, so nothing was changed.</source>
+        <translation>Δεν ήταν δυνατό να ερωτηθεί ο διακομιστής για την τρέχουσα ρύθμιση, γι&apos; αυτό δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>This address is already taken.</source>
+        <translation>Αυτή η διεύθυνση είναι ήδη πιασμένη.</translation>
+    </message>
+    <message>
+        <source>That value is not valid here.</source>
+        <translation>Αυτή η τιμή δεν είναι έγκυρη εδώ.</translation>
+    </message>
+    <message>
+        <source>Only a joined room can be changed.</source>
+        <translation>Μόνο ένα δωμάτιο στο οποίο έχεις μπει μπορεί να αλλάξει.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Δεν έχεις συνδεθεί.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Ο διακομιστής απέρριψε το αίτημα.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Αποθηκεύτηκε</translation>
+    </message>
+    <message>
+        <source>The room was upgraded. The old room now points to the new one, and its members are asked to follow.</source>
+        <translation>Το δωμάτιο αναβαθμίστηκε. Το παλιό δωμάτιο παραπέμπει τώρα στο νέο, και τα μέλη του καλούνται να ακολουθήσουν.</translation>
+    </message>
+    <message>
+        <source>Invited people only</source>
+        <translation>Μόνο προσκεκλημένα άτομα</translation>
+    </message>
+    <message>
+        <source>Anyone may ask to join</source>
+        <translation>Ο καθένας μπορεί να ζητήσει είσοδο</translation>
+    </message>
+    <message>
+        <source>Anyone may join</source>
+        <translation>Ο καθένας μπορεί να μπει</translation>
+    </message>
+    <message>
+        <source>Members of the space</source>
+        <translation>Μέλη του χώρου</translation>
+    </message>
+    <message>
+        <source>Members of the space, others may ask</source>
+        <translation>Μέλη του χώρου, οι άλλοι μπορούν να ζητήσουν</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Άγνωστο</translation>
+    </message>
+    <message>
+        <source>Members, also from before they joined</source>
+        <translation>Τα μέλη, και από πριν μπουν</translation>
+    </message>
+    <message>
+        <source>Members, from their invitation on</source>
+        <translation>Τα μέλη, από την πρόσκλησή τους</translation>
+    </message>
+    <message>
+        <source>Members, from their joining on</source>
+        <translation>Τα μέλη, από την είσοδό τους</translation>
+    </message>
+    <message>
+        <source>Anyone, also without joining</source>
+        <translation>Ο καθένας, και χωρίς είσοδο</translation>
+    </message>
+    <message>
+        <source>Let anyone join?</source>
+        <translation>Να μπορεί να μπει ο καθένας;</translation>
+    </message>
+    <message>
+        <source>Anyone who knows the address can join and read what is written from then on, without asking.</source>
+        <translation>Όποιος γνωρίζει τη διεύθυνση μπορεί να μπει και να διαβάζει ό,τι γράφεται από εκεί και πέρα, χωρίς να ρωτήσει.</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>Να επιτρέπεται</translation>
+    </message>
+    <message>
+        <source>Make the history readable for anyone?</source>
+        <translation>Να γίνει το ιστορικό αναγνώσιμο για όλους;</translation>
+    </message>
+    <message>
+        <source>Anyone can read new messages without joining, also from outside your server. In an encrypted room only members can decrypt them.</source>
+        <translation>Ο καθένας μπορεί να διαβάζει τα νέα μηνύματα χωρίς να μπει, ακόμη και εκτός του διακομιστή σου. Σε κρυπτογραφημένο δωμάτιο μόνο τα μέλη μπορούν να τα αποκρυπτογραφήσουν.</translation>
+    </message>
+    <message>
+        <source>Make readable</source>
+        <translation>Να γίνει αναγνώσιμο</translation>
+    </message>
+    <message>
+        <source>Upgrade this room?</source>
+        <translation>Αναβάθμιση αυτού του δωματίου;</translation>
+    </message>
+    <message>
+        <source>A new room of version %1 replaces this one. Everybody has to move over, the old room stays as an archive, and this cannot be undone.</source>
+        <translation>Ένα νέο δωμάτιο έκδοσης %1 αντικαθιστά αυτό. Όλοι πρέπει να μεταφερθούν, το παλιό δωμάτιο μένει ως αρχείο, και αυτό δεν αναιρείται.</translation>
+    </message>
+    <message>
+        <source>Upgrade</source>
+        <translation>Αναβάθμιση</translation>
+    </message>
+    <message>
+        <source>Requests to join</source>
+        <translation>Αιτήματα εισόδου</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Πρόσβαση διακομιστών</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Επαναφόρτωση</translation>
+    </message>
+    <message>
+        <source>Joining and history</source>
+        <translation>Είσοδος και ιστορικό</translation>
+    </message>
+    <message>
+        <source>Who may join</source>
+        <translation>Ποιος μπορεί να μπει</translation>
+    </message>
+    <message>
+        <source>Tap to change</source>
+        <translation>Πάτησε για αλλαγή</translation>
+    </message>
+    <message>
+        <source>Read only: your role does not allow a change, or the server could not be asked.</source>
+        <translation>Μόνο για ανάγνωση: ο ρόλος σου δεν επιτρέπει αλλαγή ή δεν ήταν δυνατό να ερωτηθεί ο διακομιστής.</translation>
+    </message>
+    <message>
+        <source>Who reads the history</source>
+        <translation>Ποιος διαβάζει το ιστορικό</translation>
+    </message>
+    <message>
+        <source>Applies to messages from now on. Older ones keep the rule they were written under.</source>
+        <translation>Ισχύει για τα μηνύματα από τώρα και στο εξής. Τα παλαιότερα κρατούν τον κανόνα υπό τον οποίο γράφτηκαν.</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>Διευθύνσεις</translation>
+    </message>
+    <message>
+        <source>This room has no address. People join it by invitation or through a space.</source>
+        <translation>Αυτό το δωμάτιο δεν έχει διεύθυνση. Μπαίνει κανείς με πρόσκληση ή μέσω ενός χώρου.</translation>
+    </message>
+    <message>
+        <source>main address</source>
+        <translation>κύρια διεύθυνση</translation>
+    </message>
+    <message>
+        <source>Make main address</source>
+        <translation>Ορισμός ως κύρια διεύθυνση</translation>
+    </message>
+    <message>
+        <source>Remove address</source>
+        <translation>Αφαίρεση διεύθυνσης</translation>
+    </message>
+    <message>
+        <source>New address, ends in :%1</source>
+        <translation>Νέα διεύθυνση, τελειώνει σε :%1</translation>
+    </message>
+    <message>
+        <source>New address</source>
+        <translation>Νέα διεύθυνση</translation>
+    </message>
+    <message>
+        <source>Add address</source>
+        <translation>Προσθήκη διεύθυνσης</translation>
+    </message>
+    <message>
+        <source>Room version</source>
+        <translation>Έκδοση δωματίου</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>Έκδοση %1</translation>
+    </message>
+    <message>
+        <source>Upgrade to version</source>
+        <translation>Αναβάθμιση στην έκδοση</translation>
+    </message>
+    <message>
+        <source>Upgrade room</source>
+        <translation>Αναβάθμιση δωματίου</translation>
+    </message>
+    <message>
+        <source>Only a version your server calls stable is accepted.</source>
+        <translation>Γίνεται δεκτή μόνο έκδοση που ο διακομιστής σου χαρακτηρίζει σταθερή.</translation>
     </message>
 </context>
 <context>
@@ -2895,6 +3404,159 @@
     <message>
         <source>Edit room</source>
         <translation>Επεξεργασία δωματίου</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeyActions</name>
+    <message>
+        <source>The two passphrases differ.</source>
+        <translation>Οι δύο φράσεις πρόσβασης διαφέρουν.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The passphrase needs at least %n characters.</source>
+        <translation>
+            <numerusform>Η φράση πρόσβασης χρειάζεται τουλάχιστον %n χαρακτήρα.</numerusform>
+            <numerusform>Η φράση πρόσβασης χρειάζεται τουλάχιστον %n χαρακτήρες.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Enter the passphrase first.</source>
+        <translation>Δώσε πρώτα τη φράση πρόσβασης.</translation>
+    </message>
+    <message>
+        <source>Wrong passphrase, or the file was changed.</source>
+        <translation>Λάθος φράση πρόσβασης ή το αρχείο έχει αλλοιωθεί.</translation>
+    </message>
+    <message>
+        <source>This is not a room key export.</source>
+        <translation>Αυτό δεν είναι εξαγωγή κλειδιών δωματίων.</translation>
+    </message>
+    <message>
+        <source>The file opens with this passphrase but its content is damaged.</source>
+        <translation>Το αρχείο ανοίγει με αυτή τη φράση πρόσβασης, αλλά το περιεχόμενό του είναι κατεστραμμένο.</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a room key export.</source>
+        <translation>Το αρχείο είναι πολύ μεγάλο για εξαγωγή κλειδιών δωματίων.</translation>
+    </message>
+    <message>
+        <source>There are no room keys on this device yet. Nothing was written.</source>
+        <translation>Δεν υπάρχουν ακόμη κλειδιά δωματίων σε αυτή τη συσκευή. Δεν γράφτηκε τίποτα.</translation>
+    </message>
+    <message>
+        <source>An export or import is already running.</source>
+        <translation>Μια εξαγωγή ή εισαγωγή εκτελείται ήδη.</translation>
+    </message>
+    <message>
+        <source>The written file could not be read back, so it was removed. Nothing was kept.</source>
+        <translation>Το αρχείο που γράφτηκε δεν μπόρεσε να διαβαστεί ξανά, γι&apos; αυτό αφαιρέθηκε. Δεν κρατήθηκε τίποτα.</translation>
+    </message>
+    <message>
+        <source>The file could not be written.</source>
+        <translation>Το αρχείο δεν μπόρεσε να γραφτεί.</translation>
+    </message>
+    <message>
+        <source>The file could not be read.</source>
+        <translation>Το αρχείο δεν μπόρεσε να διαβαστεί.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Δεν έχεις συνδεθεί.</translation>
+    </message>
+    <message>
+        <source>The room keys could not be imported.</source>
+        <translation>Τα κλειδιά δωματίων δεν μπόρεσαν να εισαχθούν.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeysPage</name>
+    <message numerus="yes">
+        <source>%n room keys written to %1 in the folder %2. The file opens only with the passphrase.</source>
+        <translation>
+            <numerusform>%n κλειδί δωματίου γράφτηκε στο %1 στον φάκελο %2. Το αρχείο ανοίγει μόνο με τη φράση πρόσβασης.</numerusform>
+            <numerusform>%n κλειδιά δωματίων γράφτηκαν στο %1 στον φάκελο %2. Το αρχείο ανοίγει μόνο με τη φράση πρόσβασης.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n of the room keys in the file were new here.</source>
+        <translation>
+            <numerusform>%n από τα κλειδιά δωματίων του αρχείου ήταν νέο εδώ.</numerusform>
+            <numerusform>%n από τα κλειδιά δωματίων του αρχείου ήταν νέα εδώ.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The file holds %n room keys.</source>
+        <translation>
+            <numerusform>Το αρχείο περιέχει %n κλειδί δωματίου.</numerusform>
+            <numerusform>Το αρχείο περιέχει %n κλειδιά δωματίων.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Κλειδιά δωματίων</translation>
+    </message>
+    <message>
+        <source>A room key export is a file with the keys of your encrypted messages, locked with a passphrase you choose. Any Matrix client can read it back. Whoever has the file and the passphrase can read your encrypted history.</source>
+        <translation>Η εξαγωγή κλειδιών δωματίων είναι ένα αρχείο με τα κλειδιά των κρυπτογραφημένων μηνυμάτων σου, κλειδωμένο με φράση πρόσβασης που επιλέγεις εσύ. Κάθε πελάτης Matrix μπορεί να το διαβάσει ξανά. Όποιος έχει το αρχείο και τη φράση πρόσβασης μπορεί να διαβάσει το κρυπτογραφημένο ιστορικό σου.</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Εξαγωγή</translation>
+    </message>
+    <message numerus="yes">
+        <source>Passphrase, at least %n characters</source>
+        <translation>
+            <numerusform>Φράση πρόσβασης, τουλάχιστον %n χαρακτήρας</numerusform>
+            <numerusform>Φράση πρόσβασης, τουλάχιστον %n χαρακτήρες</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Passphrase</source>
+        <translation>Φράση πρόσβασης</translation>
+    </message>
+    <message>
+        <source>The passphrases differ</source>
+        <translation>Οι φράσεις πρόσβασης διαφέρουν</translation>
+    </message>
+    <message>
+        <source>Repeat the passphrase</source>
+        <translation>Επανάληψη φράσης πρόσβασης</translation>
+    </message>
+    <message>
+        <source>Export room keys</source>
+        <translation>Εξαγωγή κλειδιών δωματίων</translation>
+    </message>
+    <message>
+        <source>The file is written into %1 and read back with the passphrase before it counts. An earlier export is never replaced.</source>
+        <translation>Το αρχείο γράφεται στο %1 και διαβάζεται ξανά με τη φράση πρόσβασης πριν θεωρηθεί έγκυρο. Μια προηγούμενη εξαγωγή δεν αντικαθίσταται ποτέ.</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>Εισαγωγή</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Αρχείο</translation>
+    </message>
+    <message>
+        <source>Choose</source>
+        <translation>Επιλογή</translation>
+    </message>
+    <message>
+        <source>Passphrase of the file</source>
+        <translation>Φράση πρόσβασης του αρχείου</translation>
+    </message>
+    <message>
+        <source>Import room keys</source>
+        <translation>Εισαγωγή κλειδιών δωματίων</translation>
+    </message>
+    <message>
+        <source>Keys this device already holds stay as they are. Nothing is deleted.</source>
+        <translation>Τα κλειδιά που έχει ήδη αυτή η συσκευή μένουν ως έχουν. Δεν διαγράφεται τίποτα.</translation>
+    </message>
+    <message>
+        <source>Room key export</source>
+        <translation>Εξαγωγή κλειδιών δωματίων</translation>
     </message>
 </context>
 <context>
@@ -3416,6 +4078,14 @@
         <source>Change it anyway?</source>
         <translation>Να αλλάξει παρ&apos; όλα αυτά;</translation>
     </message>
+    <message>
+        <source>Access</source>
+        <translation>Πρόσβαση</translation>
+    </message>
+    <message>
+        <source>Joining, history and addresses</source>
+        <translation>Είσοδος, ιστορικό και διευθύνσεις</translation>
+    </message>
 </context>
 <context>
     <name>SearchPage</name>
@@ -3765,6 +4435,57 @@
     <message>
         <source>The server has not taken it for half an hour. Send it again, or discard it.</source>
         <translation>Ο διακομιστής δεν το δέχτηκε εδώ και μισή ώρα. Στείλ&apos; το ξανά ή απόρριψέ το.</translation>
+    </message>
+</context>
+<context>
+    <name>ServerAclPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Αποθηκεύτηκε</translation>
+    </message>
+    <message>
+        <source>Change the server access?</source>
+        <translation>Αλλαγή της πρόσβασης διακομιστών;</translation>
+    </message>
+    <message>
+        <source>Servers left out can no longer take part: their users stop receiving messages and cannot write. Your own server is always kept.</source>
+        <translation>Οι διακομιστές που μένουν εκτός δεν μπορούν πια να συμμετέχουν: οι χρήστες τους δεν λαμβάνουν πλέον μηνύματα και δεν μπορούν να γράψουν. Ο δικός σου διακομιστής διατηρείται πάντα.</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>Αλλαγή</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Πρόσβαση διακομιστών</translation>
+    </message>
+    <message>
+        <source>One server per line. * stands for any run of characters, ? for one. A server must be allowed and not denied to take part.</source>
+        <translation>Ένας διακομιστής ανά γραμμή. Το * σημαίνει οποιαδήποτε σειρά χαρακτήρων, το ? έναν χαρακτήρα. Ένας διακομιστής πρέπει να επιτρέπεται και να μην απαγορεύεται για να συμμετέχει.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current lists, so they cannot be changed now.</source>
+        <translation>Δεν ήταν δυνατό να ερωτηθεί ο διακομιστής για τις τρέχουσες λίστες, γι&apos; αυτό δεν μπορούν να αλλάξουν τώρα.</translation>
+    </message>
+    <message>
+        <source>Allowed servers</source>
+        <translation>Επιτρεπόμενοι διακομιστές</translation>
+    </message>
+    <message>
+        <source>Denied servers</source>
+        <translation>Απαγορευμένοι διακομιστές</translation>
+    </message>
+    <message>
+        <source>Allow servers addressed by IP</source>
+        <translation>Να επιτρέπονται διακομιστές με διεύθυνση IP</translation>
+    </message>
+    <message>
+        <source>Servers without a name are a common way around a deny list.</source>
+        <translation>Οι διακομιστές χωρίς όνομα είναι συνηθισμένος τρόπος παράκαμψης μιας λίστας απαγόρευσης.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Αποθήκευση</translation>
     </message>
 </context>
 <context>

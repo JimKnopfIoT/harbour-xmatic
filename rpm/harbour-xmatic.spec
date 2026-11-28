@@ -4,7 +4,7 @@
 Name:       harbour-xmatic
 Summary:    Matrix client for Sailfish OS
 # Kept in sync with the last published release; dev builds append +main.<date>.
-Version:    0.48.0
+Version:    0.48.1
 Release:    1
 License:    ASL 2.0 and MIT and MPLv2.0 and BSD and ISC and zlib and Unicode and Boost and CC0 and CDLA-Permissive and Unlicense
 URL:        https://github.com/JimKnopfIoT/harbour-xmatic
@@ -127,6 +127,25 @@ strip %{buildroot}%{_bindir}/%{name}
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Sat Nov 28 2026 harbour-xmatic contributors 0.48.1-1
+- Room keys: export into an encrypted file and import from one (Encryption >
+  Room keys). The passphrase is entered twice and never shown; the file is
+  read back with it before it counts, and an earlier export is never replaced.
+- Devices (Account > Devices): every device signed in to the account, verified
+  or not, with sign-out for the others. Accounts on an account service sign
+  devices out on its page.
+- Unsent text is kept per room and per thread across restarts, in the
+  encrypted store only.
+- Joining and history (room details > Edit > Access): who may join, including
+  asking to join, who reads the history, the room's addresses, server access
+  and the room upgrade. Requests to join are answered from there; the room
+  directory offers "Ask to join" where a room wants it. Moderators remove a
+  person's recent messages from the member page.
+- A server access list that would shut out the own server is refused.
+- Security page: a reset of the encryption identity, one swipe to the right,
+  for a lost recovery key with no verified device left.
+- Passwords, keys and passphrases reach the core without a QJson copy.
+
 * Tue Nov 17 2026 harbour-xmatic contributors 0.48.0-1
 - Under the notification rules, "On this device" - this phone only, the account
   and other clients stay as they are: whether messages without tone notify at

@@ -125,6 +125,10 @@
         <source>Behaviour</source>
         <translation>Verhalten</translation>
     </message>
+    <message>
+        <source>Devices</source>
+        <translation>Geräte</translation>
+    </message>
 </context>
 <context>
     <name>AddDirectoryServerDialog</name>
@@ -870,6 +874,88 @@
     </message>
 </context>
 <context>
+    <name>DeviceActions</name>
+    <message>
+        <source>This device signs out through the sign-out.</source>
+        <translation>Dieses Gerät meldest du über „Abmelden“ ab.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password.</source>
+        <translation>Der Server hat das Passwort nicht angenommen.</translation>
+    </message>
+    <message>
+        <source>Your server wants a confirmation this app cannot give. Sign the device out from another client.</source>
+        <translation>Dein Server verlangt eine Bestätigung, die diese App nicht geben kann. Melde das Gerät in einem anderen Client ab.</translation>
+    </message>
+    <message>
+        <source>Your server names no account page for signing devices out.</source>
+        <translation>Dein Server nennt keine Kontoseite zum Abmelden von Geräten.</translation>
+    </message>
+    <message>
+        <source>The server did not answer in time.</source>
+        <translation>Der Server hat nicht rechtzeitig geantwortet.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Nicht angemeldet.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Der Server hat die Anfrage abgelehnt.</translation>
+    </message>
+</context>
+<context>
+    <name>DevicesPage</name>
+    <message>
+        <source>Never seen</source>
+        <translation>Nie gesehen</translation>
+    </message>
+    <message>
+        <source>Last active %1</source>
+        <translation>Zuletzt aktiv %1</translation>
+    </message>
+    <message>
+        <source>Verified</source>
+        <translation>Verifiziert</translation>
+    </message>
+    <message>
+        <source>Not verified</source>
+        <translation>Nicht verifiziert</translation>
+    </message>
+    <message>
+        <source>No encryption keys</source>
+        <translation>Keine Verschlüsselungsschlüssel</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>Geräte</translation>
+    </message>
+    <message>
+        <source>Every device signed in to your account. Sign out the ones you no longer use: each can read your encrypted messages.</source>
+        <translation>Alle Geräte, die in deinem Konto angemeldet sind. Melde die ab, die du nicht mehr benutzt: Jedes kann deine verschlüsselten Nachrichten lesen.</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Aktualisieren</translation>
+    </message>
+    <message>
+        <source>This device</source>
+        <translation>Dieses Gerät</translation>
+    </message>
+    <message>
+        <source>Sign out this device</source>
+        <translation>Dieses Gerät abmelden</translation>
+    </message>
+    <message>
+        <source>No devices listed</source>
+        <translation>Keine Geräte gelistet</translation>
+    </message>
+    <message>
+        <source>Pull down to ask the server again.</source>
+        <translation>Zieh nach unten, um den Server erneut zu fragen.</translation>
+    </message>
+</context>
+<context>
     <name>DirectoryPage</name>
     <message>
         <source>Discover rooms</source>
@@ -917,6 +1003,14 @@
     <message>
         <source>Public rooms of the chosen directory show up here.</source>
         <translation>Öffentliche Räume des gewählten Verzeichnisses erscheinen hier.</translation>
+    </message>
+    <message>
+        <source>Request sent. The room&apos;s moderators decide; an invitation appears in the chat list.</source>
+        <translation>Anfrage gesendet. Die Moderatoren des Raums entscheiden; eine Einladung erscheint in der Chatliste.</translation>
+    </message>
+    <message>
+        <source>Ask to join</source>
+        <translation>Beitritt anfragen</translation>
     </message>
 </context>
 <context>
@@ -1047,6 +1141,18 @@
         <source>Set up cross-signing</source>
         <translation>Cross-Signing einrichten</translation>
     </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Raumschlüssel</translation>
+    </message>
+    <message>
+        <source>Your room keys as a file locked with a passphrase, for a device without the backup, or to read history from another client.</source>
+        <translation>Deine Raumschlüssel als Datei, gesichert mit einer Passphrase – für ein Gerät ohne die Sicherung oder um den Verlauf aus einem anderen Client zu lesen.</translation>
+    </message>
+    <message>
+        <source>Export or import room keys</source>
+        <translation>Raumschlüssel exportieren oder importieren</translation>
+    </message>
 </context>
 <context>
     <name>ErrorLogPage</name>
@@ -1076,6 +1182,108 @@
     <message>
         <source>Forward to</source>
         <translation>Weiterleiten an</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetActions</name>
+    <message>
+        <source>Your server wants your password for this. Nothing has been changed yet.</source>
+        <translation>Dein Server verlangt dafür dein Passwort. Noch wurde nichts geändert.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
+        <translation>Der Server hat das Passwort nicht angenommen. Die alte Schlüsselsicherung ist womöglich schon weg; fang neu an.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
+        <translation>Das Zurücksetzen wurde abgebrochen. Die alte Schlüsselsicherung ist womöglich schon weg; fang neu an, um es abzuschließen.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Start again to finish the reset.</source>
+        <translation>Keine Bestätigung kam rechtzeitig. Fang neu an, um das Zurücksetzen abzuschließen.</translation>
+    </message>
+    <message>
+        <source>A reset is already running.</source>
+        <translation>Ein Zurücksetzen läuft bereits.</translation>
+    </message>
+    <message>
+        <source>Your server named no secure page to approve the reset.</source>
+        <translation>Dein Server hat keine sichere Seite zum Bestätigen des Zurücksetzens genannt.</translation>
+    </message>
+    <message>
+        <source>The reset was not confirmed.</source>
+        <translation>Das Zurücksetzen wurde nicht bestätigt.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Nicht angemeldet.</translation>
+    </message>
+    <message>
+        <source>The reset failed. Start again to finish it.</source>
+        <translation>Das Zurücksetzen ist fehlgeschlagen. Fang neu an, um es abzuschließen.</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetPage</name>
+    <message>
+        <source>Done. This device holds a new identity. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Erledigt. Dieses Gerät hat eine neue Identität. Richte jetzt eine neue Schlüsselsicherung ein und verifiziere deine anderen Geräte erneut.</translation>
+    </message>
+    <message>
+        <source>Really reset your identity?</source>
+        <translation>Identität wirklich zurücksetzen?</translation>
+    </message>
+    <message>
+        <source>Encryption identity</source>
+        <translation>Verschlüsselungsidentität</translation>
+    </message>
+    <message>
+        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Zuerst wird deine Schlüsselsicherung gelöscht. Nachrichten, die du jetzt nicht lesen kannst, bleiben für immer unlesbar, und jede Person und jedes Gerät muss dich erneut verifizieren.</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Zurücksetzen</translation>
+    </message>
+    <message>
+        <source>Reset identity</source>
+        <translation>Identität zurücksetzen</translation>
+    </message>
+    <message>
+        <source>Only for when your recovery key is lost and none of your other devices is verified. A reset cannot be undone: the key backup on the server is deleted, encrypted history this device cannot read now is lost, and everybody who verified you sees a warning until they verify you again.</source>
+        <translation>Nur für den Fall, dass dein Wiederherstellungsschlüssel verloren ist und keines deiner anderen Geräte verifiziert ist. Das Zurücksetzen lässt sich nicht rückgängig machen: Die Schlüsselsicherung auf dem Server wird gelöscht, verschlüsselter Verlauf, den dieses Gerät jetzt nicht lesen kann, geht verloren, und alle, die dich verifiziert haben, sehen eine Warnung, bis sie dich erneut verifizieren.</translation>
+    </message>
+    <message>
+        <source>If you still have the recovery key or a verified device, go back and use that instead.</source>
+        <translation>Wenn du den Wiederherstellungsschlüssel oder ein verifiziertes Gerät noch hast, geh zurück und nutze das stattdessen.</translation>
+    </message>
+    <message>
+        <source>I understand and want to reset</source>
+        <translation>Ich habe verstanden und will zurücksetzen</translation>
+    </message>
+    <message>
+        <source>Arms the button below.</source>
+        <translation>Schaltet den Knopf darunter frei.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Dein Passwort</translation>
+    </message>
+    <message>
+        <source>Approve the reset on your account page in the browser, then come back. This page waits.</source>
+        <translation>Bestätige das Zurücksetzen auf deiner Kontoseite im Browser und komm dann zurück. Diese Seite wartet.</translation>
+    </message>
+    <message>
+        <source>Open the account page again</source>
+        <translation>Kontoseite erneut öffnen</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Set up the key backup</source>
+        <translation>Schlüsselsicherung einrichten</translation>
     </message>
 </context>
 <context>
@@ -1164,6 +1372,33 @@
     <message>
         <source>The room appears in the list once the server has answered. Joining a large public room can take a moment.</source>
         <translation>Der Raum erscheint in der Liste, sobald der Server geantwortet hat. Bei großen öffentlichen Räumen kann das einen Moment dauern.</translation>
+    </message>
+</context>
+<context>
+    <name>KnockRequestsPage</name>
+    <message>
+        <source>Requests to join</source>
+        <translation>Beitrittsanfragen</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Neu laden</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Annehmen</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Ablehnen</translation>
+    </message>
+    <message>
+        <source>Declining</source>
+        <translation>Wird abgelehnt</translation>
+    </message>
+    <message>
+        <source>No open requests</source>
+        <translation>Keine offenen Anfragen</translation>
     </message>
 </context>
 <context>
@@ -1659,6 +1894,43 @@
     <message>
         <source>Set power level</source>
         <translation>Berechtigungsstufe festlegen</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n messages removed.</source>
+        <translation>
+            <numerusform>%n Nachricht entfernt.</numerusform>
+            <numerusform>%n Nachrichten entfernt.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n could not be removed.</source>
+        <translation>
+            <numerusform>%n ließ sich nicht entfernen.</numerusform>
+            <numerusform>%n ließen sich nicht entfernen.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove this person&apos;s recent messages?</source>
+        <translation>Die jüngsten Nachrichten dieser Person entfernen?</translation>
+    </message>
+    <message numerus="yes">
+        <source>Up to %n of their latest messages in this room are removed for everyone. This cannot be undone.</source>
+        <translation>
+            <numerusform>Bis zu %n ihrer letzten Nachricht in diesem Raum wird für alle entfernt. Das lässt sich nicht rückgängig machen.</numerusform>
+            <numerusform>Bis zu %n ihrer letzten Nachrichten in diesem Raum werden für alle entfernt. Das lässt sich nicht rückgängig machen.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Entfernen</translation>
+    </message>
+    <message>
+        <source>Removing…</source>
+        <translation>Wird entfernt…</translation>
+    </message>
+    <message>
+        <source>Remove recent messages</source>
+        <translation>Jüngste Nachrichten entfernen</translation>
     </message>
 </context>
 <context>
@@ -2677,6 +2949,29 @@
     </message>
 </context>
 <context>
+    <name>RemoveDeviceDialog</name>
+    <message>
+        <source>Continue</source>
+        <translation>Weiter</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Abmelden</translation>
+    </message>
+    <message>
+        <source>Your account is managed on your server&apos;s account page. It opens in the browser with this device selected; sign it out there.</source>
+        <translation>Dein Konto wird auf der Kontoseite deines Servers verwaltet. Sie öffnet sich im Browser mit diesem Gerät ausgewählt; melde es dort ab.</translation>
+    </message>
+    <message>
+        <source>The device is signed out and loses access to your encrypted messages. Whoever uses it has to sign in again.</source>
+        <translation>Das Gerät wird abgemeldet und verliert den Zugriff auf deine verschlüsselten Nachrichten. Wer es benutzt, muss sich neu anmelden.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Dein Passwort</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -2701,6 +2996,220 @@
     <message>
         <source>Left rooms (%1)</source>
         <translation>Verlassene Räume (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminActions</name>
+    <message>
+        <source>Your role in this room does not allow that.</source>
+        <translation>Deine Rolle in diesem Raum erlaubt das nicht.</translation>
+    </message>
+    <message>
+        <source>These lists would shut out your own server. Nobody here could undo that, so nothing was sent.</source>
+        <translation>Diese Listen würden deinen eigenen Server aussperren. Niemand hier könnte das rückgängig machen, deshalb wurde nichts gesendet.</translation>
+    </message>
+    <message>
+        <source>This room or server does not support that.</source>
+        <translation>Dieser Raum oder Server unterstützt das nicht.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current setting, so nothing was changed.</source>
+        <translation>Der Server konnte nach der aktuellen Einstellung nicht gefragt werden, deshalb wurde nichts geändert.</translation>
+    </message>
+    <message>
+        <source>This address is already taken.</source>
+        <translation>Diese Adresse ist schon vergeben.</translation>
+    </message>
+    <message>
+        <source>That value is not valid here.</source>
+        <translation>Dieser Wert ist hier nicht gültig.</translation>
+    </message>
+    <message>
+        <source>Only a joined room can be changed.</source>
+        <translation>Nur ein Raum, dem du beigetreten bist, lässt sich ändern.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Nicht angemeldet.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Der Server hat die Anfrage abgelehnt.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Gespeichert</translation>
+    </message>
+    <message>
+        <source>The room was upgraded. The old room now points to the new one, and its members are asked to follow.</source>
+        <translation>Der Raum wurde aktualisiert. Der alte Raum verweist jetzt auf den neuen, und seine Mitglieder werden gebeten, mitzukommen.</translation>
+    </message>
+    <message>
+        <source>Invited people only</source>
+        <translation>Nur Eingeladene</translation>
+    </message>
+    <message>
+        <source>Anyone may ask to join</source>
+        <translation>Alle dürfen den Beitritt anfragen</translation>
+    </message>
+    <message>
+        <source>Anyone may join</source>
+        <translation>Alle dürfen beitreten</translation>
+    </message>
+    <message>
+        <source>Members of the space</source>
+        <translation>Mitglieder des Space</translation>
+    </message>
+    <message>
+        <source>Members of the space, others may ask</source>
+        <translation>Mitglieder des Space, andere dürfen anfragen</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Unbekannt</translation>
+    </message>
+    <message>
+        <source>Members, also from before they joined</source>
+        <translation>Mitglieder, auch von vor ihrem Beitritt</translation>
+    </message>
+    <message>
+        <source>Members, from their invitation on</source>
+        <translation>Mitglieder, ab ihrer Einladung</translation>
+    </message>
+    <message>
+        <source>Members, from their joining on</source>
+        <translation>Mitglieder, ab ihrem Beitritt</translation>
+    </message>
+    <message>
+        <source>Anyone, also without joining</source>
+        <translation>Alle, auch ohne Beitritt</translation>
+    </message>
+    <message>
+        <source>Let anyone join?</source>
+        <translation>Allen den Beitritt erlauben?</translation>
+    </message>
+    <message>
+        <source>Anyone who knows the address can join and read what is written from then on, without asking.</source>
+        <translation>Wer die Adresse kennt, kann beitreten und ab dann mitlesen, ohne zu fragen.</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>Erlauben</translation>
+    </message>
+    <message>
+        <source>Make the history readable for anyone?</source>
+        <translation>Den Verlauf für alle lesbar machen?</translation>
+    </message>
+    <message>
+        <source>Anyone can read new messages without joining, also from outside your server. In an encrypted room only members can decrypt them.</source>
+        <translation>Alle können neue Nachrichten lesen, ohne beizutreten, auch von außerhalb deines Servers. In einem verschlüsselten Raum können nur Mitglieder sie entschlüsseln.</translation>
+    </message>
+    <message>
+        <source>Make readable</source>
+        <translation>Lesbar machen</translation>
+    </message>
+    <message>
+        <source>Upgrade this room?</source>
+        <translation>Diesen Raum aktualisieren?</translation>
+    </message>
+    <message>
+        <source>A new room of version %1 replaces this one. Everybody has to move over, the old room stays as an archive, and this cannot be undone.</source>
+        <translation>Ein neuer Raum der Version %1 ersetzt diesen. Alle müssen umziehen, der alte Raum bleibt als Archiv, und das lässt sich nicht rückgängig machen.</translation>
+    </message>
+    <message>
+        <source>Upgrade</source>
+        <translation>Aktualisieren</translation>
+    </message>
+    <message>
+        <source>Requests to join</source>
+        <translation>Beitrittsanfragen</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Serverzugriff</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Neu laden</translation>
+    </message>
+    <message>
+        <source>Joining and history</source>
+        <translation>Beitritt und Verlauf</translation>
+    </message>
+    <message>
+        <source>Who may join</source>
+        <translation>Wer beitreten darf</translation>
+    </message>
+    <message>
+        <source>Tap to change</source>
+        <translation>Zum Ändern tippen</translation>
+    </message>
+    <message>
+        <source>Read only: your role does not allow a change, or the server could not be asked.</source>
+        <translation>Nur lesbar: Deine Rolle erlaubt keine Änderung, oder der Server konnte nicht gefragt werden.</translation>
+    </message>
+    <message>
+        <source>Who reads the history</source>
+        <translation>Wer den Verlauf liest</translation>
+    </message>
+    <message>
+        <source>Applies to messages from now on. Older ones keep the rule they were written under.</source>
+        <translation>Gilt für Nachrichten ab jetzt. Ältere behalten die Regel, unter der sie geschrieben wurden.</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>Adressen</translation>
+    </message>
+    <message>
+        <source>This room has no address. People join it by invitation or through a space.</source>
+        <translation>Dieser Raum hat keine Adresse. Man tritt ihm per Einladung oder über einen Space bei.</translation>
+    </message>
+    <message>
+        <source>main address</source>
+        <translation>Hauptadresse</translation>
+    </message>
+    <message>
+        <source>Make main address</source>
+        <translation>Zur Hauptadresse machen</translation>
+    </message>
+    <message>
+        <source>Remove address</source>
+        <translation>Adresse entfernen</translation>
+    </message>
+    <message>
+        <source>New address, ends in :%1</source>
+        <translation>Neue Adresse, endet auf :%1</translation>
+    </message>
+    <message>
+        <source>New address</source>
+        <translation>Neue Adresse</translation>
+    </message>
+    <message>
+        <source>Add address</source>
+        <translation>Adresse hinzufügen</translation>
+    </message>
+    <message>
+        <source>Room version</source>
+        <translation>Raumversion</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>Version %1</translation>
+    </message>
+    <message>
+        <source>Upgrade to version</source>
+        <translation>Auf Version aktualisieren</translation>
+    </message>
+    <message>
+        <source>Upgrade room</source>
+        <translation>Raum aktualisieren</translation>
+    </message>
+    <message>
+        <source>Only a version your server calls stable is accepted.</source>
+        <translation>Nur eine Version, die dein Server als stabil bezeichnet, wird angenommen.</translation>
     </message>
 </context>
 <context>
@@ -2895,6 +3404,159 @@
     <message>
         <source>Edit room</source>
         <translation>Raum bearbeiten</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeyActions</name>
+    <message>
+        <source>The two passphrases differ.</source>
+        <translation>Die beiden Passphrasen unterscheiden sich.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The passphrase needs at least %n characters.</source>
+        <translation>
+            <numerusform>Die Passphrase braucht mindestens %n Zeichen.</numerusform>
+            <numerusform>Die Passphrase braucht mindestens %n Zeichen.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Enter the passphrase first.</source>
+        <translation>Gib zuerst die Passphrase ein.</translation>
+    </message>
+    <message>
+        <source>Wrong passphrase, or the file was changed.</source>
+        <translation>Falsche Passphrase, oder die Datei wurde verändert.</translation>
+    </message>
+    <message>
+        <source>This is not a room key export.</source>
+        <translation>Das ist kein Export von Raumschlüsseln.</translation>
+    </message>
+    <message>
+        <source>The file opens with this passphrase but its content is damaged.</source>
+        <translation>Die Datei öffnet sich mit dieser Passphrase, aber ihr Inhalt ist beschädigt.</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a room key export.</source>
+        <translation>Die Datei ist zu groß für einen Export von Raumschlüsseln.</translation>
+    </message>
+    <message>
+        <source>There are no room keys on this device yet. Nothing was written.</source>
+        <translation>Auf diesem Gerät gibt es noch keine Raumschlüssel. Es wurde nichts geschrieben.</translation>
+    </message>
+    <message>
+        <source>An export or import is already running.</source>
+        <translation>Ein Export oder Import läuft bereits.</translation>
+    </message>
+    <message>
+        <source>The written file could not be read back, so it was removed. Nothing was kept.</source>
+        <translation>Die geschriebene Datei ließ sich nicht zurücklesen und wurde deshalb entfernt. Es wurde nichts behalten.</translation>
+    </message>
+    <message>
+        <source>The file could not be written.</source>
+        <translation>Die Datei konnte nicht geschrieben werden.</translation>
+    </message>
+    <message>
+        <source>The file could not be read.</source>
+        <translation>Die Datei konnte nicht gelesen werden.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Nicht angemeldet.</translation>
+    </message>
+    <message>
+        <source>The room keys could not be imported.</source>
+        <translation>Die Raumschlüssel konnten nicht importiert werden.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeysPage</name>
+    <message numerus="yes">
+        <source>%n room keys written to %1 in the folder %2. The file opens only with the passphrase.</source>
+        <translation>
+            <numerusform>%n Raumschlüssel nach %1 im Ordner %2 geschrieben. Die Datei öffnet sich nur mit der Passphrase.</numerusform>
+            <numerusform>%n Raumschlüssel nach %1 im Ordner %2 geschrieben. Die Datei öffnet sich nur mit der Passphrase.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n of the room keys in the file were new here.</source>
+        <translation>
+            <numerusform>%n der Raumschlüssel in der Datei war hier neu.</numerusform>
+            <numerusform>%n der Raumschlüssel in der Datei waren hier neu.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The file holds %n room keys.</source>
+        <translation>
+            <numerusform>Die Datei enthält %n Raumschlüssel.</numerusform>
+            <numerusform>Die Datei enthält %n Raumschlüssel.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Raumschlüssel</translation>
+    </message>
+    <message>
+        <source>A room key export is a file with the keys of your encrypted messages, locked with a passphrase you choose. Any Matrix client can read it back. Whoever has the file and the passphrase can read your encrypted history.</source>
+        <translation>Ein Export von Raumschlüsseln ist eine Datei mit den Schlüsseln deiner verschlüsselten Nachrichten, gesichert mit einer Passphrase, die du wählst. Jeder Matrix-Client kann sie wieder einlesen. Wer die Datei und die Passphrase hat, kann deinen verschlüsselten Verlauf lesen.</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Export</translation>
+    </message>
+    <message numerus="yes">
+        <source>Passphrase, at least %n characters</source>
+        <translation>
+            <numerusform>Passphrase, mindestens %n Zeichen</numerusform>
+            <numerusform>Passphrase, mindestens %n Zeichen</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Passphrase</source>
+        <translation>Passphrase</translation>
+    </message>
+    <message>
+        <source>The passphrases differ</source>
+        <translation>Die Passphrasen unterscheiden sich</translation>
+    </message>
+    <message>
+        <source>Repeat the passphrase</source>
+        <translation>Passphrase wiederholen</translation>
+    </message>
+    <message>
+        <source>Export room keys</source>
+        <translation>Raumschlüssel exportieren</translation>
+    </message>
+    <message>
+        <source>The file is written into %1 and read back with the passphrase before it counts. An earlier export is never replaced.</source>
+        <translation>Die Datei wird nach %1 geschrieben und mit der Passphrase zurückgelesen, bevor sie zählt. Ein früherer Export wird nie ersetzt.</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>Import</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Datei</translation>
+    </message>
+    <message>
+        <source>Choose</source>
+        <translation>Auswählen</translation>
+    </message>
+    <message>
+        <source>Passphrase of the file</source>
+        <translation>Passphrase der Datei</translation>
+    </message>
+    <message>
+        <source>Import room keys</source>
+        <translation>Raumschlüssel importieren</translation>
+    </message>
+    <message>
+        <source>Keys this device already holds stay as they are. Nothing is deleted.</source>
+        <translation>Schlüssel, die dieses Gerät schon hat, bleiben, wie sie sind. Es wird nichts gelöscht.</translation>
+    </message>
+    <message>
+        <source>Room key export</source>
+        <translation>Export von Raumschlüsseln</translation>
     </message>
 </context>
 <context>
@@ -3416,6 +4078,14 @@
         <source>Change it anyway?</source>
         <translation>Trotzdem ändern?</translation>
     </message>
+    <message>
+        <source>Access</source>
+        <translation>Zugang</translation>
+    </message>
+    <message>
+        <source>Joining, history and addresses</source>
+        <translation>Beitritt, Verlauf und Adressen</translation>
+    </message>
 </context>
 <context>
     <name>SearchPage</name>
@@ -3765,6 +4435,57 @@
     <message>
         <source>The server has not taken it for half an hour. Send it again, or discard it.</source>
         <translation>Der Server hat es seit einer halben Stunde nicht angenommen. Sende es erneut oder verwirf es.</translation>
+    </message>
+</context>
+<context>
+    <name>ServerAclPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Gespeichert</translation>
+    </message>
+    <message>
+        <source>Change the server access?</source>
+        <translation>Den Serverzugriff ändern?</translation>
+    </message>
+    <message>
+        <source>Servers left out can no longer take part: their users stop receiving messages and cannot write. Your own server is always kept.</source>
+        <translation>Ausgeschlossene Server können nicht mehr teilnehmen: Ihre Nutzer bekommen keine Nachrichten mehr und können nicht schreiben. Dein eigener Server bleibt immer drin.</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>Ändern</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Serverzugriff</translation>
+    </message>
+    <message>
+        <source>One server per line. * stands for any run of characters, ? for one. A server must be allowed and not denied to take part.</source>
+        <translation>Ein Server pro Zeile. * steht für eine beliebige Zeichenfolge, ? für ein Zeichen. Ein Server muss erlaubt und darf nicht verboten sein, um teilzunehmen.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current lists, so they cannot be changed now.</source>
+        <translation>Der Server konnte nach den aktuellen Listen nicht gefragt werden, deshalb lassen sie sich gerade nicht ändern.</translation>
+    </message>
+    <message>
+        <source>Allowed servers</source>
+        <translation>Erlaubte Server</translation>
+    </message>
+    <message>
+        <source>Denied servers</source>
+        <translation>Verbotene Server</translation>
+    </message>
+    <message>
+        <source>Allow servers addressed by IP</source>
+        <translation>Server mit IP-Adresse erlauben</translation>
+    </message>
+    <message>
+        <source>Servers without a name are a common way around a deny list.</source>
+        <translation>Server ohne Namen sind ein üblicher Weg an einer Sperrliste vorbei.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Speichern</translation>
     </message>
 </context>
 <context>

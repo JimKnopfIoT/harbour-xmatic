@@ -391,6 +391,9 @@ pub async fn profile(client: &Client, room_id: &str, user_id: &str) -> Result<Va
         "canBan": can_ban,
         "canUnban": can_unban,
         "canSetPower": can_set_power,
+        // Someone else's messages, where the levels allow removing them.
+        "canRedactRecent": !is_self
+            && own_id.as_deref().is_some_and(|own| levels.user_can_redact_event_of_other(own)),
         "ownPower": own_power,
     }))
 }

@@ -125,6 +125,10 @@
         <source>Behaviour</source>
         <translation>Behaviour</translation>
     </message>
+    <message>
+        <source>Devices</source>
+        <translation>Devices</translation>
+    </message>
 </context>
 <context>
     <name>AddDirectoryServerDialog</name>
@@ -870,6 +874,88 @@
     </message>
 </context>
 <context>
+    <name>DeviceActions</name>
+    <message>
+        <source>This device signs out through the sign-out.</source>
+        <translation>This device signs out through the sign-out.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password.</source>
+        <translation>The server did not accept the password.</translation>
+    </message>
+    <message>
+        <source>Your server wants a confirmation this app cannot give. Sign the device out from another client.</source>
+        <translation>Your server wants a confirmation this app cannot give. Sign the device out from another client.</translation>
+    </message>
+    <message>
+        <source>Your server names no account page for signing devices out.</source>
+        <translation>Your server names no account page for signing devices out.</translation>
+    </message>
+    <message>
+        <source>The server did not answer in time.</source>
+        <translation>The server did not answer in time.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Not signed in.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>The server refused the request.</translation>
+    </message>
+</context>
+<context>
+    <name>DevicesPage</name>
+    <message>
+        <source>Never seen</source>
+        <translation>Never seen</translation>
+    </message>
+    <message>
+        <source>Last active %1</source>
+        <translation>Last active %1</translation>
+    </message>
+    <message>
+        <source>Verified</source>
+        <translation>Verified</translation>
+    </message>
+    <message>
+        <source>Not verified</source>
+        <translation>Not verified</translation>
+    </message>
+    <message>
+        <source>No encryption keys</source>
+        <translation>No encryption keys</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>Devices</translation>
+    </message>
+    <message>
+        <source>Every device signed in to your account. Sign out the ones you no longer use: each can read your encrypted messages.</source>
+        <translation>Every device signed in to your account. Sign out the ones you no longer use: each can read your encrypted messages.</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Refresh</translation>
+    </message>
+    <message>
+        <source>This device</source>
+        <translation>This device</translation>
+    </message>
+    <message>
+        <source>Sign out this device</source>
+        <translation>Sign out this device</translation>
+    </message>
+    <message>
+        <source>No devices listed</source>
+        <translation>No devices listed</translation>
+    </message>
+    <message>
+        <source>Pull down to ask the server again.</source>
+        <translation>Pull down to ask the server again.</translation>
+    </message>
+</context>
+<context>
     <name>DirectoryPage</name>
     <message>
         <source>Remove this server</source>
@@ -917,6 +1003,14 @@
     <message>
         <source>Public rooms of the chosen directory show up here.</source>
         <translation>Public rooms of the chosen directory show up here.</translation>
+    </message>
+    <message>
+        <source>Request sent. The room&apos;s moderators decide; an invitation appears in the chat list.</source>
+        <translation>Request sent. The room&apos;s moderators decide; an invitation appears in the chat list.</translation>
+    </message>
+    <message>
+        <source>Ask to join</source>
+        <translation>Ask to join</translation>
     </message>
 </context>
 <context>
@@ -1047,6 +1141,18 @@
         <source>Set up cross-signing</source>
         <translation>Set up cross-signing</translation>
     </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Room keys</translation>
+    </message>
+    <message>
+        <source>Your room keys as a file locked with a passphrase, for a device without the backup, or to read history from another client.</source>
+        <translation>Your room keys as a file locked with a passphrase, for a device without the backup, or to read history from another client.</translation>
+    </message>
+    <message>
+        <source>Export or import room keys</source>
+        <translation>Export or import room keys</translation>
+    </message>
 </context>
 <context>
     <name>ErrorLogPage</name>
@@ -1076,6 +1182,108 @@
     <message>
         <source>Forward to</source>
         <translation>Forward to</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetActions</name>
+    <message>
+        <source>Your server wants your password for this. Nothing has been changed yet.</source>
+        <translation>Your server wants your password for this. Nothing has been changed yet.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
+        <translation>The server did not accept the password. The old key backup may already be gone; start again.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
+        <translation>The reset was stopped. The old key backup may already be gone; start again to finish.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Start again to finish the reset.</source>
+        <translation>No approval arrived in time. Start again to finish the reset.</translation>
+    </message>
+    <message>
+        <source>A reset is already running.</source>
+        <translation>A reset is already running.</translation>
+    </message>
+    <message>
+        <source>Your server named no secure page to approve the reset.</source>
+        <translation>Your server named no secure page to approve the reset.</translation>
+    </message>
+    <message>
+        <source>The reset was not confirmed.</source>
+        <translation>The reset was not confirmed.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Not signed in.</translation>
+    </message>
+    <message>
+        <source>The reset failed. Start again to finish it.</source>
+        <translation>The reset failed. Start again to finish it.</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetPage</name>
+    <message>
+        <source>Done. This device holds a new identity. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Done. This device holds a new identity. Set up a new key backup now and verify your other devices again.</translation>
+    </message>
+    <message>
+        <source>Really reset your identity?</source>
+        <translation>Really reset your identity?</translation>
+    </message>
+    <message>
+        <source>Encryption identity</source>
+        <translation>Encryption identity</translation>
+    </message>
+    <message>
+        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Reset</translation>
+    </message>
+    <message>
+        <source>Reset identity</source>
+        <translation>Reset identity</translation>
+    </message>
+    <message>
+        <source>Only for when your recovery key is lost and none of your other devices is verified. A reset cannot be undone: the key backup on the server is deleted, encrypted history this device cannot read now is lost, and everybody who verified you sees a warning until they verify you again.</source>
+        <translation>Only for when your recovery key is lost and none of your other devices is verified. A reset cannot be undone: the key backup on the server is deleted, encrypted history this device cannot read now is lost, and everybody who verified you sees a warning until they verify you again.</translation>
+    </message>
+    <message>
+        <source>If you still have the recovery key or a verified device, go back and use that instead.</source>
+        <translation>If you still have the recovery key or a verified device, go back and use that instead.</translation>
+    </message>
+    <message>
+        <source>I understand and want to reset</source>
+        <translation>I understand and want to reset</translation>
+    </message>
+    <message>
+        <source>Arms the button below.</source>
+        <translation>Arms the button below.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Your password</translation>
+    </message>
+    <message>
+        <source>Approve the reset on your account page in the browser, then come back. This page waits.</source>
+        <translation>Approve the reset on your account page in the browser, then come back. This page waits.</translation>
+    </message>
+    <message>
+        <source>Open the account page again</source>
+        <translation>Open the account page again</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Stop</translation>
+    </message>
+    <message>
+        <source>Set up the key backup</source>
+        <translation>Set up the key backup</translation>
     </message>
 </context>
 <context>
@@ -1164,6 +1372,33 @@
     <message>
         <source>The room appears in the list once the server has answered. Joining a large public room can take a moment.</source>
         <translation>The room appears in the list once the server has answered. Joining a large public room can take a moment.</translation>
+    </message>
+</context>
+<context>
+    <name>KnockRequestsPage</name>
+    <message>
+        <source>Requests to join</source>
+        <translation>Requests to join</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Reload</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Accept</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Decline</translation>
+    </message>
+    <message>
+        <source>Declining</source>
+        <translation>Declining</translation>
+    </message>
+    <message>
+        <source>No open requests</source>
+        <translation>No open requests</translation>
     </message>
 </context>
 <context>
@@ -1659,6 +1894,43 @@
     <message>
         <source>Set power level</source>
         <translation>Set power level</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n messages removed.</source>
+        <translation>
+            <numerusform>%n message removed.</numerusform>
+            <numerusform>%n messages removed.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n could not be removed.</source>
+        <translation>
+            <numerusform>%n could not be removed.</numerusform>
+            <numerusform>%n could not be removed.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove this person&apos;s recent messages?</source>
+        <translation>Remove this person&apos;s recent messages?</translation>
+    </message>
+    <message numerus="yes">
+        <source>Up to %n of their latest messages in this room are removed for everyone. This cannot be undone.</source>
+        <translation>
+            <numerusform>Up to %n of their latest messages in this room is removed for everyone. This cannot be undone.</numerusform>
+            <numerusform>Up to %n of their latest messages in this room are removed for everyone. This cannot be undone.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Remove</translation>
+    </message>
+    <message>
+        <source>Removing…</source>
+        <translation>Removing…</translation>
+    </message>
+    <message>
+        <source>Remove recent messages</source>
+        <translation>Remove recent messages</translation>
     </message>
 </context>
 <context>
@@ -2677,6 +2949,29 @@
     </message>
 </context>
 <context>
+    <name>RemoveDeviceDialog</name>
+    <message>
+        <source>Continue</source>
+        <translation>Continue</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Sign out</translation>
+    </message>
+    <message>
+        <source>Your account is managed on your server&apos;s account page. It opens in the browser with this device selected; sign it out there.</source>
+        <translation>Your account is managed on your server&apos;s account page. It opens in the browser with this device selected; sign it out there.</translation>
+    </message>
+    <message>
+        <source>The device is signed out and loses access to your encrypted messages. Whoever uses it has to sign in again.</source>
+        <translation>The device is signed out and loses access to your encrypted messages. Whoever uses it has to sign in again.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Your password</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -2701,6 +2996,220 @@
     <message>
         <source>Left rooms (%1)</source>
         <translation>Left rooms (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminActions</name>
+    <message>
+        <source>Your role in this room does not allow that.</source>
+        <translation>Your role in this room does not allow that.</translation>
+    </message>
+    <message>
+        <source>These lists would shut out your own server. Nobody here could undo that, so nothing was sent.</source>
+        <translation>These lists would shut out your own server. Nobody here could undo that, so nothing was sent.</translation>
+    </message>
+    <message>
+        <source>This room or server does not support that.</source>
+        <translation>This room or server does not support that.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current setting, so nothing was changed.</source>
+        <translation>The server could not be asked about the current setting, so nothing was changed.</translation>
+    </message>
+    <message>
+        <source>This address is already taken.</source>
+        <translation>This address is already taken.</translation>
+    </message>
+    <message>
+        <source>That value is not valid here.</source>
+        <translation>That value is not valid here.</translation>
+    </message>
+    <message>
+        <source>Only a joined room can be changed.</source>
+        <translation>Only a joined room can be changed.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Not signed in.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>The server refused the request.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Saved</translation>
+    </message>
+    <message>
+        <source>The room was upgraded. The old room now points to the new one, and its members are asked to follow.</source>
+        <translation>The room was upgraded. The old room now points to the new one, and its members are asked to follow.</translation>
+    </message>
+    <message>
+        <source>Invited people only</source>
+        <translation>Invited people only</translation>
+    </message>
+    <message>
+        <source>Anyone may ask to join</source>
+        <translation>Anyone may ask to join</translation>
+    </message>
+    <message>
+        <source>Anyone may join</source>
+        <translation>Anyone may join</translation>
+    </message>
+    <message>
+        <source>Members of the space</source>
+        <translation>Members of the space</translation>
+    </message>
+    <message>
+        <source>Members of the space, others may ask</source>
+        <translation>Members of the space, others may ask</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Unknown</translation>
+    </message>
+    <message>
+        <source>Members, also from before they joined</source>
+        <translation>Members, also from before they joined</translation>
+    </message>
+    <message>
+        <source>Members, from their invitation on</source>
+        <translation>Members, from their invitation on</translation>
+    </message>
+    <message>
+        <source>Members, from their joining on</source>
+        <translation>Members, from their joining on</translation>
+    </message>
+    <message>
+        <source>Anyone, also without joining</source>
+        <translation>Anyone, also without joining</translation>
+    </message>
+    <message>
+        <source>Let anyone join?</source>
+        <translation>Let anyone join?</translation>
+    </message>
+    <message>
+        <source>Anyone who knows the address can join and read what is written from then on, without asking.</source>
+        <translation>Anyone who knows the address can join and read what is written from then on, without asking.</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>Allow</translation>
+    </message>
+    <message>
+        <source>Make the history readable for anyone?</source>
+        <translation>Make the history readable for anyone?</translation>
+    </message>
+    <message>
+        <source>Anyone can read new messages without joining, also from outside your server. In an encrypted room only members can decrypt them.</source>
+        <translation>Anyone can read new messages without joining, also from outside your server. In an encrypted room only members can decrypt them.</translation>
+    </message>
+    <message>
+        <source>Make readable</source>
+        <translation>Make readable</translation>
+    </message>
+    <message>
+        <source>Upgrade this room?</source>
+        <translation>Upgrade this room?</translation>
+    </message>
+    <message>
+        <source>A new room of version %1 replaces this one. Everybody has to move over, the old room stays as an archive, and this cannot be undone.</source>
+        <translation>A new room of version %1 replaces this one. Everybody has to move over, the old room stays as an archive, and this cannot be undone.</translation>
+    </message>
+    <message>
+        <source>Upgrade</source>
+        <translation>Upgrade</translation>
+    </message>
+    <message>
+        <source>Requests to join</source>
+        <translation>Requests to join</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Server access</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Reload</translation>
+    </message>
+    <message>
+        <source>Joining and history</source>
+        <translation>Joining and history</translation>
+    </message>
+    <message>
+        <source>Who may join</source>
+        <translation>Who may join</translation>
+    </message>
+    <message>
+        <source>Tap to change</source>
+        <translation>Tap to change</translation>
+    </message>
+    <message>
+        <source>Read only: your role does not allow a change, or the server could not be asked.</source>
+        <translation>Read only: your role does not allow a change, or the server could not be asked.</translation>
+    </message>
+    <message>
+        <source>Who reads the history</source>
+        <translation>Who reads the history</translation>
+    </message>
+    <message>
+        <source>Applies to messages from now on. Older ones keep the rule they were written under.</source>
+        <translation>Applies to messages from now on. Older ones keep the rule they were written under.</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>Addresses</translation>
+    </message>
+    <message>
+        <source>This room has no address. People join it by invitation or through a space.</source>
+        <translation>This room has no address. People join it by invitation or through a space.</translation>
+    </message>
+    <message>
+        <source>main address</source>
+        <translation>main address</translation>
+    </message>
+    <message>
+        <source>Make main address</source>
+        <translation>Make main address</translation>
+    </message>
+    <message>
+        <source>Remove address</source>
+        <translation>Remove address</translation>
+    </message>
+    <message>
+        <source>New address, ends in :%1</source>
+        <translation>New address, ends in :%1</translation>
+    </message>
+    <message>
+        <source>New address</source>
+        <translation>New address</translation>
+    </message>
+    <message>
+        <source>Add address</source>
+        <translation>Add address</translation>
+    </message>
+    <message>
+        <source>Room version</source>
+        <translation>Room version</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>Version %1</translation>
+    </message>
+    <message>
+        <source>Upgrade to version</source>
+        <translation>Upgrade to version</translation>
+    </message>
+    <message>
+        <source>Upgrade room</source>
+        <translation>Upgrade room</translation>
+    </message>
+    <message>
+        <source>Only a version your server calls stable is accepted.</source>
+        <translation>Only a version your server calls stable is accepted.</translation>
     </message>
 </context>
 <context>
@@ -2895,6 +3404,159 @@
     <message>
         <source>Edit room</source>
         <translation>Edit room</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeyActions</name>
+    <message>
+        <source>The two passphrases differ.</source>
+        <translation>The two passphrases differ.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The passphrase needs at least %n characters.</source>
+        <translation>
+            <numerusform>The passphrase needs at least %n character.</numerusform>
+            <numerusform>The passphrase needs at least %n characters.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Enter the passphrase first.</source>
+        <translation>Enter the passphrase first.</translation>
+    </message>
+    <message>
+        <source>Wrong passphrase, or the file was changed.</source>
+        <translation>Wrong passphrase, or the file was changed.</translation>
+    </message>
+    <message>
+        <source>This is not a room key export.</source>
+        <translation>This is not a room key export.</translation>
+    </message>
+    <message>
+        <source>The file opens with this passphrase but its content is damaged.</source>
+        <translation>The file opens with this passphrase but its content is damaged.</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a room key export.</source>
+        <translation>The file is too large to be a room key export.</translation>
+    </message>
+    <message>
+        <source>There are no room keys on this device yet. Nothing was written.</source>
+        <translation>There are no room keys on this device yet. Nothing was written.</translation>
+    </message>
+    <message>
+        <source>An export or import is already running.</source>
+        <translation>An export or import is already running.</translation>
+    </message>
+    <message>
+        <source>The written file could not be read back, so it was removed. Nothing was kept.</source>
+        <translation>The written file could not be read back, so it was removed. Nothing was kept.</translation>
+    </message>
+    <message>
+        <source>The file could not be written.</source>
+        <translation>The file could not be written.</translation>
+    </message>
+    <message>
+        <source>The file could not be read.</source>
+        <translation>The file could not be read.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Not signed in.</translation>
+    </message>
+    <message>
+        <source>The room keys could not be imported.</source>
+        <translation>The room keys could not be imported.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeysPage</name>
+    <message numerus="yes">
+        <source>%n room keys written to %1 in the folder %2. The file opens only with the passphrase.</source>
+        <translation>
+            <numerusform>%n room key written to %1 in the folder %2. The file opens only with the passphrase.</numerusform>
+            <numerusform>%n room keys written to %1 in the folder %2. The file opens only with the passphrase.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n of the room keys in the file were new here.</source>
+        <translation>
+            <numerusform>%n of the room keys in the file was new here.</numerusform>
+            <numerusform>%n of the room keys in the file were new here.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The file holds %n room keys.</source>
+        <translation>
+            <numerusform>The file holds %n room key.</numerusform>
+            <numerusform>The file holds %n room keys.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Room keys</translation>
+    </message>
+    <message>
+        <source>A room key export is a file with the keys of your encrypted messages, locked with a passphrase you choose. Any Matrix client can read it back. Whoever has the file and the passphrase can read your encrypted history.</source>
+        <translation>A room key export is a file with the keys of your encrypted messages, locked with a passphrase you choose. Any Matrix client can read it back. Whoever has the file and the passphrase can read your encrypted history.</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Export</translation>
+    </message>
+    <message numerus="yes">
+        <source>Passphrase, at least %n characters</source>
+        <translation>
+            <numerusform>Passphrase, at least %n character</numerusform>
+            <numerusform>Passphrase, at least %n characters</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Passphrase</source>
+        <translation>Passphrase</translation>
+    </message>
+    <message>
+        <source>The passphrases differ</source>
+        <translation>The passphrases differ</translation>
+    </message>
+    <message>
+        <source>Repeat the passphrase</source>
+        <translation>Repeat the passphrase</translation>
+    </message>
+    <message>
+        <source>Export room keys</source>
+        <translation>Export room keys</translation>
+    </message>
+    <message>
+        <source>The file is written into %1 and read back with the passphrase before it counts. An earlier export is never replaced.</source>
+        <translation>The file is written into %1 and read back with the passphrase before it counts. An earlier export is never replaced.</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>Import</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>File</translation>
+    </message>
+    <message>
+        <source>Choose</source>
+        <translation>Choose</translation>
+    </message>
+    <message>
+        <source>Passphrase of the file</source>
+        <translation>Passphrase of the file</translation>
+    </message>
+    <message>
+        <source>Import room keys</source>
+        <translation>Import room keys</translation>
+    </message>
+    <message>
+        <source>Keys this device already holds stay as they are. Nothing is deleted.</source>
+        <translation>Keys this device already holds stay as they are. Nothing is deleted.</translation>
+    </message>
+    <message>
+        <source>Room key export</source>
+        <translation>Room key export</translation>
     </message>
 </context>
 <context>
@@ -3416,6 +4078,14 @@
         <source>Change it anyway?</source>
         <translation>Change it anyway?</translation>
     </message>
+    <message>
+        <source>Access</source>
+        <translation>Access</translation>
+    </message>
+    <message>
+        <source>Joining, history and addresses</source>
+        <translation>Joining, history and addresses</translation>
+    </message>
 </context>
 <context>
     <name>SearchPage</name>
@@ -3765,6 +4435,57 @@
     <message>
         <source>The server has not taken it for half an hour. Send it again, or discard it.</source>
         <translation>The server has not taken it for half an hour. Send it again, or discard it.</translation>
+    </message>
+</context>
+<context>
+    <name>ServerAclPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Saved</translation>
+    </message>
+    <message>
+        <source>Change the server access?</source>
+        <translation>Change the server access?</translation>
+    </message>
+    <message>
+        <source>Servers left out can no longer take part: their users stop receiving messages and cannot write. Your own server is always kept.</source>
+        <translation>Servers left out can no longer take part: their users stop receiving messages and cannot write. Your own server is always kept.</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>Change</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Server access</translation>
+    </message>
+    <message>
+        <source>One server per line. * stands for any run of characters, ? for one. A server must be allowed and not denied to take part.</source>
+        <translation>One server per line. * stands for any run of characters, ? for one. A server must be allowed and not denied to take part.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current lists, so they cannot be changed now.</source>
+        <translation>The server could not be asked about the current lists, so they cannot be changed now.</translation>
+    </message>
+    <message>
+        <source>Allowed servers</source>
+        <translation>Allowed servers</translation>
+    </message>
+    <message>
+        <source>Denied servers</source>
+        <translation>Denied servers</translation>
+    </message>
+    <message>
+        <source>Allow servers addressed by IP</source>
+        <translation>Allow servers addressed by IP</translation>
+    </message>
+    <message>
+        <source>Servers without a name are a common way around a deny list.</source>
+        <translation>Servers without a name are a common way around a deny list.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Save</translation>
     </message>
 </context>
 <context>

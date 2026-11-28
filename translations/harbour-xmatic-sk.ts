@@ -126,6 +126,10 @@
         <source>Behaviour</source>
         <translation>Správanie</translation>
     </message>
+    <message>
+        <source>Devices</source>
+        <translation>Zariadenia</translation>
+    </message>
 </context>
 <context>
     <name>AddDirectoryServerDialog</name>
@@ -871,6 +875,88 @@
     </message>
 </context>
 <context>
+    <name>DeviceActions</name>
+    <message>
+        <source>This device signs out through the sign-out.</source>
+        <translation>Toto zariadenie odhlásiš bežným odhlásením.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password.</source>
+        <translation>Server heslo neprijal.</translation>
+    </message>
+    <message>
+        <source>Your server wants a confirmation this app cannot give. Sign the device out from another client.</source>
+        <translation>Tvoj server žiada potvrdenie, ktoré táto aplikácia nedokáže poskytnúť. Odhlás zariadenie z iného klienta.</translation>
+    </message>
+    <message>
+        <source>Your server names no account page for signing devices out.</source>
+        <translation>Tvoj server neuvádza žiadnu stránku účtu na odhlasovanie zariadení.</translation>
+    </message>
+    <message>
+        <source>The server did not answer in time.</source>
+        <translation>Server neodpovedal včas.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Neprihlásené.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Server požiadavku odmietol.</translation>
+    </message>
+</context>
+<context>
+    <name>DevicesPage</name>
+    <message>
+        <source>Never seen</source>
+        <translation>Nikdy nevidené</translation>
+    </message>
+    <message>
+        <source>Last active %1</source>
+        <translation>Naposledy aktívne %1</translation>
+    </message>
+    <message>
+        <source>Verified</source>
+        <translation>Overené</translation>
+    </message>
+    <message>
+        <source>Not verified</source>
+        <translation>Neoverené</translation>
+    </message>
+    <message>
+        <source>No encryption keys</source>
+        <translation>Žiadne šifrovacie kľúče</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>Zariadenia</translation>
+    </message>
+    <message>
+        <source>Every device signed in to your account. Sign out the ones you no longer use: each can read your encrypted messages.</source>
+        <translation>Všetky zariadenia prihlásené do tvojho účtu. Odhlás tie, ktoré už nepoužívaš: každé z nich môže čítať tvoje šifrované správy.</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Obnoviť</translation>
+    </message>
+    <message>
+        <source>This device</source>
+        <translation>Toto zariadenie</translation>
+    </message>
+    <message>
+        <source>Sign out this device</source>
+        <translation>Odhlásiť toto zariadenie</translation>
+    </message>
+    <message>
+        <source>No devices listed</source>
+        <translation>Nie sú uvedené žiadne zariadenia</translation>
+    </message>
+    <message>
+        <source>Pull down to ask the server again.</source>
+        <translation>Potiahni nadol a opýtaj sa servera znova.</translation>
+    </message>
+</context>
+<context>
     <name>DirectoryPage</name>
     <message>
         <source>Remove this server</source>
@@ -919,6 +1005,14 @@
     <message>
         <source>Public rooms of the chosen directory show up here.</source>
         <translation>Verejné miestnosti zvoleného katalógu sa objavia tu.</translation>
+    </message>
+    <message>
+        <source>Request sent. The room&apos;s moderators decide; an invitation appears in the chat list.</source>
+        <translation>Žiadosť odoslaná. Rozhodnú moderátori miestnosti; pozvánka sa objaví v zozname chatov.</translation>
+    </message>
+    <message>
+        <source>Ask to join</source>
+        <translation>Požiadať o vstup</translation>
     </message>
 </context>
 <context>
@@ -1049,6 +1143,18 @@
         <source>Set up cross-signing</source>
         <translation>Nastaviť krížové podpisovanie</translation>
     </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Kľúče miestností</translation>
+    </message>
+    <message>
+        <source>Your room keys as a file locked with a passphrase, for a device without the backup, or to read history from another client.</source>
+        <translation>Tvoje kľúče miestností ako súbor zamknutý heslovou frázou – pre zariadenie bez zálohy alebo na čítanie histórie z iného klienta.</translation>
+    </message>
+    <message>
+        <source>Export or import room keys</source>
+        <translation>Exportovať alebo importovať kľúče miestností</translation>
+    </message>
 </context>
 <context>
     <name>ErrorLogPage</name>
@@ -1078,6 +1184,108 @@
     <message>
         <source>Forward to</source>
         <translation>Preposlať</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetActions</name>
+    <message>
+        <source>Your server wants your password for this. Nothing has been changed yet.</source>
+        <translation>Tvoj server na to žiada tvoje heslo. Zatiaľ sa nič nezmenilo.</translation>
+    </message>
+    <message>
+        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
+        <translation>Server heslo neprijal. Stará záloha kľúčov už možno neexistuje; začni znova.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
+        <translation>Reset bol zastavený. Stará záloha kľúčov už možno neexistuje; začni znova, aby si ho dokončil.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Start again to finish the reset.</source>
+        <translation>Schválenie neprišlo včas. Začni znova, aby si reset dokončil.</translation>
+    </message>
+    <message>
+        <source>A reset is already running.</source>
+        <translation>Reset už prebieha.</translation>
+    </message>
+    <message>
+        <source>Your server named no secure page to approve the reset.</source>
+        <translation>Tvoj server neuviedol žiadnu zabezpečenú stránku na schválenie resetu.</translation>
+    </message>
+    <message>
+        <source>The reset was not confirmed.</source>
+        <translation>Reset nebol potvrdený.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Neprihlásené.</translation>
+    </message>
+    <message>
+        <source>The reset failed. Start again to finish it.</source>
+        <translation>Reset zlyhal. Začni znova, aby si ho dokončil.</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityResetPage</name>
+    <message>
+        <source>Done. This device holds a new identity. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Hotovo. Toto zariadenie má novú identitu. Teraz nastav novú zálohu kľúčov a znova over svoje ostatné zariadenia.</translation>
+    </message>
+    <message>
+        <source>Really reset your identity?</source>
+        <translation>Naozaj resetovať identitu?</translation>
+    </message>
+    <message>
+        <source>Encryption identity</source>
+        <translation>Šifrovacia identita</translation>
+    </message>
+    <message>
+        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Najprv sa zmaže tvoja záloha kľúčov. Správy, ktoré teraz nedokážeš prečítať, zostanú nečitateľné navždy a každá osoba aj každé zariadenie ťa musí znova overiť.</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Resetovať</translation>
+    </message>
+    <message>
+        <source>Reset identity</source>
+        <translation>Resetovať identitu</translation>
+    </message>
+    <message>
+        <source>Only for when your recovery key is lost and none of your other devices is verified. A reset cannot be undone: the key backup on the server is deleted, encrypted history this device cannot read now is lost, and everybody who verified you sees a warning until they verify you again.</source>
+        <translation>Len pre prípad, že je kľúč na obnovenie stratený a žiadne z tvojich ostatných zariadení nie je overené. Reset sa nedá vrátiť: záloha kľúčov na serveri sa zmaže, šifrovaná história, ktorú toto zariadenie teraz nedokáže prečítať, sa stratí a každý, kto ťa overil, uvidí varovanie, kým ťa znova neoverí.</translation>
+    </message>
+    <message>
+        <source>If you still have the recovery key or a verified device, go back and use that instead.</source>
+        <translation>Ak ešte máš kľúč na obnovenie alebo overené zariadenie, vráť sa a použi radšej to.</translation>
+    </message>
+    <message>
+        <source>I understand and want to reset</source>
+        <translation>Rozumiem a chcem resetovať</translation>
+    </message>
+    <message>
+        <source>Arms the button below.</source>
+        <translation>Odistí tlačidlo nižšie.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Tvoje heslo</translation>
+    </message>
+    <message>
+        <source>Approve the reset on your account page in the browser, then come back. This page waits.</source>
+        <translation>Schváľ reset na stránke svojho účtu v prehliadači a potom sa vráť. Táto stránka počká.</translation>
+    </message>
+    <message>
+        <source>Open the account page again</source>
+        <translation>Znova otvoriť stránku účtu</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Zastaviť</translation>
+    </message>
+    <message>
+        <source>Set up the key backup</source>
+        <translation>Nastaviť zálohu kľúčov</translation>
     </message>
 </context>
 <context>
@@ -1166,6 +1374,33 @@
     <message>
         <source>The room appears in the list once the server has answered. Joining a large public room can take a moment.</source>
         <translation>Miestnosť sa objaví v zozname, len čo server odpovie. Vstup do veľkej verejnej miestnosti môže chvíľu trvať.</translation>
+    </message>
+</context>
+<context>
+    <name>KnockRequestsPage</name>
+    <message>
+        <source>Requests to join</source>
+        <translation>Žiadosti o vstup</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Načítať znovu</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Prijať</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Odmietnuť</translation>
+    </message>
+    <message>
+        <source>Declining</source>
+        <translation>Odmietanie</translation>
+    </message>
+    <message>
+        <source>No open requests</source>
+        <translation>Žiadne otvorené žiadosti</translation>
     </message>
 </context>
 <context>
@@ -1661,6 +1896,46 @@
     <message>
         <source>Set power level</source>
         <translation>Nastaviť úroveň oprávnení</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n messages removed.</source>
+        <translation>
+            <numerusform>Odstránená %n správa.</numerusform>
+            <numerusform>Odstránené %n správy.</numerusform>
+            <numerusform>Odstránených %n správ.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n could not be removed.</source>
+        <translation>
+            <numerusform>%n sa nepodarilo odstrániť.</numerusform>
+            <numerusform>%n sa nepodarilo odstrániť.</numerusform>
+            <numerusform>%n sa nepodarilo odstrániť.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove this person&apos;s recent messages?</source>
+        <translation>Odstrániť nedávne správy tejto osoby?</translation>
+    </message>
+    <message numerus="yes">
+        <source>Up to %n of their latest messages in this room are removed for everyone. This cannot be undone.</source>
+        <translation>
+            <numerusform>Pre všetkých sa odstráni najviac %n z jej posledných správ v tejto miestnosti. Nedá sa to vrátiť.</numerusform>
+            <numerusform>Pre všetkých sa odstráni najviac %n z jej posledných správ v tejto miestnosti. Nedá sa to vrátiť.</numerusform>
+            <numerusform>Pre všetkých sa odstráni najviac %n z jej posledných správ v tejto miestnosti. Nedá sa to vrátiť.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Odstrániť</translation>
+    </message>
+    <message>
+        <source>Removing…</source>
+        <translation>Odstraňovanie…</translation>
+    </message>
+    <message>
+        <source>Remove recent messages</source>
+        <translation>Odstrániť nedávne správy</translation>
     </message>
 </context>
 <context>
@@ -2680,6 +2955,29 @@
     </message>
 </context>
 <context>
+    <name>RemoveDeviceDialog</name>
+    <message>
+        <source>Continue</source>
+        <translation>Pokračovať</translation>
+    </message>
+    <message>
+        <source>Sign out</source>
+        <translation>Odhlásiť</translation>
+    </message>
+    <message>
+        <source>Your account is managed on your server&apos;s account page. It opens in the browser with this device selected; sign it out there.</source>
+        <translation>Tvoj účet sa spravuje na stránke účtu tvojho servera. Otvorí sa v prehliadači s vybraným týmto zariadením; odhlás ho tam.</translation>
+    </message>
+    <message>
+        <source>The device is signed out and loses access to your encrypted messages. Whoever uses it has to sign in again.</source>
+        <translation>Zariadenie sa odhlási a stratí prístup k tvojim šifrovaným správam. Kto ho používa, musí sa znova prihlásiť.</translation>
+    </message>
+    <message>
+        <source>Your password</source>
+        <translation>Tvoje heslo</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -2704,6 +3002,220 @@
     <message>
         <source>Left rooms (%1)</source>
         <translation>Opustené miestnosti (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminActions</name>
+    <message>
+        <source>Your role in this room does not allow that.</source>
+        <translation>Tvoja rola v tejto miestnosti to nedovoľuje.</translation>
+    </message>
+    <message>
+        <source>These lists would shut out your own server. Nobody here could undo that, so nothing was sent.</source>
+        <translation>Tieto zoznamy by vylúčili tvoj vlastný server. Nikto tu by to nemohol vrátiť, preto sa nič neodoslalo.</translation>
+    </message>
+    <message>
+        <source>This room or server does not support that.</source>
+        <translation>Táto miestnosť alebo server to nepodporuje.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current setting, so nothing was changed.</source>
+        <translation>Server sa nepodarilo opýtať na aktuálne nastavenie, preto sa nič nezmenilo.</translation>
+    </message>
+    <message>
+        <source>This address is already taken.</source>
+        <translation>Táto adresa je už obsadená.</translation>
+    </message>
+    <message>
+        <source>That value is not valid here.</source>
+        <translation>Táto hodnota tu nie je platná.</translation>
+    </message>
+    <message>
+        <source>Only a joined room can be changed.</source>
+        <translation>Meniť sa dá len miestnosť, v ktorej si členom.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Neprihlásené.</translation>
+    </message>
+    <message>
+        <source>The server refused the request.</source>
+        <translation>Server požiadavku odmietol.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomAdminPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Uložené</translation>
+    </message>
+    <message>
+        <source>The room was upgraded. The old room now points to the new one, and its members are asked to follow.</source>
+        <translation>Miestnosť bola povýšená. Stará miestnosť teraz odkazuje na novú a jej členovia sú vyzvaní, aby prešli.</translation>
+    </message>
+    <message>
+        <source>Invited people only</source>
+        <translation>Len pozvaní</translation>
+    </message>
+    <message>
+        <source>Anyone may ask to join</source>
+        <translation>Ktokoľvek môže požiadať o vstup</translation>
+    </message>
+    <message>
+        <source>Anyone may join</source>
+        <translation>Ktokoľvek môže vstúpiť</translation>
+    </message>
+    <message>
+        <source>Members of the space</source>
+        <translation>Členovia priestoru</translation>
+    </message>
+    <message>
+        <source>Members of the space, others may ask</source>
+        <translation>Členovia priestoru, ostatní môžu požiadať</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Neznáme</translation>
+    </message>
+    <message>
+        <source>Members, also from before they joined</source>
+        <translation>Členovia, aj z času pred vstupom</translation>
+    </message>
+    <message>
+        <source>Members, from their invitation on</source>
+        <translation>Členovia, od svojho pozvania</translation>
+    </message>
+    <message>
+        <source>Members, from their joining on</source>
+        <translation>Členovia, od svojho vstupu</translation>
+    </message>
+    <message>
+        <source>Anyone, also without joining</source>
+        <translation>Ktokoľvek, aj bez vstupu</translation>
+    </message>
+    <message>
+        <source>Let anyone join?</source>
+        <translation>Povoliť vstup komukoľvek?</translation>
+    </message>
+    <message>
+        <source>Anyone who knows the address can join and read what is written from then on, without asking.</source>
+        <translation>Ktokoľvek, kto pozná adresu, môže bez pýtania vstúpiť a čítať, čo sa odvtedy napíše.</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation>Povoliť</translation>
+    </message>
+    <message>
+        <source>Make the history readable for anyone?</source>
+        <translation>Sprístupniť históriu na čítanie komukoľvek?</translation>
+    </message>
+    <message>
+        <source>Anyone can read new messages without joining, also from outside your server. In an encrypted room only members can decrypt them.</source>
+        <translation>Ktokoľvek môže čítať nové správy bez vstupu, aj mimo tvojho servera. V šifrovanej miestnosti ich môžu dešifrovať len členovia.</translation>
+    </message>
+    <message>
+        <source>Make readable</source>
+        <translation>Sprístupniť</translation>
+    </message>
+    <message>
+        <source>Upgrade this room?</source>
+        <translation>Povýšiť túto miestnosť?</translation>
+    </message>
+    <message>
+        <source>A new room of version %1 replaces this one. Everybody has to move over, the old room stays as an archive, and this cannot be undone.</source>
+        <translation>Túto miestnosť nahradí nová miestnosť verzie %1. Všetci musia prejsť, stará miestnosť zostane ako archív a nedá sa to vrátiť.</translation>
+    </message>
+    <message>
+        <source>Upgrade</source>
+        <translation>Povýšiť</translation>
+    </message>
+    <message>
+        <source>Requests to join</source>
+        <translation>Žiadosti o vstup</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Prístup serverov</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Načítať znovu</translation>
+    </message>
+    <message>
+        <source>Joining and history</source>
+        <translation>Vstup a história</translation>
+    </message>
+    <message>
+        <source>Who may join</source>
+        <translation>Kto môže vstúpiť</translation>
+    </message>
+    <message>
+        <source>Tap to change</source>
+        <translation>Ťukni pre zmenu</translation>
+    </message>
+    <message>
+        <source>Read only: your role does not allow a change, or the server could not be asked.</source>
+        <translation>Len na čítanie: tvoja rola zmenu nedovoľuje alebo sa nepodarilo opýtať servera.</translation>
+    </message>
+    <message>
+        <source>Who reads the history</source>
+        <translation>Kto číta históriu</translation>
+    </message>
+    <message>
+        <source>Applies to messages from now on. Older ones keep the rule they were written under.</source>
+        <translation>Platí pre správy odteraz. Staršie si ponechajú pravidlo, podľa ktorého boli napísané.</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>Adresy</translation>
+    </message>
+    <message>
+        <source>This room has no address. People join it by invitation or through a space.</source>
+        <translation>Táto miestnosť nemá adresu. Vstupuje sa do nej na pozvanie alebo cez priestor.</translation>
+    </message>
+    <message>
+        <source>main address</source>
+        <translation>hlavná adresa</translation>
+    </message>
+    <message>
+        <source>Make main address</source>
+        <translation>Nastaviť ako hlavnú adresu</translation>
+    </message>
+    <message>
+        <source>Remove address</source>
+        <translation>Odstrániť adresu</translation>
+    </message>
+    <message>
+        <source>New address, ends in :%1</source>
+        <translation>Nová adresa, končí na :%1</translation>
+    </message>
+    <message>
+        <source>New address</source>
+        <translation>Nová adresa</translation>
+    </message>
+    <message>
+        <source>Add address</source>
+        <translation>Pridať adresu</translation>
+    </message>
+    <message>
+        <source>Room version</source>
+        <translation>Verzia miestnosti</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>Verzia %1</translation>
+    </message>
+    <message>
+        <source>Upgrade to version</source>
+        <translation>Povýšiť na verziu</translation>
+    </message>
+    <message>
+        <source>Upgrade room</source>
+        <translation>Povýšiť miestnosť</translation>
+    </message>
+    <message>
+        <source>Only a version your server calls stable is accepted.</source>
+        <translation>Prijme sa len verzia, ktorú tvoj server označuje ako stabilnú.</translation>
     </message>
 </context>
 <context>
@@ -2898,6 +3410,164 @@
     <message>
         <source>Edit room</source>
         <translation>Upraviť miestnosť</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeyActions</name>
+    <message>
+        <source>The two passphrases differ.</source>
+        <translation>Obe heslové frázy sa líšia.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The passphrase needs at least %n characters.</source>
+        <translation>
+            <numerusform>Heslová fráza musí mať aspoň %n znak.</numerusform>
+            <numerusform>Heslová fráza musí mať aspoň %n znaky.</numerusform>
+            <numerusform>Heslová fráza musí mať aspoň %n znakov.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Enter the passphrase first.</source>
+        <translation>Najprv zadaj heslovú frázu.</translation>
+    </message>
+    <message>
+        <source>Wrong passphrase, or the file was changed.</source>
+        <translation>Nesprávna heslová fráza alebo bol súbor zmenený.</translation>
+    </message>
+    <message>
+        <source>This is not a room key export.</source>
+        <translation>Toto nie je export kľúčov miestností.</translation>
+    </message>
+    <message>
+        <source>The file opens with this passphrase but its content is damaged.</source>
+        <translation>Súbor sa touto heslovou frázou otvorí, ale jeho obsah je poškodený.</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a room key export.</source>
+        <translation>Súbor je príliš veľký na to, aby bol exportom kľúčov miestností.</translation>
+    </message>
+    <message>
+        <source>There are no room keys on this device yet. Nothing was written.</source>
+        <translation>Na tomto zariadení zatiaľ nie sú žiadne kľúče miestností. Nič sa nezapísalo.</translation>
+    </message>
+    <message>
+        <source>An export or import is already running.</source>
+        <translation>Export alebo import už prebieha.</translation>
+    </message>
+    <message>
+        <source>The written file could not be read back, so it was removed. Nothing was kept.</source>
+        <translation>Zapísaný súbor sa nepodarilo spätne prečítať, preto bol odstránený. Nič sa neponechalo.</translation>
+    </message>
+    <message>
+        <source>The file could not be written.</source>
+        <translation>Súbor sa nepodarilo zapísať.</translation>
+    </message>
+    <message>
+        <source>The file could not be read.</source>
+        <translation>Súbor sa nepodarilo prečítať.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Neprihlásené.</translation>
+    </message>
+    <message>
+        <source>The room keys could not be imported.</source>
+        <translation>Kľúče miestností sa nepodarilo importovať.</translation>
+    </message>
+</context>
+<context>
+    <name>RoomKeysPage</name>
+    <message numerus="yes">
+        <source>%n room keys written to %1 in the folder %2. The file opens only with the passphrase.</source>
+        <translation>
+            <numerusform>%n kľúč miestnosti zapísaný do %1 v priečinku %2. Súbor sa otvorí len s heslovou frázou.</numerusform>
+            <numerusform>%n kľúče miestností zapísané do %1 v priečinku %2. Súbor sa otvorí len s heslovou frázou.</numerusform>
+            <numerusform>%n kľúčov miestností zapísaných do %1 v priečinku %2. Súbor sa otvorí len s heslovou frázou.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n of the room keys in the file were new here.</source>
+        <translation>
+            <numerusform>%n z kľúčov miestností v súbore bol tu nový.</numerusform>
+            <numerusform>%n z kľúčov miestností v súbore boli tu nové.</numerusform>
+            <numerusform>%n z kľúčov miestností v súbore bolo tu nových.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The file holds %n room keys.</source>
+        <translation>
+            <numerusform>Súbor obsahuje %n kľúč miestnosti.</numerusform>
+            <numerusform>Súbor obsahuje %n kľúče miestností.</numerusform>
+            <numerusform>Súbor obsahuje %n kľúčov miestností.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Room keys</source>
+        <translation>Kľúče miestností</translation>
+    </message>
+    <message>
+        <source>A room key export is a file with the keys of your encrypted messages, locked with a passphrase you choose. Any Matrix client can read it back. Whoever has the file and the passphrase can read your encrypted history.</source>
+        <translation>Export kľúčov miestností je súbor s kľúčmi tvojich šifrovaných správ, zamknutý heslovou frázou, ktorú si zvolíš. Každý klient Matrix ho dokáže načítať späť. Kto má súbor aj heslovú frázu, môže čítať tvoju šifrovanú históriu.</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Export</translation>
+    </message>
+    <message numerus="yes">
+        <source>Passphrase, at least %n characters</source>
+        <translation>
+            <numerusform>Heslová fráza, aspoň %n znak</numerusform>
+            <numerusform>Heslová fráza, aspoň %n znaky</numerusform>
+            <numerusform>Heslová fráza, aspoň %n znakov</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Passphrase</source>
+        <translation>Heslová fráza</translation>
+    </message>
+    <message>
+        <source>The passphrases differ</source>
+        <translation>Heslové frázy sa líšia</translation>
+    </message>
+    <message>
+        <source>Repeat the passphrase</source>
+        <translation>Zopakuj heslovú frázu</translation>
+    </message>
+    <message>
+        <source>Export room keys</source>
+        <translation>Exportovať kľúče miestností</translation>
+    </message>
+    <message>
+        <source>The file is written into %1 and read back with the passphrase before it counts. An earlier export is never replaced.</source>
+        <translation>Súbor sa zapíše do %1 a predtým, než sa započíta, sa prečíta späť s heslovou frázou. Skorší export sa nikdy nenahradí.</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>Import</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Súbor</translation>
+    </message>
+    <message>
+        <source>Choose</source>
+        <translation>Vybrať</translation>
+    </message>
+    <message>
+        <source>Passphrase of the file</source>
+        <translation>Heslová fráza súboru</translation>
+    </message>
+    <message>
+        <source>Import room keys</source>
+        <translation>Importovať kľúče miestností</translation>
+    </message>
+    <message>
+        <source>Keys this device already holds stay as they are. Nothing is deleted.</source>
+        <translation>Kľúče, ktoré toto zariadenie už má, zostanú bez zmeny. Nič sa nezmaže.</translation>
+    </message>
+    <message>
+        <source>Room key export</source>
+        <translation>Export kľúčov miestností</translation>
     </message>
 </context>
 <context>
@@ -3420,6 +4090,14 @@
         <source>Change it anyway?</source>
         <translation>Napriek tomu zmeniť?</translation>
     </message>
+    <message>
+        <source>Access</source>
+        <translation>Prístup</translation>
+    </message>
+    <message>
+        <source>Joining, history and addresses</source>
+        <translation>Vstup, história a adresy</translation>
+    </message>
 </context>
 <context>
     <name>SearchPage</name>
@@ -3769,6 +4447,57 @@
     <message>
         <source>The server has not taken it for half an hour. Send it again, or discard it.</source>
         <translation>Server to už pol hodiny neprijal. Pošli to znova alebo to zahoď.</translation>
+    </message>
+</context>
+<context>
+    <name>ServerAclPage</name>
+    <message>
+        <source>Saved</source>
+        <translation>Uložené</translation>
+    </message>
+    <message>
+        <source>Change the server access?</source>
+        <translation>Zmeniť prístup serverov?</translation>
+    </message>
+    <message>
+        <source>Servers left out can no longer take part: their users stop receiving messages and cannot write. Your own server is always kept.</source>
+        <translation>Vynechané servery sa už nemôžu zúčastňovať: ich používatelia prestanú dostávať správy a nemôžu písať. Tvoj vlastný server zostane vždy zachovaný.</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>Zmeniť</translation>
+    </message>
+    <message>
+        <source>Server access</source>
+        <translation>Prístup serverov</translation>
+    </message>
+    <message>
+        <source>One server per line. * stands for any run of characters, ? for one. A server must be allowed and not denied to take part.</source>
+        <translation>Jeden server na riadok. * znamená ľubovoľný reťazec znakov, ? jeden znak. Aby sa server mohol zúčastňovať, musí byť povolený a nesmie byť zakázaný.</translation>
+    </message>
+    <message>
+        <source>The server could not be asked about the current lists, so they cannot be changed now.</source>
+        <translation>Server sa nepodarilo opýtať na aktuálne zoznamy, preto sa teraz nedajú zmeniť.</translation>
+    </message>
+    <message>
+        <source>Allowed servers</source>
+        <translation>Povolené servery</translation>
+    </message>
+    <message>
+        <source>Denied servers</source>
+        <translation>Zakázané servery</translation>
+    </message>
+    <message>
+        <source>Allow servers addressed by IP</source>
+        <translation>Povoliť servery adresované cez IP</translation>
+    </message>
+    <message>
+        <source>Servers without a name are a common way around a deny list.</source>
+        <translation>Servery bez mena sú bežný spôsob, ako obísť zoznam zákazov.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Uložiť</translation>
     </message>
 </context>
 <context>

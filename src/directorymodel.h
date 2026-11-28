@@ -18,6 +18,7 @@ public:
         MembersRole,
         AvatarRole,
         CanJoinRole,
+        CanKnockRole,
     };
 
     explicit DirectoryModel(QObject *parent = nullptr);
