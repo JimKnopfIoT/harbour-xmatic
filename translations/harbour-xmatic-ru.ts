@@ -1310,6 +1310,58 @@
         <source>You can ignore somebody from their profile.</source>
         <translation>Игнорировать кого-либо можно из его профиля.</translation>
     </message>
+    <message>
+        <source>Block all invitations</source>
+        <translation>Блокировать все приглашения</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not support this setting.</source>
+        <translation>Твой домашний сервер не поддерживает эту настройку.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked. Tap to try again.</source>
+        <translation>Не удалось опросить твой домашний сервер. Нажми, чтобы попробовать снова.</translation>
+    </message>
+    <message>
+        <source>Your homeserver refuses every invitation to your account, in every client. Rooms you are in stay as they are, and you can still join public rooms.</source>
+        <translation>Твой домашний сервер отклоняет любое приглашение в твою учётную запись, в любом клиенте. Комнаты, в которых ты состоишь, остаются как есть, и ты по-прежнему можешь входить в публичные комнаты.</translation>
+    </message>
+    <message>
+        <source>The list could not be loaded. Pull down to try again.</source>
+        <translation>Не удалось загрузить список. Потяни вниз, чтобы попробовать снова.</translation>
+    </message>
+    <message>
+        <source>Blocked servers</source>
+        <translation>Заблокированные серверы</translation>
+    </message>
+    <message>
+        <source>Invitations from these servers, and from every server below them, are refused by your homeserver, in every client. xmatic declines any that still arrive.</source>
+        <translation>Твой домашний сервер отклоняет приглашения с этих серверов и со всех серверов под ними, в любом клиенте. xmatic отклоняет те, что всё же придут.</translation>
+    </message>
+    <message>
+        <source>xmatic declines invitations from these servers, and from every server below them, as they arrive and while it runs. Other apps show them until then. The person who invited you sees the decline.</source>
+        <translation>xmatic отклоняет приглашения с этих серверов и со всех серверов под ними сразу по приходе, пока работает. Другие приложения до этого их показывают. Пригласивший тебя увидит отказ.</translation>
+    </message>
+    <message>
+        <source>No longer blocking</source>
+        <translation>Больше не заблокирован</translation>
+    </message>
+    <message>
+        <source>Block a server</source>
+        <translation>Заблокировать сервер</translation>
+    </message>
+    <message>
+        <source>Block this server?</source>
+        <translation>Заблокировать этот сервер?</translation>
+    </message>
+    <message>
+        <source>Invitations from it, and from every server below it, are declined from now on - the ones waiting too.</source>
+        <translation>Приглашения с него и со всех серверов под ним теперь отклоняются — в том числе уже ожидающие.</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Заблокировать</translation>
+    </message>
 </context>
 <context>
     <name>ImageViewPage</name>
@@ -1344,6 +1396,17 @@
     <message>
         <source>This picture is not shown on this device. Save or share it from the pull-down menu.</source>
         <translation>Это изображение не показывается на этом устройстве. Сохрани его или поделись им из выпадающего меню.</translation>
+    </message>
+</context>
+<context>
+    <name>InviteBlock</name>
+    <message>
+        <source>Your homeserver does not support blocking invitations.</source>
+        <translation>Твой домашний сервер не поддерживает блокировку приглашений.</translation>
+    </message>
+    <message>
+        <source>The setting could not be changed.</source>
+        <translation>Не удалось изменить настройку.</translation>
     </message>
 </context>
 <context>
@@ -1937,6 +2000,10 @@
         <source>Remove recent messages</source>
         <translation>Удалить недавние сообщения</translation>
     </message>
+    <message>
+        <source>Report</source>
+        <translation>Пожаловаться</translation>
+    </message>
 </context>
 <context>
     <name>MessageActionsPage</name>
@@ -1991,6 +2058,10 @@
     <message>
         <source>Convert to text</source>
         <translation>Преобразовать в текст</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Пожаловаться</translation>
     </message>
 </context>
 <context>
@@ -2196,6 +2267,10 @@
     <message>
         <source>edited</source>
         <translation>изменено</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Пожаловаться</translation>
     </message>
 </context>
 <context>
@@ -2978,6 +3053,96 @@
     </message>
 </context>
 <context>
+    <name>ReportActions</name>
+    <message>
+        <source>Reported to your homeserver and declined.</source>
+        <translation>Жалоба отправлена на твой домашний сервер, приглашение отклонено.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot take reports of rooms, so the person who invited you was reported. The invitation is declined.</source>
+        <translation>Твой домашний сервер не принимает жалобы на комнаты, поэтому жалоба подана на пригласившего тебя человека. Приглашение отклонено.</translation>
+    </message>
+    <message>
+        <source>Declined, but the report could not be sent.</source>
+        <translation>Отклонено, но жалобу отправить не удалось.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver.</source>
+        <translation>Жалоба отправлена на твой домашний сервер.</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not accept this kind of report.</source>
+        <translation>Твой домашний сервер не принимает такие жалобы.</translation>
+    </message>
+    <message>
+        <source>The reason is too long.</source>
+        <translation>Причина слишком длинная.</translation>
+    </message>
+    <message>
+        <source>This invitation is no longer open.</source>
+        <translation>Это приглашение больше не действует.</translation>
+    </message>
+    <message>
+        <source>Only messages in a room you are in can be reported.</source>
+        <translation>Пожаловаться можно только на сообщения в комнатах, где ты состоишь.</translation>
+    </message>
+    <message>
+        <source>This address cannot be reported.</source>
+        <translation>На этот адрес нельзя пожаловаться.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Вход не выполнен.</translation>
+    </message>
+    <message>
+        <source>The report could not be sent.</source>
+        <translation>Не удалось отправить жалобу.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver, but the invitation could not be declined. It is still open.</source>
+        <translation>Жалоба отправлена на твой домашний сервер, но отклонить приглашение не удалось. Оно всё ещё действует.</translation>
+    </message>
+    <message>
+        <source>Neither the report nor the decline went through. The invitation is still open.</source>
+        <translation>Не прошли ни жалоба, ни отклонение. Приглашение всё ещё действует.</translation>
+    </message>
+</context>
+<context>
+    <name>ReportDialog</name>
+    <message>
+        <source>Report this invitation and decline it?</source>
+        <translation>Пожаловаться на это приглашение и отклонить его?</translation>
+    </message>
+    <message>
+        <source>Report this message?</source>
+        <translation>Пожаловаться на это сообщение?</translation>
+    </message>
+    <message>
+        <source>Report this person?</source>
+        <translation>Пожаловаться на этого человека?</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Пожаловаться и отклонить</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Пожаловаться</translation>
+    </message>
+    <message>
+        <source>Reason (optional)</source>
+        <translation>Причина (необязательно)</translation>
+    </message>
+    <message>
+        <source>The report goes to the moderators of your own homeserver. The reported side is not told.</source>
+        <translation>Жалоба уходит модераторам твоего собственного домашнего сервера. Другая сторона об этом не узнает.</translation>
+    </message>
+    <message>
+        <source>xmatic also declines the invitation, whether or not the report goes through. The person who invited you sees the decline, not the report.</source>
+        <translation>xmatic также отклоняет приглашение, независимо от того, дойдёт ли жалоба. Пригласивший тебя увидит отказ, но не жалобу.</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -3704,6 +3869,10 @@
         <source>Mark as unread</source>
         <translation>Отметить непрочитанным</translation>
     </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Пожаловаться и отклонить</translation>
+    </message>
 </context>
 <context>
     <name>RoomPage</name>
@@ -3978,6 +4147,10 @@
     <message>
         <source>It is no longer waiting to be sent.</source>
         <translation>Это больше не ждёт отправки.</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Пожаловаться и отклонить</translation>
     </message>
 </context>
 <context>
@@ -4498,6 +4671,25 @@
     <message>
         <source>Save</source>
         <translation>Сохранить</translation>
+    </message>
+</context>
+<context>
+    <name>ServerBlock</name>
+    <message>
+        <source>That is not a server name. Enter it like matrix.example.org.</source>
+        <translation>Это не имя сервера. Введи его как matrix.example.org.</translation>
+    </message>
+    <message>
+        <source>The list is full.</source>
+        <translation>Список заполнен.</translation>
+    </message>
+    <message>
+        <source>The list could not be changed.</source>
+        <translation>Не удалось изменить список.</translation>
+    </message>
+    <message>
+        <source>That is your own homeserver.</source>
+        <translation>Это твой собственный домашний сервер.</translation>
     </message>
 </context>
 <context>

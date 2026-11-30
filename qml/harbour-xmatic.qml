@@ -168,6 +168,13 @@ ApplicationWindow {
         pageStack.push(Qt.resolvedUrl("pages/SecurityStatusPage.qml"))
     }
 
+    // A report outlives the page it was made on: a declined invitation pops it.
+    Connections {
+        target: matrix.reports
+        onDone: Notices.show(message, Notice.Long, Notice.Bottom)
+        onFailed: Notices.show(message, Notice.Long, Notice.Bottom)
+    }
+
     Connections {
         target: pageStack
         // One handler, both jobs: QML refuses a type that binds the same signal twice

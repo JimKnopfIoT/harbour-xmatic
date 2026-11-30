@@ -54,6 +54,15 @@ Item {
         return item.threadRoot && item.threadRoot.length > 0 ? item.threadRoot : (item.eventId || "")
     }
 
+    // Menu and actions page alike: one report, to the own server's moderators.
+    function report(eventId, body) {
+        if (!eventId || eventId.length === 0) {
+            return
+        }
+        pageStack.push(Qt.resolvedUrl("ReportDialog.qml"),
+                       { kind: "event", roomId: actions.page.roomId, eventId: eventId, subject: body || "" })
+    }
+
     function openThread(item) {
         var root = actions.threadRootOf(item)
         if (root.length === 0) {

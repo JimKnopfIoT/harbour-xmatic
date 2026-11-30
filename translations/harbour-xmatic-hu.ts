@@ -1306,6 +1306,58 @@
         <source>You can ignore somebody from their profile.</source>
         <translation>Valakit a profiljából mellőzhetsz.</translation>
     </message>
+    <message>
+        <source>Block all invitations</source>
+        <translation>Minden meghívó letiltása</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not support this setting.</source>
+        <translation>Az otthoni kiszolgálód nem támogatja ezt a beállítást.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked. Tap to try again.</source>
+        <translation>Az otthoni kiszolgálódat nem sikerült megkérdezni. Koppints az újrapróbáláshoz.</translation>
+    </message>
+    <message>
+        <source>Your homeserver refuses every invitation to your account, in every client. Rooms you are in stay as they are, and you can still join public rooms.</source>
+        <translation>Az otthoni kiszolgálód minden meghívót elutasít a fiókodba, minden kliensben. A szobák, amelyekben benne vagy, maradnak, ahogy vannak, és nyilvános szobákhoz továbbra is csatlakozhatsz.</translation>
+    </message>
+    <message>
+        <source>The list could not be loaded. Pull down to try again.</source>
+        <translation>A listát nem sikerült betölteni. Húzd le az újrapróbáláshoz.</translation>
+    </message>
+    <message>
+        <source>Blocked servers</source>
+        <translation>Letiltott kiszolgálók</translation>
+    </message>
+    <message>
+        <source>Invitations from these servers, and from every server below them, are refused by your homeserver, in every client. xmatic declines any that still arrive.</source>
+        <translation>Az otthoni kiszolgálód elutasítja a meghívókat ezekről a kiszolgálókról és az alattuk lévő összes kiszolgálóról, minden kliensben. Az xmatic elutasítja azokat, amelyek mégis megérkeznek.</translation>
+    </message>
+    <message>
+        <source>xmatic declines invitations from these servers, and from every server below them, as they arrive and while it runs. Other apps show them until then. The person who invited you sees the decline.</source>
+        <translation>Az xmatic elutasítja a meghívókat ezekről a kiszolgálókról és az alattuk lévő összes kiszolgálóról, amint megérkeznek, amíg fut. Más alkalmazások addig megjelenítik őket. Aki meghívott, látja az elutasítást.</translation>
+    </message>
+    <message>
+        <source>No longer blocking</source>
+        <translation>Már nincs letiltva</translation>
+    </message>
+    <message>
+        <source>Block a server</source>
+        <translation>Kiszolgáló letiltása</translation>
+    </message>
+    <message>
+        <source>Block this server?</source>
+        <translation>Letiltod ezt a kiszolgálót?</translation>
+    </message>
+    <message>
+        <source>Invitations from it, and from every server below it, are declined from now on - the ones waiting too.</source>
+        <translation>A róla és az alatta lévő összes kiszolgálóról érkező meghívókat mostantól elutasítjuk – a már várakozókat is.</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Letiltás</translation>
+    </message>
 </context>
 <context>
     <name>ImageViewPage</name>
@@ -1340,6 +1392,17 @@
     <message>
         <source>This picture is not shown on this device. Save or share it from the pull-down menu.</source>
         <translation>Ez a kép ezen az eszközön nem jelenik meg. Mentsd vagy oszd meg a lenyíló menüből.</translation>
+    </message>
+</context>
+<context>
+    <name>InviteBlock</name>
+    <message>
+        <source>Your homeserver does not support blocking invitations.</source>
+        <translation>Az otthoni kiszolgálód nem támogatja a meghívók letiltását.</translation>
+    </message>
+    <message>
+        <source>The setting could not be changed.</source>
+        <translation>A beállítást nem sikerült módosítani.</translation>
     </message>
 </context>
 <context>
@@ -1927,6 +1990,10 @@
         <source>Remove recent messages</source>
         <translation>Legutóbbi üzenetek eltávolítása</translation>
     </message>
+    <message>
+        <source>Report</source>
+        <translation>Jelentés</translation>
+    </message>
 </context>
 <context>
     <name>MessageActionsPage</name>
@@ -1981,6 +2048,10 @@
     <message>
         <source>Convert to text</source>
         <translation>Átalakítás szöveggé</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Jelentés</translation>
     </message>
 </context>
 <context>
@@ -2186,6 +2257,10 @@
     <message>
         <source>edited</source>
         <translation>szerkesztve</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Jelentés</translation>
     </message>
 </context>
 <context>
@@ -2966,6 +3041,96 @@
     </message>
 </context>
 <context>
+    <name>ReportActions</name>
+    <message>
+        <source>Reported to your homeserver and declined.</source>
+        <translation>Jelentve az otthoni kiszolgálódnak és elutasítva.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot take reports of rooms, so the person who invited you was reported. The invitation is declined.</source>
+        <translation>Az otthoni kiszolgálód nem fogad szobákról szóló jelentést, ezért a meghívó személyt jelentettük. A meghívó el van utasítva.</translation>
+    </message>
+    <message>
+        <source>Declined, but the report could not be sent.</source>
+        <translation>Elutasítva, de a jelentést nem sikerült elküldeni.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver.</source>
+        <translation>Jelentve az otthoni kiszolgálódnak.</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not accept this kind of report.</source>
+        <translation>Az otthoni kiszolgálód nem fogad ilyen jelentést.</translation>
+    </message>
+    <message>
+        <source>The reason is too long.</source>
+        <translation>Az indoklás túl hosszú.</translation>
+    </message>
+    <message>
+        <source>This invitation is no longer open.</source>
+        <translation>Ez a meghívó már nem érvényes.</translation>
+    </message>
+    <message>
+        <source>Only messages in a room you are in can be reported.</source>
+        <translation>Csak olyan szobák üzeneteit jelentheted, amelyekben benne vagy.</translation>
+    </message>
+    <message>
+        <source>This address cannot be reported.</source>
+        <translation>Ez a cím nem jelenthető.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Nem vagy bejelentkezve.</translation>
+    </message>
+    <message>
+        <source>The report could not be sent.</source>
+        <translation>A jelentést nem sikerült elküldeni.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver, but the invitation could not be declined. It is still open.</source>
+        <translation>Jelentve az otthoni kiszolgálódnak, de a meghívót nem sikerült elutasítani. Még nyitva van.</translation>
+    </message>
+    <message>
+        <source>Neither the report nor the decline went through. The invitation is still open.</source>
+        <translation>Sem a jelentés, sem az elutasítás nem sikerült. A meghívó még nyitva van.</translation>
+    </message>
+</context>
+<context>
+    <name>ReportDialog</name>
+    <message>
+        <source>Report this invitation and decline it?</source>
+        <translation>Jelented ezt a meghívót, és elutasítod?</translation>
+    </message>
+    <message>
+        <source>Report this message?</source>
+        <translation>Jelented ezt az üzenetet?</translation>
+    </message>
+    <message>
+        <source>Report this person?</source>
+        <translation>Jelented ezt a személyt?</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Jelentés és elutasítás</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Jelentés</translation>
+    </message>
+    <message>
+        <source>Reason (optional)</source>
+        <translation>Indoklás (nem kötelező)</translation>
+    </message>
+    <message>
+        <source>The report goes to the moderators of your own homeserver. The reported side is not told.</source>
+        <translation>A jelentés a saját otthoni kiszolgálód moderátoraihoz kerül. A jelentett fél nem tud róla.</translation>
+    </message>
+    <message>
+        <source>xmatic also declines the invitation, whether or not the report goes through. The person who invited you sees the decline, not the report.</source>
+        <translation>Az xmatic a meghívót is elutasítja, akár sikerül a jelentés, akár nem. Aki meghívott, az elutasítást látja, a jelentést nem.</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -3682,6 +3847,10 @@
         <source>Mark as unread</source>
         <translation>Megjelölés olvasatlanként</translation>
     </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Jelentés és elutasítás</translation>
+    </message>
 </context>
 <context>
     <name>RoomPage</name>
@@ -3954,6 +4123,10 @@
     <message>
         <source>It is no longer waiting to be sent.</source>
         <translation>Már nem vár elküldésre.</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Jelentés és elutasítás</translation>
     </message>
 </context>
 <context>
@@ -4474,6 +4647,25 @@
     <message>
         <source>Save</source>
         <translation>Mentés</translation>
+    </message>
+</context>
+<context>
+    <name>ServerBlock</name>
+    <message>
+        <source>That is not a server name. Enter it like matrix.example.org.</source>
+        <translation>Ez nem kiszolgálónév. Így add meg: matrix.example.org.</translation>
+    </message>
+    <message>
+        <source>The list is full.</source>
+        <translation>A lista megtelt.</translation>
+    </message>
+    <message>
+        <source>The list could not be changed.</source>
+        <translation>A listát nem sikerült módosítani.</translation>
+    </message>
+    <message>
+        <source>That is your own homeserver.</source>
+        <translation>Ez a saját otthoni kiszolgálód.</translation>
     </message>
 </context>
 <context>

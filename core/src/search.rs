@@ -52,8 +52,10 @@ pub async fn index_room(client: &Client, room_id: &str) -> Result<usize, String>
         .get_room(&parsed)
         .ok_or_else(|| "room is not known yet".to_owned())?;
 
-    let (cache, _drop_handles) = room
+    let (cache, _drop_handles) = client
         .event_cache()
+        .ok_or_else(|| "event cache unavailable".to_owned())?
+        .room(room.room_id())
         .await
         .map_err(|error| format!("event cache unavailable: {}", scrub_ids(&error.to_string())))?;
     let mut events = cache
@@ -101,14 +103,14 @@ pub async fn room(
         return Ok((Vec::new(), 0));
     }
 
-    let ids = room
+    let found = room
         .search(&query, limit, Some(offset))
         .await
         .map_err(|error| format!("search failed: {}", scrub_ids(&error.to_string())))?;
 
-    let hits = ids.len();
+    let hits = found.events.len();
     let mut rows = Vec::with_capacity(hits);
-    for (_, id) in ids {
+    for (_, id) in found.events {
         // From the cache where it has it: the index only names events that passed
         // through this device, so the fetch is the exception.
         let Ok(fetched) = room.load_or_fetch_event(&id, None).await else {

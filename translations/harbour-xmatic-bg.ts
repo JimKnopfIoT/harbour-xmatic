@@ -1308,6 +1308,58 @@
         <source>You can ignore somebody from their profile.</source>
         <translation>Можеш да пренебрегнеш някого от неговия профил.</translation>
     </message>
+    <message>
+        <source>Block all invitations</source>
+        <translation>Блокирай всички покани</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not support this setting.</source>
+        <translation>Твоят домашен сървър не поддържа тази настройка.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked. Tap to try again.</source>
+        <translation>Твоят домашен сървър не можа да бъде попитан. Докосни, за да опиташ отново.</translation>
+    </message>
+    <message>
+        <source>Your homeserver refuses every invitation to your account, in every client. Rooms you are in stay as they are, and you can still join public rooms.</source>
+        <translation>Твоят домашен сървър отказва всяка покана към профила ти, във всеки клиент. Стаите, в които си, остават каквито са, и все още можеш да се присъединяваш към публични стаи.</translation>
+    </message>
+    <message>
+        <source>The list could not be loaded. Pull down to try again.</source>
+        <translation>Списъкът не можа да бъде зареден. Дръпни надолу, за да опиташ отново.</translation>
+    </message>
+    <message>
+        <source>Blocked servers</source>
+        <translation>Блокирани сървъри</translation>
+    </message>
+    <message>
+        <source>Invitations from these servers, and from every server below them, are refused by your homeserver, in every client. xmatic declines any that still arrive.</source>
+        <translation>Домашният ти сървър отказва поканите от тези сървъри и от всички сървъри под тях, във всеки клиент. xmatic отказва онези, които все пак пристигнат.</translation>
+    </message>
+    <message>
+        <source>xmatic declines invitations from these servers, and from every server below them, as they arrive and while it runs. Other apps show them until then. The person who invited you sees the decline.</source>
+        <translation>xmatic отказва поканите от тези сървъри и от всички сървъри под тях веднага щом пристигнат, докато работи. Другите приложения ги показват дотогава. Човекът, който те е поканил, вижда отказа.</translation>
+    </message>
+    <message>
+        <source>No longer blocking</source>
+        <translation>Вече не е блокиран</translation>
+    </message>
+    <message>
+        <source>Block a server</source>
+        <translation>Блокирай сървър</translation>
+    </message>
+    <message>
+        <source>Block this server?</source>
+        <translation>Да блокираш ли този сървър?</translation>
+    </message>
+    <message>
+        <source>Invitations from it, and from every server below it, are declined from now on - the ones waiting too.</source>
+        <translation>Поканите от него и от всички сървъри под него вече се отказват – и тези, които чакат.</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Блокирай</translation>
+    </message>
 </context>
 <context>
     <name>ImageViewPage</name>
@@ -1342,6 +1394,17 @@
     <message>
         <source>This picture is not shown on this device. Save or share it from the pull-down menu.</source>
         <translation>Това изображение не се показва на това устройство. Запази го или го сподели от падащото меню.</translation>
+    </message>
+</context>
+<context>
+    <name>InviteBlock</name>
+    <message>
+        <source>Your homeserver does not support blocking invitations.</source>
+        <translation>Твоят домашен сървър не поддържа блокиране на покани.</translation>
+    </message>
+    <message>
+        <source>The setting could not be changed.</source>
+        <translation>Настройката не можа да бъде променена.</translation>
     </message>
 </context>
 <context>
@@ -1932,6 +1995,10 @@
         <source>Remove recent messages</source>
         <translation>Премахни скорошните съобщения</translation>
     </message>
+    <message>
+        <source>Report</source>
+        <translation>Докладвай</translation>
+    </message>
 </context>
 <context>
     <name>MessageActionsPage</name>
@@ -1986,6 +2053,10 @@
     <message>
         <source>Convert to text</source>
         <translation>Преобразувай в текст</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Докладвай</translation>
     </message>
 </context>
 <context>
@@ -2191,6 +2262,10 @@
     <message>
         <source>edited</source>
         <translation>редактирано</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Докладвай</translation>
     </message>
 </context>
 <context>
@@ -2972,6 +3047,96 @@
     </message>
 </context>
 <context>
+    <name>ReportActions</name>
+    <message>
+        <source>Reported to your homeserver and declined.</source>
+        <translation>Докладвано на домашния ти сървър и отказано.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot take reports of rooms, so the person who invited you was reported. The invitation is declined.</source>
+        <translation>Домашният ти сървър не приема доклади за стаи, затова е докладван човекът, който те е поканил. Поканата е отказана.</translation>
+    </message>
+    <message>
+        <source>Declined, but the report could not be sent.</source>
+        <translation>Отказано, но докладът не можа да бъде изпратен.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver.</source>
+        <translation>Докладвано на домашния ти сървър.</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not accept this kind of report.</source>
+        <translation>Домашният ти сървър не приема такъв вид доклад.</translation>
+    </message>
+    <message>
+        <source>The reason is too long.</source>
+        <translation>Причината е твърде дълга.</translation>
+    </message>
+    <message>
+        <source>This invitation is no longer open.</source>
+        <translation>Тази покана вече не е отворена.</translation>
+    </message>
+    <message>
+        <source>Only messages in a room you are in can be reported.</source>
+        <translation>Можеш да докладваш само съобщения в стаи, в които си.</translation>
+    </message>
+    <message>
+        <source>This address cannot be reported.</source>
+        <translation>Този адрес не може да бъде докладван.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Не си влязъл.</translation>
+    </message>
+    <message>
+        <source>The report could not be sent.</source>
+        <translation>Докладът не можа да бъде изпратен.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver, but the invitation could not be declined. It is still open.</source>
+        <translation>Докладвано на домашния ти сървър, но поканата не можа да бъде отказана. Тя още е отворена.</translation>
+    </message>
+    <message>
+        <source>Neither the report nor the decline went through. The invitation is still open.</source>
+        <translation>Нито докладът, нито отказът минаха. Поканата още е отворена.</translation>
+    </message>
+</context>
+<context>
+    <name>ReportDialog</name>
+    <message>
+        <source>Report this invitation and decline it?</source>
+        <translation>Да докладваш тази покана и да я откажеш?</translation>
+    </message>
+    <message>
+        <source>Report this message?</source>
+        <translation>Да докладваш това съобщение?</translation>
+    </message>
+    <message>
+        <source>Report this person?</source>
+        <translation>Да докладваш този човек?</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Докладвай и откажи</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Докладвай</translation>
+    </message>
+    <message>
+        <source>Reason (optional)</source>
+        <translation>Причина (по избор)</translation>
+    </message>
+    <message>
+        <source>The report goes to the moderators of your own homeserver. The reported side is not told.</source>
+        <translation>Докладът отива при модераторите на собствения ти домашен сървър. Докладваната страна не научава нищо.</translation>
+    </message>
+    <message>
+        <source>xmatic also declines the invitation, whether or not the report goes through. The person who invited you sees the decline, not the report.</source>
+        <translation>xmatic също отказва поканата, независимо дали докладът мине. Човекът, който те е поканил, вижда отказа, но не и доклада.</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -3693,6 +3858,10 @@
         <source>Mark as unread</source>
         <translation>Отбележи като непрочетено</translation>
     </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Докладвай и откажи</translation>
+    </message>
 </context>
 <context>
     <name>RoomPage</name>
@@ -3966,6 +4135,10 @@
     <message>
         <source>It is no longer waiting to be sent.</source>
         <translation>Вече не чака да бъде изпратено.</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Докладвай и откажи</translation>
     </message>
 </context>
 <context>
@@ -4486,6 +4659,25 @@
     <message>
         <source>Save</source>
         <translation>Запази</translation>
+    </message>
+</context>
+<context>
+    <name>ServerBlock</name>
+    <message>
+        <source>That is not a server name. Enter it like matrix.example.org.</source>
+        <translation>Това не е име на сървър. Въведи го като matrix.example.org.</translation>
+    </message>
+    <message>
+        <source>The list is full.</source>
+        <translation>Списъкът е пълен.</translation>
+    </message>
+    <message>
+        <source>The list could not be changed.</source>
+        <translation>Списъкът не можа да бъде променен.</translation>
+    </message>
+    <message>
+        <source>That is your own homeserver.</source>
+        <translation>Това е собственият ти домашен сървър.</translation>
     </message>
 </context>
 <context>

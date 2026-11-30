@@ -627,7 +627,7 @@ pub fn migrate_sync_connection(paths: &Paths) -> Result<(), std::io::Error> {
 }
 
 /// Raised when an SDK update empties the event cache under a kept position.
-const SYNC_EPOCH: u32 = 2;
+const SYNC_EPOCH: u32 = 3;
 
 fn sync_epoch_file(paths: &Paths) -> PathBuf {
     paths.store.join(".sync-epoch")

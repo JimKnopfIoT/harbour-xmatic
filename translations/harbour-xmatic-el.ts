@@ -1308,6 +1308,58 @@
         <source>You can ignore somebody from their profile.</source>
         <translation>Μπορείς να αγνοήσεις κάποιον από το προφίλ του.</translation>
     </message>
+    <message>
+        <source>Block all invitations</source>
+        <translation>Αποκλεισμός όλων των προσκλήσεων</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not support this setting.</source>
+        <translation>Ο οικείος διακομιστής σου δεν υποστηρίζει αυτή τη ρύθμιση.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked. Tap to try again.</source>
+        <translation>Δεν ήταν δυνατό να ερωτηθεί ο οικείος διακομιστής σου. Πάτησε για νέα προσπάθεια.</translation>
+    </message>
+    <message>
+        <source>Your homeserver refuses every invitation to your account, in every client. Rooms you are in stay as they are, and you can still join public rooms.</source>
+        <translation>Ο οικείος διακομιστής σου απορρίπτει κάθε πρόσκληση προς τον λογαριασμό σου, σε κάθε εφαρμογή. Τα δωμάτια στα οποία είσαι μένουν ως έχουν, και μπορείς ακόμη να μπαίνεις σε δημόσια δωμάτια.</translation>
+    </message>
+    <message>
+        <source>The list could not be loaded. Pull down to try again.</source>
+        <translation>Η λίστα δεν φορτώθηκε. Τράβηξε προς τα κάτω για νέα προσπάθεια.</translation>
+    </message>
+    <message>
+        <source>Blocked servers</source>
+        <translation>Αποκλεισμένοι διακομιστές</translation>
+    </message>
+    <message>
+        <source>Invitations from these servers, and from every server below them, are refused by your homeserver, in every client. xmatic declines any that still arrive.</source>
+        <translation>Ο οικείος διακομιστής σου απορρίπτει τις προσκλήσεις από αυτούς τους διακομιστές και από όλους τους διακομιστές κάτω από αυτούς, σε κάθε εφαρμογή. Το xmatic απορρίπτει όσες φτάσουν παρ&apos; όλα αυτά.</translation>
+    </message>
+    <message>
+        <source>xmatic declines invitations from these servers, and from every server below them, as they arrive and while it runs. Other apps show them until then. The person who invited you sees the decline.</source>
+        <translation>Το xmatic απορρίπτει τις προσκλήσεις από αυτούς τους διακομιστές και από όλους τους διακομιστές κάτω από αυτούς μόλις φτάσουν, όσο εκτελείται. Άλλες εφαρμογές τις δείχνουν μέχρι τότε. Όποιος σε προσκάλεσε βλέπει την απόρριψη.</translation>
+    </message>
+    <message>
+        <source>No longer blocking</source>
+        <translation>Δεν αποκλείεται πια</translation>
+    </message>
+    <message>
+        <source>Block a server</source>
+        <translation>Αποκλεισμός διακομιστή</translation>
+    </message>
+    <message>
+        <source>Block this server?</source>
+        <translation>Αποκλεισμός αυτού του διακομιστή;</translation>
+    </message>
+    <message>
+        <source>Invitations from it, and from every server below it, are declined from now on - the ones waiting too.</source>
+        <translation>Οι προσκλήσεις από αυτόν και από όλους τους διακομιστές κάτω από αυτόν απορρίπτονται από τώρα – και όσες ήδη περιμένουν.</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Αποκλεισμός</translation>
+    </message>
 </context>
 <context>
     <name>ImageViewPage</name>
@@ -1342,6 +1394,17 @@
     <message>
         <source>This picture is not shown on this device. Save or share it from the pull-down menu.</source>
         <translation>Αυτή η εικόνα δεν εμφανίζεται σε αυτή τη συσκευή. Αποθήκευσέ την ή μοιράσου την από το αναπτυσσόμενο μενού.</translation>
+    </message>
+</context>
+<context>
+    <name>InviteBlock</name>
+    <message>
+        <source>Your homeserver does not support blocking invitations.</source>
+        <translation>Ο οικείος διακομιστής σου δεν υποστηρίζει τον αποκλεισμό προσκλήσεων.</translation>
+    </message>
+    <message>
+        <source>The setting could not be changed.</source>
+        <translation>Δεν ήταν δυνατό να αλλάξει η ρύθμιση.</translation>
     </message>
 </context>
 <context>
@@ -1932,6 +1995,10 @@
         <source>Remove recent messages</source>
         <translation>Αφαίρεση πρόσφατων μηνυμάτων</translation>
     </message>
+    <message>
+        <source>Report</source>
+        <translation>Αναφορά</translation>
+    </message>
 </context>
 <context>
     <name>MessageActionsPage</name>
@@ -1986,6 +2053,10 @@
     <message>
         <source>Convert to text</source>
         <translation>Μετατροπή σε κείμενο</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Αναφορά</translation>
     </message>
 </context>
 <context>
@@ -2191,6 +2262,10 @@
     <message>
         <source>edited</source>
         <translation>επεξεργάστηκε</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Αναφορά</translation>
     </message>
 </context>
 <context>
@@ -2972,6 +3047,96 @@
     </message>
 </context>
 <context>
+    <name>ReportActions</name>
+    <message>
+        <source>Reported to your homeserver and declined.</source>
+        <translation>Αναφέρθηκε στον οικείο διακομιστή σου και απορρίφθηκε.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot take reports of rooms, so the person who invited you was reported. The invitation is declined.</source>
+        <translation>Ο οικείος διακομιστής σου δεν δέχεται αναφορές για δωμάτια, γι&apos; αυτό αναφέρθηκε το άτομο που σε προσκάλεσε. Η πρόσκληση απορρίφθηκε.</translation>
+    </message>
+    <message>
+        <source>Declined, but the report could not be sent.</source>
+        <translation>Απορρίφθηκε, αλλά η αναφορά δεν ήταν δυνατό να σταλεί.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver.</source>
+        <translation>Αναφέρθηκε στον οικείο διακομιστή σου.</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not accept this kind of report.</source>
+        <translation>Ο οικείος διακομιστής σου δεν δέχεται αυτό το είδος αναφοράς.</translation>
+    </message>
+    <message>
+        <source>The reason is too long.</source>
+        <translation>Ο λόγος είναι πολύ μεγάλος.</translation>
+    </message>
+    <message>
+        <source>This invitation is no longer open.</source>
+        <translation>Αυτή η πρόσκληση δεν είναι πλέον ανοιχτή.</translation>
+    </message>
+    <message>
+        <source>Only messages in a room you are in can be reported.</source>
+        <translation>Μπορείς να αναφέρεις μόνο μηνύματα σε δωμάτια στα οποία είσαι.</translation>
+    </message>
+    <message>
+        <source>This address cannot be reported.</source>
+        <translation>Αυτή η διεύθυνση δεν μπορεί να αναφερθεί.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Δεν έχεις συνδεθεί.</translation>
+    </message>
+    <message>
+        <source>The report could not be sent.</source>
+        <translation>Η αναφορά δεν ήταν δυνατό να σταλεί.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver, but the invitation could not be declined. It is still open.</source>
+        <translation>Αναφέρθηκε στον οικείο διακομιστή σου, αλλά η πρόσκληση δεν απορρίφθηκε. Είναι ακόμη ανοιχτή.</translation>
+    </message>
+    <message>
+        <source>Neither the report nor the decline went through. The invitation is still open.</source>
+        <translation>Ούτε η αναφορά ούτε η απόρριψη ολοκληρώθηκαν. Η πρόσκληση είναι ακόμη ανοιχτή.</translation>
+    </message>
+</context>
+<context>
+    <name>ReportDialog</name>
+    <message>
+        <source>Report this invitation and decline it?</source>
+        <translation>Αναφορά αυτής της πρόσκλησης και απόρριψή της;</translation>
+    </message>
+    <message>
+        <source>Report this message?</source>
+        <translation>Αναφορά αυτού του μηνύματος;</translation>
+    </message>
+    <message>
+        <source>Report this person?</source>
+        <translation>Αναφορά αυτού του ατόμου;</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Αναφορά και απόρριψη</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Αναφορά</translation>
+    </message>
+    <message>
+        <source>Reason (optional)</source>
+        <translation>Λόγος (προαιρετικά)</translation>
+    </message>
+    <message>
+        <source>The report goes to the moderators of your own homeserver. The reported side is not told.</source>
+        <translation>Η αναφορά πηγαίνει στους συντονιστές του δικού σου οικείου διακομιστή. Η πλευρά που αναφέρθηκε δεν ενημερώνεται.</translation>
+    </message>
+    <message>
+        <source>xmatic also declines the invitation, whether or not the report goes through. The person who invited you sees the decline, not the report.</source>
+        <translation>Το xmatic απορρίπτει επίσης την πρόσκληση, είτε περάσει η αναφορά είτε όχι. Όποιος σε προσκάλεσε βλέπει την απόρριψη, όχι την αναφορά.</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -3693,6 +3858,10 @@
         <source>Mark as unread</source>
         <translation>Σήμανση ως μη αναγνωσμένο</translation>
     </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Αναφορά και απόρριψη</translation>
+    </message>
 </context>
 <context>
     <name>RoomPage</name>
@@ -3966,6 +4135,10 @@
     <message>
         <source>It is no longer waiting to be sent.</source>
         <translation>Δεν περιμένει πια να σταλεί.</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Αναφορά και απόρριψη</translation>
     </message>
 </context>
 <context>
@@ -4486,6 +4659,25 @@
     <message>
         <source>Save</source>
         <translation>Αποθήκευση</translation>
+    </message>
+</context>
+<context>
+    <name>ServerBlock</name>
+    <message>
+        <source>That is not a server name. Enter it like matrix.example.org.</source>
+        <translation>Αυτό δεν είναι όνομα διακομιστή. Γράψ&apos; το όπως matrix.example.org.</translation>
+    </message>
+    <message>
+        <source>The list is full.</source>
+        <translation>Η λίστα είναι γεμάτη.</translation>
+    </message>
+    <message>
+        <source>The list could not be changed.</source>
+        <translation>Δεν ήταν δυνατό να αλλάξει η λίστα.</translation>
+    </message>
+    <message>
+        <source>That is your own homeserver.</source>
+        <translation>Αυτός είναι ο δικός σου οικείος διακομιστής.</translation>
     </message>
 </context>
 <context>

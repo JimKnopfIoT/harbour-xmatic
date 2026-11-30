@@ -31,26 +31,28 @@ static DAMAGE: Mutex<Option<Scope>> = Mutex::new(None);
 
 /// Both marks are required. A store error is never the network, a decode error
 /// is never transient - either alone would also catch a busy database.
-const STORE_MARKS: [&str; 4] = [
+const STORE_MARKS: [&str; 8] = [
     "CryptoStoreError",
     "StateStoreError",
     "CryptoStore(",
     "StateStore(",
+    "EventCacheStoreError",
+    "EventCacheStore(",
+    "EventCache(Storage(",
+    "from the event cache store",
 ];
-const DECODE_MARKS: [&str; 4] = [
+const DECODE_MARKS: [&str; 5] = [
     "Decode(",
     "Syntax(",
     "missing field",
     "control character",
+    "deserializing data",
 ];
 
 /// Classifies one of the SDK's own log lines. `true` the first time a permanent
 /// store failure is seen; the caller announces it.
 pub fn note_sdk_failure(target: &str, message: &str) -> bool {
-    if !target.starts_with("matrix_sdk")
-        || !STORE_MARKS.iter().any(|mark| message.contains(mark))
-        || !DECODE_MARKS.iter().any(|mark| message.contains(mark))
-    {
+    if !target.starts_with("matrix_sdk") || !has_any(message, &STORE_MARKS) || !has_any(message, &DECODE_MARKS) {
         return false;
     }
     let mut damage = DAMAGE.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
@@ -59,6 +61,15 @@ pub fn note_sdk_failure(target: &str, message: &str) -> bool {
     }
     *damage = Some(scope_of(message));
     true
+}
+
+/// Also across `{:#?}`, which breaks a nested error over indented lines.
+fn has_any(message: &str, marks: &[&str]) -> bool {
+    let compact: String = message.chars().filter(|c| !c.is_whitespace()).collect();
+    marks.iter().any(|mark| {
+        let mark_compact: String = mark.chars().filter(|c| !c.is_whitespace()).collect();
+        message.contains(mark) || compact.contains(&mark_compact)
+    })
 }
 
 pub fn damaged() -> bool {
@@ -82,6 +93,8 @@ pub enum Scope {
     State,
     Crypto,
     Both,
+    /// Throwaway data: no scrub, the way out is the rebuild.
+    EventCache,
 }
 
 impl Scope {
@@ -104,9 +117,11 @@ pub fn damage_scope() -> Scope {
 }
 
 fn scope_of(message: &str) -> Scope {
-    match (message.contains("CryptoStore"), message.contains("StateStore")) {
-        (true, false) => Scope::Crypto,
-        (false, true) => Scope::State,
+    let event_cache = has_any(message, &["EventCacheStore", "EventCache(Storage(", "event cache store"]);
+    match (message.contains("CryptoStore"), message.contains("StateStore"), event_cache) {
+        (true, false, _) => Scope::Crypto,
+        (false, true, _) => Scope::State,
+        (false, false, true) => Scope::EventCache,
         _ => Scope::Both,
     }
 }
@@ -567,6 +582,21 @@ mod tests {
         assert!(note_sdk_failure("matrix_sdk_ui::sync_service", raw));
         assert_eq!(damage_scope(), Scope::Crypto);
         clear();
+        assert!(!damaged());
+
+        // 0.20 fails the sync on an event cache that will not decode; no scrub, a rebuild.
+        assert!(note_sdk_failure(
+            "matrix_sdk_ui::sync_service",
+            "Error while processing room list in sync service: EventCache(\n    Storage(\n        Serialization(\n            Error(\"missing field `content`\"),\n        ),\n    ),\n)"
+        ));
+        assert_eq!(damage_scope(), Scope::EventCache);
+        assert!(!damage_scope().state() && !damage_scope().crypto());
+        clear();
+        // The wrong key is not a damaged row.
+        assert!(!note_sdk_failure(
+            "matrix_sdk::sliding_sync",
+            "Error encrypting or decrypting data from the event cache store: MAC"
+        ));
         assert!(!damaged());
     }
 

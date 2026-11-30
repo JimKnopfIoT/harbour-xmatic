@@ -1308,6 +1308,58 @@
         <source>You can ignore somebody from their profile.</source>
         <translation>Kedagi saad eirata tema profiililt.</translation>
     </message>
+    <message>
+        <source>Block all invitations</source>
+        <translation>Blokeeri kõik kutsed</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not support this setting.</source>
+        <translation>Sinu koduserver seda seadet ei toeta.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked. Tap to try again.</source>
+        <translation>Sinu koduserverilt ei saadud vastust. Puuduta, et uuesti proovida.</translation>
+    </message>
+    <message>
+        <source>Your homeserver refuses every invitation to your account, in every client. Rooms you are in stay as they are, and you can still join public rooms.</source>
+        <translation>Sinu koduserver keeldub igast kutsest sinu kontole, igas kliendis. Toad, kus sa oled, jäävad nii, nagu on, ja avalike tubadega saad endiselt liituda.</translation>
+    </message>
+    <message>
+        <source>The list could not be loaded. Pull down to try again.</source>
+        <translation>Loendit ei õnnestunud laadida. Tõmba alla, et uuesti proovida.</translation>
+    </message>
+    <message>
+        <source>Blocked servers</source>
+        <translation>Blokeeritud serverid</translation>
+    </message>
+    <message>
+        <source>Invitations from these servers, and from every server below them, are refused by your homeserver, in every client. xmatic declines any that still arrive.</source>
+        <translation>Sinu koduserver keeldub nende serverite ja kõigi nende all olevate serverite kutsetest, igas kliendis. xmatic keeldub neist, mis siiski kohale jõuavad.</translation>
+    </message>
+    <message>
+        <source>xmatic declines invitations from these servers, and from every server below them, as they arrive and while it runs. Other apps show them until then. The person who invited you sees the decline.</source>
+        <translation>xmatic keeldub nende serverite ja kõigi nende all olevate serverite kutsetest kohe, kui need saabuvad, seni kuni see töötab. Teised rakendused näitavad neid seni. Kutsuja näeb keeldumist.</translation>
+    </message>
+    <message>
+        <source>No longer blocking</source>
+        <translation>Pole enam blokeeritud</translation>
+    </message>
+    <message>
+        <source>Block a server</source>
+        <translation>Blokeeri server</translation>
+    </message>
+    <message>
+        <source>Block this server?</source>
+        <translation>Kas blokeerida see server?</translation>
+    </message>
+    <message>
+        <source>Invitations from it, and from every server below it, are declined from now on - the ones waiting too.</source>
+        <translation>Selle ja kõigi selle all olevate serverite kutsetest keeldutakse nüüdsest – ka neist, mis juba ootavad.</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Blokeeri</translation>
+    </message>
 </context>
 <context>
     <name>ImageViewPage</name>
@@ -1342,6 +1394,17 @@
     <message>
         <source>This picture is not shown on this device. Save or share it from the pull-down menu.</source>
         <translation>Seda pilti selles seadmes ei kuvata. Salvesta või jaga see rippmenüüst.</translation>
+    </message>
+</context>
+<context>
+    <name>InviteBlock</name>
+    <message>
+        <source>Your homeserver does not support blocking invitations.</source>
+        <translation>Sinu koduserver ei toeta kutsete blokeerimist.</translation>
+    </message>
+    <message>
+        <source>The setting could not be changed.</source>
+        <translation>Seadet ei õnnestunud muuta.</translation>
     </message>
 </context>
 <context>
@@ -1932,6 +1995,10 @@
         <source>Remove recent messages</source>
         <translation>Eemalda viimased sõnumid</translation>
     </message>
+    <message>
+        <source>Report</source>
+        <translation>Teata</translation>
+    </message>
 </context>
 <context>
     <name>MessageActionsPage</name>
@@ -1986,6 +2053,10 @@
     <message>
         <source>Convert to text</source>
         <translation>Teisenda tekstiks</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Teata</translation>
     </message>
 </context>
 <context>
@@ -2191,6 +2262,10 @@
     <message>
         <source>edited</source>
         <translation>muudetud</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Teata</translation>
     </message>
 </context>
 <context>
@@ -2972,6 +3047,96 @@
     </message>
 </context>
 <context>
+    <name>ReportActions</name>
+    <message>
+        <source>Reported to your homeserver and declined.</source>
+        <translation>Teatatud sinu koduserverile ja keeldutud.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot take reports of rooms, so the person who invited you was reported. The invitation is declined.</source>
+        <translation>Sinu koduserver ei võta tubade kohta teateid vastu, seega teatati sind kutsunud inimesest. Kutsest on keeldutud.</translation>
+    </message>
+    <message>
+        <source>Declined, but the report could not be sent.</source>
+        <translation>Keeldutud, kuid teadet ei õnnestunud saata.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver.</source>
+        <translation>Teatatud sinu koduserverile.</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not accept this kind of report.</source>
+        <translation>Sinu koduserver ei võta sellist teadet vastu.</translation>
+    </message>
+    <message>
+        <source>The reason is too long.</source>
+        <translation>Põhjus on liiga pikk.</translation>
+    </message>
+    <message>
+        <source>This invitation is no longer open.</source>
+        <translation>See kutse pole enam avatud.</translation>
+    </message>
+    <message>
+        <source>Only messages in a room you are in can be reported.</source>
+        <translation>Teatada saad ainult sõnumitest tubades, kus sa oled.</translation>
+    </message>
+    <message>
+        <source>This address cannot be reported.</source>
+        <translation>Sellest aadressist ei saa teatada.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Pole sisse logitud.</translation>
+    </message>
+    <message>
+        <source>The report could not be sent.</source>
+        <translation>Teadet ei õnnestunud saata.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver, but the invitation could not be declined. It is still open.</source>
+        <translation>Teatatud sinu koduserverile, kuid kutsest ei õnnestunud keelduda. See on endiselt avatud.</translation>
+    </message>
+    <message>
+        <source>Neither the report nor the decline went through. The invitation is still open.</source>
+        <translation>Ei teade ega keeldumine läinud läbi. Kutse on endiselt avatud.</translation>
+    </message>
+</context>
+<context>
+    <name>ReportDialog</name>
+    <message>
+        <source>Report this invitation and decline it?</source>
+        <translation>Kas teatada sellest kutsest ja sellest keelduda?</translation>
+    </message>
+    <message>
+        <source>Report this message?</source>
+        <translation>Kas teatada sellest sõnumist?</translation>
+    </message>
+    <message>
+        <source>Report this person?</source>
+        <translation>Kas teatada sellest inimesest?</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Teata ja keeldu</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Teata</translation>
+    </message>
+    <message>
+        <source>Reason (optional)</source>
+        <translation>Põhjus (valikuline)</translation>
+    </message>
+    <message>
+        <source>The report goes to the moderators of your own homeserver. The reported side is not told.</source>
+        <translation>Teade läheb sinu enda koduserveri moderaatoritele. Teatatud pool sellest teada ei saa.</translation>
+    </message>
+    <message>
+        <source>xmatic also declines the invitation, whether or not the report goes through. The person who invited you sees the decline, not the report.</source>
+        <translation>xmatic keeldub ka kutsest, olenemata sellest, kas teade läheb läbi. Kutsuja näeb keeldumist, mitte teadet.</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -3693,6 +3858,10 @@
         <source>Mark as unread</source>
         <translation>Märgi lugemata</translation>
     </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Teata ja keeldu</translation>
+    </message>
 </context>
 <context>
     <name>RoomPage</name>
@@ -3966,6 +4135,10 @@
     <message>
         <source>It is no longer waiting to be sent.</source>
         <translation>See ei oota enam saatmist.</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Teata ja keeldu</translation>
     </message>
 </context>
 <context>
@@ -4486,6 +4659,25 @@
     <message>
         <source>Save</source>
         <translation>Salvesta</translation>
+    </message>
+</context>
+<context>
+    <name>ServerBlock</name>
+    <message>
+        <source>That is not a server name. Enter it like matrix.example.org.</source>
+        <translation>See pole serveri nimi. Sisesta see kujul matrix.example.org.</translation>
+    </message>
+    <message>
+        <source>The list is full.</source>
+        <translation>Loend on täis.</translation>
+    </message>
+    <message>
+        <source>The list could not be changed.</source>
+        <translation>Loendit ei õnnestunud muuta.</translation>
+    </message>
+    <message>
+        <source>That is your own homeserver.</source>
+        <translation>See on sinu enda koduserver.</translation>
     </message>
 </context>
 <context>

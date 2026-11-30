@@ -55,6 +55,15 @@ fn bounded(text: &str, limit: usize) -> String {
 
 type Votes = Vec<(String, Vec<String>)>;
 
+/// The SDK's count with the voters as plain strings.
+fn plain_votes<I, U>(votes: I) -> Votes
+where
+    I: IntoIterator<Item = (String, Vec<U>)>,
+    U: ToString,
+{
+    votes.into_iter().map(|(answer, voters)| (answer, voters.iter().map(ToString::to_string).collect())).collect()
+}
+
 /// What is known about a poll the SDK reports as ended. The SDK applies any
 /// `m.poll.end` whoever sent it; here a poll ends on its creator's word.
 enum Verdict {
@@ -167,7 +176,7 @@ impl Check {
             event_id: event_id.clone(),
             creator: event.sender().to_owned(),
             block: build_block(&results.question, results.kind.clone(), results.max_selections, &answers)?,
-            sdk_votes: results.votes.into_iter().collect(),
+            sdk_votes: plain_votes(results.votes),
             sdk_end: results.end_time,
             attempt,
             recount,
@@ -603,7 +612,7 @@ async fn end(timeline: &Timeline, sink: &Arc<Sink>, event_id: &str, text: &str) 
     // the one to keep.
     let (votes, complete) = match verdicts().get(&id) {
         Some(Verdict::Rogue { votes, complete, .. }) => (votes.clone(), *complete),
-        _ => (state.results().votes.into_iter().collect(), true),
+        _ => (plain_votes(state.results().votes), true),
     };
     remember(id.clone(), Verdict::Ended { votes, complete });
     let room_id = timeline.room().room_id().to_string();
@@ -708,7 +717,7 @@ pub fn from_state(poll: &PollState, own: Option<&UserId>, event_id: Option<&Even
         match event_id.and_then(|id| known.get(id)) {
             Some(Verdict::Ended { votes, complete }) => (true, votes.clone(), *complete),
             Some(Verdict::Rogue { votes, complete, .. }) => (false, votes.clone(), *complete),
-            _ => (false, results.votes.into_iter().collect(), true),
+            _ => (false, plain_votes(results.votes), true),
         }
     };
     let view = PollView {
@@ -802,6 +811,13 @@ fn end_content(poll_id: &str, text: &str) -> Result<AnyMessageLikeEventContent, 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_sdk_count_keeps_answers_and_voters() {
+        let voters = vec![matrix_sdk::ruma::owned_user_id!("@a:example.org")];
+        let votes = plain_votes(vec![("yes".to_owned(), voters), ("no".to_owned(), Vec::new())]);
+        assert_eq!(votes, vec![("yes".to_owned(), vec!["@a:example.org".to_owned()]), ("no".to_owned(), Vec::new())]);
+    }
 
     fn view(undisclosed: bool, ended: bool) -> PollView {
         PollView {

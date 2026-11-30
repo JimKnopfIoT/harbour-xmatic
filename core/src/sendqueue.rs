@@ -436,7 +436,7 @@ async fn discard(client: &Client, room_id: &str, txn_id: &str) -> Result<bool, S
     }
 }
 
-/// The SDK disables a room's queue after any failure; `unwedge`/`abort` only nudge.
+/// The SDK disables a room's queue after a recoverable failure; `unwedge`/`abort` only nudge.
 fn wake(client: &Client, room_id: &str) {
     if let Ok(room) = room(client, room_id) {
         room.send_queue().set_enabled(true);

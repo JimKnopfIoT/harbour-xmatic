@@ -90,10 +90,10 @@ fn client_metadata() -> Result<Raw<ClientMetadata>, serde_json::Error> {
     Raw::new(&metadata)
 }
 
-/// Full access to the client-server API (MSC2967).
-const SCOPE_API: &str = "urn:matrix:org.matrix.msc2967.client:api:*";
-/// Binds the device ID this login creates to the issued tokens (MSC2967).
-const SCOPE_DEVICE_PREFIX: &str = "urn:matrix:org.matrix.msc2967.client:device:";
+/// Full access to the client-server API; the stable names the SDK's own login asks for.
+const SCOPE_API: &str = "urn:matrix:client:api:*";
+/// Binds the device ID this login creates to the issued tokens.
+const SCOPE_DEVICE_PREFIX: &str = "urn:matrix:client:device:";
 
 /// A device-code login (RFC 8628) for devices whose browser cannot render the
 /// auth pages. The SDK wires this grant up only for QR, so it is assembled here.

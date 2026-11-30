@@ -1604,27 +1604,95 @@
 <context>
     <name>IgnoredUsersPage</name>
     <message>
-        <location filename="../qml/pages/IgnoredUsersPage.qml" line="42"/>
+        <location filename="../qml/pages/IgnoredUsersPage.qml" line="91"/>
+        <location filename="../qml/pages/IgnoredUsersPage.qml" line="228"/>
         <source>Ignored users</source>
         <translation>已忽略的用户</translation>
     </message>
     <message>
-        <location filename="../qml/pages/IgnoredUsersPage.qml" line="51"/>
+        <location filename="../qml/pages/IgnoredUsersPage.qml" line="105"/>
+        <source>Block all invitations</source>
+        <translation>屏蔽所有邀请</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/IgnoredUsersPage.qml" line="107"/>
+        <source>Your homeserver does not support this setting.</source>
+        <translation>你的主服务器不支持此设置。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/IgnoredUsersPage.qml" line="109"/>
+        <source>Your homeserver could not be asked. Tap to try again.</source>
+        <translation>无法询问你的主服务器。点按重试。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/IgnoredUsersPage.qml" line="110"/>
+        <source>Your homeserver refuses every invitation to your account, in every client. Rooms you are in stay as they are, and you can still join public rooms.</source>
+        <translation>你的主服务器会在所有客户端中拒绝发给你账户的每一个邀请。你已加入的聊天室保持不变，你仍然可以加入公开聊天室。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/IgnoredUsersPage.qml" line="132"/>
+        <source>Blocked servers</source>
+        <translation>已屏蔽的服务器</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/IgnoredUsersPage.qml" line="142"/>
+        <source>Invitations from these servers, and from every server below them, are refused by your homeserver, in every client. xmatic declines any that still arrive.</source>
+        <translation>你的主服务器会在所有客户端中拒绝来自这些服务器及其下所有服务器的邀请。仍然到达的邀请会由 xmatic 拒绝。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/IgnoredUsersPage.qml" line="143"/>
+        <source>xmatic declines invitations from these servers, and from every server below them, as they arrive and while it runs. Other apps show them until then. The person who invited you sees the decline.</source>
+        <translation>在 xmatic 运行期间，来自这些服务器及其下所有服务器的邀请一到达就会被拒绝。在此之前，其他应用仍会显示它们。邀请你的人会看到你拒绝了邀请。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/IgnoredUsersPage.qml" line="169"/>
+        <source>No longer blocking</source>
+        <translation>取消屏蔽</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/IgnoredUsersPage.qml" line="206"/>
+        <location filename="../qml/pages/IgnoredUsersPage.qml" line="207"/>
+        <source>Block a server</source>
+        <translation>屏蔽服务器</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/IgnoredUsersPage.qml" line="237"/>
         <source>The list belongs to your account: the server stops delivering these people&apos;s messages, in every client. Tap somebody to stop ignoring them.</source>
         <translation>这份名单属于你的账户：服务器会在每个客户端停止投递这些人的消息。点按某人可取消忽略。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/IgnoredUsersPage.qml" line="74"/>
+        <location filename="../qml/pages/IgnoredUsersPage.qml" line="154"/>
+        <location filename="../qml/pages/IgnoredUsersPage.qml" line="248"/>
+        <source>The list could not be loaded. Pull down to try again.</source>
+        <translation>无法加载列表。下拉以重试。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/IgnoredUsersPage.qml" line="53"/>
+        <source>Block this server?</source>
+        <translation>屏蔽此服务器？</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/IgnoredUsersPage.qml" line="55"/>
+        <source>Invitations from it, and from every server below it, are declined from now on - the ones waiting too.</source>
+        <translation>从现在起，来自该服务器及其下所有服务器的邀请都会被拒绝，包括已在等待的邀请。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/IgnoredUsersPage.qml" line="56"/>
+        <source>Block</source>
+        <translation>屏蔽</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/IgnoredUsersPage.qml" line="294"/>
         <source>No longer ignoring</source>
         <translation>不再忽略</translation>
     </message>
     <message>
-        <location filename="../qml/pages/IgnoredUsersPage.qml" line="101"/>
+        <location filename="../qml/pages/IgnoredUsersPage.qml" line="266"/>
         <source>Nobody is ignored</source>
         <translation>没有被忽略的人</translation>
     </message>
     <message>
-        <location filename="../qml/pages/IgnoredUsersPage.qml" line="102"/>
+        <location filename="../qml/pages/IgnoredUsersPage.qml" line="275"/>
         <source>You can ignore somebody from their profile.</source>
         <translation>你可以在某人的资料页把他忽略。</translation>
     </message>
@@ -1670,6 +1738,19 @@
         <location filename="../qml/pages/ImageViewPage.qml" line="288"/>
         <source>Could not save</source>
         <translation>无法保存</translation>
+    </message>
+</context>
+<context>
+    <name>InviteBlock</name>
+    <message>
+        <location filename="../src/inviteblock.cpp" line="58"/>
+        <source>Your homeserver does not support blocking invitations.</source>
+        <translation>你的主服务器不支持屏蔽邀请。</translation>
+    </message>
+    <message>
+        <location filename="../src/inviteblock.cpp" line="61"/>
+        <source>The setting could not be changed.</source>
+        <translation>无法更改此设置。</translation>
     </message>
 </context>
 <context>
@@ -1997,33 +2078,33 @@
         <translation>协议内核无法启动。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="326"/>
+        <location filename="../src/matrixbridge.cpp" line="348"/>
         <source>Another app has set up cross-signing for this account meanwhile. Verify this device from there.</source>
         <translation>在此期间，另一个应用已为此账户设置了交叉签名。请从那里验证此设备。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="572"/>
-        <location filename="../src/matrixbridge.cpp" line="603"/>
+        <location filename="../src/matrixbridge.cpp" line="594"/>
+        <location filename="../src/matrixbridge.cpp" line="625"/>
         <source>The protocol core is not available.</source>
         <translation>协议内核不可用。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="878"/>
-        <location filename="../src/matrixbridge.cpp" line="917"/>
-        <location filename="../src/matrixbridge.cpp" line="933"/>
+        <location filename="../src/matrixbridge.cpp" line="909"/>
+        <location filename="../src/matrixbridge.cpp" line="948"/>
+        <location filename="../src/matrixbridge.cpp" line="964"/>
         <source>Enter a homeserver first.</source>
         <translation>请先输入主服务器。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="899"/>
+        <location filename="../src/matrixbridge.cpp" line="930"/>
         <source>Enter username and password first.</source>
         <translation>请先输入用户名和密码。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SpaceColourPage.qml" line="57"/>
         <location filename="../src/matrixbridge.cpp" line="259"/>
-        <location filename="../src/matrixbridge.cpp" line="1983"/>
-        <location filename="../src/matrixbridge.cpp" line="1998"/>
+        <location filename="../src/matrixbridge.cpp" line="2014"/>
+        <location filename="../src/matrixbridge.cpp" line="2029"/>
         <source>The stored lists cannot be read right now.</source>
         <translation>暂时无法读取已保存的名单。</translation>
     </message>
@@ -2033,83 +2114,83 @@
         <translation>网关必须是 https URL。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2240"/>
+        <location filename="../src/matrixbridge.cpp" line="2275"/>
         <source>Enter your recovery key first.</source>
         <translation>请先输入你的恢复密钥。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2477"/>
+        <location filename="../src/matrixbridge.cpp" line="2512"/>
         <source>This picture could not be made smaller, and it carries metadata such as where it was taken, so it was not sent. Send it at original resolution to send it as it is.</source>
         <translation>这张图片无法缩小，且包含元数据（例如拍摄地点），因此未发送。若要按原样发送，请以原始分辨率发送。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2630"/>
-        <location filename="../src/matrixbridge.cpp" line="2658"/>
+        <location filename="../src/matrixbridge.cpp" line="2665"/>
+        <location filename="../src/matrixbridge.cpp" line="2693"/>
         <source>The file could not be saved.</source>
         <translation>文件无法保存。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="3078"/>
+        <location filename="../src/matrixbridge.cpp" line="3116"/>
         <source>The homeserver did not return a login page.</source>
         <translation>主服务器没有返回登录页面。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="3109"/>
+        <location filename="../src/matrixbridge.cpp" line="3149"/>
         <source>The homeserver did not return a sign-in code.</source>
         <translation>主服务器没有返回登录代码。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4091"/>
+        <location filename="../src/matrixbridge.cpp" line="4131"/>
         <source>Your session has ended. Please sign in again.</source>
         <translation>你的会话已结束，请重新登录。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4251"/>
+        <location filename="../src/matrixbridge.cpp" line="4294"/>
         <source>The push registration could not be removed from the homeserver. It is removed the next time this account signs in here.</source>
         <translation>无法从主服务器移除推送注册。此账户下次在这里登录时会将其移除。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4528"/>
+        <location filename="../src/matrixbridge.cpp" line="4571"/>
         <source>Picture</source>
         <translation>图片</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4531"/>
+        <location filename="../src/matrixbridge.cpp" line="4574"/>
         <source>Video</source>
         <translation>视频</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4534"/>
+        <location filename="../src/matrixbridge.cpp" line="4577"/>
         <source>Voice message</source>
         <translation>语音消息</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4537"/>
+        <location filename="../src/matrixbridge.cpp" line="4580"/>
         <source>File</source>
         <translation>文件</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4540"/>
+        <location filename="../src/matrixbridge.cpp" line="4583"/>
         <source>Location</source>
         <translation>位置</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4543"/>
+        <location filename="../src/matrixbridge.cpp" line="4586"/>
         <source>Poll</source>
         <translation>投票</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4543"/>
+        <location filename="../src/matrixbridge.cpp" line="4586"/>
         <source>Poll: %1</source>
         <translation>投票：%1</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4546"/>
+        <location filename="../src/matrixbridge.cpp" line="4589"/>
         <source>Encrypted message</source>
         <translation>加密消息</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4549"/>
+        <location filename="../src/matrixbridge.cpp" line="4592"/>
         <source>Invitation</source>
         <translation>邀请</translation>
     </message>
@@ -2186,88 +2267,89 @@
     </message>
     <message>
         <location filename="../qml/pages/BannedMembersPage.qml" line="56"/>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="177"/>
+        <location filename="../qml/pages/IgnoredUsersPage.qml" line="281"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="185"/>
         <source>Reload</source>
         <translation>重新加载</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="188"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="196"/>
         <source>Make moderator</source>
         <translation>设为协管员</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="195"/>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="205"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="203"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="213"/>
         <source>Make admin</source>
         <translation>设为管理员</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="202"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="210"/>
         <source>Really make this member an admin?</source>
         <translation>确定要把这位成员设为管理员吗？</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="204"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="212"/>
         <source>This cannot be taken back: only they themselves can step down afterwards.</source>
         <translation>这无法撤销：之后只有他自己能卸任。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="214"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="222"/>
         <source>Demote to member</source>
         <translation>降为普通成员</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="220"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="228"/>
         <source>Set power level</source>
         <translation>设置权限等级</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="233"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="241"/>
         <source>Revoke invitation</source>
         <translation>撤回邀请</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="233"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="241"/>
         <source>Remove from room</source>
         <translation>移出聊天室</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="235"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="243"/>
         <source>Removing</source>
         <translation>正在移出</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="242"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="250"/>
         <source>Ban from room</source>
         <translation>封禁出聊天室</translation>
     </message>
     <message>
         <location filename="../qml/pages/MemberListPage.qml" line="22"/>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="248"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="256"/>
         <source>Really ban this member?</source>
         <translation>确定要封禁这位成员吗？</translation>
     </message>
     <message>
         <location filename="../qml/pages/MemberListPage.qml" line="24"/>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="250"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="258"/>
         <source>%1 is removed from the room and cannot come back until the ban is lifted.</source>
         <translation>%1 会被移出聊天室，并且在解除封禁之前无法回来。</translation>
     </message>
     <message>
         <location filename="../qml/pages/BanUserDialog.qml" line="38"/>
         <location filename="../qml/pages/MemberListPage.qml" line="25"/>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="251"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="259"/>
         <source>Ban</source>
         <translation>封禁</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="254"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="262"/>
         <source>Banning</source>
         <translation>正在封禁</translation>
     </message>
     <message>
         <location filename="../qml/pages/BannedMembersPage.qml" line="127"/>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="262"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="270"/>
         <source>Lift ban</source>
         <translation>解除封禁</translation>
     </message>
@@ -2309,107 +2391,112 @@
         <translation>正在移除…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="182"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="177"/>
+        <source>Report</source>
+        <translation>举报</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="190"/>
         <source>Remove recent messages</source>
         <translation>移除最近的消息</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="363"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="371"/>
         <source>Address copied</source>
         <translation>地址已复制</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="381"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="389"/>
         <source>Role</source>
         <translation>角色</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="389"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="397"/>
         <source>Member since</source>
         <translation>加入时间</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="397"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="405"/>
         <source>Invited by</source>
         <translation>邀请者</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="403"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="411"/>
         <source>Devices</source>
         <translation>设备</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="411"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="419"/>
         <source>Identity</source>
         <translation>身份</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="429"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="437"/>
         <source>verified</source>
         <translation>已验证</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="432"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="440"/>
         <source>changed since it was verified — verify again or withdraw</source>
         <translation>验证后已更改 — 请重新验证或撤销</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="434"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="442"/>
         <source>not verified</source>
         <translation>未验证</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="445"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="453"/>
         <source>none</source>
         <translation>无</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="470"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="478"/>
         <source>Send direct message</source>
         <translation>发送私聊消息</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="478"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="486"/>
         <source>Mention</source>
         <translation>提及</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="489"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="497"/>
         <source>Verify</source>
         <translation>验证</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="502"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="510"/>
         <source>Withdraw verification</source>
         <translation>撤回验证</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="516"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="524"/>
         <source>Forbid calls</source>
         <translation>禁止通话</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="516"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="524"/>
         <source>Allow calls</source>
         <translation>允许通话</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="532"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="540"/>
         <source>Stop ignoring</source>
         <translation>取消忽略</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="532"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="540"/>
         <source>Ignore</source>
         <translation>忽略</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="537"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="545"/>
         <source>Ignoring</source>
         <translation>正在忽略</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="441"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="449"/>
         <source>Shared rooms</source>
         <translation>共同的聊天室</translation>
     </message>
@@ -2423,51 +2510,56 @@
     </message>
     <message>
         <location filename="../qml/pages/MessageActionsPage.qml" line="94"/>
+        <source>Report</source>
+        <translation>举报</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MessageActionsPage.qml" line="108"/>
         <source>Convert to text</source>
         <translation>转换为文字</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageActionsPage.qml" line="183"/>
+        <location filename="../qml/pages/MessageActionsPage.qml" line="197"/>
         <source>Copy</source>
         <translation>复制</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageActionsPage.qml" line="256"/>
+        <location filename="../qml/pages/MessageActionsPage.qml" line="270"/>
         <source>Reply</source>
         <translation>回复</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageActionsPage.qml" line="166"/>
+        <location filename="../qml/pages/MessageActionsPage.qml" line="180"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageActionsPage.qml" line="212"/>
+        <location filename="../qml/pages/MessageActionsPage.qml" line="226"/>
         <source>Forward</source>
         <translation>转发</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageActionsPage.qml" line="227"/>
+        <location filename="../qml/pages/MessageActionsPage.qml" line="241"/>
         <source>Edit</source>
         <translation>编辑</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageActionsPage.qml" line="115"/>
+        <location filename="../qml/pages/MessageActionsPage.qml" line="129"/>
         <source>Pin</source>
         <translation>置顶</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageActionsPage.qml" line="130"/>
+        <location filename="../qml/pages/MessageActionsPage.qml" line="144"/>
         <source>Reply in thread</source>
         <translation>在话题中回复</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageActionsPage.qml" line="242"/>
+        <location filename="../qml/pages/MessageActionsPage.qml" line="256"/>
         <source>React</source>
         <translation>回应</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageActionsPage.qml" line="148"/>
+        <location filename="../qml/pages/MessageActionsPage.qml" line="162"/>
         <source>Send again</source>
         <translation>重新发送</translation>
     </message>
@@ -2574,166 +2666,171 @@
     </message>
     <message>
         <location filename="../qml/pages/MessageRow.qml" line="338"/>
+        <source>Report</source>
+        <translation>举报</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MessageRow.qml" line="349"/>
         <source>Open link?</source>
         <translation>打开链接？</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="344"/>
+        <location filename="../qml/pages/MessageRow.qml" line="355"/>
         <source>Copy link</source>
         <translation>复制链接</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="350"/>
+        <location filename="../qml/pages/MessageRow.qml" line="361"/>
         <source>Forward link</source>
         <translation>转发链接</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="360"/>
+        <location filename="../qml/pages/MessageRow.qml" line="371"/>
         <source>Discard</source>
         <translation>丢弃</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="360"/>
+        <location filename="../qml/pages/MessageRow.qml" line="371"/>
         <source>Delete</source>
         <translation>删除</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="370"/>
+        <location filename="../qml/pages/MessageRow.qml" line="381"/>
         <source>Pin</source>
         <translation>置顶</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="385"/>
+        <location filename="../qml/pages/MessageRow.qml" line="396"/>
         <source>Reply in thread</source>
         <translation>在话题中回复</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="399"/>
+        <location filename="../qml/pages/MessageRow.qml" line="410"/>
         <source>Send again</source>
         <translation>重新发送</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="408"/>
+        <location filename="../qml/pages/MessageRow.qml" line="419"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="415"/>
+        <location filename="../qml/pages/MessageRow.qml" line="426"/>
         <source>Convert to text</source>
         <translation>转换为文字</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="426"/>
+        <location filename="../qml/pages/MessageRow.qml" line="437"/>
         <source>Copy</source>
         <translation>复制</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="435"/>
+        <location filename="../qml/pages/MessageRow.qml" line="446"/>
         <source>Forward</source>
         <translation>转发</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="456"/>
+        <location filename="../qml/pages/MessageRow.qml" line="467"/>
         <source>Edit</source>
         <translation>编辑</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="466"/>
+        <location filename="../qml/pages/MessageRow.qml" line="477"/>
         <source>React</source>
         <translation>回应</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="477"/>
+        <location filename="../qml/pages/MessageRow.qml" line="488"/>
         <source>Reply</source>
         <translation>回复</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="486"/>
+        <location filename="../qml/pages/MessageRow.qml" line="497"/>
         <source>More…</source>
         <translation>更多…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="852"/>
+        <location filename="../qml/pages/MessageRow.qml" line="863"/>
         <source>The quoted message cannot be loaded: it no longer exists or you are not allowed to see it.</source>
         <translation>无法加载被引用的消息：它已不存在，或者你无权查看。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1060"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1071"/>
         <source>Not shown on this device. Tap to open.</source>
         <translation>不在此设备上显示。点按打开。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1062"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1073"/>
         <source>Could not load. Tap to try again.</source>
         <translation>无法加载。点按以重试。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1063"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1074"/>
         <source>Tap to load</source>
         <translation>点按以加载</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1119"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1130"/>
         <source>Voice message</source>
         <translation>语音消息</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1159"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1170"/>
         <source>Converting to text…</source>
         <translation>正在转换为文字…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1179"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1190"/>
         <source>Recognised automatically, may contain mistakes</source>
         <translation>自动识别，可能有错误</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1274"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1285"/>
         <source>Show less</source>
         <translation>收起</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1274"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1285"/>
         <source>Show more</source>
         <translation>显示更多</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1365"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1376"/>
         <source>What do these marks mean?</source>
         <translation>这些标记是什么意思？</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1390"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1401"/>
         <source>Thread · %1</source>
         <translation>话题 · %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1391"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1402"/>
         <source>In thread</source>
         <translation>在话题中</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1433"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1444"/>
         <source>This reaction hides text and was not sent</source>
         <translation>该回应隐藏了文字，未发送</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1572"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1583"/>
         <source>not sent</source>
         <translation>未发送</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1575"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1586"/>
         <source>deletion not sent</source>
         <translation>删除未发送</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1577"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1588"/>
         <source>edit not sent</source>
         <translation>编辑未发送</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1578"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1589"/>
         <source>edited</source>
         <translation>已编辑</translation>
     </message>
@@ -3714,6 +3811,120 @@
     </message>
 </context>
 <context>
+    <name>ReportActions</name>
+    <message>
+        <location filename="../src/reportactions.cpp" line="75"/>
+        <source>Reported to your homeserver and declined.</source>
+        <translation>已向你的主服务器举报并拒绝。</translation>
+    </message>
+    <message>
+        <location filename="../src/reportactions.cpp" line="78"/>
+        <source>Your homeserver cannot take reports of rooms, so the person who invited you was reported. The invitation is declined.</source>
+        <translation>你的主服务器不接受对聊天室的举报，因此已举报邀请你的人。邀请已拒绝。</translation>
+    </message>
+    <message>
+        <location filename="../src/reportactions.cpp" line="80"/>
+        <source>Declined, but the report could not be sent.</source>
+        <translation>已拒绝，但举报未能发送。</translation>
+    </message>
+    <message>
+        <location filename="../src/reportactions.cpp" line="57"/>
+        <location filename="../src/reportactions.cpp" line="63"/>
+        <source>Reported to your homeserver.</source>
+        <translation>已向你的主服务器举报。</translation>
+    </message>
+    <message>
+        <location filename="../src/reportactions.cpp" line="71"/>
+        <source>Reported to your homeserver, but the invitation could not be declined. It is still open.</source>
+        <translation>已向你的主服务器举报，但未能拒绝邀请。邀请仍然有效。</translation>
+    </message>
+    <message>
+        <location filename="../src/reportactions.cpp" line="72"/>
+        <source>Neither the report nor the decline went through. The invitation is still open.</source>
+        <translation>举报和拒绝都未能完成。邀请仍然有效。</translation>
+    </message>
+    <message>
+        <location filename="../src/reportactions.cpp" line="117"/>
+        <source>Your homeserver does not accept this kind of report.</source>
+        <translation>你的主服务器不接受这类举报。</translation>
+    </message>
+    <message>
+        <location filename="../src/reportactions.cpp" line="120"/>
+        <source>The reason is too long.</source>
+        <translation>原因太长。</translation>
+    </message>
+    <message>
+        <location filename="../src/reportactions.cpp" line="123"/>
+        <source>This invitation is no longer open.</source>
+        <translation>此邀请已不再有效。</translation>
+    </message>
+    <message>
+        <location filename="../src/reportactions.cpp" line="126"/>
+        <source>Only messages in a room you are in can be reported.</source>
+        <translation>只能举报你所在聊天室中的消息。</translation>
+    </message>
+    <message>
+        <location filename="../src/reportactions.cpp" line="129"/>
+        <source>This address cannot be reported.</source>
+        <translation>无法举报此地址。</translation>
+    </message>
+    <message>
+        <location filename="../src/reportactions.cpp" line="132"/>
+        <source>Not signed in.</source>
+        <translation>未登录。</translation>
+    </message>
+    <message>
+        <location filename="../src/reportactions.cpp" line="134"/>
+        <source>The report could not be sent.</source>
+        <translation>举报未能发送。</translation>
+    </message>
+</context>
+<context>
+    <name>ReportDialog</name>
+    <message>
+        <location filename="../qml/pages/ReportDialog.qml" line="16"/>
+        <source>Report this invitation and decline it?</source>
+        <translation>举报此邀请并拒绝？</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ReportDialog.qml" line="17"/>
+        <source>Report this message?</source>
+        <translation>举报此消息？</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ReportDialog.qml" line="18"/>
+        <source>Report this person?</source>
+        <translation>举报此人？</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ReportDialog.qml" line="20"/>
+        <source>xmatic also declines the invitation, whether or not the report goes through. The person who invited you sees the decline, not the report.</source>
+        <translation>无论举报是否成功，xmatic 都会拒绝该邀请。邀请你的人会看到你拒绝了邀请，但看不到举报。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ReportDialog.qml" line="22"/>
+        <source>Report and decline</source>
+        <translation>举报并拒绝</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ReportDialog.qml" line="22"/>
+        <source>Report</source>
+        <translation>举报</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ReportDialog.qml" line="84"/>
+        <location filename="../qml/pages/ReportDialog.qml" line="87"/>
+        <source>Reason (optional)</source>
+        <translation>原因（可选）</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ReportDialog.qml" line="99"/>
+        <location filename="../qml/pages/ReportDialog.qml" line="100"/>
+        <source>The report goes to the moderators of your own homeserver. The reported side is not told.</source>
+        <translation>举报会发送给你自己主服务器的协管员。被举报的一方不会收到通知。</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <location filename="../qml/pages/RoomActionsPage.qml" line="15"/>
@@ -4482,7 +4693,7 @@
     </message>
     <message>
         <location filename="../qml/pages/RoomListPage.qml" line="98"/>
-        <location filename="../qml/pages/RoomListPage.qml" line="286"/>
+        <location filename="../qml/pages/RoomListPage.qml" line="296"/>
         <source>Rooms</source>
         <translation>聊天室</translation>
     </message>
@@ -4552,57 +4763,62 @@
         <translation>收藏</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomListPage.qml" line="244"/>
+        <location filename="../qml/pages/RoomListPage.qml" line="245"/>
         <source>Normal priority</source>
         <translation>普通优先级</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomListPage.qml" line="244"/>
+        <location filename="../qml/pages/RoomListPage.qml" line="245"/>
         <source>Low priority</source>
         <translation>低优先级</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomListPage.qml" line="251"/>
+        <location filename="../qml/pages/RoomListPage.qml" line="253"/>
         <source>Unmute</source>
         <translation>取消静音</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomListPage.qml" line="251"/>
+        <location filename="../qml/pages/RoomListPage.qml" line="253"/>
         <source>Mute</source>
         <translation>静音</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomListPage.qml" line="259"/>
+        <location filename="../qml/pages/RoomListPage.qml" line="262"/>
         <source>Decline invitation</source>
         <translation>拒绝邀请</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomListPage.qml" line="259"/>
+        <location filename="../qml/pages/RoomListPage.qml" line="262"/>
         <source>Leave room</source>
         <translation>离开聊天室</translation>
     </message>
     <message>
         <location filename="../qml/pages/RoomListPage.qml" line="268"/>
+        <source>Report and decline</source>
+        <translation>举报并拒绝</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/RoomListPage.qml" line="278"/>
         <source>No rooms</source>
         <translation>没有聊天室</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomListPage.qml" line="269"/>
+        <location filename="../qml/pages/RoomListPage.qml" line="279"/>
         <source>Rooms you join show up here once the first sync is through.</source>
         <translation>首次同步完成后，你加入的聊天室会显示在这里。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomListPage.qml" line="274"/>
+        <location filename="../qml/pages/RoomListPage.qml" line="284"/>
         <source>About xmatic</source>
         <translation>关于 xmatic</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomListPage.qml" line="292"/>
+        <location filename="../qml/pages/RoomListPage.qml" line="302"/>
         <source>Account</source>
         <translation>账户</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomListPage.qml" line="279"/>
+        <location filename="../qml/pages/RoomListPage.qml" line="289"/>
         <source>Verify user</source>
         <translation>验证用户</translation>
     </message>
@@ -4610,42 +4826,42 @@
 <context>
     <name>RoomPage</name>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="624"/>
+        <location filename="../qml/pages/RoomPage.qml" line="635"/>
         <source>Really decline this invitation?</source>
         <translation>确定要拒绝这个邀请吗？</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="625"/>
+        <location filename="../qml/pages/RoomPage.qml" line="636"/>
         <source>Really leave this room?</source>
         <translation>确定要离开这个聊天室吗？</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="628"/>
+        <location filename="../qml/pages/RoomPage.qml" line="639"/>
         <source>The invitation is gone afterwards. You can only get back in if somebody invites you again.</source>
         <translation>之后邀请就没有了。只有别人再次邀请你，你才能进去。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="629"/>
+        <location filename="../qml/pages/RoomPage.qml" line="640"/>
         <source>The room is left and forgotten. It disappears from the chat list, and getting back in needs a new invitation or a public address.</source>
         <translation>聊天室会被离开并遗忘。它从聊天列表中消失，再进去需要新的邀请或公开地址。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="630"/>
+        <location filename="../qml/pages/RoomPage.qml" line="641"/>
         <source>Decline</source>
         <translation>拒接</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="630"/>
+        <location filename="../qml/pages/RoomPage.qml" line="641"/>
         <source>Leave</source>
         <translation>离开</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="638"/>
+        <location filename="../qml/pages/RoomPage.qml" line="656"/>
         <source>Declining</source>
         <translation>正在拒绝</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="638"/>
+        <location filename="../qml/pages/RoomPage.qml" line="656"/>
         <source>Leaving room</source>
         <translation>正在离开聊天室</translation>
     </message>
@@ -4695,125 +4911,130 @@
         <translation>无法解密——此设备缺少密钥</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1073"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1091"/>
         <source>Decline invitation</source>
         <translation>拒绝邀请</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1073"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1091"/>
         <source>Leave room</source>
         <translation>离开聊天室</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1078"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1102"/>
         <source>Call</source>
         <translation>通话</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1090"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1114"/>
         <source>Video call</source>
         <translation>视频通话</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1100"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1124"/>
         <source>Back to the call</source>
         <translation>返回通话</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1108"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1132"/>
         <source>Go to the new room</source>
         <translation>前往新聊天室</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1109"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1133"/>
         <source>Join the new room</source>
         <translation>加入新聊天室</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1189"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1213"/>
         <source>Load older messages</source>
         <translation>加载更早的消息</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1167"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1191"/>
         <source>Room info</source>
         <translation>聊天室信息</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="724"/>
+        <location filename="../qml/pages/RoomPage.qml" line="742"/>
         <source>Discarding</source>
         <translation>正在丢弃</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="724"/>
+        <location filename="../qml/pages/RoomPage.qml" line="742"/>
         <source>Deleting</source>
         <translation>正在删除</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1120"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1096"/>
+        <source>Report and decline</source>
+        <translation>举报并拒绝</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/RoomPage.qml" line="1144"/>
         <source>Copy room link</source>
         <translation>复制房间链接</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1128"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1152"/>
         <source>Verify contact</source>
         <translation>验证联系人</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1178"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1202"/>
         <source>Search messages</source>
         <translation>搜索消息</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1290"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1314"/>
         <source>Offline — waiting for the network</source>
         <translation>离线——正在等待网络</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1291"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1315"/>
         <source>Invitation</source>
         <translation>邀请</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1337"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1361"/>
         <source>This room has been replaced</source>
         <translation>此聊天室已被取代</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1351"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1375"/>
         <source>Switching to the new room…</source>
         <translation>正在切换到新聊天室…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1353"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1377"/>
         <source>Tap to open the new room</source>
         <translation>点按以打开新聊天室</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1354"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1378"/>
         <source>Tap to join the new room</source>
         <translation>点按以加入新聊天室</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/RoomPage.qml" line="1410"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1434"/>
         <source>%n pinned message(s)</source>
         <translation>
             <numerusform>%n 条置顶消息</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1466"/>
-        <location filename="../qml/pages/ThreadPage.qml" line="432"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1490"/>
+        <location filename="../qml/pages/ThreadPage.qml" line="434"/>
         <source>Beginning of the conversation</source>
         <translation>会话的开头</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1139"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1163"/>
         <source>New poll</source>
         <translation>新投票</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1151"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1175"/>
         <source>Share location</source>
         <translation>共享位置</translation>
     </message>
@@ -4828,123 +5049,123 @@
         <translation>图片</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1598"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1622"/>
         <source>The conversation could not be loaded</source>
         <translation>无法加载对话</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1599"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1623"/>
         <source>No messages</source>
         <translation>没有消息</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1626"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1650"/>
         <source>Room link copied</source>
         <translation>房间链接已复制</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1698"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1722"/>
         <source>Accept invitation</source>
         <translation>接受邀请</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1720"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1744"/>
         <source>Back to the latest messages</source>
         <translation>返回最新消息</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1755"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1779"/>
         <source>Recording… %1 s. Tap the microphone to send.</source>
         <translation>正在录音… %1 秒。点击麦克风即可发送。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1757"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1781"/>
         <source>Recording… %1 s</source>
         <translation>正在录音… %1 秒</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1786"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1810"/>
         <source>Reply to %1</source>
         <translation>回复 %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1809"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1833"/>
         <source>Editing message</source>
         <translation>正在编辑消息</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1836"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1860"/>
         <source>New text</source>
         <translation>新文本</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1836"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1860"/>
         <source>Message</source>
         <translation>消息</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1884"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1908"/>
         <source>Select files</source>
         <translation>选择文件</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2046"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2070"/>
         <source>The text could not be written as a file</source>
         <translation>无法将文本写入文件</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TimelineActions.qml" line="94"/>
+        <location filename="../qml/pages/TimelineActions.qml" line="103"/>
         <source>Open this address?</source>
         <translation>打开此地址？</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TimelineActions.qml" line="96"/>
+        <location filename="../qml/pages/TimelineActions.qml" line="105"/>
         <source>Open</source>
         <translation>打开</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2225"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2249"/>
         <source>Nothing was said, so nothing was sent.</source>
         <translation>没有说话，因此没有发送任何内容。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2242"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2266"/>
         <source>Voting failed</source>
         <translation>投票失败</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2244"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2268"/>
         <source>The poll could not be ended</source>
         <translation>无法结束投票</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2246"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2270"/>
         <source>The poll could not be sent</source>
         <translation>无法发送投票</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2249"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2273"/>
         <source>Your vote was not sent</source>
         <translation>你的票未发送</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2256"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2280"/>
         <source>It is no longer waiting to be sent.</source>
         <translation>它已不再等待发送。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2257"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2281"/>
         <source>That did not work. Try again in a moment.</source>
         <translation>没有成功。请稍后再试。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2265"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2289"/>
         <source>Live location could not be started</source>
         <translation>无法开始实时位置</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="844"/>
-        <location filename="../qml/pages/RoomPage.qml" line="896"/>
+        <location filename="../qml/pages/RoomPage.qml" line="862"/>
+        <location filename="../qml/pages/RoomPage.qml" line="914"/>
         <source>That message is not in the loaded history</source>
         <translation>该消息不在已加载的历史记录中</translation>
     </message>
@@ -5596,6 +5817,29 @@
     </message>
 </context>
 <context>
+    <name>ServerBlock</name>
+    <message>
+        <location filename="../src/serverblock.cpp" line="74"/>
+        <source>That is your own homeserver.</source>
+        <translation>这是你自己的主服务器。</translation>
+    </message>
+    <message>
+        <location filename="../src/serverblock.cpp" line="76"/>
+        <source>That is not a server name. Enter it like matrix.example.org.</source>
+        <translation>这不是服务器名称。请按 matrix.example.org 的格式输入。</translation>
+    </message>
+    <message>
+        <location filename="../src/serverblock.cpp" line="78"/>
+        <source>The list is full.</source>
+        <translation>列表已满。</translation>
+    </message>
+    <message>
+        <location filename="../src/serverblock.cpp" line="80"/>
+        <source>The list could not be changed.</source>
+        <translation>无法更改列表。</translation>
+    </message>
+</context>
+<context>
     <name>SessionLockedPage</name>
     <message>
         <location filename="../qml/pages/SessionLockedPage.qml" line="17"/>
@@ -5697,7 +5941,7 @@
         <location filename="../qml/pages/BannedMembersPage.qml" line="105"/>
         <location filename="../qml/pages/NotificationRulesPage.qml" line="145"/>
         <location filename="../qml/pages/SessionOfflinePage.qml" line="95"/>
-        <location filename="../qml/pages/ThreadPage.qml" line="425"/>
+        <location filename="../qml/pages/ThreadPage.qml" line="427"/>
         <source>Try again</source>
         <translation>重试</translation>
     </message>
@@ -6090,22 +6334,22 @@
 <context>
     <name>ThreadPage</name>
     <message>
-        <location filename="../qml/pages/ThreadPage.qml" line="292"/>
+        <location filename="../qml/pages/ThreadPage.qml" line="294"/>
         <source>Discarding</source>
         <translation>正在丢弃</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ThreadPage.qml" line="292"/>
+        <location filename="../qml/pages/ThreadPage.qml" line="294"/>
         <source>Deleting</source>
         <translation>正在删除</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ThreadPage.qml" line="433"/>
+        <location filename="../qml/pages/ThreadPage.qml" line="435"/>
         <source>Load older posts</source>
         <translation>加载更早的帖子</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ThreadPage.qml" line="443"/>
+        <location filename="../qml/pages/ThreadPage.qml" line="445"/>
         <source>Thread</source>
         <translation>话题</translation>
     </message>
@@ -6115,37 +6359,37 @@
         <translation>附件</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ThreadPage.qml" line="469"/>
+        <location filename="../qml/pages/ThreadPage.qml" line="471"/>
         <source>Thread unavailable</source>
         <translation>话题不可用</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ThreadPage.qml" line="470"/>
+        <location filename="../qml/pages/ThreadPage.qml" line="472"/>
         <source>No posts</source>
         <translation>没有帖子</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ThreadPage.qml" line="471"/>
+        <location filename="../qml/pages/ThreadPage.qml" line="473"/>
         <source>Loading thread</source>
         <translation>正在加载话题</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ThreadPage.qml" line="500"/>
+        <location filename="../qml/pages/ThreadPage.qml" line="502"/>
         <source>Reply to %1</source>
         <translation>回复 %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ThreadPage.qml" line="523"/>
+        <location filename="../qml/pages/ThreadPage.qml" line="525"/>
         <source>Editing message</source>
         <translation>正在编辑消息</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ThreadPage.qml" line="546"/>
+        <location filename="../qml/pages/ThreadPage.qml" line="548"/>
         <source>New text</source>
         <translation>新文本</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ThreadPage.qml" line="547"/>
+        <location filename="../qml/pages/ThreadPage.qml" line="549"/>
         <source>Reply in thread</source>
         <translation>在话题中回复</translation>
     </message>
@@ -6153,48 +6397,48 @@
 <context>
     <name>TimelineActions</name>
     <message>
-        <location filename="../qml/pages/TimelineActions.qml" line="400"/>
+        <location filename="../qml/pages/TimelineActions.qml" line="409"/>
         <source>Sent unencrypted</source>
         <translation>以明文发送</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TimelineActions.qml" line="401"/>
+        <location filename="../qml/pages/TimelineActions.qml" line="410"/>
         <source>Not sent by the account it names</source>
         <translation>并非署名的账号发送</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TimelineActions.qml" line="402"/>
+        <location filename="../qml/pages/TimelineActions.qml" line="411"/>
         <source>The sender&apos;s keys changed</source>
         <translation>发送者的密钥已更改</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TimelineActions.qml" line="404"/>
+        <location filename="../qml/pages/TimelineActions.qml" line="413"/>
         <source>From an unverified device</source>
         <translation>来自未验证的设备</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TimelineActions.qml" line="405"/>
+        <location filename="../qml/pages/TimelineActions.qml" line="414"/>
         <source>From an unverified person</source>
         <translation>来自未验证的人</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TimelineActions.qml" line="406"/>
+        <location filename="../qml/pages/TimelineActions.qml" line="415"/>
         <source>Authenticity not confirmed</source>
         <translation>真实性未确认</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TimelineActions.qml" line="418"/>
+        <location filename="../qml/pages/TimelineActions.qml" line="427"/>
         <source>Saved to gallery</source>
         <translation>已保存到相册</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TimelineActions.qml" line="418"/>
-        <location filename="../qml/pages/TimelineActions.qml" line="421"/>
+        <location filename="../qml/pages/TimelineActions.qml" line="427"/>
+        <location filename="../qml/pages/TimelineActions.qml" line="430"/>
         <source>Could not save</source>
         <translation>无法保存</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TimelineActions.qml" line="421"/>
+        <location filename="../qml/pages/TimelineActions.qml" line="430"/>
         <source>Saved to Downloads</source>
         <translation>已保存到下载</translation>
     </message>
@@ -6523,30 +6767,30 @@
 <context>
     <name>harbour-xmatic</name>
     <message>
-        <location filename="../qml/harbour-xmatic.qml" line="519"/>
+        <location filename="../qml/harbour-xmatic.qml" line="526"/>
         <source>Incoming video call</source>
         <translation>来电视频通话</translation>
     </message>
     <message>
-        <location filename="../qml/harbour-xmatic.qml" line="516"/>
-        <location filename="../qml/harbour-xmatic.qml" line="520"/>
+        <location filename="../qml/harbour-xmatic.qml" line="523"/>
+        <location filename="../qml/harbour-xmatic.qml" line="527"/>
         <source>Incoming call</source>
         <translation>来电</translation>
     </message>
     <message>
-        <location filename="../qml/harbour-xmatic.qml" line="580"/>
+        <location filename="../qml/harbour-xmatic.qml" line="587"/>
         <source>New message</source>
         <translation>新消息</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/harbour-xmatic.qml" line="586"/>
+        <location filename="../qml/harbour-xmatic.qml" line="593"/>
         <source>%n mention(s)</source>
         <translation>
             <numerusform>%n 条提及</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/harbour-xmatic.qml" line="587"/>
+        <location filename="../qml/harbour-xmatic.qml" line="594"/>
         <source>%n new message(s)</source>
         <translation>
             <numerusform>%n 条新消息</numerusform>

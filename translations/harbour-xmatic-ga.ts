@@ -1310,6 +1310,58 @@
         <source>You can ignore somebody from their profile.</source>
         <translation>Is féidir leat neamhaird a dhéanamh ar dhuine óna phróifíl.</translation>
     </message>
+    <message>
+        <source>Block all invitations</source>
+        <translation>Cuir bac ar gach cuireadh</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not support this setting.</source>
+        <translation>Ní thacaíonn do fhreastalaí baile leis an socrú seo.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked. Tap to try again.</source>
+        <translation>Níorbh fhéidir do fhreastalaí baile a cheistiú. Tapáil chun triail eile a bhaint as.</translation>
+    </message>
+    <message>
+        <source>Your homeserver refuses every invitation to your account, in every client. Rooms you are in stay as they are, and you can still join public rooms.</source>
+        <translation>Diúltaíonn do fhreastalaí baile do gach cuireadh chuig do chuntas, i ngach cliant. Fanann na seomraí ina bhfuil tú mar atá siad, agus is féidir leat fós dul isteach i seomraí poiblí.</translation>
+    </message>
+    <message>
+        <source>The list could not be loaded. Pull down to try again.</source>
+        <translation>Níorbh fhéidir an liosta a lódáil. Tarraing anuas chun triail eile a bhaint as.</translation>
+    </message>
+    <message>
+        <source>Blocked servers</source>
+        <translation>Freastalaithe bactha</translation>
+    </message>
+    <message>
+        <source>Invitations from these servers, and from every server below them, are refused by your homeserver, in every client. xmatic declines any that still arrive.</source>
+        <translation>Diúltaíonn do fhreastalaí baile do chuirí ó na freastalaithe seo agus ó gach freastalaí fúthu, i ngach cliant. Diúltaíonn xmatic dóibh siúd a thagann fós.</translation>
+    </message>
+    <message>
+        <source>xmatic declines invitations from these servers, and from every server below them, as they arrive and while it runs. Other apps show them until then. The person who invited you sees the decline.</source>
+        <translation>Diúltaíonn xmatic do chuirí ó na freastalaithe seo agus ó gach freastalaí fúthu chomh luath agus a thagann siad, fad is atá sé ag rith. Taispeánann aipeanna eile iad go dtí sin. Feiceann an duine a thug cuireadh duit an diúltú.</translation>
+    </message>
+    <message>
+        <source>No longer blocking</source>
+        <translation>Gan bhac a thuilleadh</translation>
+    </message>
+    <message>
+        <source>Block a server</source>
+        <translation>Cuir bac ar fhreastalaí</translation>
+    </message>
+    <message>
+        <source>Block this server?</source>
+        <translation>Cuir bac ar an bhfreastalaí seo?</translation>
+    </message>
+    <message>
+        <source>Invitations from it, and from every server below it, are declined from now on - the ones waiting too.</source>
+        <translation>Diúltaítear feasta do chuirí uaidh agus ó gach freastalaí faoi – iad siúd atá ag fanacht freisin.</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Cuir bac</translation>
+    </message>
 </context>
 <context>
     <name>ImageViewPage</name>
@@ -1344,6 +1396,17 @@
     <message>
         <source>This picture is not shown on this device. Save or share it from the pull-down menu.</source>
         <translation>Ní thaispeántar an pictiúr seo ar an ngléas seo. Sábháil nó comhroinn é ón roghchlár anuas.</translation>
+    </message>
+</context>
+<context>
+    <name>InviteBlock</name>
+    <message>
+        <source>Your homeserver does not support blocking invitations.</source>
+        <translation>Ní thacaíonn do fhreastalaí baile le bac a chur ar chuirí.</translation>
+    </message>
+    <message>
+        <source>The setting could not be changed.</source>
+        <translation>Níorbh fhéidir an socrú a athrú.</translation>
     </message>
 </context>
 <context>
@@ -1937,6 +2000,10 @@
         <source>Remove recent messages</source>
         <translation>Bain teachtaireachtaí le déanaí</translation>
     </message>
+    <message>
+        <source>Report</source>
+        <translation>Tuairiscigh</translation>
+    </message>
 </context>
 <context>
     <name>MessageActionsPage</name>
@@ -1991,6 +2058,10 @@
     <message>
         <source>Convert to text</source>
         <translation>Tiontaigh go téacs</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Tuairiscigh</translation>
     </message>
 </context>
 <context>
@@ -2196,6 +2267,10 @@
     <message>
         <source>edited</source>
         <translation>curtha in eagar</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Tuairiscigh</translation>
     </message>
 </context>
 <context>
@@ -2978,6 +3053,96 @@
     </message>
 </context>
 <context>
+    <name>ReportActions</name>
+    <message>
+        <source>Reported to your homeserver and declined.</source>
+        <translation>Tuairiscithe do do fhreastalaí baile agus diúltaithe.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot take reports of rooms, so the person who invited you was reported. The invitation is declined.</source>
+        <translation>Ní ghlacann do fhreastalaí baile le tuairiscí ar sheomraí, mar sin tuairiscíodh an duine a thug cuireadh duit. Tá an cuireadh diúltaithe.</translation>
+    </message>
+    <message>
+        <source>Declined, but the report could not be sent.</source>
+        <translation>Diúltaithe, ach níorbh fhéidir an tuairisc a sheoladh.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver.</source>
+        <translation>Tuairiscithe do do fhreastalaí baile.</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not accept this kind of report.</source>
+        <translation>Ní ghlacann do fhreastalaí baile leis an gcineál seo tuairisce.</translation>
+    </message>
+    <message>
+        <source>The reason is too long.</source>
+        <translation>Tá an chúis rófhada.</translation>
+    </message>
+    <message>
+        <source>This invitation is no longer open.</source>
+        <translation>Níl an cuireadh seo oscailte a thuilleadh.</translation>
+    </message>
+    <message>
+        <source>Only messages in a room you are in can be reported.</source>
+        <translation>Ní féidir leat ach teachtaireachtaí i seomraí ina bhfuil tú a thuairisciú.</translation>
+    </message>
+    <message>
+        <source>This address cannot be reported.</source>
+        <translation>Ní féidir an seoladh seo a thuairisciú.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Gan síniú isteach.</translation>
+    </message>
+    <message>
+        <source>The report could not be sent.</source>
+        <translation>Níorbh fhéidir an tuairisc a sheoladh.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver, but the invitation could not be declined. It is still open.</source>
+        <translation>Tuairiscithe do do fhreastalaí baile, ach níorbh fhéidir diúltú don chuireadh. Tá sé oscailte fós.</translation>
+    </message>
+    <message>
+        <source>Neither the report nor the decline went through. The invitation is still open.</source>
+        <translation>Níor éirigh leis an tuairisc ná leis an diúltú. Tá an cuireadh oscailte fós.</translation>
+    </message>
+</context>
+<context>
+    <name>ReportDialog</name>
+    <message>
+        <source>Report this invitation and decline it?</source>
+        <translation>An cuireadh seo a thuairisciú agus diúltú dó?</translation>
+    </message>
+    <message>
+        <source>Report this message?</source>
+        <translation>An teachtaireacht seo a thuairisciú?</translation>
+    </message>
+    <message>
+        <source>Report this person?</source>
+        <translation>An duine seo a thuairisciú?</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Tuairiscigh agus diúltaigh</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Tuairiscigh</translation>
+    </message>
+    <message>
+        <source>Reason (optional)</source>
+        <translation>Cúis (roghnach)</translation>
+    </message>
+    <message>
+        <source>The report goes to the moderators of your own homeserver. The reported side is not told.</source>
+        <translation>Téann an tuairisc chuig modhnóirí do fhreastalaí baile féin. Ní insítear don taobh a tuairiscíodh.</translation>
+    </message>
+    <message>
+        <source>xmatic also declines the invitation, whether or not the report goes through. The person who invited you sees the decline, not the report.</source>
+        <translation>Diúltaíonn xmatic don chuireadh freisin, cibé an éiríonn leis an tuairisc nó nach n-éiríonn. Feiceann an duine a thug cuireadh duit an diúltú, ní an tuairisc.</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -3704,6 +3869,10 @@
         <source>Mark as unread</source>
         <translation>Marcáil mar neamhléite</translation>
     </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Tuairiscigh agus diúltaigh</translation>
+    </message>
 </context>
 <context>
     <name>RoomPage</name>
@@ -3978,6 +4147,10 @@
     <message>
         <source>It is no longer waiting to be sent.</source>
         <translation>Níl sé ag fanacht le seoladh a thuilleadh.</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Tuairiscigh agus diúltaigh</translation>
     </message>
 </context>
 <context>
@@ -4498,6 +4671,25 @@
     <message>
         <source>Save</source>
         <translation>Sábháil</translation>
+    </message>
+</context>
+<context>
+    <name>ServerBlock</name>
+    <message>
+        <source>That is not a server name. Enter it like matrix.example.org.</source>
+        <translation>Ní ainm freastalaí é sin. Iontráil é mar matrix.example.org.</translation>
+    </message>
+    <message>
+        <source>The list is full.</source>
+        <translation>Tá an liosta lán.</translation>
+    </message>
+    <message>
+        <source>The list could not be changed.</source>
+        <translation>Níorbh fhéidir an liosta a athrú.</translation>
+    </message>
+    <message>
+        <source>That is your own homeserver.</source>
+        <translation>Is é seo do fhreastalaí baile féin.</translation>
     </message>
 </context>
 <context>

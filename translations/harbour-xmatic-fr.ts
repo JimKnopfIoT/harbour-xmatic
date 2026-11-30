@@ -1308,6 +1308,58 @@
         <source>You can ignore somebody from their profile.</source>
         <translation>Tu peux ignorer quelqu&apos;un depuis son profil.</translation>
     </message>
+    <message>
+        <source>Block all invitations</source>
+        <translation>Bloquer toutes les invitations</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not support this setting.</source>
+        <translation>Ton serveur d&apos;accueil ne prend pas en charge ce réglage.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked. Tap to try again.</source>
+        <translation>Impossible d&apos;interroger ton serveur d&apos;accueil. Touche pour réessayer.</translation>
+    </message>
+    <message>
+        <source>Your homeserver refuses every invitation to your account, in every client. Rooms you are in stay as they are, and you can still join public rooms.</source>
+        <translation>Ton serveur d&apos;accueil refuse toute invitation adressée à ton compte, dans tous les clients. Les salons dont tu fais partie restent tels quels, et tu peux toujours rejoindre des salons publics.</translation>
+    </message>
+    <message>
+        <source>The list could not be loaded. Pull down to try again.</source>
+        <translation>La liste n&apos;a pas pu être chargée. Tire vers le bas pour réessayer.</translation>
+    </message>
+    <message>
+        <source>Blocked servers</source>
+        <translation>Serveurs bloqués</translation>
+    </message>
+    <message>
+        <source>Invitations from these servers, and from every server below them, are refused by your homeserver, in every client. xmatic declines any that still arrive.</source>
+        <translation>Les invitations de ces serveurs, et de tous les serveurs en dessous, sont refusées par ton serveur d&apos;accueil, dans tous les clients. xmatic refuse celles qui arrivent malgré tout.</translation>
+    </message>
+    <message>
+        <source>xmatic declines invitations from these servers, and from every server below them, as they arrive and while it runs. Other apps show them until then. The person who invited you sees the decline.</source>
+        <translation>xmatic refuse les invitations de ces serveurs, et de tous les serveurs en dessous, dès leur arrivée et tant qu&apos;il tourne. Les autres applications les affichent jusque-là. La personne qui t&apos;a invité voit le refus.</translation>
+    </message>
+    <message>
+        <source>No longer blocking</source>
+        <translation>Plus bloqué</translation>
+    </message>
+    <message>
+        <source>Block a server</source>
+        <translation>Bloquer un serveur</translation>
+    </message>
+    <message>
+        <source>Block this server?</source>
+        <translation>Bloquer ce serveur ?</translation>
+    </message>
+    <message>
+        <source>Invitations from it, and from every server below it, are declined from now on - the ones waiting too.</source>
+        <translation>Les invitations de ce serveur et de tous les serveurs en dessous sont désormais refusées – y compris celles en attente.</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Bloquer</translation>
+    </message>
 </context>
 <context>
     <name>ImageViewPage</name>
@@ -1342,6 +1394,17 @@
     <message>
         <source>This picture is not shown on this device. Save or share it from the pull-down menu.</source>
         <translation>Cette image n&apos;est pas affichée sur cet appareil. Enregistre-la ou partage-la depuis le menu déroulant.</translation>
+    </message>
+</context>
+<context>
+    <name>InviteBlock</name>
+    <message>
+        <source>Your homeserver does not support blocking invitations.</source>
+        <translation>Ton serveur d&apos;accueil ne prend pas en charge le blocage des invitations.</translation>
+    </message>
+    <message>
+        <source>The setting could not be changed.</source>
+        <translation>Le réglage n&apos;a pas pu être modifié.</translation>
     </message>
 </context>
 <context>
@@ -1932,6 +1995,10 @@
         <source>Remove recent messages</source>
         <translation>Retirer les messages récents</translation>
     </message>
+    <message>
+        <source>Report</source>
+        <translation>Signaler</translation>
+    </message>
 </context>
 <context>
     <name>MessageActionsPage</name>
@@ -1986,6 +2053,10 @@
     <message>
         <source>Convert to text</source>
         <translation>Convertir en texte</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Signaler</translation>
     </message>
 </context>
 <context>
@@ -2191,6 +2262,10 @@
     <message>
         <source>edited</source>
         <translation>modifié</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Signaler</translation>
     </message>
 </context>
 <context>
@@ -2972,6 +3047,96 @@
     </message>
 </context>
 <context>
+    <name>ReportActions</name>
+    <message>
+        <source>Reported to your homeserver and declined.</source>
+        <translation>Signalée à ton serveur d&apos;accueil et refusée.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot take reports of rooms, so the person who invited you was reported. The invitation is declined.</source>
+        <translation>Ton serveur d&apos;accueil n&apos;accepte pas les signalements de salons ; la personne qui t&apos;a invité a donc été signalée. L&apos;invitation est refusée.</translation>
+    </message>
+    <message>
+        <source>Declined, but the report could not be sent.</source>
+        <translation>Refusée, mais le signalement n&apos;a pas pu être envoyé.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver.</source>
+        <translation>Signalé à ton serveur d&apos;accueil.</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not accept this kind of report.</source>
+        <translation>Ton serveur d&apos;accueil n&apos;accepte pas ce type de signalement.</translation>
+    </message>
+    <message>
+        <source>The reason is too long.</source>
+        <translation>Le motif est trop long.</translation>
+    </message>
+    <message>
+        <source>This invitation is no longer open.</source>
+        <translation>Cette invitation n&apos;est plus ouverte.</translation>
+    </message>
+    <message>
+        <source>Only messages in a room you are in can be reported.</source>
+        <translation>Tu ne peux signaler que des messages dans un salon dont tu fais partie.</translation>
+    </message>
+    <message>
+        <source>This address cannot be reported.</source>
+        <translation>Cette adresse ne peut pas être signalée.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Non connecté.</translation>
+    </message>
+    <message>
+        <source>The report could not be sent.</source>
+        <translation>Le signalement n&apos;a pas pu être envoyé.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver, but the invitation could not be declined. It is still open.</source>
+        <translation>Signalé à ton serveur d&apos;accueil, mais l&apos;invitation n&apos;a pas pu être refusée. Elle est toujours ouverte.</translation>
+    </message>
+    <message>
+        <source>Neither the report nor the decline went through. The invitation is still open.</source>
+        <translation>Ni le signalement ni le refus n&apos;ont abouti. L&apos;invitation est toujours ouverte.</translation>
+    </message>
+</context>
+<context>
+    <name>ReportDialog</name>
+    <message>
+        <source>Report this invitation and decline it?</source>
+        <translation>Signaler cette invitation et la refuser ?</translation>
+    </message>
+    <message>
+        <source>Report this message?</source>
+        <translation>Signaler ce message ?</translation>
+    </message>
+    <message>
+        <source>Report this person?</source>
+        <translation>Signaler cette personne ?</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Signaler et refuser</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Signaler</translation>
+    </message>
+    <message>
+        <source>Reason (optional)</source>
+        <translation>Motif (facultatif)</translation>
+    </message>
+    <message>
+        <source>The report goes to the moderators of your own homeserver. The reported side is not told.</source>
+        <translation>Le signalement est transmis aux modérateurs de ton propre serveur d&apos;accueil. La partie signalée n&apos;en est pas informée.</translation>
+    </message>
+    <message>
+        <source>xmatic also declines the invitation, whether or not the report goes through. The person who invited you sees the decline, not the report.</source>
+        <translation>xmatic refuse aussi l&apos;invitation, que le signalement aboutisse ou non. La personne qui t&apos;a invité voit le refus, pas le signalement.</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -3693,6 +3858,10 @@
         <source>Mark as unread</source>
         <translation>Marquer comme non lu</translation>
     </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Signaler et refuser</translation>
+    </message>
 </context>
 <context>
     <name>RoomPage</name>
@@ -3966,6 +4135,10 @@
     <message>
         <source>It is no longer waiting to be sent.</source>
         <translation>Ce n&apos;est plus en attente d&apos;envoi.</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Signaler et refuser</translation>
     </message>
 </context>
 <context>
@@ -4486,6 +4659,25 @@
     <message>
         <source>Save</source>
         <translation>Enregistrer</translation>
+    </message>
+</context>
+<context>
+    <name>ServerBlock</name>
+    <message>
+        <source>That is not a server name. Enter it like matrix.example.org.</source>
+        <translation>Ce n&apos;est pas un nom de serveur. Saisis-le comme matrix.example.org.</translation>
+    </message>
+    <message>
+        <source>The list is full.</source>
+        <translation>La liste est pleine.</translation>
+    </message>
+    <message>
+        <source>The list could not be changed.</source>
+        <translation>La liste n&apos;a pas pu être modifiée.</translation>
+    </message>
+    <message>
+        <source>That is your own homeserver.</source>
+        <translation>C&apos;est ton propre serveur d&apos;accueil.</translation>
     </message>
 </context>
 <context>

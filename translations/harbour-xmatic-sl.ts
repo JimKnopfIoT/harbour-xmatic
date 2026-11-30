@@ -1312,6 +1312,58 @@
         <source>You can ignore somebody from their profile.</source>
         <translation>Nekoga lahko prezreš z njegovega profila.</translation>
     </message>
+    <message>
+        <source>Block all invitations</source>
+        <translation>Blokiraj vsa povabila</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not support this setting.</source>
+        <translation>Tvoj domači strežnik te nastavitve ne podpira.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked. Tap to try again.</source>
+        <translation>Tvojega domačega strežnika ni bilo mogoče vprašati. Tapni za ponovni poskus.</translation>
+    </message>
+    <message>
+        <source>Your homeserver refuses every invitation to your account, in every client. Rooms you are in stay as they are, and you can still join public rooms.</source>
+        <translation>Tvoj domači strežnik zavrne vsako povabilo za tvoj račun, v vsakem odjemalcu. Sobe, v katerih si, ostanejo, kot so, in se še vedno lahko pridružuješ javnim sobam.</translation>
+    </message>
+    <message>
+        <source>The list could not be loaded. Pull down to try again.</source>
+        <translation>Seznama ni bilo mogoče naložiti. Povleci navzdol za ponovni poskus.</translation>
+    </message>
+    <message>
+        <source>Blocked servers</source>
+        <translation>Blokirani strežniki</translation>
+    </message>
+    <message>
+        <source>Invitations from these servers, and from every server below them, are refused by your homeserver, in every client. xmatic declines any that still arrive.</source>
+        <translation>Tvoj domači strežnik zavrača povabila s teh strežnikov in z vseh strežnikov pod njimi, v vsakem odjemalcu. xmatic zavrne tista, ki vseeno pridejo.</translation>
+    </message>
+    <message>
+        <source>xmatic declines invitations from these servers, and from every server below them, as they arrive and while it runs. Other apps show them until then. The person who invited you sees the decline.</source>
+        <translation>xmatic zavrne povabila s teh strežnikov in z vseh strežnikov pod njimi takoj, ko pridejo, dokler teče. Druge aplikacije jih do takrat prikazujejo. Kdor te je povabil, vidi zavrnitev.</translation>
+    </message>
+    <message>
+        <source>No longer blocking</source>
+        <translation>Ni več blokiran</translation>
+    </message>
+    <message>
+        <source>Block a server</source>
+        <translation>Blokiraj strežnik</translation>
+    </message>
+    <message>
+        <source>Block this server?</source>
+        <translation>Blokiram ta strežnik?</translation>
+    </message>
+    <message>
+        <source>Invitations from it, and from every server below it, are declined from now on - the ones waiting too.</source>
+        <translation>Povabila z njega in z vseh strežnikov pod njim so odslej zavrnjena – tudi tista, ki že čakajo.</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Blokiraj</translation>
+    </message>
 </context>
 <context>
     <name>ImageViewPage</name>
@@ -1346,6 +1398,17 @@
     <message>
         <source>This picture is not shown on this device. Save or share it from the pull-down menu.</source>
         <translation>Ta slika na tej napravi ni prikazana. Shrani ali deli jo iz spustnega menija.</translation>
+    </message>
+</context>
+<context>
+    <name>InviteBlock</name>
+    <message>
+        <source>Your homeserver does not support blocking invitations.</source>
+        <translation>Tvoj domači strežnik ne podpira blokiranja povabil.</translation>
+    </message>
+    <message>
+        <source>The setting could not be changed.</source>
+        <translation>Nastavitve ni bilo mogoče spremeniti.</translation>
     </message>
 </context>
 <context>
@@ -1942,6 +2005,10 @@
         <source>Remove recent messages</source>
         <translation>Odstrani nedavna sporočila</translation>
     </message>
+    <message>
+        <source>Report</source>
+        <translation>Prijavi</translation>
+    </message>
 </context>
 <context>
     <name>MessageActionsPage</name>
@@ -1996,6 +2063,10 @@
     <message>
         <source>Convert to text</source>
         <translation>Pretvori v besedilo</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Prijavi</translation>
     </message>
 </context>
 <context>
@@ -2201,6 +2272,10 @@
     <message>
         <source>edited</source>
         <translation>urejeno</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Prijavi</translation>
     </message>
 </context>
 <context>
@@ -2984,6 +3059,96 @@
     </message>
 </context>
 <context>
+    <name>ReportActions</name>
+    <message>
+        <source>Reported to your homeserver and declined.</source>
+        <translation>Prijavljeno tvojemu domačemu strežniku in zavrnjeno.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot take reports of rooms, so the person who invited you was reported. The invitation is declined.</source>
+        <translation>Tvoj domači strežnik ne sprejema prijav sob, zato je bila prijavljena oseba, ki te je povabila. Povabilo je zavrnjeno.</translation>
+    </message>
+    <message>
+        <source>Declined, but the report could not be sent.</source>
+        <translation>Zavrnjeno, vendar prijave ni bilo mogoče poslati.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver.</source>
+        <translation>Prijavljeno tvojemu domačemu strežniku.</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not accept this kind of report.</source>
+        <translation>Tvoj domači strežnik ne sprejema te vrste prijav.</translation>
+    </message>
+    <message>
+        <source>The reason is too long.</source>
+        <translation>Razlog je predolg.</translation>
+    </message>
+    <message>
+        <source>This invitation is no longer open.</source>
+        <translation>To povabilo ni več odprto.</translation>
+    </message>
+    <message>
+        <source>Only messages in a room you are in can be reported.</source>
+        <translation>Prijaviš lahko le sporočila v sobah, v katerih si.</translation>
+    </message>
+    <message>
+        <source>This address cannot be reported.</source>
+        <translation>Tega naslova ni mogoče prijaviti.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Nisi prijavljen.</translation>
+    </message>
+    <message>
+        <source>The report could not be sent.</source>
+        <translation>Prijave ni bilo mogoče poslati.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver, but the invitation could not be declined. It is still open.</source>
+        <translation>Prijavljeno tvojemu domačemu strežniku, vendar povabila ni bilo mogoče zavrniti. Še vedno je odprto.</translation>
+    </message>
+    <message>
+        <source>Neither the report nor the decline went through. The invitation is still open.</source>
+        <translation>Ni uspela ne prijava ne zavrnitev. Povabilo je še vedno odprto.</translation>
+    </message>
+</context>
+<context>
+    <name>ReportDialog</name>
+    <message>
+        <source>Report this invitation and decline it?</source>
+        <translation>Prijavim to povabilo in ga zavrnem?</translation>
+    </message>
+    <message>
+        <source>Report this message?</source>
+        <translation>Prijavim to sporočilo?</translation>
+    </message>
+    <message>
+        <source>Report this person?</source>
+        <translation>Prijavim to osebo?</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Prijavi in zavrni</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Prijavi</translation>
+    </message>
+    <message>
+        <source>Reason (optional)</source>
+        <translation>Razlog (neobvezno)</translation>
+    </message>
+    <message>
+        <source>The report goes to the moderators of your own homeserver. The reported side is not told.</source>
+        <translation>Prijava gre moderatorjem tvojega lastnega domačega strežnika. Prijavljena stran o tem ne izve ničesar.</translation>
+    </message>
+    <message>
+        <source>xmatic also declines the invitation, whether or not the report goes through. The person who invited you sees the decline, not the report.</source>
+        <translation>xmatic povabilo tudi zavrne, ne glede na to, ali prijava uspe. Kdor te je povabil, vidi zavrnitev, ne prijave.</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -3715,6 +3880,10 @@
         <source>Mark as unread</source>
         <translation>Označi kot neprebrano</translation>
     </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Prijavi in zavrni</translation>
+    </message>
 </context>
 <context>
     <name>RoomPage</name>
@@ -3990,6 +4159,10 @@
     <message>
         <source>It is no longer waiting to be sent.</source>
         <translation>To ne čaka več na pošiljanje.</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Prijavi in zavrni</translation>
     </message>
 </context>
 <context>
@@ -4510,6 +4683,25 @@
     <message>
         <source>Save</source>
         <translation>Shrani</translation>
+    </message>
+</context>
+<context>
+    <name>ServerBlock</name>
+    <message>
+        <source>That is not a server name. Enter it like matrix.example.org.</source>
+        <translation>To ni ime strežnika. Vnesi ga kot matrix.example.org.</translation>
+    </message>
+    <message>
+        <source>The list is full.</source>
+        <translation>Seznam je poln.</translation>
+    </message>
+    <message>
+        <source>The list could not be changed.</source>
+        <translation>Seznama ni bilo mogoče spremeniti.</translation>
+    </message>
+    <message>
+        <source>That is your own homeserver.</source>
+        <translation>To je tvoj lastni domači strežnik.</translation>
     </message>
 </context>
 <context>

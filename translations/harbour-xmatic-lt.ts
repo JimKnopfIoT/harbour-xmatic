@@ -1310,6 +1310,58 @@
         <source>You can ignore somebody from their profile.</source>
         <translation>Ką nors gali nepaisyti iš jo profilio.</translation>
     </message>
+    <message>
+        <source>Block all invitations</source>
+        <translation>Blokuoti visus pakvietimus</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not support this setting.</source>
+        <translation>Tavo namų serveris nepalaiko šio nustatymo.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked. Tap to try again.</source>
+        <translation>Nepavyko paklausti tavo namų serverio. Bakstelėk, kad bandytum dar kartą.</translation>
+    </message>
+    <message>
+        <source>Your homeserver refuses every invitation to your account, in every client. Rooms you are in stay as they are, and you can still join public rooms.</source>
+        <translation>Tavo namų serveris atmeta kiekvieną pakvietimą į tavo paskyrą, bet kurioje programoje. Kambariai, kuriuose esi, lieka tokie, kokie yra, ir prie viešų kambarių vis dar gali prisijungti.</translation>
+    </message>
+    <message>
+        <source>The list could not be loaded. Pull down to try again.</source>
+        <translation>Sąrašo įkelti nepavyko. Patrauk žemyn, kad bandytum dar kartą.</translation>
+    </message>
+    <message>
+        <source>Blocked servers</source>
+        <translation>Užblokuoti serveriai</translation>
+    </message>
+    <message>
+        <source>Invitations from these servers, and from every server below them, are refused by your homeserver, in every client. xmatic declines any that still arrive.</source>
+        <translation>Tavo namų serveris atmeta pakvietimus iš šių serverių ir visų po jais esančių serverių, bet kurioje programoje. xmatic atmeta tuos, kurie vis tiek atkeliauja.</translation>
+    </message>
+    <message>
+        <source>xmatic declines invitations from these servers, and from every server below them, as they arrive and while it runs. Other apps show them until then. The person who invited you sees the decline.</source>
+        <translation>xmatic atmeta pakvietimus iš šių serverių ir visų po jais esančių serverių vos jiems atkeliavus, kol veikia. Kitos programos iki tol juos rodo. Tave pakvietęs asmuo matys atmetimą.</translation>
+    </message>
+    <message>
+        <source>No longer blocking</source>
+        <translation>Nebeužblokuotas</translation>
+    </message>
+    <message>
+        <source>Block a server</source>
+        <translation>Užblokuoti serverį</translation>
+    </message>
+    <message>
+        <source>Block this server?</source>
+        <translation>Užblokuoti šį serverį?</translation>
+    </message>
+    <message>
+        <source>Invitations from it, and from every server below it, are declined from now on - the ones waiting too.</source>
+        <translation>Pakvietimai iš jo ir visų po juo esančių serverių nuo šiol atmetami – ir tie, kurie jau laukia.</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Užblokuoti</translation>
+    </message>
 </context>
 <context>
     <name>ImageViewPage</name>
@@ -1344,6 +1396,17 @@
     <message>
         <source>This picture is not shown on this device. Save or share it from the pull-down menu.</source>
         <translation>Šis paveikslėlis šiame įrenginyje nerodomas. Išsaugok arba bendrink jį iš išskleidžiamojo meniu.</translation>
+    </message>
+</context>
+<context>
+    <name>InviteBlock</name>
+    <message>
+        <source>Your homeserver does not support blocking invitations.</source>
+        <translation>Tavo namų serveris nepalaiko pakvietimų blokavimo.</translation>
+    </message>
+    <message>
+        <source>The setting could not be changed.</source>
+        <translation>Nustatymo pakeisti nepavyko.</translation>
     </message>
 </context>
 <context>
@@ -1937,6 +2000,10 @@
         <source>Remove recent messages</source>
         <translation>Pašalinti naujausias žinutes</translation>
     </message>
+    <message>
+        <source>Report</source>
+        <translation>Pranešti</translation>
+    </message>
 </context>
 <context>
     <name>MessageActionsPage</name>
@@ -1991,6 +2058,10 @@
     <message>
         <source>Convert to text</source>
         <translation>Paversti tekstu</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Pranešti</translation>
     </message>
 </context>
 <context>
@@ -2196,6 +2267,10 @@
     <message>
         <source>edited</source>
         <translation>redaguota</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Pranešti</translation>
     </message>
 </context>
 <context>
@@ -2978,6 +3053,96 @@
     </message>
 </context>
 <context>
+    <name>ReportActions</name>
+    <message>
+        <source>Reported to your homeserver and declined.</source>
+        <translation>Pranešta tavo namų serveriui ir atmesta.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot take reports of rooms, so the person who invited you was reported. The invitation is declined.</source>
+        <translation>Tavo namų serveris nepriima pranešimų apie kambarius, todėl pranešta apie asmenį, kuris tave pakvietė. Pakvietimas atmestas.</translation>
+    </message>
+    <message>
+        <source>Declined, but the report could not be sent.</source>
+        <translation>Atmesta, bet pranešimo išsiųsti nepavyko.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver.</source>
+        <translation>Pranešta tavo namų serveriui.</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not accept this kind of report.</source>
+        <translation>Tavo namų serveris nepriima tokio pranešimo.</translation>
+    </message>
+    <message>
+        <source>The reason is too long.</source>
+        <translation>Priežastis per ilga.</translation>
+    </message>
+    <message>
+        <source>This invitation is no longer open.</source>
+        <translation>Šis pakvietimas nebegalioja.</translation>
+    </message>
+    <message>
+        <source>Only messages in a room you are in can be reported.</source>
+        <translation>Pranešti gali tik apie žinutes kambariuose, kuriuose esi.</translation>
+    </message>
+    <message>
+        <source>This address cannot be reported.</source>
+        <translation>Apie šį adresą pranešti negalima.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Neprisijungta.</translation>
+    </message>
+    <message>
+        <source>The report could not be sent.</source>
+        <translation>Pranešimo išsiųsti nepavyko.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver, but the invitation could not be declined. It is still open.</source>
+        <translation>Pranešta tavo namų serveriui, bet pakvietimo atmesti nepavyko. Jis vis dar galioja.</translation>
+    </message>
+    <message>
+        <source>Neither the report nor the decline went through. The invitation is still open.</source>
+        <translation>Nepavyko nei pranešti, nei atmesti. Pakvietimas vis dar galioja.</translation>
+    </message>
+</context>
+<context>
+    <name>ReportDialog</name>
+    <message>
+        <source>Report this invitation and decline it?</source>
+        <translation>Pranešti apie šį pakvietimą ir jį atmesti?</translation>
+    </message>
+    <message>
+        <source>Report this message?</source>
+        <translation>Pranešti apie šią žinutę?</translation>
+    </message>
+    <message>
+        <source>Report this person?</source>
+        <translation>Pranešti apie šį asmenį?</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Pranešti ir atmesti</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Pranešti</translation>
+    </message>
+    <message>
+        <source>Reason (optional)</source>
+        <translation>Priežastis (neprivaloma)</translation>
+    </message>
+    <message>
+        <source>The report goes to the moderators of your own homeserver. The reported side is not told.</source>
+        <translation>Pranešimas pateks tavo paties namų serverio moderatoriams. Kita pusė apie tai nesužinos.</translation>
+    </message>
+    <message>
+        <source>xmatic also declines the invitation, whether or not the report goes through. The person who invited you sees the decline, not the report.</source>
+        <translation>xmatic taip pat atmeta pakvietimą, nesvarbu, ar pranešimas pavyks. Tave pakvietęs asmuo matys atmetimą, bet ne pranešimą.</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -3704,6 +3869,10 @@
         <source>Mark as unread</source>
         <translation>Žymėti kaip neskaitytą</translation>
     </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Pranešti ir atmesti</translation>
+    </message>
 </context>
 <context>
     <name>RoomPage</name>
@@ -3978,6 +4147,10 @@
     <message>
         <source>It is no longer waiting to be sent.</source>
         <translation>Tai nebelaukia išsiuntimo.</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Pranešti ir atmesti</translation>
     </message>
 </context>
 <context>
@@ -4498,6 +4671,25 @@
     <message>
         <source>Save</source>
         <translation>Įrašyti</translation>
+    </message>
+</context>
+<context>
+    <name>ServerBlock</name>
+    <message>
+        <source>That is not a server name. Enter it like matrix.example.org.</source>
+        <translation>Tai ne serverio pavadinimas. Įvesk jį kaip matrix.example.org.</translation>
+    </message>
+    <message>
+        <source>The list is full.</source>
+        <translation>Sąrašas pilnas.</translation>
+    </message>
+    <message>
+        <source>The list could not be changed.</source>
+        <translation>Sąrašo pakeisti nepavyko.</translation>
+    </message>
+    <message>
+        <source>That is your own homeserver.</source>
+        <translation>Tai tavo paties namų serveris.</translation>
     </message>
 </context>
 <context>

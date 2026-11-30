@@ -234,6 +234,7 @@ Page {
                 MenuItem {
                     text: model.favourite
                           ? qsTr("Remove from favourites") : qsTr("Favourite")
+                    visible: model.membership !== "invited"
                     onClicked: matrix.setRoomFavourite(model.id, !model.favourite)
                 }
 
@@ -242,6 +243,7 @@ Page {
                     // notifications.
                     text: model.lowPriority
                           ? qsTr("Normal priority") : qsTr("Low priority")
+                    visible: model.membership !== "invited"
                     onClicked: matrix.setRoomLowPriority(model.id, !model.lowPriority)
                 }
 
@@ -249,6 +251,7 @@ Page {
                     // The change syncs into the account's push rules, so it
                     // holds on every client, not only here.
                     text: model.muted ? qsTr("Unmute") : qsTr("Mute")
+                    visible: model.membership !== "invited"
                     onClicked: matrix.setRoomMuted(model.id, !model.muted)
                 }
 
@@ -259,6 +262,13 @@ Page {
                           ? qsTr("Decline invitation") : qsTr("Leave room")
                     onClicked: page.confirmLeave(model.id, model.name,
                                                  model.membership === "invited")
+                }
+
+                MenuItem {
+                    text: qsTr("Report and decline")
+                    visible: model.membership === "invited"
+                    onClicked: pageStack.push(Qt.resolvedUrl("ReportDialog.qml"),
+                                              { kind: "invite", roomId: model.id, subject: model.name })
                 }
             }
         }

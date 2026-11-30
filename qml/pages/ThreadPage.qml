@@ -183,6 +183,8 @@ Page {
             threadActions.forwardAttachment(action.item)
         } else if (action.kind === "transcribe") {
             matrix.transcripts.transcribe(action.item.id, action.eventId, action.item.media)
+        } else if (action.kind === "report") {
+            threadActions.report(action.eventId, action.body)
         } else if (action.kind === "delete") {
             confirmDelete(action.eventId, action.txnId, action.unsent)
         } else if (action.kind === "mention") {

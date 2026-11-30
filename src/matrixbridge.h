@@ -24,6 +24,9 @@
 #include "callengine.h"
 #include "linkpreviews.h"
 #include "pollactions.h"
+#include "reportactions.h"
+#include "inviteblock.h"
+#include "serverblock.h"
 #include "pushactions.h"
 #include "sendqueueactions.h"
 #include "locationactions.h"
@@ -142,6 +145,9 @@ class MatrixBridge : public QObject
     Q_PROPERTY(QObject *devices READ devices CONSTANT)
     Q_PROPERTY(QObject *drafts READ drafts CONSTANT)
     Q_PROPERTY(QObject *roomAdmin READ roomAdmin CONSTANT)
+    Q_PROPERTY(QObject *reports READ reports CONSTANT)
+    Q_PROPERTY(QObject *inviteBlock READ inviteBlock CONSTANT)
+    Q_PROPERTY(QObject *blockedServers READ blockedServers CONSTANT)
     Q_PROPERTY(QObject *identityReset READ identityReset CONSTANT)
     Q_PROPERTY(QObject *mentions READ mentions CONSTANT)
     Q_PROPERTY(QObject *transcripts READ transcripts CONSTANT)
@@ -281,6 +287,9 @@ public:
     QObject *devices() { return m_devices; }
     QObject *drafts() { return m_drafts; }
     QObject *roomAdmin() { return m_roomAdmin; }
+    QObject *reports() { return m_reports; }
+    QObject *inviteBlock() { return m_inviteBlock; }
+    QObject *blockedServers() { return m_blockedServers; }
     QObject *identityReset() { return m_identityReset; }
     QObject *mentions() { return m_mentions; }
     QObject *transcripts() { return m_transcripts; }
@@ -995,6 +1004,7 @@ private:
                      const QString &path,
                      const QString &suggestedName);
     void setLastError(const QString &message);
+    void closeBeforeLeaving(const QString &roomId);
 
     /// Appends to `errorLog`, oldest dropped past `ErrorLogSize`. Separate from
     /// `setLastError`: what to show now against what happened at all.
@@ -1107,6 +1117,9 @@ private:
     DeviceActions *m_devices = nullptr;
     DraftStore *m_drafts = nullptr;
     RoomAdminActions *m_roomAdmin = nullptr;
+    ReportActions *m_reports = nullptr;
+    InviteBlock *m_inviteBlock = nullptr;
+    ServerBlock *m_blockedServers = nullptr;
     IdentityResetActions *m_identityReset = nullptr;
     Mentions *m_mentions = nullptr;
     VoiceTranscripts *m_transcripts = nullptr;

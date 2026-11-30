@@ -1308,6 +1308,58 @@
         <source>You can ignore somebody from their profile.</source>
         <translation>Du kan ignorere noen fra profilen deres.</translation>
     </message>
+    <message>
+        <source>Block all invitations</source>
+        <translation>Blokker alle invitasjoner</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not support this setting.</source>
+        <translation>Hjemmetjeneren din støtter ikke denne innstillingen.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked. Tap to try again.</source>
+        <translation>Fikk ikke kontakt med hjemmetjeneren din. Trykk for å prøve igjen.</translation>
+    </message>
+    <message>
+        <source>Your homeserver refuses every invitation to your account, in every client. Rooms you are in stay as they are, and you can still join public rooms.</source>
+        <translation>Hjemmetjeneren din avviser alle invitasjoner til kontoen din, i alle klienter. Rom du er med i, forblir som de er, og du kan fortsatt bli med i offentlige rom.</translation>
+    </message>
+    <message>
+        <source>The list could not be loaded. Pull down to try again.</source>
+        <translation>Listen kunne ikke lastes. Dra ned for å prøve igjen.</translation>
+    </message>
+    <message>
+        <source>Blocked servers</source>
+        <translation>Blokkerte tjenere</translation>
+    </message>
+    <message>
+        <source>Invitations from these servers, and from every server below them, are refused by your homeserver, in every client. xmatic declines any that still arrive.</source>
+        <translation>Invitasjoner fra disse tjenerne og alle tjenere under dem avvises av hjemmetjeneren din, i alle klienter. xmatic avviser dem som likevel kommer fram.</translation>
+    </message>
+    <message>
+        <source>xmatic declines invitations from these servers, and from every server below them, as they arrive and while it runs. Other apps show them until then. The person who invited you sees the decline.</source>
+        <translation>xmatic avviser invitasjoner fra disse tjenerne og alle tjenere under dem når de kommer, så lenge appen kjører. Andre apper viser dem frem til da. Den som inviterte deg, ser avvisningen.</translation>
+    </message>
+    <message>
+        <source>No longer blocking</source>
+        <translation>Ikke lenger blokkert</translation>
+    </message>
+    <message>
+        <source>Block a server</source>
+        <translation>Blokker en tjener</translation>
+    </message>
+    <message>
+        <source>Block this server?</source>
+        <translation>Blokkere denne tjeneren?</translation>
+    </message>
+    <message>
+        <source>Invitations from it, and from every server below it, are declined from now on - the ones waiting too.</source>
+        <translation>Invitasjoner fra den og alle tjenere under den avvises fra nå av – også de som allerede venter.</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Blokker</translation>
+    </message>
 </context>
 <context>
     <name>ImageViewPage</name>
@@ -1342,6 +1394,17 @@
     <message>
         <source>This picture is not shown on this device. Save or share it from the pull-down menu.</source>
         <translation>Bildet vises ikke på denne enheten. Lagre eller del det fra nedtrekksmenyen.</translation>
+    </message>
+</context>
+<context>
+    <name>InviteBlock</name>
+    <message>
+        <source>Your homeserver does not support blocking invitations.</source>
+        <translation>Hjemmetjeneren din støtter ikke blokkering av invitasjoner.</translation>
+    </message>
+    <message>
+        <source>The setting could not be changed.</source>
+        <translation>Innstillingen kunne ikke endres.</translation>
     </message>
 </context>
 <context>
@@ -1932,6 +1995,10 @@
         <source>Remove recent messages</source>
         <translation>Fjern siste meldinger</translation>
     </message>
+    <message>
+        <source>Report</source>
+        <translation>Rapporter</translation>
+    </message>
 </context>
 <context>
     <name>MessageActionsPage</name>
@@ -1986,6 +2053,10 @@
     <message>
         <source>Convert to text</source>
         <translation>Gjør om til tekst</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Rapporter</translation>
     </message>
 </context>
 <context>
@@ -2191,6 +2262,10 @@
     <message>
         <source>edited</source>
         <translation>redigert</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Rapporter</translation>
     </message>
 </context>
 <context>
@@ -2972,6 +3047,96 @@
     </message>
 </context>
 <context>
+    <name>ReportActions</name>
+    <message>
+        <source>Reported to your homeserver and declined.</source>
+        <translation>Invitasjonen er rapportert til hjemmetjeneren din og avvist.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot take reports of rooms, so the person who invited you was reported. The invitation is declined.</source>
+        <translation>Hjemmetjeneren din tar ikke imot rapporter om rom, så personen som inviterte deg, ble rapportert. Invitasjonen er avvist.</translation>
+    </message>
+    <message>
+        <source>Declined, but the report could not be sent.</source>
+        <translation>Avvist, men rapporten kunne ikke sendes.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver.</source>
+        <translation>Rapportert til hjemmetjeneren din.</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not accept this kind of report.</source>
+        <translation>Hjemmetjeneren din tar ikke imot denne typen rapport.</translation>
+    </message>
+    <message>
+        <source>The reason is too long.</source>
+        <translation>Begrunnelsen er for lang.</translation>
+    </message>
+    <message>
+        <source>This invitation is no longer open.</source>
+        <translation>Denne invitasjonen er ikke lenger åpen.</translation>
+    </message>
+    <message>
+        <source>Only messages in a room you are in can be reported.</source>
+        <translation>Du kan bare rapportere meldinger i rom du er med i.</translation>
+    </message>
+    <message>
+        <source>This address cannot be reported.</source>
+        <translation>Denne adressen kan ikke rapporteres.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Ikke logget inn.</translation>
+    </message>
+    <message>
+        <source>The report could not be sent.</source>
+        <translation>Rapporten kunne ikke sendes.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver, but the invitation could not be declined. It is still open.</source>
+        <translation>Rapportert til hjemmetjeneren din, men invitasjonen kunne ikke avvises. Den er fortsatt åpen.</translation>
+    </message>
+    <message>
+        <source>Neither the report nor the decline went through. The invitation is still open.</source>
+        <translation>Verken rapporten eller avvisningen gikk gjennom. Invitasjonen er fortsatt åpen.</translation>
+    </message>
+</context>
+<context>
+    <name>ReportDialog</name>
+    <message>
+        <source>Report this invitation and decline it?</source>
+        <translation>Rapportere denne invitasjonen og avvise den?</translation>
+    </message>
+    <message>
+        <source>Report this message?</source>
+        <translation>Rapportere denne meldingen?</translation>
+    </message>
+    <message>
+        <source>Report this person?</source>
+        <translation>Rapportere denne personen?</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Rapporter og avvis</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Rapporter</translation>
+    </message>
+    <message>
+        <source>Reason (optional)</source>
+        <translation>Begrunnelse (valgfritt)</translation>
+    </message>
+    <message>
+        <source>The report goes to the moderators of your own homeserver. The reported side is not told.</source>
+        <translation>Rapporten går til moderatorene på din egen hjemmetjener. Den rapporterte parten får ikke vite om det.</translation>
+    </message>
+    <message>
+        <source>xmatic also declines the invitation, whether or not the report goes through. The person who invited you sees the decline, not the report.</source>
+        <translation>xmatic avviser også invitasjonen, enten rapporten går gjennom eller ikke. Den som inviterte deg, ser avvisningen, ikke rapporten.</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -3693,6 +3858,10 @@
         <source>Mark as unread</source>
         <translation>Merk som ulest</translation>
     </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Rapporter og avvis</translation>
+    </message>
 </context>
 <context>
     <name>RoomPage</name>
@@ -3966,6 +4135,10 @@
     <message>
         <source>It is no longer waiting to be sent.</source>
         <translation>Den venter ikke lenger på å bli sendt.</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Rapporter og avvis</translation>
     </message>
 </context>
 <context>
@@ -4486,6 +4659,25 @@
     <message>
         <source>Save</source>
         <translation>Lagre</translation>
+    </message>
+</context>
+<context>
+    <name>ServerBlock</name>
+    <message>
+        <source>That is not a server name. Enter it like matrix.example.org.</source>
+        <translation>Det er ikke et tjenernavn. Skriv det som matrix.example.org.</translation>
+    </message>
+    <message>
+        <source>The list is full.</source>
+        <translation>Listen er full.</translation>
+    </message>
+    <message>
+        <source>The list could not be changed.</source>
+        <translation>Listen kunne ikke endres.</translation>
+    </message>
+    <message>
+        <source>That is your own homeserver.</source>
+        <translation>Det er din egen hjemmetjener.</translation>
     </message>
 </context>
 <context>

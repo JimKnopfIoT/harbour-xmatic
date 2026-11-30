@@ -560,6 +560,15 @@ Page {
             anchorHold.restart()
         }
 
+        // Before the `!invited` guard: a reported invitation is still `invited` here.
+        if (status === PageStatus.Active && pendingAction && pendingAction.kind === "close") {
+            pendingAction = null
+            if (pageStack.currentPage === page) {
+                pageStack.pop()
+            }
+            return
+        }
+
         if (status === PageStatus.Active && !invited) {
             // Coming back from the pinned view, the shared timeline has to show live
             // events again - or the slice this page was showing. Otherwise a no-op.
@@ -606,6 +615,8 @@ Page {
                     messageComposer.insertMember(action.userId, action.displayName)
                 } else if (action.kind === "transcribe") {
                     matrix.transcripts.transcribe(action.item.id, action.eventId, action.item.media)
+                } else if (action.kind === "report") {
+                    timelineActionsItem.report(action.eventId, action.body)
                 } else if (action.kind === "delete") {
                     // The countdown belongs on the page that stays: started on the actions page,
                     // Silica executes it the moment that page pops.
@@ -630,6 +641,13 @@ Page {
                         acceptLabel: page.invited ? qsTr("Decline") : qsTr("Leave")
                     })
         dialog.accepted.connect(function() { page.startLeave() })
+    }
+
+    // The dialog sends; the page leaves once it is on top again, never mid-pop.
+    function confirmReportInvite() {
+        var dialog = pageStack.push(Qt.resolvedUrl("ReportDialog.qml"),
+                                    { kind: "invite", roomId: page.roomId, subject: page.roomName })
+        dialog.accepted.connect(function() { page.pendingAction = { "kind": "close" } })
     }
 
     function startLeave() {
@@ -1072,6 +1090,12 @@ Page {
                 // refusable and a joined room leavable, so this is the way out either way.
                 text: page.invited ? qsTr("Decline invitation") : qsTr("Leave room")
                 onClicked: page.confirmLeave()
+            }
+
+            MenuItem {
+                text: qsTr("Report and decline")
+                visible: page.invited
+                onClicked: page.confirmReportInvite()
             }
 
             MenuItem {

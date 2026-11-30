@@ -1310,6 +1310,58 @@
         <source>You can ignore somebody from their profile.</source>
         <translation>Poți ignora pe cineva din profilul său.</translation>
     </message>
+    <message>
+        <source>Block all invitations</source>
+        <translation>Blochează toate invitațiile</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not support this setting.</source>
+        <translation>Serverul tău nu acceptă această setare.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked. Tap to try again.</source>
+        <translation>Serverul tău nu a putut fi întrebat. Atinge pentru a încerca din nou.</translation>
+    </message>
+    <message>
+        <source>Your homeserver refuses every invitation to your account, in every client. Rooms you are in stay as they are, and you can still join public rooms.</source>
+        <translation>Serverul tău refuză orice invitație către contul tău, în orice client. Camerele în care ești rămân cum sunt și poți intra în continuare în camere publice.</translation>
+    </message>
+    <message>
+        <source>The list could not be loaded. Pull down to try again.</source>
+        <translation>Lista nu a putut fi încărcată. Trage în jos pentru a încerca din nou.</translation>
+    </message>
+    <message>
+        <source>Blocked servers</source>
+        <translation>Servere blocate</translation>
+    </message>
+    <message>
+        <source>Invitations from these servers, and from every server below them, are refused by your homeserver, in every client. xmatic declines any that still arrive.</source>
+        <translation>Serverul tău refuză invitațiile de la aceste servere și de la toate serverele de sub ele, în orice client. xmatic le refuză pe cele care ajung totuși.</translation>
+    </message>
+    <message>
+        <source>xmatic declines invitations from these servers, and from every server below them, as they arrive and while it runs. Other apps show them until then. The person who invited you sees the decline.</source>
+        <translation>xmatic refuză invitațiile de la aceste servere și de la toate serverele de sub ele imediat ce sosesc, cât timp rulează. Celelalte aplicații le afișează până atunci. Cine te-a invitat vede refuzul.</translation>
+    </message>
+    <message>
+        <source>No longer blocking</source>
+        <translation>Nu mai este blocat</translation>
+    </message>
+    <message>
+        <source>Block a server</source>
+        <translation>Blochează un server</translation>
+    </message>
+    <message>
+        <source>Block this server?</source>
+        <translation>Blochezi acest server?</translation>
+    </message>
+    <message>
+        <source>Invitations from it, and from every server below it, are declined from now on - the ones waiting too.</source>
+        <translation>Invitațiile de la el și de la toate serverele de sub el sunt refuzate de acum înainte – și cele care așteaptă deja.</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Blochează</translation>
+    </message>
 </context>
 <context>
     <name>ImageViewPage</name>
@@ -1344,6 +1396,17 @@
     <message>
         <source>This picture is not shown on this device. Save or share it from the pull-down menu.</source>
         <translation>Această imagine nu este afișată pe acest dispozitiv. Salveaz-o sau partajeaz-o din meniul derulant.</translation>
+    </message>
+</context>
+<context>
+    <name>InviteBlock</name>
+    <message>
+        <source>Your homeserver does not support blocking invitations.</source>
+        <translation>Serverul tău nu acceptă blocarea invitațiilor.</translation>
+    </message>
+    <message>
+        <source>The setting could not be changed.</source>
+        <translation>Setarea nu a putut fi schimbată.</translation>
     </message>
 </context>
 <context>
@@ -1937,6 +2000,10 @@
         <source>Remove recent messages</source>
         <translation>Elimină mesajele recente</translation>
     </message>
+    <message>
+        <source>Report</source>
+        <translation>Raportează</translation>
+    </message>
 </context>
 <context>
     <name>MessageActionsPage</name>
@@ -1991,6 +2058,10 @@
     <message>
         <source>Convert to text</source>
         <translation>Transformă în text</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Raportează</translation>
     </message>
 </context>
 <context>
@@ -2196,6 +2267,10 @@
     <message>
         <source>edited</source>
         <translation>editat</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Raportează</translation>
     </message>
 </context>
 <context>
@@ -2978,6 +3053,96 @@
     </message>
 </context>
 <context>
+    <name>ReportActions</name>
+    <message>
+        <source>Reported to your homeserver and declined.</source>
+        <translation>Raportată serverului tău și refuzată.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot take reports of rooms, so the person who invited you was reported. The invitation is declined.</source>
+        <translation>Serverul tău nu primește rapoarte despre camere, așa că a fost raportată persoana care te-a invitat. Invitația este refuzată.</translation>
+    </message>
+    <message>
+        <source>Declined, but the report could not be sent.</source>
+        <translation>Refuzată, dar raportul nu a putut fi trimis.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver.</source>
+        <translation>Raportat serverului tău.</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not accept this kind of report.</source>
+        <translation>Serverul tău nu primește acest tip de raport.</translation>
+    </message>
+    <message>
+        <source>The reason is too long.</source>
+        <translation>Motivul este prea lung.</translation>
+    </message>
+    <message>
+        <source>This invitation is no longer open.</source>
+        <translation>Această invitație nu mai este deschisă.</translation>
+    </message>
+    <message>
+        <source>Only messages in a room you are in can be reported.</source>
+        <translation>Poți raporta doar mesaje din camerele în care ești.</translation>
+    </message>
+    <message>
+        <source>This address cannot be reported.</source>
+        <translation>Această adresă nu poate fi raportată.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Neautentificat.</translation>
+    </message>
+    <message>
+        <source>The report could not be sent.</source>
+        <translation>Raportul nu a putut fi trimis.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver, but the invitation could not be declined. It is still open.</source>
+        <translation>Raportat serverului tău, dar invitația nu a putut fi refuzată. Este încă deschisă.</translation>
+    </message>
+    <message>
+        <source>Neither the report nor the decline went through. The invitation is still open.</source>
+        <translation>Nici raportul, nici refuzul nu au reușit. Invitația este încă deschisă.</translation>
+    </message>
+</context>
+<context>
+    <name>ReportDialog</name>
+    <message>
+        <source>Report this invitation and decline it?</source>
+        <translation>Raportezi această invitație și o refuzi?</translation>
+    </message>
+    <message>
+        <source>Report this message?</source>
+        <translation>Raportezi acest mesaj?</translation>
+    </message>
+    <message>
+        <source>Report this person?</source>
+        <translation>Raportezi această persoană?</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Raportează și refuză</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Raportează</translation>
+    </message>
+    <message>
+        <source>Reason (optional)</source>
+        <translation>Motiv (opțional)</translation>
+    </message>
+    <message>
+        <source>The report goes to the moderators of your own homeserver. The reported side is not told.</source>
+        <translation>Raportul ajunge la moderatorii propriului tău server. Partea raportată nu află nimic.</translation>
+    </message>
+    <message>
+        <source>xmatic also declines the invitation, whether or not the report goes through. The person who invited you sees the decline, not the report.</source>
+        <translation>xmatic refuză și invitația, indiferent dacă raportul ajunge sau nu. Cine te-a invitat vede refuzul, nu raportul.</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -3704,6 +3869,10 @@
         <source>Mark as unread</source>
         <translation>Marchează ca necitit</translation>
     </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Raportează și refuză</translation>
+    </message>
 </context>
 <context>
     <name>RoomPage</name>
@@ -3978,6 +4147,10 @@
     <message>
         <source>It is no longer waiting to be sent.</source>
         <translation>Nu mai așteaptă să fie trimis.</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Raportează și refuză</translation>
     </message>
 </context>
 <context>
@@ -4498,6 +4671,25 @@
     <message>
         <source>Save</source>
         <translation>Salvează</translation>
+    </message>
+</context>
+<context>
+    <name>ServerBlock</name>
+    <message>
+        <source>That is not a server name. Enter it like matrix.example.org.</source>
+        <translation>Acesta nu este un nume de server. Scrie-l ca matrix.example.org.</translation>
+    </message>
+    <message>
+        <source>The list is full.</source>
+        <translation>Lista este plină.</translation>
+    </message>
+    <message>
+        <source>The list could not be changed.</source>
+        <translation>Lista nu a putut fi schimbată.</translation>
+    </message>
+    <message>
+        <source>That is your own homeserver.</source>
+        <translation>Acesta este propriul tău server.</translation>
     </message>
 </context>
 <context>

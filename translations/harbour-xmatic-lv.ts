@@ -1310,6 +1310,58 @@
         <source>You can ignore somebody from their profile.</source>
         <translation>Kādu vari ignorēt no viņa profila.</translation>
     </message>
+    <message>
+        <source>Block all invitations</source>
+        <translation>Bloķēt visus ielūgumus</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not support this setting.</source>
+        <translation>Tavs mājas serveris neatbalsta šo iestatījumu.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked. Tap to try again.</source>
+        <translation>Tavam mājas serverim neizdevās pajautāt. Pieskaries, lai mēģinātu vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Your homeserver refuses every invitation to your account, in every client. Rooms you are in stay as they are, and you can still join public rooms.</source>
+        <translation>Tavs mājas serveris noraida katru ielūgumu tavam kontam, katrā klientā. Istabas, kurās tu esi, paliek, kā ir, un publiskām istabām tu joprojām vari pievienoties.</translation>
+    </message>
+    <message>
+        <source>The list could not be loaded. Pull down to try again.</source>
+        <translation>Sarakstu neizdevās ielādēt. Pavelc uz leju, lai mēģinātu vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Blocked servers</source>
+        <translation>Bloķētie serveri</translation>
+    </message>
+    <message>
+        <source>Invitations from these servers, and from every server below them, are refused by your homeserver, in every client. xmatic declines any that still arrive.</source>
+        <translation>Tavs mājas serveris noraida ielūgumus no šiem serveriem un visiem serveriem zem tiem, katrā klientā. xmatic noraida tos, kas tomēr pienāk.</translation>
+    </message>
+    <message>
+        <source>xmatic declines invitations from these servers, and from every server below them, as they arrive and while it runs. Other apps show them until then. The person who invited you sees the decline.</source>
+        <translation>xmatic noraida ielūgumus no šiem serveriem un visiem serveriem zem tiem, tiklīdz tie pienāk, kamēr tas darbojas. Citas lietotnes līdz tam tos rāda. Tas, kurš tevi uzaicināja, redz noraidījumu.</translation>
+    </message>
+    <message>
+        <source>No longer blocking</source>
+        <translation>Vairs nav bloķēts</translation>
+    </message>
+    <message>
+        <source>Block a server</source>
+        <translation>Bloķēt serveri</translation>
+    </message>
+    <message>
+        <source>Block this server?</source>
+        <translation>Bloķēt šo serveri?</translation>
+    </message>
+    <message>
+        <source>Invitations from it, and from every server below it, are declined from now on - the ones waiting too.</source>
+        <translation>Ielūgumi no tā un visiem serveriem zem tā turpmāk tiek noraidīti – arī tie, kas jau gaida.</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Bloķēt</translation>
+    </message>
 </context>
 <context>
     <name>ImageViewPage</name>
@@ -1344,6 +1396,17 @@
     <message>
         <source>This picture is not shown on this device. Save or share it from the pull-down menu.</source>
         <translation>Šis attēls šajā ierīcē netiek rādīts. Saglabā vai kopīgo to no nolaižamās izvēlnes.</translation>
+    </message>
+</context>
+<context>
+    <name>InviteBlock</name>
+    <message>
+        <source>Your homeserver does not support blocking invitations.</source>
+        <translation>Tavs mājas serveris neatbalsta ielūgumu bloķēšanu.</translation>
+    </message>
+    <message>
+        <source>The setting could not be changed.</source>
+        <translation>Iestatījumu neizdevās mainīt.</translation>
     </message>
 </context>
 <context>
@@ -1937,6 +2000,10 @@
         <source>Remove recent messages</source>
         <translation>Noņemt jaunākās ziņas</translation>
     </message>
+    <message>
+        <source>Report</source>
+        <translation>Ziņot</translation>
+    </message>
 </context>
 <context>
     <name>MessageActionsPage</name>
@@ -1991,6 +2058,10 @@
     <message>
         <source>Convert to text</source>
         <translation>Pārvērst tekstā</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Ziņot</translation>
     </message>
 </context>
 <context>
@@ -2196,6 +2267,10 @@
     <message>
         <source>edited</source>
         <translation>rediģēts</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Ziņot</translation>
     </message>
 </context>
 <context>
@@ -2978,6 +3053,96 @@
     </message>
 </context>
 <context>
+    <name>ReportActions</name>
+    <message>
+        <source>Reported to your homeserver and declined.</source>
+        <translation>Ziņots tavam mājas serverim un noraidīts.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot take reports of rooms, so the person who invited you was reported. The invitation is declined.</source>
+        <translation>Tavs mājas serveris nepieņem ziņojumus par istabām, tāpēc tika ziņots par cilvēku, kas tevi uzaicināja. Ielūgums ir noraidīts.</translation>
+    </message>
+    <message>
+        <source>Declined, but the report could not be sent.</source>
+        <translation>Noraidīts, bet ziņojumu neizdevās nosūtīt.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver.</source>
+        <translation>Ziņots tavam mājas serverim.</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not accept this kind of report.</source>
+        <translation>Tavs mājas serveris nepieņem šāda veida ziņojumus.</translation>
+    </message>
+    <message>
+        <source>The reason is too long.</source>
+        <translation>Iemesls ir pārāk garš.</translation>
+    </message>
+    <message>
+        <source>This invitation is no longer open.</source>
+        <translation>Šis ielūgums vairs nav atvērts.</translation>
+    </message>
+    <message>
+        <source>Only messages in a room you are in can be reported.</source>
+        <translation>Ziņot var tikai par ziņām istabās, kurās tu esi.</translation>
+    </message>
+    <message>
+        <source>This address cannot be reported.</source>
+        <translation>Par šo adresi nevar ziņot.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Nav pieteicies.</translation>
+    </message>
+    <message>
+        <source>The report could not be sent.</source>
+        <translation>Ziņojumu neizdevās nosūtīt.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver, but the invitation could not be declined. It is still open.</source>
+        <translation>Ziņots tavam mājas serverim, bet ielūgumu neizdevās noraidīt. Tas joprojām ir atvērts.</translation>
+    </message>
+    <message>
+        <source>Neither the report nor the decline went through. The invitation is still open.</source>
+        <translation>Neizdevās ne ziņojums, ne noraidīšana. Ielūgums joprojām ir atvērts.</translation>
+    </message>
+</context>
+<context>
+    <name>ReportDialog</name>
+    <message>
+        <source>Report this invitation and decline it?</source>
+        <translation>Ziņot par šo ielūgumu un to noraidīt?</translation>
+    </message>
+    <message>
+        <source>Report this message?</source>
+        <translation>Ziņot par šo ziņu?</translation>
+    </message>
+    <message>
+        <source>Report this person?</source>
+        <translation>Ziņot par šo cilvēku?</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Ziņot un noraidīt</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Ziņot</translation>
+    </message>
+    <message>
+        <source>Reason (optional)</source>
+        <translation>Iemesls (neobligāts)</translation>
+    </message>
+    <message>
+        <source>The report goes to the moderators of your own homeserver. The reported side is not told.</source>
+        <translation>Ziņojums nonāk pie tava paša mājas servera moderatoriem. Otra puse par to neuzzina.</translation>
+    </message>
+    <message>
+        <source>xmatic also declines the invitation, whether or not the report goes through. The person who invited you sees the decline, not the report.</source>
+        <translation>xmatic arī noraida ielūgumu neatkarīgi no tā, vai ziņojums tiek nosūtīts. Tas, kurš tevi uzaicināja, redz noraidījumu, ne ziņojumu.</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -3704,6 +3869,10 @@
         <source>Mark as unread</source>
         <translation>Atzīmēt kā neizlasītu</translation>
     </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Ziņot un noraidīt</translation>
+    </message>
 </context>
 <context>
     <name>RoomPage</name>
@@ -3978,6 +4147,10 @@
     <message>
         <source>It is no longer waiting to be sent.</source>
         <translation>Tas vairs negaida nosūtīšanu.</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Ziņot un noraidīt</translation>
     </message>
 </context>
 <context>
@@ -4498,6 +4671,25 @@
     <message>
         <source>Save</source>
         <translation>Saglabāt</translation>
+    </message>
+</context>
+<context>
+    <name>ServerBlock</name>
+    <message>
+        <source>That is not a server name. Enter it like matrix.example.org.</source>
+        <translation>Tas nav servera nosaukums. Ievadi to kā matrix.example.org.</translation>
+    </message>
+    <message>
+        <source>The list is full.</source>
+        <translation>Saraksts ir pilns.</translation>
+    </message>
+    <message>
+        <source>The list could not be changed.</source>
+        <translation>Sarakstu neizdevās mainīt.</translation>
+    </message>
+    <message>
+        <source>That is your own homeserver.</source>
+        <translation>Tas ir tavs paša mājas serveris.</translation>
     </message>
 </context>
 <context>

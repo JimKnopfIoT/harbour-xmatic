@@ -1306,6 +1306,58 @@
         <source>You can ignore somebody from their profile.</source>
         <translation>می‌توانی کسی را از نمایه‌اش نادیده بگیری.</translation>
     </message>
+    <message>
+        <source>Block all invitations</source>
+        <translation>مسدود کردن همهٔ دعوت‌ها</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not support this setting.</source>
+        <translation>کارساز خانگی‌ات از این تنظیم پشتیبانی نمی‌کند.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked. Tap to try again.</source>
+        <translation>پرسیدن از کارساز خانگی‌ات ممکن نشد. برای تلاش دوباره بزن.</translation>
+    </message>
+    <message>
+        <source>Your homeserver refuses every invitation to your account, in every client. Rooms you are in stay as they are, and you can still join public rooms.</source>
+        <translation>کارساز خانگی‌ات هر دعوتی به حسابت را، در هر برنامه‌ای، رد می‌کند. اتاق‌هایی که در آن‌ها هستی همان‌طور می‌مانند و همچنان می‌توانی به اتاق‌های عمومی بپیوندی.</translation>
+    </message>
+    <message>
+        <source>The list could not be loaded. Pull down to try again.</source>
+        <translation>بارگیری فهرست ممکن نشد. برای تلاش دوباره به پایین بکش.</translation>
+    </message>
+    <message>
+        <source>Blocked servers</source>
+        <translation>کارسازهای مسدود</translation>
+    </message>
+    <message>
+        <source>Invitations from these servers, and from every server below them, are refused by your homeserver, in every client. xmatic declines any that still arrive.</source>
+        <translation>کارساز خانگی‌ات دعوت‌های این کارسازها و همهٔ کارسازهای زیر آن‌ها را در هر برنامه‌ای رد می‌کند. xmatic دعوت‌هایی را که با این حال برسند رد می‌کند.</translation>
+    </message>
+    <message>
+        <source>xmatic declines invitations from these servers, and from every server below them, as they arrive and while it runs. Other apps show them until then. The person who invited you sees the decline.</source>
+        <translation>xmatic دعوت‌های این کارسازها و همهٔ کارسازهای زیر آن‌ها را به محض رسیدن، تا وقتی در حال اجراست، رد می‌کند. برنامه‌های دیگر تا آن موقع آن‌ها را نشان می‌دهند. کسی که دعوتت کرده رد شدن را می‌بیند.</translation>
+    </message>
+    <message>
+        <source>No longer blocking</source>
+        <translation>دیگر مسدود نیست</translation>
+    </message>
+    <message>
+        <source>Block a server</source>
+        <translation>مسدود کردن کارساز</translation>
+    </message>
+    <message>
+        <source>Block this server?</source>
+        <translation>این کارساز مسدود شود؟</translation>
+    </message>
+    <message>
+        <source>Invitations from it, and from every server below it, are declined from now on - the ones waiting too.</source>
+        <translation>از این پس دعوت‌های آن و همهٔ کارسازهای زیرش رد می‌شوند، از جمله آن‌هایی که منتظرند.</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>مسدود کردن</translation>
+    </message>
 </context>
 <context>
     <name>ImageViewPage</name>
@@ -1340,6 +1392,17 @@
     <message>
         <source>This picture is not shown on this device. Save or share it from the pull-down menu.</source>
         <translation>این تصویر روی این دستگاه نمایش داده نمی‌شود. از منوی کشویی ذخیره یا هم‌رسانی‌اش کن.</translation>
+    </message>
+</context>
+<context>
+    <name>InviteBlock</name>
+    <message>
+        <source>Your homeserver does not support blocking invitations.</source>
+        <translation>کارساز خانگی‌ات از مسدود کردن دعوت‌ها پشتیبانی نمی‌کند.</translation>
+    </message>
+    <message>
+        <source>The setting could not be changed.</source>
+        <translation>تغییر تنظیم ممکن نشد.</translation>
     </message>
 </context>
 <context>
@@ -1927,6 +1990,10 @@
         <source>Remove recent messages</source>
         <translation>برداشتن پیام‌های اخیر</translation>
     </message>
+    <message>
+        <source>Report</source>
+        <translation>گزارش</translation>
+    </message>
 </context>
 <context>
     <name>MessageActionsPage</name>
@@ -1981,6 +2048,10 @@
     <message>
         <source>Convert to text</source>
         <translation>تبدیل به متن</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>گزارش</translation>
     </message>
 </context>
 <context>
@@ -2186,6 +2257,10 @@
     <message>
         <source>edited</source>
         <translation>ویرایش‌شده</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>گزارش</translation>
     </message>
 </context>
 <context>
@@ -2966,6 +3041,96 @@
     </message>
 </context>
 <context>
+    <name>ReportActions</name>
+    <message>
+        <source>Reported to your homeserver and declined.</source>
+        <translation>به کارساز خانگی‌ات گزارش و رد شد.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot take reports of rooms, so the person who invited you was reported. The invitation is declined.</source>
+        <translation>کارساز خانگی‌ات گزارش دربارهٔ اتاق‌ها را نمی‌پذیرد، پس کسی که دعوتت کرده بود گزارش شد. دعوت رد شده است.</translation>
+    </message>
+    <message>
+        <source>Declined, but the report could not be sent.</source>
+        <translation>رد شد، ولی فرستادن گزارش ممکن نشد.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver.</source>
+        <translation>به کارساز خانگی‌ات گزارش شد.</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not accept this kind of report.</source>
+        <translation>کارساز خانگی‌ات این نوع گزارش را نمی‌پذیرد.</translation>
+    </message>
+    <message>
+        <source>The reason is too long.</source>
+        <translation>دلیل بیش از حد طولانی است.</translation>
+    </message>
+    <message>
+        <source>This invitation is no longer open.</source>
+        <translation>این دعوت دیگر باز نیست.</translation>
+    </message>
+    <message>
+        <source>Only messages in a room you are in can be reported.</source>
+        <translation>فقط پیام‌های اتاق‌هایی را که در آن‌ها هستی می‌توانی گزارش کنی.</translation>
+    </message>
+    <message>
+        <source>This address cannot be reported.</source>
+        <translation>این نشانی را نمی‌شود گزارش کرد.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>وارد نشده‌ای.</translation>
+    </message>
+    <message>
+        <source>The report could not be sent.</source>
+        <translation>فرستادن گزارش ممکن نشد.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver, but the invitation could not be declined. It is still open.</source>
+        <translation>به کارساز خانگی‌ات گزارش شد، ولی رد کردن دعوت ممکن نشد. هنوز باز است.</translation>
+    </message>
+    <message>
+        <source>Neither the report nor the decline went through. The invitation is still open.</source>
+        <translation>نه گزارش انجام شد و نه رد دعوت. دعوت هنوز باز است.</translation>
+    </message>
+</context>
+<context>
+    <name>ReportDialog</name>
+    <message>
+        <source>Report this invitation and decline it?</source>
+        <translation>این دعوت را گزارش و رد می‌کنی؟</translation>
+    </message>
+    <message>
+        <source>Report this message?</source>
+        <translation>این پیام را گزارش می‌کنی؟</translation>
+    </message>
+    <message>
+        <source>Report this person?</source>
+        <translation>این شخص را گزارش می‌کنی؟</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>گزارش و رد</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>گزارش</translation>
+    </message>
+    <message>
+        <source>Reason (optional)</source>
+        <translation>دلیل (اختیاری)</translation>
+    </message>
+    <message>
+        <source>The report goes to the moderators of your own homeserver. The reported side is not told.</source>
+        <translation>گزارش به ناظمان کارساز خانگی خودت می‌رود. به طرف گزارش‌شده چیزی گفته نمی‌شود.</translation>
+    </message>
+    <message>
+        <source>xmatic also declines the invitation, whether or not the report goes through. The person who invited you sees the decline, not the report.</source>
+        <translation>xmatic دعوت را هم رد می‌کند، چه گزارش برسد چه نرسد. کسی که دعوتت کرده رد شدن را می‌بیند، نه گزارش را.</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -3682,6 +3847,10 @@
         <source>Mark as unread</source>
         <translation>خوانده‌نشده علامت بزن</translation>
     </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>گزارش و رد</translation>
+    </message>
 </context>
 <context>
     <name>RoomPage</name>
@@ -3954,6 +4123,10 @@
     <message>
         <source>It is no longer waiting to be sent.</source>
         <translation>دیگر در انتظار فرستادن نیست.</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>گزارش و رد</translation>
     </message>
 </context>
 <context>
@@ -4474,6 +4647,25 @@
     <message>
         <source>Save</source>
         <translation>ذخیره</translation>
+    </message>
+</context>
+<context>
+    <name>ServerBlock</name>
+    <message>
+        <source>That is not a server name. Enter it like matrix.example.org.</source>
+        <translation>این نام کارساز نیست. آن را مثل matrix.example.org وارد کن.</translation>
+    </message>
+    <message>
+        <source>The list is full.</source>
+        <translation>فهرست پر است.</translation>
+    </message>
+    <message>
+        <source>The list could not be changed.</source>
+        <translation>تغییر فهرست ممکن نشد.</translation>
+    </message>
+    <message>
+        <source>That is your own homeserver.</source>
+        <translation>این کارساز خانگی خودت است.</translation>
     </message>
 </context>
 <context>

@@ -1,7 +1,7 @@
 # Third-party notices
 
 harbour-xmatic itself is Apache-2.0 (see `LICENSE`). The application
-binary links a static Rust library that compiles 525 further crates into
+binary links a static Rust library that compiles 538 further crates into
 it, and it bundles SQLite. Their terms are listed here because a binary
 that carries them has to carry their notices too.
 
@@ -24,12 +24,12 @@ file of theirs has been changed for this project.
 - eyeball 0.8.8 — MPL-2.0
 - eyeball-im 0.9.1 — MPL-2.0
 - eyeball-im-util 0.11.0 — MPL-2.0
-- foghorn-common 0.5.0 — MPL-2.0 (git: https://git.agnos.is/projectmoon/foghorn, commit 853d6e35720e5e0eccfa9c1a3a68a0e128335b73)
+- foghorn-common 0.9.2 — MPL-2.0 (git: https://git.agnos.is/projectmoon/foghorn, commit b6e29b2291eac3275f3804c9aaa148939d60a261)
 - htmlescape 0.3.1 — Apache-2.0 / MIT / MPL-2.0
 - imbl 7.0.2 — MPL-2.0+
 - imbl-sized-chunks 0.2.0 — MPL-2.0+
-- leghorn 0.5.0 — MPL-2.0 (git: https://git.agnos.is/projectmoon/foghorn, commit 853d6e35720e5e0eccfa9c1a3a68a0e128335b73)
-- leghorn-build 0.5.0 — MPL-2.0 (git: https://git.agnos.is/projectmoon/foghorn, commit 853d6e35720e5e0eccfa9c1a3a68a0e128335b73)
+- leghorn 0.5.1 — MPL-2.0 (git: https://git.agnos.is/projectmoon/foghorn, commit b6e29b2291eac3275f3804c9aaa148939d60a261)
+- leghorn-build 0.5.0 — MPL-2.0 (git: https://git.agnos.is/projectmoon/foghorn, commit b6e29b2291eac3275f3804c9aaa148939d60a261)
 - readlock 0.1.11 — MPL-2.0
 - readlock-tokio 0.1.6 — MPL-2.0
 
@@ -63,13 +63,12 @@ The licence texts ship under `licenses/` in the package.
 | aead | 0.5.2 | MIT OR Apache-2.0 |
 | aead | 0.6.1 | MIT OR Apache-2.0 |
 | aes | 0.8.4 | MIT OR Apache-2.0 |
-| aes | 0.9.3 | MIT OR Apache-2.0 |
+| aes | 0.9.4 | MIT OR Apache-2.0 |
 | aes-gcm | 0.10.3 | Apache-2.0 OR MIT |
 | aho-corasick | 1.1.4 | Unlicense OR MIT |
-| allocator-api2 | 0.2.21 | MIT OR Apache-2.0 |
 | android_system_properties | 0.1.5 | MIT/Apache-2.0 |
 | anyhow | 1.0.104 | MIT OR Apache-2.0 |
-| anymap2 | 0.13.0 | MIT/Apache-2.0 |
+| anymap3 | 1.1.0 | BlueOak-1.0.0 OR MIT OR Apache-2.0 |
 | arc-swap | 1.9.2 | MIT OR Apache-2.0 |
 | archery | 1.2.2 | MIT |
 | arrayvec | 0.7.8 | MIT OR Apache-2.0 |
@@ -90,7 +89,6 @@ The licence texts ship under `licenses/` in the package.
 | axum | 0.8.9 | MIT |
 | axum-core | 0.5.6 | MIT |
 | backon | 1.6.0 | Apache-2.0 |
-| base16ct | 0.2.0 | Apache-2.0 OR MIT |
 | base16ct | 1.0.0 | Apache-2.0 OR MIT |
 | base64 | 0.22.1 | MIT OR Apache-2.0 |
 | base64 | 0.23.1 | MIT OR Apache-2.0 |
@@ -107,7 +105,7 @@ The licence texts ship under `licenses/` in the package.
 | bumpalo | 3.20.3 | MIT OR Apache-2.0 |
 | bytemuck | 1.25.2 | Zlib OR Apache-2.0 OR MIT |
 | byteorder | 1.5.0 | Unlicense OR MIT |
-| bytes | 1.12.1 | MIT |
+| bytes | 1.12.2 | MIT |
 | bytesize | 2.7.0 | Apache-2.0 |
 | cbc | 0.2.1 | MIT OR Apache-2.0 |
 | cc | 1.3.0 | MIT OR Apache-2.0 |
@@ -125,7 +123,6 @@ The licence texts ship under `licenses/` in the package.
 | compression-codecs | 0.4.38 | MIT OR Apache-2.0 |
 | compression-core | 0.4.32 | MIT OR Apache-2.0 |
 | const-oid | 0.10.2 | Apache-2.0 OR MIT |
-| const-oid | 0.9.6 | Apache-2.0 OR MIT |
 | const_panic | 0.2.15 | Zlib |
 | constant_time_eq | 0.4.2 | CC0-1.0 OR MIT-0 OR Apache-2.0 |
 | core-foundation | 0.10.1 | MIT OR Apache-2.0 |
@@ -139,25 +136,25 @@ The licence texts ship under `licenses/` in the package.
 | crossbeam-epoch | 0.9.20 | MIT OR Apache-2.0 |
 | crossbeam-utils | 0.8.22 | MIT OR Apache-2.0 |
 | crunchy | 0.2.4 | MIT |
-| crypto-bigint | 0.5.5 | Apache-2.0 OR MIT |
+| crypto-bigint | 0.7.11 | Apache-2.0 OR MIT |
 | crypto-common | 0.1.7 | MIT OR Apache-2.0 |
 | crypto-common | 0.2.2 | MIT OR Apache-2.0 |
 | ctr | 0.10.1 | MIT OR Apache-2.0 |
 | ctr | 0.9.2 | MIT OR Apache-2.0 |
 | ctutils | 0.4.8 | Apache-2.0 OR MIT |
-| curve25519-dalek | 5.0.0 | BSD-3-Clause |
+| curve25519-dalek | 5.1.0 | BSD-3-Clause |
 | curve25519-dalek-derive | 0.1.1 | MIT/Apache-2.0 |
 | darling | 0.24.1 | MIT |
 | darling_core | 0.24.1 | MIT |
 | darling_macro | 0.24.1 | MIT |
-| datasketches | 0.2.0 | Apache-2.0 |
+| datasketches | 0.5.0 | Apache-2.0 |
 | date_header | 1.0.5 | MIT/Apache-2.0 |
 | deadpool | 0.13.0 | MIT OR Apache-2.0 |
 | deadpool-runtime | 0.3.1 | MIT OR Apache-2.0 |
 | deadpool-sync | 0.2.0 | MIT OR Apache-2.0 |
-| decancer | 3.3.3 | MIT |
+| decancer | 4.0.0 | MIT |
 | delegate-display | 3.0.0 | MIT |
-| der | 0.7.10 | Apache-2.0 OR MIT |
+| der | 0.8.3 | Apache-2.0 OR MIT |
 | deranged | 0.5.8 | MIT OR Apache-2.0 |
 | derivative | 2.2.0 | MIT/Apache-2.0 |
 | derive_more | 1.0.0 | MIT |
@@ -169,12 +166,12 @@ The licence texts ship under `licenses/` in the package.
 | displaydoc | 0.2.6 | MIT OR Apache-2.0 |
 | downcast-rs | 2.0.2 | MIT OR Apache-2.0 |
 | dunce | 1.0.5 | CC0-1.0 OR MIT-0 OR Apache-2.0 |
-| ecdsa | 0.16.9 | Apache-2.0 OR MIT |
+| ecdsa | 0.17.0 | Apache-2.0 OR MIT |
 | ed25519 | 3.0.0 | Apache-2.0 OR MIT |
 | ed25519-dalek | 3.0.0 | BSD-3-Clause |
 | either | 1.16.0 | MIT OR Apache-2.0 |
-| elliptic-curve | 0.13.8 | Apache-2.0 OR MIT |
-| emojis | 0.9.0 | (MIT OR Apache-2.0) AND Unicode-3.0 |
+| elliptic-curve | 0.14.3 | Apache-2.0 OR MIT |
+| emojis | 0.9.1 | (MIT OR Apache-2.0) AND Unicode-3.0 |
 | endi | 1.1.1 | MIT |
 | enumflags2 | 0.7.12 | MIT OR Apache-2.0 |
 | enumflags2_derive | 0.7.12 | MIT OR Apache-2.0 |
@@ -191,14 +188,15 @@ The licence texts ship under `licenses/` in the package.
 | fancy_constructor | 2.1.0 | MIT OR Apache-2.0 |
 | fastdivide | 0.4.2 | zlib-acknowledgement OR MIT |
 | fastrand | 2.5.0 | Apache-2.0 OR MIT |
-| ff | 0.13.1 | MIT/Apache-2.0 |
+| ff | 0.14.0 | MIT/Apache-2.0 |
 | fiat-crypto | 0.3.0 | MIT OR Apache-2.0 OR BSD-1-Clause |
 | find-msvc-tools | 0.1.9 | MIT OR Apache-2.0 |
 | flate2 | 1.1.9 | MIT OR Apache-2.0 |
 | fnv | 1.0.7 | Apache-2.0 / MIT |
-| foghorn-common | 0.5.0 | MPL-2.0 (git: https://git.agnos.is/projectmoon/foghorn, commit 853d6e35720e5e0eccfa9c1a3a68a0e128335b73) |
+| foghorn-common | 0.9.2 | MPL-2.0 (git: https://git.agnos.is/projectmoon/foghorn, commit b6e29b2291eac3275f3804c9aaa148939d60a261) |
 | foldhash | 0.2.0 | Zlib |
-| form_urlencoded | 1.2.2 | MIT OR Apache-2.0 |
+| form_urlencoded | 1.2.3 | MIT OR Apache-2.0 |
+| frostem | 1.20260821.8 | BSD-3-Clause |
 | fs4 | 0.13.1 | MIT OR Apache-2.0 |
 | fs_extra | 1.3.0 | MIT |
 | futures-channel | 0.3.34 | MIT OR Apache-2.0 |
@@ -214,15 +212,15 @@ The licence texts ship under `licenses/` in the package.
 | generator | 0.8.9 | MIT/Apache-2.0 |
 | generic-array | 0.14.7 | MIT |
 | getrandom | 0.2.17 | MIT OR Apache-2.0 |
+| getrandom | 0.3.4 | MIT OR Apache-2.0 |
 | getrandom | 0.4.3 | MIT OR Apache-2.0 |
 | ghash | 0.5.1 | Apache-2.0 OR MIT |
 | gloo-timers | 0.3.0 | MIT OR Apache-2.0 |
-| gloo-timers | 0.4.0 | MIT OR Apache-2.0 |
-| gloo-utils | 0.3.0 | MIT OR Apache-2.0 |
-| group | 0.13.0 | MIT/Apache-2.0 |
+| gloo-timers | 0.4.1 | MIT OR Apache-2.0 |
+| gloo-utils | 0.3.1 | MIT OR Apache-2.0 |
+| group | 0.14.0 | MIT/Apache-2.0 |
 | growable-bloom-filter | 2.1.1 | MIT |
 | h2 | 0.4.19 | MIT |
-| hashbrown | 0.16.1 | MIT OR Apache-2.0 |
 | hashbrown | 0.17.1 | MIT OR Apache-2.0 |
 | hashlink | 0.12.2 | MIT OR Apache-2.0 |
 | hermit-abi | 0.5.2 | MIT OR Apache-2.0 |
@@ -235,6 +233,7 @@ The licence texts ship under `licenses/` in the package.
 | html5ever | 0.39.0 | MIT OR Apache-2.0 |
 | htmlescape | 0.3.1 | Apache-2.0 / MIT / MPL-2.0 |
 | http | 1.5.0 | MIT OR Apache-2.0 |
+| http-auth | 0.1.10 | MIT/Apache-2.0 |
 | http-body | 1.1.0 | MIT |
 | http-body-util | 0.1.4 | MIT |
 | httparse | 1.10.1 | MIT OR Apache-2.0 |
@@ -266,30 +265,33 @@ The licence texts ship under `licenses/` in the package.
 | itertools | 0.14.0 | MIT OR Apache-2.0 |
 | itertools | 0.15.0 | MIT OR Apache-2.0 |
 | itoa | 1.0.18 | MIT OR Apache-2.0 |
+| jiff | 1.0.3 | Unlicense OR MIT |
+| jiff-core | 1.0.2 | Unlicense OR MIT |
+| jiff-static | 1.0.3 | Unlicense OR MIT |
 | jni | 0.22.4 | MIT OR Apache-2.0 |
 | jni-macros | 0.22.4 | MIT OR Apache-2.0 |
 | jni-sys | 0.4.1 | MIT OR Apache-2.0 |
 | jni-sys-macros | 0.4.1 | MIT OR Apache-2.0 |
 | jobserver | 0.1.35 | MIT OR Apache-2.0 |
-| js-sys | 0.3.106 | MIT OR Apache-2.0 |
+| js-sys | 0.3.107 | MIT OR Apache-2.0 |
 | js_int | 0.2.2 | MIT |
 | js_option | 0.2.0 | MIT |
 | konst | 0.4.3 | Zlib |
 | language-tags | 0.3.2 | MIT/Apache-2.0 |
 | lazy_static | 1.5.0 | MIT OR Apache-2.0 |
-| leghorn | 0.5.0 | MPL-2.0 (git: https://git.agnos.is/projectmoon/foghorn, commit 853d6e35720e5e0eccfa9c1a3a68a0e128335b73) |
-| leghorn-build | 0.5.0 | MPL-2.0 (git: https://git.agnos.is/projectmoon/foghorn, commit 853d6e35720e5e0eccfa9c1a3a68a0e128335b73) |
+| leghorn | 0.5.1 | MPL-2.0 (git: https://git.agnos.is/projectmoon/foghorn, commit b6e29b2291eac3275f3804c9aaa148939d60a261) |
+| leghorn-build | 0.5.0 | MPL-2.0 (git: https://git.agnos.is/projectmoon/foghorn, commit b6e29b2291eac3275f3804c9aaa148939d60a261) |
 | levenshtein_automata | 0.2.1 | MIT |
 | libc | 0.2.189 | MIT OR Apache-2.0 |
-| libsqlite3-sys | 0.38.2 | MIT |
+| libsqlite3-sys | 0.39.1 | MIT |
 | linux-raw-sys | 0.12.1 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
 | litemap | 0.8.2 | Unicode-3.0 |
 | lock_api | 0.4.14 | MIT OR Apache-2.0 |
 | log | 0.4.33 | MIT OR Apache-2.0 |
 | loom | 0.7.2 | MIT |
-| lru | 0.16.4 | MIT |
+| lru | 0.18.5 | MIT |
 | lru-slab | 0.1.2 | MIT OR Apache-2.0 OR Zlib |
-| lz4_flex | 0.13.1 | MIT |
+| lz4_flex | 0.14.2 | MIT |
 | macroific | 2.0.0 | Apache-2.0 |
 | macroific_attr_parse | 2.0.0 | Apache-2.0 |
 | macroific_core | 2.0.0 | Apache-2.0 |
@@ -300,27 +302,27 @@ The licence texts ship under `licenses/` in the package.
 | matchit | 0.8.4 | MIT AND BSD-3-Clause |
 | matrix-pickle | 0.2.3 | Apache-2.0 |
 | matrix-pickle-derive | 0.2.3 | Apache-2.0 |
-| matrix-sdk | 0.19.1 | Apache-2.0 |
-| matrix-sdk-base | 0.19.1 | Apache-2.0 |
-| matrix-sdk-common | 0.19.1 | Apache-2.0 |
-| matrix-sdk-crypto | 0.19.1 | Apache-2.0 |
-| matrix-sdk-indexeddb | 0.19.1 | Apache-2.0 |
-| matrix-sdk-search | 0.19.1 | Apache-2.0 |
-| matrix-sdk-sqlite | 0.19.1 | Apache-2.0 |
-| matrix-sdk-store-encryption | 0.19.1 | Apache-2.0 |
-| matrix-sdk-ui | 0.19.1 | Apache-2.0 |
+| matrix-sdk | 0.20.0 | Apache-2.0 |
+| matrix-sdk-base | 0.20.0 | Apache-2.0 |
+| matrix-sdk-common | 0.20.0 | Apache-2.0 |
+| matrix-sdk-crypto | 0.20.0 | Apache-2.0 |
+| matrix-sdk-indexeddb | 0.20.0 | Apache-2.0 |
+| matrix-sdk-search | 0.20.0 | Apache-2.0 |
+| matrix-sdk-sqlite | 0.20.0 | Apache-2.0 |
+| matrix-sdk-store-encryption | 0.20.0 | Apache-2.0 |
+| matrix-sdk-ui | 0.20.0 | Apache-2.0 |
 | matrix_indexed_db_futures | 0.7.0 | MIT |
 | matrix_indexed_db_futures_macros_internal | 1.0.0 | MIT |
 | measure_time | 0.9.0 | MIT |
 | memchr | 2.8.3 | Unlicense OR MIT |
 | memmap2 | 0.9.11 | MIT OR Apache-2.0 |
 | memoffset | 0.9.1 | MIT |
-| mime | 0.3.17 | MIT OR Apache-2.0 |
+| mime | 0.3.18 | MIT OR Apache-2.0 |
 | mime2ext | 0.1.54 | MIT |
 | minimal-lexical | 0.2.1 | MIT/Apache-2.0 |
 | miniz_oxide | 0.8.9 | MIT OR Zlib OR Apache-2.0 |
 | mio | 1.2.2 | MIT |
-| murmurhash32 | 0.3.1 | MIT |
+| murmurhash32 | 0.4.0 | MIT |
 | new_debug_unreachable | 1.0.6 | MIT |
 | nom | 7.1.3 | MIT |
 | nu-ansi-term | 0.50.3 | MIT |
@@ -336,28 +338,31 @@ The licence texts ship under `licenses/` in the package.
 | ordered-float | 5.5.0 | MIT |
 | ordered-stream | 0.2.0 | MIT OR Apache-2.0 |
 | ownedbytes | 0.9.0 | MIT |
-| p256 | 0.13.2 | Apache-2.0 OR MIT |
+| p256 | 0.14.0 | Apache-2.0 OR MIT |
 | parking | 2.2.1 | Apache-2.0 OR MIT |
 | parking_lot | 0.12.5 | MIT OR Apache-2.0 |
 | parking_lot_core | 0.9.12 | MIT OR Apache-2.0 |
 | pbkdf2 | 0.13.0 | MIT OR Apache-2.0 |
-| pem-rfc7468 | 0.7.0 | Apache-2.0 OR MIT |
+| pem-rfc7468 | 1.0.0 | Apache-2.0 OR MIT |
 | percent-encoding | 2.3.2 | MIT OR Apache-2.0 |
 | phf | 0.13.1 | MIT |
 | phf_codegen | 0.13.1 | MIT |
 | phf_generator | 0.13.1 | MIT |
 | phf_shared | 0.13.1 | MIT |
-| pin-project-lite | 0.2.17 | Apache-2.0 OR MIT |
-| pkcs8 | 0.10.2 | Apache-2.0 OR MIT |
+| pin-project-lite | 0.2.18 | Apache-2.0 OR MIT |
+| pkcs8 | 0.11.0 | Apache-2.0 OR MIT |
 | pkg-config | 0.3.33 | MIT OR Apache-2.0 |
 | poly1305 | 0.9.1 | Apache-2.0 OR MIT |
 | polyval | 0.6.2 | Apache-2.0 OR MIT |
+| portable-atomic | 1.15.0 | Apache-2.0 OR MIT |
+| portable-atomic-util | 0.2.8 | Apache-2.0 OR MIT |
 | potential_utf | 0.1.5 | Unicode-3.0 |
 | powerfmt | 0.2.0 | MIT OR Apache-2.0 |
 | ppv-lite86 | 0.2.21 | MIT OR Apache-2.0 |
 | precomputed-hash | 0.1.1 | MIT |
 | prettyplease | 0.3.0 | MIT OR Apache-2.0 |
-| primeorder | 0.13.6 | Apache-2.0 OR MIT |
+| primefield | 0.14.0 | Apache-2.0 OR MIT |
+| primeorder | 0.14.0 | Apache-2.0 OR MIT |
 | proc-macro-crate | 3.5.0 | MIT OR Apache-2.0 |
 | proc-macro2 | 1.0.107 | MIT OR Apache-2.0 |
 | prost | 0.14.4 | Apache-2.0 |
@@ -366,10 +371,13 @@ The licence texts ship under `licenses/` in the package.
 | quinn-proto | 0.11.19 | MIT OR Apache-2.0 |
 | quinn-udp | 0.5.16 | MIT OR Apache-2.0 |
 | quote | 1.0.47 | MIT OR Apache-2.0 |
+| r-efi | 5.3.0 | MIT OR Apache-2.0 OR LGPL-2.1-or-later |
 | r-efi | 6.0.0 | MIT OR Apache-2.0 OR LGPL-2.1-or-later |
-| rand | 0.10.2 | MIT OR Apache-2.0 |
+| rand | 0.10.4 | MIT OR Apache-2.0 |
 | rand | 0.8.7 | MIT OR Apache-2.0 |
+| rand | 0.9.5 | MIT OR Apache-2.0 |
 | rand_chacha | 0.3.1 | MIT OR Apache-2.0 |
+| rand_chacha | 0.9.0 | MIT OR Apache-2.0 |
 | rand_core | 0.10.1 | MIT OR Apache-2.0 |
 | rand_core | 0.6.4 | MIT OR Apache-2.0 |
 | rand_core | 0.9.5 | MIT OR Apache-2.0 |
@@ -380,23 +388,24 @@ The licence texts ship under `licenses/` in the package.
 | readlock | 0.1.11 | MPL-2.0 |
 | readlock-tokio | 0.1.6 | MPL-2.0 |
 | redox_syscall | 0.5.18 | MIT |
-| regex | 1.13.1 | MIT OR Apache-2.0 |
-| regex-automata | 0.4.16 | MIT OR Apache-2.0 |
-| regex-syntax | 0.8.11 | MIT OR Apache-2.0 |
+| regex | 1.13.2 | MIT OR Apache-2.0 |
+| regex-automata | 0.4.19 | MIT OR Apache-2.0 |
+| regex-syntax | 0.8.12 | MIT OR Apache-2.0 |
 | reqwest | 0.13.5 | MIT OR Apache-2.0 |
-| rfc6979 | 0.4.0 | Apache-2.0 OR MIT |
+| rfc6979 | 0.6.0 | Apache-2.0 OR MIT |
 | ring | 0.17.14 | Apache-2.0 AND ISC |
 | rmp | 0.8.15 | MIT |
 | rmp-serde | 1.3.1 | MIT |
-| ruma | 0.17.0 | MIT |
-| ruma-client-api | 0.25.0 | MIT |
-| ruma-common | 0.20.0 | MIT |
-| ruma-events | 0.35.0 | MIT |
-| ruma-html | 0.9.0 | MIT |
-| ruma-identifiers-validation | 0.12.1 | MIT |
-| ruma-macros | 0.20.0 | MIT |
-| rusqlite | 0.40.2 | MIT |
-| rust-stemmers | 1.2.0 | MIT/BSD-3-Clause |
+| ruma | 0.18.0 | MIT |
+| ruma-client-api | 0.26.0 | MIT |
+| ruma-common | 0.21.0 | MIT |
+| ruma-events | 0.36.0 | MIT |
+| ruma-federation-api | 0.17.0 | MIT |
+| ruma-html | 0.10.0 | MIT |
+| ruma-identifiers-validation | 0.14.1 | MIT |
+| ruma-macros | 0.20.3 | MIT |
+| ruma-signatures | 0.23.0 | MIT |
+| rusqlite | 0.41.1 | MIT |
 | rustc-hash | 2.1.3 | Apache-2.0 OR MIT |
 | rustc_version | 0.4.1 | MIT OR Apache-2.0 |
 | rustix | 1.1.6 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
@@ -414,28 +423,28 @@ The licence texts ship under `licenses/` in the package.
 | scoped-tls | 1.0.1 | MIT/Apache-2.0 |
 | scopeguard | 1.2.0 | MIT OR Apache-2.0 |
 | sealed | 0.6.0 | MIT OR Apache-2.0 |
-| sec1 | 0.7.3 | Apache-2.0 OR MIT |
+| sec1 | 0.8.1 | Apache-2.0 OR MIT |
 | security-framework | 3.7.0 | MIT OR Apache-2.0 |
 | security-framework-sys | 2.17.0 | MIT OR Apache-2.0 |
 | semver | 1.0.28 | MIT OR Apache-2.0 |
 | serde | 1.0.229 | MIT OR Apache-2.0 |
+| serde-tuple-vec-map | 1.0.1 | MIT |
 | serde-wasm-bindgen | 0.6.5 | MIT |
 | serde_bytes | 0.11.19 | MIT OR Apache-2.0 |
 | serde_core | 1.0.229 | MIT OR Apache-2.0 |
 | serde_derive | 1.0.229 | MIT OR Apache-2.0 |
 | serde_html_form | 0.4.1 | MIT |
-| serde_json | 1.0.151 | MIT OR Apache-2.0 |
+| serde_json | 1.0.154 | MIT OR Apache-2.0 |
 | serde_path_to_error | 0.1.20 | MIT OR Apache-2.0 |
 | serde_repr | 0.1.21 | MIT OR Apache-2.0 |
 | serde_spanned | 1.1.1 | MIT OR Apache-2.0 |
 | serde_urlencoded | 0.7.1 | MIT/Apache-2.0 |
 | serdect | 0.4.3 | Apache-2.0 OR MIT |
 | sha2 | 0.10.9 | MIT OR Apache-2.0 |
-| sha2 | 0.11.0 | MIT OR Apache-2.0 |
+| sha2 | 0.11.2 | MIT OR Apache-2.0 |
 | sharded-slab | 0.1.7 | MIT |
 | shlex | 2.0.1 | MIT OR Apache-2.0 |
 | signal-hook-registry | 1.4.8 | MIT OR Apache-2.0 |
-| signature | 2.2.0 | Apache-2.0 OR MIT |
 | signature | 3.0.0 | Apache-2.0 OR MIT |
 | simd-adler32 | 0.3.10 | MIT |
 | simd_cesu8 | 1.2.0 | Apache-2.0 OR MIT |
@@ -445,7 +454,7 @@ The licence texts ship under `licenses/` in the package.
 | slab | 0.4.12 | MIT |
 | smallvec | 1.15.2 | MIT OR Apache-2.0 |
 | socket2 | 0.6.5 | MIT OR Apache-2.0 |
-| spki | 0.7.3 | Apache-2.0 OR MIT |
+| spki | 0.8.1 | Apache-2.0 OR MIT |
 | stable_deref_trait | 1.2.1 | MIT OR Apache-2.0 |
 | string_cache | 0.9.0 | MIT OR Apache-2.0 |
 | string_cache_codegen | 0.6.1 | MIT OR Apache-2.0 |
@@ -456,14 +465,14 @@ The licence texts ship under `licenses/` in the package.
 | syn | 3.0.3 | MIT OR Apache-2.0 |
 | sync_wrapper | 1.0.2 | Apache-2.0 |
 | synstructure | 0.13.2 | MIT |
-| tantivy | 0.26.2 | MIT |
-| tantivy-bitpacker | 0.10.0 | MIT |
-| tantivy-columnar | 0.7.0 | MIT |
-| tantivy-common | 0.11.0 | MIT |
+| tantivy | 0.27.0 | MIT |
+| tantivy-bitpacker | 0.27.0 | MIT |
+| tantivy-columnar | 0.27.0 | MIT |
+| tantivy-common | 0.27.0 | MIT |
 | tantivy-fst | 0.5.0 | Unlicense/MIT |
-| tantivy-query-grammar | 0.26.0 | MIT |
-| tantivy-sstable | 0.7.0 | MIT |
-| tantivy-stacker | 0.7.0 | MIT |
+| tantivy-query-grammar | 0.27.0 | MIT |
+| tantivy-sstable | 0.27.0 | MIT |
+| tantivy-stacker | 0.27.0 | MIT |
 | tantivy-tokenizer-api | 0.7.0 | MIT |
 | tempfile | 3.27.0 | MIT OR Apache-2.0 |
 | tendril | 0.5.1 | MIT OR Apache-2.0 |
@@ -482,7 +491,7 @@ The licence texts ship under `licenses/` in the package.
 | tokio-macros | 2.7.1 | MIT |
 | tokio-rustls | 0.26.4 | MIT OR Apache-2.0 |
 | tokio-stream | 0.1.19 | MIT |
-| tokio-util | 0.7.19 | MIT |
+| tokio-util | 0.7.20 | MIT |
 | toml | 1.1.3+spec-1.1.0 | MIT OR Apache-2.0 |
 | toml_datetime | 1.1.1+spec-1.1.0 | MIT OR Apache-2.0 |
 | toml_edit | 0.25.13+spec-1.1.0 | MIT OR Apache-2.0 |
@@ -505,16 +514,17 @@ The licence texts ship under `licenses/` in the package.
 | uds_windows | 1.2.1 | MIT |
 | ulid | 3.0.0 | MIT |
 | unicode-ident | 1.0.24 | (MIT OR Apache-2.0) AND Unicode-3.0 |
-| unicode-normalization | 0.1.25 | MIT OR Apache-2.0 |
+| unicode-normalization | 0.1.26 | (MIT OR Apache-2.0) AND Unicode-3.0 |
 | unicode-segmentation | 1.13.3 | MIT OR Apache-2.0 |
 | unicode-xid | 0.2.6 | MIT OR Apache-2.0 |
 | universal-hash | 0.5.1 | MIT OR Apache-2.0 |
 | universal-hash | 0.6.1 | MIT OR Apache-2.0 |
 | untrusted | 0.9.0 | ISC |
-| url | 2.5.8 | MIT OR Apache-2.0 |
+| unwrap-infallible | 1.0.0 | MIT OR Apache-2.0 |
+| url | 2.5.9 | MIT OR Apache-2.0 |
 | utf8-ranges | 1.0.5 | Unlicense/MIT |
 | utf8_iter | 1.0.4 | Apache-2.0 OR MIT |
-| uuid | 1.26.1 | Apache-2.0 OR MIT |
+| uuid | 1.29.3 | Apache-2.0 OR MIT |
 | valuable | 0.1.1 | MIT |
 | vcpkg | 0.2.15 | MIT/Apache-2.0 |
 | version_check | 0.9.5 | MIT/Apache-2.0 |
@@ -522,14 +532,15 @@ The licence texts ship under `licenses/` in the package.
 | walkdir | 2.5.0 | Unlicense/MIT |
 | want | 0.3.1 | MIT |
 | wasi | 0.11.1+wasi-snapshot-preview1 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
-| wasm-bindgen | 0.2.129 | MIT OR Apache-2.0 |
-| wasm-bindgen-futures | 0.4.79 | MIT OR Apache-2.0 |
-| wasm-bindgen-macro | 0.2.129 | MIT OR Apache-2.0 |
-| wasm-bindgen-macro-support | 0.2.129 | MIT OR Apache-2.0 |
-| wasm-bindgen-shared | 0.2.129 | MIT OR Apache-2.0 |
+| wasip2 | 1.0.4+wasi-0.2.12 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
+| wasm-bindgen | 0.2.130 | MIT OR Apache-2.0 |
+| wasm-bindgen-futures | 0.4.80 | MIT OR Apache-2.0 |
+| wasm-bindgen-macro | 0.2.130 | MIT OR Apache-2.0 |
+| wasm-bindgen-macro-support | 0.2.130 | MIT OR Apache-2.0 |
+| wasm-bindgen-shared | 0.2.130 | MIT OR Apache-2.0 |
 | wasm-streams | 0.5.0 | MIT OR Apache-2.0 |
 | wasm_evt_listener | 0.1.0 | MIT |
-| web-sys | 0.3.106 | MIT OR Apache-2.0 |
+| web-sys | 0.3.107 | MIT OR Apache-2.0 |
 | web-time | 1.1.0 | MIT OR Apache-2.0 |
 | web_atoms | 0.2.5 | MIT OR Apache-2.0 |
 | webpki-root-certs | 1.0.10 | CDLA-Permissive-2.0 |
@@ -558,6 +569,8 @@ The licence texts ship under `licenses/` in the package.
 | windows_x86_64_gnullvm | 0.52.6 | MIT OR Apache-2.0 |
 | windows_x86_64_msvc | 0.52.6 | MIT OR Apache-2.0 |
 | winnow | 1.0.4 | MIT |
+| wit-bindgen | 0.57.1 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
+| wnaf | 0.14.1 | Apache-2.0 OR MIT |
 | writeable | 0.6.3 | Unicode-3.0 |
 | x25519-dalek | 3.0.0 | BSD-3-Clause |
 | xxhash-rust | 0.8.18 | BSL-1.0 |
@@ -571,15 +584,15 @@ The licence texts ship under `licenses/` in the package.
 | zerocopy-derive | 0.8.55 | BSD-2-Clause OR Apache-2.0 OR MIT |
 | zerofrom | 0.1.8 | Unicode-3.0 |
 | zerofrom-derive | 0.1.7 | Unicode-3.0 |
-| zeroize | 1.9.0 | Apache-2.0 OR MIT |
+| zeroize | 1.9.2 | Apache-2.0 OR MIT |
 | zeroize_derive | 1.5.0 | Apache-2.0 OR MIT |
 | zerotrie | 0.2.4 | Unicode-3.0 |
 | zerovec | 0.11.6 | Unicode-3.0 |
 | zerovec-derive | 0.11.3 | Unicode-3.0 |
 | zmij | 1.0.23 | MIT |
-| zstd | 0.13.5 | BSD-3-Clause |
-| zstd-safe | 7.4.1 | BSD-3-Clause |
-| zstd-sys | 2.1.3+zstd.1.5.7 | BSD-3-Clause AND BSD-2-Clause |
+| zstd | 0.14.5 | BSD-3-Clause |
+| zstd-safe | 8.4.0 | BSD-3-Clause |
+| zstd-sys | 2.2.0+zstd.1.6.0 | BSD-3-Clause AND BSD-2-Clause |
 | zvariant | 5.15.0 | MIT |
 | zvariant_derive | 5.15.0 | MIT |
 | zvariant_utils | 4.2.0 | MIT |

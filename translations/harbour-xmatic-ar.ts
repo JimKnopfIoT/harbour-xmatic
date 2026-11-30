@@ -1316,6 +1316,58 @@
         <source>You can ignore somebody from their profile.</source>
         <translation>يمكنك تجاهل شخص من ملفه الشخصي.</translation>
     </message>
+    <message>
+        <source>Block all invitations</source>
+        <translation>حظر كل الدعوات</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not support this setting.</source>
+        <translation>لا يدعم خادمك المنزلي هذا الإعداد.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked. Tap to try again.</source>
+        <translation>تعذّر الاستعلام من خادمك المنزلي. انقر للمحاولة مجددًا.</translation>
+    </message>
+    <message>
+        <source>Your homeserver refuses every invitation to your account, in every client. Rooms you are in stay as they are, and you can still join public rooms.</source>
+        <translation>يرفض خادمك المنزلي كل دعوة إلى حسابك، في كل تطبيق. تبقى الغرف التي أنت فيها كما هي، ويمكنك الانضمام إلى الغرف العامة كالمعتاد.</translation>
+    </message>
+    <message>
+        <source>The list could not be loaded. Pull down to try again.</source>
+        <translation>تعذّر تحميل القائمة. اسحب للأسفل للمحاولة مجددًا.</translation>
+    </message>
+    <message>
+        <source>Blocked servers</source>
+        <translation>الخوادم المحظورة</translation>
+    </message>
+    <message>
+        <source>Invitations from these servers, and from every server below them, are refused by your homeserver, in every client. xmatic declines any that still arrive.</source>
+        <translation>يرفض خادمك المنزلي الدعوات من هذه الخوادم ومن كل خادم تحتها، في كل تطبيق. ويرفض xmatic ما يصل منها رغم ذلك.</translation>
+    </message>
+    <message>
+        <source>xmatic declines invitations from these servers, and from every server below them, as they arrive and while it runs. Other apps show them until then. The person who invited you sees the decline.</source>
+        <translation>يرفض xmatic الدعوات من هذه الخوادم ومن كل خادم تحتها فور وصولها، ما دام يعمل. تعرضها التطبيقات الأخرى حتى ذلك الحين. يرى من دعاك الرفض.</translation>
+    </message>
+    <message>
+        <source>No longer blocking</source>
+        <translation>لم يعد محظورًا</translation>
+    </message>
+    <message>
+        <source>Block a server</source>
+        <translation>حظر خادم</translation>
+    </message>
+    <message>
+        <source>Block this server?</source>
+        <translation>حظر هذا الخادم؟</translation>
+    </message>
+    <message>
+        <source>Invitations from it, and from every server below it, are declined from now on - the ones waiting too.</source>
+        <translation>تُرفض من الآن الدعوات منه ومن كل خادم تحته، ومنها الدعوات المنتظرة.</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>حظر</translation>
+    </message>
 </context>
 <context>
     <name>ImageViewPage</name>
@@ -1350,6 +1402,17 @@
     <message>
         <source>This picture is not shown on this device. Save or share it from the pull-down menu.</source>
         <translation>لا تُعرض هذه الصورة على هذا الجهاز. احفظها أو شاركها من القائمة المنسدلة.</translation>
+    </message>
+</context>
+<context>
+    <name>InviteBlock</name>
+    <message>
+        <source>Your homeserver does not support blocking invitations.</source>
+        <translation>لا يدعم خادمك المنزلي حظر الدعوات.</translation>
+    </message>
+    <message>
+        <source>The setting could not be changed.</source>
+        <translation>تعذّر تغيير الإعداد.</translation>
     </message>
 </context>
 <context>
@@ -1952,6 +2015,10 @@
         <source>Remove recent messages</source>
         <translation>إزالة الرسائل الأخيرة</translation>
     </message>
+    <message>
+        <source>Report</source>
+        <translation>إبلاغ</translation>
+    </message>
 </context>
 <context>
     <name>MessageActionsPage</name>
@@ -2006,6 +2073,10 @@
     <message>
         <source>Convert to text</source>
         <translation>تحويل إلى نص</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>إبلاغ</translation>
     </message>
 </context>
 <context>
@@ -2211,6 +2282,10 @@
     <message>
         <source>edited</source>
         <translation>مُحرَّرة</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>إبلاغ</translation>
     </message>
 </context>
 <context>
@@ -2996,6 +3071,96 @@
     </message>
 </context>
 <context>
+    <name>ReportActions</name>
+    <message>
+        <source>Reported to your homeserver and declined.</source>
+        <translation>أُبلغ خادمك المنزلي عن الدعوة ورُفضت.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot take reports of rooms, so the person who invited you was reported. The invitation is declined.</source>
+        <translation>لا يقبل خادمك المنزلي البلاغات عن الغرف، لذا أُبلغ عن الشخص الذي دعاك. رُفضت الدعوة.</translation>
+    </message>
+    <message>
+        <source>Declined, but the report could not be sent.</source>
+        <translation>رُفضت، لكن تعذّر إرسال البلاغ.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver.</source>
+        <translation>أُرسل البلاغ إلى خادمك المنزلي.</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not accept this kind of report.</source>
+        <translation>لا يقبل خادمك المنزلي هذا النوع من البلاغات.</translation>
+    </message>
+    <message>
+        <source>The reason is too long.</source>
+        <translation>السبب طويل جدًا.</translation>
+    </message>
+    <message>
+        <source>This invitation is no longer open.</source>
+        <translation>هذه الدعوة لم تعد قائمة.</translation>
+    </message>
+    <message>
+        <source>Only messages in a room you are in can be reported.</source>
+        <translation>يمكنك الإبلاغ فقط عن رسائل في الغرف التي أنت فيها.</translation>
+    </message>
+    <message>
+        <source>This address cannot be reported.</source>
+        <translation>لا يمكن الإبلاغ عن هذا العنوان.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>لم يتم تسجيل الدخول.</translation>
+    </message>
+    <message>
+        <source>The report could not be sent.</source>
+        <translation>تعذّر إرسال البلاغ.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver, but the invitation could not be declined. It is still open.</source>
+        <translation>أُرسل البلاغ إلى خادمك المنزلي، لكن تعذّر رفض الدعوة. ما زالت قائمة.</translation>
+    </message>
+    <message>
+        <source>Neither the report nor the decline went through. The invitation is still open.</source>
+        <translation>لم ينجح البلاغ ولا الرفض. ما زالت الدعوة قائمة.</translation>
+    </message>
+</context>
+<context>
+    <name>ReportDialog</name>
+    <message>
+        <source>Report this invitation and decline it?</source>
+        <translation>الإبلاغ عن هذه الدعوة ورفضها؟</translation>
+    </message>
+    <message>
+        <source>Report this message?</source>
+        <translation>الإبلاغ عن هذه الرسالة؟</translation>
+    </message>
+    <message>
+        <source>Report this person?</source>
+        <translation>الإبلاغ عن هذا الشخص؟</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>إبلاغ ورفض</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>إبلاغ</translation>
+    </message>
+    <message>
+        <source>Reason (optional)</source>
+        <translation>السبب (اختياري)</translation>
+    </message>
+    <message>
+        <source>The report goes to the moderators of your own homeserver. The reported side is not told.</source>
+        <translation>يذهب البلاغ إلى مشرفي خادمك المنزلي أنت. لا يُخطَر الطرف المُبلَّغ عنه.</translation>
+    </message>
+    <message>
+        <source>xmatic also declines the invitation, whether or not the report goes through. The person who invited you sees the decline, not the report.</source>
+        <translation>يرفض xmatic الدعوة أيضًا، سواء وصل البلاغ أم لا. يرى من دعاك الرفض، لا البلاغ.</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -3737,6 +3902,10 @@
         <source>Mark as unread</source>
         <translation>تعليم كغير مقروء</translation>
     </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>إبلاغ ورفض</translation>
+    </message>
 </context>
 <context>
     <name>RoomPage</name>
@@ -4014,6 +4183,10 @@
     <message>
         <source>It is no longer waiting to be sent.</source>
         <translation>لم يعد بانتظار الإرسال.</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>إبلاغ ورفض</translation>
     </message>
 </context>
 <context>
@@ -4534,6 +4707,25 @@
     <message>
         <source>Save</source>
         <translation>حفظ</translation>
+    </message>
+</context>
+<context>
+    <name>ServerBlock</name>
+    <message>
+        <source>That is not a server name. Enter it like matrix.example.org.</source>
+        <translation>هذا ليس اسم خادم. اكتبه مثل matrix.example.org.</translation>
+    </message>
+    <message>
+        <source>The list is full.</source>
+        <translation>القائمة ممتلئة.</translation>
+    </message>
+    <message>
+        <source>The list could not be changed.</source>
+        <translation>تعذّر تغيير القائمة.</translation>
+    </message>
+    <message>
+        <source>That is your own homeserver.</source>
+        <translation>هذا خادمك المنزلي نفسه.</translation>
     </message>
 </context>
 <context>

@@ -71,6 +71,9 @@ SOURCES += \
     src/deviceactions.cpp \
     src/draftstore.cpp \
     src/roomadminactions.cpp \
+    src/reportactions.cpp \
+    src/inviteblock.cpp \
+    src/serverblock.cpp \
     src/identityresetactions.cpp \
     src/secretpayload.cpp \
     src/spacemarkers.cpp \
@@ -120,6 +123,9 @@ HEADERS += \
     src/deviceactions.h \
     src/draftstore.h \
     src/roomadminactions.h \
+    src/reportactions.h \
+    src/inviteblock.h \
+    src/serverblock.h \
     src/identityresetactions.h \
     src/secretpayload.h \
     src/spacemarkers.h \
@@ -428,6 +434,7 @@ DISTFILES += \
     qml/pages/LeftRoomsPage.qml \
     qml/pages/BannedMembersPage.qml \
     qml/pages/BanUserDialog.qml \
+    qml/pages/ReportDialog.qml \
     qml/pages/ThreadPage.qml \
     qml/pages/CallPage.qml \
     qml/pages/SendMediaPage.qml

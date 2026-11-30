@@ -730,6 +730,60 @@ pub enum Command {
         reason: Option<String>,
     },
 
+    /// Reports an invitation to the own homeserver, then declines it; see
+    /// core/src/report.rs.
+    #[serde(rename = "report.invite")]
+    ReportInvite {
+        id: u64,
+        #[serde(rename = "roomId")]
+        room_id: String,
+        #[serde(default)]
+        reason: String,
+    },
+
+    /// Reports one message to the own homeserver.
+    #[serde(rename = "report.event")]
+    ReportEvent {
+        id: u64,
+        #[serde(rename = "roomId")]
+        room_id: String,
+        #[serde(rename = "eventId")]
+        event_id: String,
+        #[serde(default)]
+        reason: String,
+    },
+
+    /// Reports a person to the own homeserver.
+    #[serde(rename = "report.user")]
+    ReportUser {
+        id: u64,
+        #[serde(rename = "userId")]
+        user_id: String,
+        #[serde(default)]
+        reason: String,
+    },
+
+    /// Whether the server blocks all invitations; see core/src/inviteblock.rs.
+    #[serde(rename = "invites.blockGet")]
+    InvitesBlockGet { id: u64 },
+
+    #[serde(rename = "invites.blockSet")]
+    InvitesBlockSet { id: u64, blocked: bool },
+
+    /// Servers whose invitations are declined unseen; see core/src/serverblock.rs.
+    #[serde(rename = "servers.blockedGet")]
+    ServersBlockedGet { id: u64 },
+
+    /// One change against the server's copy: another device's entries survive.
+    #[serde(rename = "servers.blockedSet")]
+    ServersBlockedSet {
+        id: u64,
+        #[serde(default)]
+        add: Option<String>,
+        #[serde(default)]
+        remove: Option<String>,
+    },
+
     /// Keeps the unsent text of a room or thread; empty removes it. `seq`
     /// orders saves that race; see core/src/drafts.rs.
     #[serde(rename = "draft.save")]
@@ -1586,6 +1640,13 @@ impl Command {
             | Command::RoomAdminAnswerKnock { id, .. }
             | Command::RoomAdminKnock { id, .. }
             | Command::RoomAdminRedactRecent { id, .. }
+            | Command::ReportInvite { id, .. }
+            | Command::ReportEvent { id, .. }
+            | Command::ReportUser { id, .. }
+            | Command::InvitesBlockGet { id }
+            | Command::InvitesBlockSet { id, .. }
+            | Command::ServersBlockedGet { id }
+            | Command::ServersBlockedSet { id, .. }
             | Command::DraftLoad { id, .. }
             | Command::DevicesRemove { id, .. }
             | Command::KeysImport { id, .. }

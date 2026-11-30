@@ -1076,6 +1076,13 @@ pub async fn notification_for(
 
     match notifications.get_notification(&room, &event).await {
         Ok(NotificationStatus::Event(item)) => {
+            // From a blocked server: declined unseen, so not announced either.
+            if let NotificationEvent::Invite(invite) = &item.event {
+                let own = client.user_id().map(|user| user.server_name().to_string());
+                if crate::serverblock::sender_blocked(invite.sender.server_name().as_str(), own.as_deref()) {
+                    return Err(Unshown::FilteredOut);
+                }
+            }
             let (kind, text) = notification_body(&item.event);
             let timestamp = match &item.event {
                 NotificationEvent::Timeline(timeline) => {

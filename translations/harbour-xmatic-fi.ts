@@ -1308,6 +1308,58 @@
         <source>You can ignore somebody from their profile.</source>
         <translation>Voit sivuuttaa jonkun hänen profiilistaan.</translation>
     </message>
+    <message>
+        <source>Block all invitations</source>
+        <translation>Estä kaikki kutsut</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not support this setting.</source>
+        <translation>Kotipalvelimesi ei tue tätä asetusta.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked. Tap to try again.</source>
+        <translation>Kotipalvelimeltasi ei saatu vastausta. Yritä uudelleen napauttamalla.</translation>
+    </message>
+    <message>
+        <source>Your homeserver refuses every invitation to your account, in every client. Rooms you are in stay as they are, and you can still join public rooms.</source>
+        <translation>Kotipalvelimesi hylkää jokaisen tilillesi tulevan kutsun kaikissa sovelluksissa. Huoneet, joissa olet, pysyvät ennallaan, ja voit edelleen liittyä julkisiin huoneisiin.</translation>
+    </message>
+    <message>
+        <source>The list could not be loaded. Pull down to try again.</source>
+        <translation>Luetteloa ei voitu ladata. Yritä uudelleen vetämällä alas.</translation>
+    </message>
+    <message>
+        <source>Blocked servers</source>
+        <translation>Estetyt palvelimet</translation>
+    </message>
+    <message>
+        <source>Invitations from these servers, and from every server below them, are refused by your homeserver, in every client. xmatic declines any that still arrive.</source>
+        <translation>Kotipalvelimesi hylkää näiden palvelimien ja kaikkien niiden alaisten palvelimien kutsut kaikissa sovelluksissa. xmatic hylkää ne, jotka silti saapuvat.</translation>
+    </message>
+    <message>
+        <source>xmatic declines invitations from these servers, and from every server below them, as they arrive and while it runs. Other apps show them until then. The person who invited you sees the decline.</source>
+        <translation>xmatic hylkää näiden palvelimien ja kaikkien niiden alaisten palvelimien kutsut heti niiden saapuessa, kun se on käynnissä. Muut sovellukset näyttävät ne siihen asti. Kutsun lähettäjä näkee hylkäyksen.</translation>
+    </message>
+    <message>
+        <source>No longer blocking</source>
+        <translation>Ei enää estetty</translation>
+    </message>
+    <message>
+        <source>Block a server</source>
+        <translation>Estä palvelin</translation>
+    </message>
+    <message>
+        <source>Block this server?</source>
+        <translation>Estetäänkö tämä palvelin?</translation>
+    </message>
+    <message>
+        <source>Invitations from it, and from every server below it, are declined from now on - the ones waiting too.</source>
+        <translation>Sen ja kaikkien sen alaisten palvelimien kutsut hylätään tästä lähtien – myös jo odottavat.</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Estä</translation>
+    </message>
 </context>
 <context>
     <name>ImageViewPage</name>
@@ -1342,6 +1394,17 @@
     <message>
         <source>This picture is not shown on this device. Save or share it from the pull-down menu.</source>
         <translation>Tätä kuvaa ei näytetä tällä laitteella. Tallenna tai jaa se alasvetovalikosta.</translation>
+    </message>
+</context>
+<context>
+    <name>InviteBlock</name>
+    <message>
+        <source>Your homeserver does not support blocking invitations.</source>
+        <translation>Kotipalvelimesi ei tue kutsujen estämistä.</translation>
+    </message>
+    <message>
+        <source>The setting could not be changed.</source>
+        <translation>Asetusta ei voitu muuttaa.</translation>
     </message>
 </context>
 <context>
@@ -1932,6 +1995,10 @@
         <source>Remove recent messages</source>
         <translation>Poista viimeaikaiset viestit</translation>
     </message>
+    <message>
+        <source>Report</source>
+        <translation>Ilmoita</translation>
+    </message>
 </context>
 <context>
     <name>MessageActionsPage</name>
@@ -1986,6 +2053,10 @@
     <message>
         <source>Convert to text</source>
         <translation>Muunna tekstiksi</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Ilmoita</translation>
     </message>
 </context>
 <context>
@@ -2191,6 +2262,10 @@
     <message>
         <source>edited</source>
         <translation>muokattu</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Ilmoita</translation>
     </message>
 </context>
 <context>
@@ -2972,6 +3047,96 @@
     </message>
 </context>
 <context>
+    <name>ReportActions</name>
+    <message>
+        <source>Reported to your homeserver and declined.</source>
+        <translation>Ilmoitettu kotipalvelimellesi ja hylätty.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot take reports of rooms, so the person who invited you was reported. The invitation is declined.</source>
+        <translation>Kotipalvelimesi ei vastaanota ilmoituksia huoneista, joten kutsun lähettäjästä tehtiin ilmoitus. Kutsu on hylätty.</translation>
+    </message>
+    <message>
+        <source>Declined, but the report could not be sent.</source>
+        <translation>Hylätty, mutta ilmoitusta ei voitu lähettää.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver.</source>
+        <translation>Ilmoitettu kotipalvelimellesi.</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not accept this kind of report.</source>
+        <translation>Kotipalvelimesi ei vastaanota tällaisia ilmoituksia.</translation>
+    </message>
+    <message>
+        <source>The reason is too long.</source>
+        <translation>Syy on liian pitkä.</translation>
+    </message>
+    <message>
+        <source>This invitation is no longer open.</source>
+        <translation>Tämä kutsu ei ole enää avoinna.</translation>
+    </message>
+    <message>
+        <source>Only messages in a room you are in can be reported.</source>
+        <translation>Voit ilmoittaa vain viesteistä huoneissa, joissa olet.</translation>
+    </message>
+    <message>
+        <source>This address cannot be reported.</source>
+        <translation>Tästä osoitteesta ei voi tehdä ilmoitusta.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Et ole kirjautunut sisään.</translation>
+    </message>
+    <message>
+        <source>The report could not be sent.</source>
+        <translation>Ilmoitusta ei voitu lähettää.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver, but the invitation could not be declined. It is still open.</source>
+        <translation>Ilmoitettu kotipalvelimellesi, mutta kutsua ei voitu hylätä. Se on yhä avoinna.</translation>
+    </message>
+    <message>
+        <source>Neither the report nor the decline went through. The invitation is still open.</source>
+        <translation>Ilmoitus tai hylkäys ei mennyt läpi. Kutsu on yhä avoinna.</translation>
+    </message>
+</context>
+<context>
+    <name>ReportDialog</name>
+    <message>
+        <source>Report this invitation and decline it?</source>
+        <translation>Ilmoitetaanko tästä kutsusta ja hylätäänkö se?</translation>
+    </message>
+    <message>
+        <source>Report this message?</source>
+        <translation>Ilmoitetaanko tästä viestistä?</translation>
+    </message>
+    <message>
+        <source>Report this person?</source>
+        <translation>Ilmoitetaanko tästä henkilöstä?</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Ilmoita ja hylkää</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Ilmoita</translation>
+    </message>
+    <message>
+        <source>Reason (optional)</source>
+        <translation>Syy (valinnainen)</translation>
+    </message>
+    <message>
+        <source>The report goes to the moderators of your own homeserver. The reported side is not told.</source>
+        <translation>Ilmoitus menee oman kotipalvelimesi valvojille. Ilmoitettu osapuoli ei saa siitä tietoa.</translation>
+    </message>
+    <message>
+        <source>xmatic also declines the invitation, whether or not the report goes through. The person who invited you sees the decline, not the report.</source>
+        <translation>xmatic myös hylkää kutsun, menipä ilmoitus läpi tai ei. Kutsun lähettäjä näkee hylkäyksen, ei ilmoitusta.</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -3693,6 +3858,10 @@
         <source>Mark as unread</source>
         <translation>Merkitse lukemattomaksi</translation>
     </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Ilmoita ja hylkää</translation>
+    </message>
 </context>
 <context>
     <name>RoomPage</name>
@@ -3966,6 +4135,10 @@
     <message>
         <source>It is no longer waiting to be sent.</source>
         <translation>Se ei enää odota lähettämistä.</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Ilmoita ja hylkää</translation>
     </message>
 </context>
 <context>
@@ -4486,6 +4659,25 @@
     <message>
         <source>Save</source>
         <translation>Tallenna</translation>
+    </message>
+</context>
+<context>
+    <name>ServerBlock</name>
+    <message>
+        <source>That is not a server name. Enter it like matrix.example.org.</source>
+        <translation>Tämä ei ole palvelimen nimi. Kirjoita se muodossa matrix.example.org.</translation>
+    </message>
+    <message>
+        <source>The list is full.</source>
+        <translation>Luettelo on täynnä.</translation>
+    </message>
+    <message>
+        <source>The list could not be changed.</source>
+        <translation>Luetteloa ei voitu muuttaa.</translation>
+    </message>
+    <message>
+        <source>That is your own homeserver.</source>
+        <translation>Tämä on oma kotipalvelimesi.</translation>
     </message>
 </context>
 <context>

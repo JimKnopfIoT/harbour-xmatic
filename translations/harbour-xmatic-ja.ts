@@ -1306,6 +1306,58 @@
         <source>You can ignore somebody from their profile.</source>
         <translation>プロフィールから相手を無視できます。</translation>
     </message>
+    <message>
+        <source>Block all invitations</source>
+        <translation>すべての招待をブロック</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not support this setting.</source>
+        <translation>あなたのホームサーバーはこの設定に対応していません。</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked. Tap to try again.</source>
+        <translation>ホームサーバーに問い合わせできませんでした。タップして再試行してください。</translation>
+    </message>
+    <message>
+        <source>Your homeserver refuses every invitation to your account, in every client. Rooms you are in stay as they are, and you can still join public rooms.</source>
+        <translation>あなたのホームサーバーが、すべてのクライアントで、あなたのアカウントへの招待をすべて拒否します。参加中のルームはそのままで、公開ルームには引き続き参加できます。</translation>
+    </message>
+    <message>
+        <source>The list could not be loaded. Pull down to try again.</source>
+        <translation>リストを読み込めませんでした。下に引いて再試行してください。</translation>
+    </message>
+    <message>
+        <source>Blocked servers</source>
+        <translation>ブロックしたサーバー</translation>
+    </message>
+    <message>
+        <source>Invitations from these servers, and from every server below them, are refused by your homeserver, in every client. xmatic declines any that still arrive.</source>
+        <translation>これらのサーバーとその配下のすべてのサーバーからの招待は、どのクライアントでもホームサーバーが拒否します。それでも届いたものは xmatic が断ります。</translation>
+    </message>
+    <message>
+        <source>xmatic declines invitations from these servers, and from every server below them, as they arrive and while it runs. Other apps show them until then. The person who invited you sees the decline.</source>
+        <translation>これらのサーバーとその配下のすべてのサーバーからの招待を、xmatic の実行中は届いた時点で断ります。それまでは他のアプリに表示されます。招待した人には断ったことが伝わります。</translation>
+    </message>
+    <message>
+        <source>No longer blocking</source>
+        <translation>ブロックを解除</translation>
+    </message>
+    <message>
+        <source>Block a server</source>
+        <translation>サーバーをブロック</translation>
+    </message>
+    <message>
+        <source>Block this server?</source>
+        <translation>このサーバーをブロックしますか?</translation>
+    </message>
+    <message>
+        <source>Invitations from it, and from every server below it, are declined from now on - the ones waiting too.</source>
+        <translation>このサーバーとその配下のすべてのサーバーからの招待は、今後すべて断ります。届いている招待も同様です。</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>ブロック</translation>
+    </message>
 </context>
 <context>
     <name>ImageViewPage</name>
@@ -1340,6 +1392,17 @@
     <message>
         <source>This picture is not shown on this device. Save or share it from the pull-down menu.</source>
         <translation>この画像はこのデバイスでは表示されません。プルダウンメニューから保存または共有してください。</translation>
+    </message>
+</context>
+<context>
+    <name>InviteBlock</name>
+    <message>
+        <source>Your homeserver does not support blocking invitations.</source>
+        <translation>あなたのホームサーバーは招待のブロックに対応していません。</translation>
+    </message>
+    <message>
+        <source>The setting could not be changed.</source>
+        <translation>設定を変更できませんでした。</translation>
     </message>
 </context>
 <context>
@@ -1927,6 +1990,10 @@
         <source>Remove recent messages</source>
         <translation>最近のメッセージを削除</translation>
     </message>
+    <message>
+        <source>Report</source>
+        <translation>報告</translation>
+    </message>
 </context>
 <context>
     <name>MessageActionsPage</name>
@@ -1981,6 +2048,10 @@
     <message>
         <source>Convert to text</source>
         <translation>テキストに変換</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>報告</translation>
     </message>
 </context>
 <context>
@@ -2186,6 +2257,10 @@
     <message>
         <source>edited</source>
         <translation>編集済み</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>報告</translation>
     </message>
 </context>
 <context>
@@ -2966,6 +3041,96 @@
     </message>
 </context>
 <context>
+    <name>ReportActions</name>
+    <message>
+        <source>Reported to your homeserver and declined.</source>
+        <translation>ホームサーバーに報告し、招待を断りました。</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot take reports of rooms, so the person who invited you was reported. The invitation is declined.</source>
+        <translation>ホームサーバーがルームの報告を受け付けないため、招待した人を報告しました。招待は断りました。</translation>
+    </message>
+    <message>
+        <source>Declined, but the report could not be sent.</source>
+        <translation>招待は断りましたが、報告を送信できませんでした。</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver.</source>
+        <translation>ホームサーバーに報告しました。</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not accept this kind of report.</source>
+        <translation>あなたのホームサーバーはこの種類の報告を受け付けていません。</translation>
+    </message>
+    <message>
+        <source>The reason is too long.</source>
+        <translation>理由が長すぎます。</translation>
+    </message>
+    <message>
+        <source>This invitation is no longer open.</source>
+        <translation>この招待はもう有効ではありません。</translation>
+    </message>
+    <message>
+        <source>Only messages in a room you are in can be reported.</source>
+        <translation>報告できるのは、参加中のルームのメッセージだけです。</translation>
+    </message>
+    <message>
+        <source>This address cannot be reported.</source>
+        <translation>このアドレスは報告できません。</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>サインインしていません。</translation>
+    </message>
+    <message>
+        <source>The report could not be sent.</source>
+        <translation>報告を送信できませんでした。</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver, but the invitation could not be declined. It is still open.</source>
+        <translation>ホームサーバーに報告しましたが、招待を断れませんでした。招待はまだ残っています。</translation>
+    </message>
+    <message>
+        <source>Neither the report nor the decline went through. The invitation is still open.</source>
+        <translation>報告も招待の拒否もできませんでした。招待はまだ残っています。</translation>
+    </message>
+</context>
+<context>
+    <name>ReportDialog</name>
+    <message>
+        <source>Report this invitation and decline it?</source>
+        <translation>この招待を報告して断りますか?</translation>
+    </message>
+    <message>
+        <source>Report this message?</source>
+        <translation>このメッセージを報告しますか?</translation>
+    </message>
+    <message>
+        <source>Report this person?</source>
+        <translation>この人を報告しますか?</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>報告して断る</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>報告</translation>
+    </message>
+    <message>
+        <source>Reason (optional)</source>
+        <translation>理由（任意）</translation>
+    </message>
+    <message>
+        <source>The report goes to the moderators of your own homeserver. The reported side is not told.</source>
+        <translation>報告はあなた自身のホームサーバーのモデレーターに届きます。報告された側には知らされません。</translation>
+    </message>
+    <message>
+        <source>xmatic also declines the invitation, whether or not the report goes through. The person who invited you sees the decline, not the report.</source>
+        <translation>報告が届くかどうかにかかわらず、xmatic は招待も断ります。招待した人には、断ったことは伝わりますが、報告は伝わりません。</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -3682,6 +3847,10 @@
         <source>Mark as unread</source>
         <translation>未読にする</translation>
     </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>報告して断る</translation>
+    </message>
 </context>
 <context>
     <name>RoomPage</name>
@@ -3954,6 +4123,10 @@
     <message>
         <source>It is no longer waiting to be sent.</source>
         <translation>送信待ちではなくなりました。</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>報告して断る</translation>
     </message>
 </context>
 <context>
@@ -4474,6 +4647,25 @@
     <message>
         <source>Save</source>
         <translation>保存</translation>
+    </message>
+</context>
+<context>
+    <name>ServerBlock</name>
+    <message>
+        <source>That is not a server name. Enter it like matrix.example.org.</source>
+        <translation>サーバー名ではありません。matrix.example.org のように入力してください。</translation>
+    </message>
+    <message>
+        <source>The list is full.</source>
+        <translation>リストがいっぱいです。</translation>
+    </message>
+    <message>
+        <source>The list could not be changed.</source>
+        <translation>リストを変更できませんでした。</translation>
+    </message>
+    <message>
+        <source>That is your own homeserver.</source>
+        <translation>これはあなた自身のホームサーバーです。</translation>
     </message>
 </context>
 <context>

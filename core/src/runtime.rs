@@ -39,6 +39,9 @@ use crate::roomkeys;
 use crate::devices;
 use crate::drafts;
 use crate::roomadmin;
+use crate::report;
+use crate::inviteblock;
+use crate::serverblock;
 use crate::identityreset;
 use crate::roomlist::{self, RoomListHandle};
 use crate::session::{self, Paths, StoredSession};
@@ -847,6 +850,18 @@ async fn handle(state: Arc<State>, command: Command) {
         | Command::RoomAdminKnock { .. }
         | Command::RoomAdminRedactRecent { .. } => {
             roomadmin::handle(command, state.client().await, &state.sink).await
+        }
+        // core/src/report.rs.
+        Command::ReportInvite { .. } | Command::ReportEvent { .. } | Command::ReportUser { .. } => {
+            report::handle(command, state.client().await, &state.sink).await
+        }
+        // core/src/serverblock.rs.
+        Command::ServersBlockedGet { .. } | Command::ServersBlockedSet { .. } => {
+            serverblock::handle(command, state.client().await, &state.sink).await
+        }
+        // core/src/inviteblock.rs.
+        Command::InvitesBlockGet { .. } | Command::InvitesBlockSet { .. } => {
+            inviteblock::handle(command, state.client().await, &state.sink).await
         }
         // core/src/drafts.rs: written only into an encrypted store.
         Command::DraftSave { .. } | Command::DraftLoad { .. } => {

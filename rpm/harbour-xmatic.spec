@@ -4,8 +4,8 @@
 Name:       harbour-xmatic
 Summary:    Matrix client for Sailfish OS
 # Kept in sync with the last published release; dev builds append +main.<date>.
-Version:    0.48.1
-Release:    1
+Version:    0.48.2
+Release:    5
 License:    ASL 2.0 and MIT and MPLv2.0 and BSD and ISC and zlib and Unicode and Boost and CC0 and CDLA-Permissive and Unlicense
 URL:        https://github.com/JimKnopfIoT/harbour-xmatic
 Source0:    %{name}-%{version}.tar.bz2
@@ -127,6 +127,21 @@ strip %{buildroot}%{_bindir}/%{name}
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Mon Nov 30 2026 harbour-xmatic contributors 0.48.2-5
+- Report to your homeserver's moderators: an invitation (reported and
+  declined in one step), a message, a person. Nothing reaches the reported
+  side; the person who invited you sees only the decline.
+- Block all invitations (Account > Ignored users), where the homeserver
+  supports it (Matrix 1.18). Other settings in the same place stay as they are.
+- Blocked servers (Account > Ignored users): invitations from them and from
+  every server below them are declined and forgotten as they arrive, while
+  xmatic runs; where the homeserver has invite filtering (MSC4155) switched
+  on, it refuses them itself.
+- Declining an invitation no longer follows the predecessor room it names.
+- matrix-rust-sdk 0.20. The message cache and the search index are rebuilt
+  once after the update, so search finds older messages again only as they
+  are loaded. One way only: 0.48.1 opens the data afterwards but loses search.
+- A message cache that cannot be read stops the sync and offers the rebuild.
 * Sat Nov 28 2026 harbour-xmatic contributors 0.48.1-1
 - Room keys: export into an encrypted file and import from one (Encryption >
   Room keys). The passphrase is entered twice and never shown; the file is

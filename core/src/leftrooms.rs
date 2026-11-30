@@ -154,12 +154,17 @@ fn is_left(room: &Room) -> bool {
     matches!(room.state(), RoomState::Left | RoomState::Banned) && !was_forgotten(room.room_id())
 }
 
-/// `Room::forget` without its event-cache step, which reloads every loaded room
-/// with `ForgetAll` and so empties all of them, on disk too.
+/// `Room::forget` without its event-cache step: up to 0.19 that emptied every
+/// room's cache; 0.20 clears only this room, so this may go back to the SDK.
 pub async fn forget_room(room: &Room) -> Result<(), String> {
     if !matches!(room.state(), RoomState::Left | RoomState::Banned) {
         return Err("only a left room can be forgotten".to_owned());
     }
+    forget_after_leave(room).await
+}
+
+/// For a leave the server has confirmed and the store does not show yet.
+pub async fn forget_after_leave(room: &Room) -> Result<(), String> {
     room.client()
         .send(forget_room::v3::Request::new(room.room_id().to_owned()))
         .await

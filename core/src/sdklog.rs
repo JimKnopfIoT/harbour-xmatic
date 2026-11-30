@@ -24,8 +24,10 @@ struct SdkLog {
     seen: Mutex<HashSet<String>>,
 }
 
+/// The SDK's warnings and the core's own `tracing::warn!` lines, scrubbed alike.
 fn wanted(metadata: &Metadata<'_>) -> bool {
-    *metadata.level() <= Level::WARN && metadata.target().starts_with("matrix_sdk")
+    let target = metadata.target();
+    *metadata.level() <= Level::WARN && (target.starts_with("matrix_sdk") || target.starts_with("xmatic_core"))
 }
 
 #[derive(Default)]

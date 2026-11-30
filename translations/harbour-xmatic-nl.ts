@@ -1308,6 +1308,58 @@
         <source>You can ignore somebody from their profile.</source>
         <translation>Je kunt iemand negeren vanaf zijn profiel.</translation>
     </message>
+    <message>
+        <source>Block all invitations</source>
+        <translation>Alle uitnodigingen blokkeren</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not support this setting.</source>
+        <translation>Je homeserver ondersteunt deze instelling niet.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked. Tap to try again.</source>
+        <translation>Je homeserver kon niet worden bevraagd. Tik om het opnieuw te proberen.</translation>
+    </message>
+    <message>
+        <source>Your homeserver refuses every invitation to your account, in every client. Rooms you are in stay as they are, and you can still join public rooms.</source>
+        <translation>Je homeserver weigert elke uitnodiging voor je account, in elke client. Kamers waarin je zit blijven zoals ze zijn, en je kunt nog steeds openbare kamers betreden.</translation>
+    </message>
+    <message>
+        <source>The list could not be loaded. Pull down to try again.</source>
+        <translation>De lijst kon niet worden geladen. Trek omlaag om het opnieuw te proberen.</translation>
+    </message>
+    <message>
+        <source>Blocked servers</source>
+        <translation>Geblokkeerde servers</translation>
+    </message>
+    <message>
+        <source>Invitations from these servers, and from every server below them, are refused by your homeserver, in every client. xmatic declines any that still arrive.</source>
+        <translation>Uitnodigingen van deze servers, en van elke server daaronder, worden door je homeserver geweigerd, in elke client. xmatic weigert de uitnodigingen die toch binnenkomen.</translation>
+    </message>
+    <message>
+        <source>xmatic declines invitations from these servers, and from every server below them, as they arrive and while it runs. Other apps show them until then. The person who invited you sees the decline.</source>
+        <translation>xmatic weigert uitnodigingen van deze servers, en van elke server daaronder, zodra ze binnenkomen en zolang het draait. Andere apps tonen ze tot dan. Wie je heeft uitgenodigd, ziet de weigering.</translation>
+    </message>
+    <message>
+        <source>No longer blocking</source>
+        <translation>Niet meer geblokkeerd</translation>
+    </message>
+    <message>
+        <source>Block a server</source>
+        <translation>Een server blokkeren</translation>
+    </message>
+    <message>
+        <source>Block this server?</source>
+        <translation>Deze server blokkeren?</translation>
+    </message>
+    <message>
+        <source>Invitations from it, and from every server below it, are declined from now on - the ones waiting too.</source>
+        <translation>Uitnodigingen van deze server en van elke server daaronder worden vanaf nu geweigerd – ook die al wachten.</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Blokkeren</translation>
+    </message>
 </context>
 <context>
     <name>ImageViewPage</name>
@@ -1342,6 +1394,17 @@
     <message>
         <source>This picture is not shown on this device. Save or share it from the pull-down menu.</source>
         <translation>Deze afbeelding wordt op dit apparaat niet getoond. Bewaar of deel haar via het uitklapmenu.</translation>
+    </message>
+</context>
+<context>
+    <name>InviteBlock</name>
+    <message>
+        <source>Your homeserver does not support blocking invitations.</source>
+        <translation>Je homeserver ondersteunt het blokkeren van uitnodigingen niet.</translation>
+    </message>
+    <message>
+        <source>The setting could not be changed.</source>
+        <translation>De instelling kon niet worden gewijzigd.</translation>
     </message>
 </context>
 <context>
@@ -1932,6 +1995,10 @@
         <source>Remove recent messages</source>
         <translation>Recente berichten verwijderen</translation>
     </message>
+    <message>
+        <source>Report</source>
+        <translation>Melden</translation>
+    </message>
 </context>
 <context>
     <name>MessageActionsPage</name>
@@ -1986,6 +2053,10 @@
     <message>
         <source>Convert to text</source>
         <translation>Omzetten naar tekst</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Melden</translation>
     </message>
 </context>
 <context>
@@ -2191,6 +2262,10 @@
     <message>
         <source>edited</source>
         <translation>bewerkt</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Melden</translation>
     </message>
 </context>
 <context>
@@ -2972,6 +3047,96 @@
     </message>
 </context>
 <context>
+    <name>ReportActions</name>
+    <message>
+        <source>Reported to your homeserver and declined.</source>
+        <translation>Gemeld bij je homeserver en geweigerd.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot take reports of rooms, so the person who invited you was reported. The invitation is declined.</source>
+        <translation>Je homeserver neemt geen meldingen over kamers aan, dus is de persoon gemeld die je heeft uitgenodigd. De uitnodiging is geweigerd.</translation>
+    </message>
+    <message>
+        <source>Declined, but the report could not be sent.</source>
+        <translation>Geweigerd, maar de melding kon niet worden verstuurd.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver.</source>
+        <translation>Gemeld bij je homeserver.</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not accept this kind of report.</source>
+        <translation>Je homeserver neemt dit soort melding niet aan.</translation>
+    </message>
+    <message>
+        <source>The reason is too long.</source>
+        <translation>De reden is te lang.</translation>
+    </message>
+    <message>
+        <source>This invitation is no longer open.</source>
+        <translation>Deze uitnodiging staat niet meer open.</translation>
+    </message>
+    <message>
+        <source>Only messages in a room you are in can be reported.</source>
+        <translation>Je kunt alleen berichten melden in kamers waarin je zit.</translation>
+    </message>
+    <message>
+        <source>This address cannot be reported.</source>
+        <translation>Dit adres kan niet worden gemeld.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Niet aangemeld.</translation>
+    </message>
+    <message>
+        <source>The report could not be sent.</source>
+        <translation>De melding kon niet worden verstuurd.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver, but the invitation could not be declined. It is still open.</source>
+        <translation>Gemeld bij je homeserver, maar de uitnodiging kon niet worden geweigerd. Ze staat nog open.</translation>
+    </message>
+    <message>
+        <source>Neither the report nor the decline went through. The invitation is still open.</source>
+        <translation>Noch de melding noch de weigering is gelukt. De uitnodiging staat nog open.</translation>
+    </message>
+</context>
+<context>
+    <name>ReportDialog</name>
+    <message>
+        <source>Report this invitation and decline it?</source>
+        <translation>Deze uitnodiging melden en weigeren?</translation>
+    </message>
+    <message>
+        <source>Report this message?</source>
+        <translation>Dit bericht melden?</translation>
+    </message>
+    <message>
+        <source>Report this person?</source>
+        <translation>Deze persoon melden?</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Melden en weigeren</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Melden</translation>
+    </message>
+    <message>
+        <source>Reason (optional)</source>
+        <translation>Reden (optioneel)</translation>
+    </message>
+    <message>
+        <source>The report goes to the moderators of your own homeserver. The reported side is not told.</source>
+        <translation>De melding gaat naar de moderators van je eigen homeserver. De gemelde partij hoort er niets van.</translation>
+    </message>
+    <message>
+        <source>xmatic also declines the invitation, whether or not the report goes through. The person who invited you sees the decline, not the report.</source>
+        <translation>xmatic weigert de uitnodiging ook, of de melding nu doorkomt of niet. Wie je heeft uitgenodigd, ziet de weigering, niet de melding.</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -3693,6 +3858,10 @@
         <source>Mark as unread</source>
         <translation>Als ongelezen markeren</translation>
     </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Melden en weigeren</translation>
+    </message>
 </context>
 <context>
     <name>RoomPage</name>
@@ -3966,6 +4135,10 @@
     <message>
         <source>It is no longer waiting to be sent.</source>
         <translation>Het wacht niet meer om verzonden te worden.</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Melden en weigeren</translation>
     </message>
 </context>
 <context>
@@ -4486,6 +4659,25 @@
     <message>
         <source>Save</source>
         <translation>Opslaan</translation>
+    </message>
+</context>
+<context>
+    <name>ServerBlock</name>
+    <message>
+        <source>That is not a server name. Enter it like matrix.example.org.</source>
+        <translation>Dat is geen servernaam. Voer hem in zoals matrix.example.org.</translation>
+    </message>
+    <message>
+        <source>The list is full.</source>
+        <translation>De lijst is vol.</translation>
+    </message>
+    <message>
+        <source>The list could not be changed.</source>
+        <translation>De lijst kon niet worden gewijzigd.</translation>
+    </message>
+    <message>
+        <source>That is your own homeserver.</source>
+        <translation>Dat is je eigen homeserver.</translation>
     </message>
 </context>
 <context>

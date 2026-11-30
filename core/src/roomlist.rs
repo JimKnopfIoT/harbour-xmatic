@@ -17,6 +17,7 @@ use matrix_sdk::ruma::events::room::message::{MessageType, Relation};
 use matrix_sdk::ruma::events::{
     AnySyncMessageLikeEvent, AnySyncTimelineEvent, SyncMessageLikeEvent,
 };
+use matrix_sdk::ruma::api::client::membership::leave_room;
 use matrix_sdk::ruma::api::client::room::{create_room, Visibility};
 use matrix_sdk::ruma::events::{
     room::encryption::RoomEncryptionEventContent,
@@ -787,6 +788,10 @@ pub async fn start(
                     pattern = update.trim().to_owned();
                     controller.set_filter(main_list_filter(&pattern));
                 }
+                // A blocked invitation hidden or shown again: no diff says so.
+                _ = crate::serverblock::REFILTER.notified() => {
+                    controller.set_filter(main_list_filter(&pattern));
+                }
                 request = more_requests.recv() => {
                     let Some(()) = request else { break };
                     if pages.grow(max) {
@@ -1068,6 +1073,10 @@ fn main_list_filter(pattern: &str) -> BoxedFilterFn {
     let mut filters: Vec<BoxedFilterFn> = vec![
         Box::new(new_filter_non_left()),
         Box::new(new_filter_not(Box::new(new_filter_space()))),
+        // An invitation from a blocked server, until its decline lands.
+        Box::new(|room: &RoomListItem| {
+            room.state() != RoomState::Invited || !crate::serverblock::hidden(room.room_id())
+        }),
     ];
     if !pattern.is_empty() {
         filters.push(Box::new(new_filter_fuzzy_match_room_name(pattern)));
@@ -1427,12 +1436,66 @@ async fn leave_and_forget(client: &Client, room_id: &str, what: &str) -> Result<
         .get_room(&parsed)
         .ok_or_else(|| format!("{what} is not known yet"))?;
 
-    room.leave()
-        .await
-        .map_err(|error| format!("could not leave the {what}: {error}"))?;
-    // Forgetting is cleanup; failing at it must not fail the leave.
-    let _ = crate::leftrooms::forget_room(&room).await;
+    // `Room::leave` follows any predecessor `m.room.create` names - an invitation's
+    // sender chooses it. Used only where its walk is the confirmed chain.
+    let chain = upgrade_chain(client, &room);
+    if sdk_walk_is_confirmed(client, &chain) {
+        room.leave()
+            .await
+            .map_err(|error| format!("could not leave the {what}: {error}"))?;
+        // Forgetting is cleanup; failing at it must not fail the leave.
+        let _ = crate::leftrooms::forget_room(&room).await;
+        return Ok(());
+    }
+    // A predecessor nothing confirms: one request per confirmed room. The row goes
+    // when the sync brings the leave; only an invitation is forgotten at once.
+    for (position, member) in chain.iter().enumerate() {
+        let state = member.state();
+        if !matches!(state, RoomState::Joined | RoomState::Invited | RoomState::Knocked) {
+            continue;
+        }
+        let request = leave_room::v3::Request::new(member.room_id().to_owned());
+        match client.send(request).await {
+            Ok(_) if state == RoomState::Invited => {
+                let _ = crate::leftrooms::forget_after_leave(member).await;
+            }
+            Ok(_) => {}
+            Err(error) if position == 0 => {
+                return Err(format!("could not leave the {what}: {}", scrub_ids(&error.to_string())));
+            }
+            Err(_) => {}
+        }
+    }
     Ok(())
+}
+
+/// Whether `Room::leave` would walk exactly `chain`: it stops only where a named
+/// predecessor is unknown here, so the last confirmed room must name none known.
+fn sdk_walk_is_confirmed(client: &Client, chain: &[matrix_sdk::Room]) -> bool {
+    let last = chain.last().expect("never empty");
+    match last.predecessor_room() {
+        None => true,
+        Some(predecessor) => client.get_room(&predecessor.room_id).is_none(),
+    }
+}
+
+/// The room and the predecessors it really replaced: each must name the next as
+/// its successor. Bounded and cycle-free whatever the state says.
+fn upgrade_chain(client: &Client, room: &matrix_sdk::Room) -> Vec<matrix_sdk::Room> {
+    const MOST: usize = 16;
+    let mut chain = vec![room.clone()];
+    let mut seen = HashSet::from([room.room_id().to_owned()]);
+    while chain.len() < MOST {
+        let current = chain.last().expect("never empty");
+        let Some(predecessor) = current.predecessor_room() else { break };
+        let Some(older) = client.get_room(&predecessor.room_id) else { break };
+        let replaced = older.successor_room().is_some_and(|next| next.room_id == current.room_id());
+        if !replaced || !seen.insert(older.room_id().to_owned()) {
+            break;
+        }
+        chain.push(older);
+    }
+    chain
 }
 
 /// Resolves a space and a child room id, returning the space room. Shared by

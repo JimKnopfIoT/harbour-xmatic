@@ -289,7 +289,9 @@ async fn begin_session(
     let recovery_task = recovery::watch(client, state.sink.clone());
     let session_task = watch_session(state, client, homeserver.clone(), generation);
     persist(state, gate, client, homeserver).await;
-    let mut observers = vec![recovery_task, session_task];
+    // Blocked servers: invitations from them are declined before anyone sees them.
+    let blocked_task = crate::serverblock::watch(client);
+    let mut observers = vec![recovery_task, session_task, blocked_task];
     // Not in the woken process: nobody is there to be asked.
     if !super::pushcmd::woken(state) {
         let (checker, account) = (state.clone(), client.clone());
@@ -865,6 +867,8 @@ async fn teardown(state: &Arc<State>, gate: &Gate<'_>) -> Option<Client> {
     login::forget_cross_signing();
     crate::roomcount::forget();
     crate::sendqueue::forget();
+    crate::identityreset::forget();
+    crate::serverblock::forget();
     state.unassign(gate).await
 }
 

@@ -1310,6 +1310,58 @@
         <source>You can ignore somebody from their profile.</source>
         <translation>Nekoga možeš zanemariti s njegovog profila.</translation>
     </message>
+    <message>
+        <source>Block all invitations</source>
+        <translation>Blokiraj sve pozivnice</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not support this setting.</source>
+        <translation>Tvoj matični poslužitelj ne podržava ovu postavku.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked. Tap to try again.</source>
+        <translation>Tvoj matični poslužitelj nije bilo moguće upitati. Dodirni za ponovni pokušaj.</translation>
+    </message>
+    <message>
+        <source>Your homeserver refuses every invitation to your account, in every client. Rooms you are in stay as they are, and you can still join public rooms.</source>
+        <translation>Tvoj matični poslužitelj odbija svaku pozivnicu za tvoj račun, u svakom klijentu. Sobe u kojima si ostaju kakve jesu, a javnim sobama i dalje se možeš pridružiti.</translation>
+    </message>
+    <message>
+        <source>The list could not be loaded. Pull down to try again.</source>
+        <translation>Popis nije bilo moguće učitati. Povuci prema dolje za ponovni pokušaj.</translation>
+    </message>
+    <message>
+        <source>Blocked servers</source>
+        <translation>Blokirani poslužitelji</translation>
+    </message>
+    <message>
+        <source>Invitations from these servers, and from every server below them, are refused by your homeserver, in every client. xmatic declines any that still arrive.</source>
+        <translation>Tvoj matični poslužitelj odbija pozivnice s ovih poslužitelja i sa svih poslužitelja ispod njih, u svakom klijentu. xmatic odbija one koje ipak stignu.</translation>
+    </message>
+    <message>
+        <source>xmatic declines invitations from these servers, and from every server below them, as they arrive and while it runs. Other apps show them until then. The person who invited you sees the decline.</source>
+        <translation>xmatic odbija pozivnice s ovih poslužitelja i sa svih poslužitelja ispod njih čim stignu, dok radi. Druge aplikacije ih do tada prikazuju. Tko te pozvao, vidi odbijanje.</translation>
+    </message>
+    <message>
+        <source>No longer blocking</source>
+        <translation>Više nije blokiran</translation>
+    </message>
+    <message>
+        <source>Block a server</source>
+        <translation>Blokiraj poslužitelj</translation>
+    </message>
+    <message>
+        <source>Block this server?</source>
+        <translation>Blokirati ovaj poslužitelj?</translation>
+    </message>
+    <message>
+        <source>Invitations from it, and from every server below it, are declined from now on - the ones waiting too.</source>
+        <translation>Pozivnice s njega i sa svih poslužitelja ispod njega od sada se odbijaju – i one koje već čekaju.</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Blokiraj</translation>
+    </message>
 </context>
 <context>
     <name>ImageViewPage</name>
@@ -1344,6 +1396,17 @@
     <message>
         <source>This picture is not shown on this device. Save or share it from the pull-down menu.</source>
         <translation>Ova se slika ne prikazuje na ovom uređaju. Spremi je ili podijeli iz padajućeg izbornika.</translation>
+    </message>
+</context>
+<context>
+    <name>InviteBlock</name>
+    <message>
+        <source>Your homeserver does not support blocking invitations.</source>
+        <translation>Tvoj matični poslužitelj ne podržava blokiranje pozivnica.</translation>
+    </message>
+    <message>
+        <source>The setting could not be changed.</source>
+        <translation>Postavku nije bilo moguće promijeniti.</translation>
     </message>
 </context>
 <context>
@@ -1937,6 +2000,10 @@
         <source>Remove recent messages</source>
         <translation>Ukloni nedavne poruke</translation>
     </message>
+    <message>
+        <source>Report</source>
+        <translation>Prijavi</translation>
+    </message>
 </context>
 <context>
     <name>MessageActionsPage</name>
@@ -1991,6 +2058,10 @@
     <message>
         <source>Convert to text</source>
         <translation>Pretvori u tekst</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Prijavi</translation>
     </message>
 </context>
 <context>
@@ -2196,6 +2267,10 @@
     <message>
         <source>edited</source>
         <translation>uređeno</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Prijavi</translation>
     </message>
 </context>
 <context>
@@ -2978,6 +3053,96 @@
     </message>
 </context>
 <context>
+    <name>ReportActions</name>
+    <message>
+        <source>Reported to your homeserver and declined.</source>
+        <translation>Prijavljeno tvom matičnom poslužitelju i odbijeno.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot take reports of rooms, so the person who invited you was reported. The invitation is declined.</source>
+        <translation>Tvoj matični poslužitelj ne prima prijave soba, pa je prijavljena osoba koja te pozvala. Pozivnica je odbijena.</translation>
+    </message>
+    <message>
+        <source>Declined, but the report could not be sent.</source>
+        <translation>Odbijeno, ali prijavu nije bilo moguće poslati.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver.</source>
+        <translation>Prijavljeno tvom matičnom poslužitelju.</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not accept this kind of report.</source>
+        <translation>Tvoj matični poslužitelj ne prima ovu vrstu prijave.</translation>
+    </message>
+    <message>
+        <source>The reason is too long.</source>
+        <translation>Razlog je predug.</translation>
+    </message>
+    <message>
+        <source>This invitation is no longer open.</source>
+        <translation>Ova pozivnica više nije otvorena.</translation>
+    </message>
+    <message>
+        <source>Only messages in a room you are in can be reported.</source>
+        <translation>Možeš prijaviti samo poruke u sobama u kojima si.</translation>
+    </message>
+    <message>
+        <source>This address cannot be reported.</source>
+        <translation>Ovu adresu nije moguće prijaviti.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Nisi prijavljen.</translation>
+    </message>
+    <message>
+        <source>The report could not be sent.</source>
+        <translation>Prijavu nije bilo moguće poslati.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver, but the invitation could not be declined. It is still open.</source>
+        <translation>Prijavljeno tvom matičnom poslužitelju, ali pozivnicu nije bilo moguće odbiti. Još je otvorena.</translation>
+    </message>
+    <message>
+        <source>Neither the report nor the decline went through. The invitation is still open.</source>
+        <translation>Nisu uspjeli ni prijava ni odbijanje. Pozivnica je još otvorena.</translation>
+    </message>
+</context>
+<context>
+    <name>ReportDialog</name>
+    <message>
+        <source>Report this invitation and decline it?</source>
+        <translation>Prijaviti ovu pozivnicu i odbiti je?</translation>
+    </message>
+    <message>
+        <source>Report this message?</source>
+        <translation>Prijaviti ovu poruku?</translation>
+    </message>
+    <message>
+        <source>Report this person?</source>
+        <translation>Prijaviti ovu osobu?</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Prijavi i odbij</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Prijavi</translation>
+    </message>
+    <message>
+        <source>Reason (optional)</source>
+        <translation>Razlog (neobavezno)</translation>
+    </message>
+    <message>
+        <source>The report goes to the moderators of your own homeserver. The reported side is not told.</source>
+        <translation>Prijava ide moderatorima tvog vlastitog matičnog poslužitelja. Prijavljena strana o tome ništa ne saznaje.</translation>
+    </message>
+    <message>
+        <source>xmatic also declines the invitation, whether or not the report goes through. The person who invited you sees the decline, not the report.</source>
+        <translation>xmatic također odbija pozivnicu, bez obzira na to prođe li prijava. Tko te pozvao, vidi odbijanje, ne prijavu.</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -3704,6 +3869,10 @@
         <source>Mark as unread</source>
         <translation>Označi kao nepročitano</translation>
     </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Prijavi i odbij</translation>
+    </message>
 </context>
 <context>
     <name>RoomPage</name>
@@ -3978,6 +4147,10 @@
     <message>
         <source>It is no longer waiting to be sent.</source>
         <translation>To više ne čeka na slanje.</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Prijavi i odbij</translation>
     </message>
 </context>
 <context>
@@ -4498,6 +4671,25 @@
     <message>
         <source>Save</source>
         <translation>Spremi</translation>
+    </message>
+</context>
+<context>
+    <name>ServerBlock</name>
+    <message>
+        <source>That is not a server name. Enter it like matrix.example.org.</source>
+        <translation>To nije naziv poslužitelja. Unesi ga kao matrix.example.org.</translation>
+    </message>
+    <message>
+        <source>The list is full.</source>
+        <translation>Popis je pun.</translation>
+    </message>
+    <message>
+        <source>The list could not be changed.</source>
+        <translation>Popis nije bilo moguće promijeniti.</translation>
+    </message>
+    <message>
+        <source>That is your own homeserver.</source>
+        <translation>To je tvoj vlastiti matični poslužitelj.</translation>
     </message>
 </context>
 <context>

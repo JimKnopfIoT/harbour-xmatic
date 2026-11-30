@@ -83,6 +83,20 @@ Page {
 
             ListItem {
                 contentHeight: Theme.itemSizeSmall
+                visible: !page.isOwn && page.eventId.length > 0
+                onClicked: page.handBack("report")
+                Label {
+                    anchors {
+                        left: parent.left
+                        leftMargin: Theme.horizontalPageMargin
+                        verticalCenter: parent.verticalCenter
+                    }
+                    text: qsTr("Report")
+                }
+            }
+
+            ListItem {
+                contentHeight: Theme.itemSizeSmall
                 visible: page.canTranscribe
                 onClicked: page.handBack("transcribe")
                 Label {

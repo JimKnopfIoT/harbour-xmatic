@@ -1308,6 +1308,58 @@
         <source>You can ignore somebody from their profile.</source>
         <translation>Þú getur hunsað einhvern af aðgangssniði hans.</translation>
     </message>
+    <message>
+        <source>Block all invitations</source>
+        <translation>Loka á öll boð</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not support this setting.</source>
+        <translation>Heimaþjónninn þinn styður ekki þessa stillingu.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked. Tap to try again.</source>
+        <translation>Ekki náðist í heimaþjóninn þinn. Ýttu til að reyna aftur.</translation>
+    </message>
+    <message>
+        <source>Your homeserver refuses every invitation to your account, in every client. Rooms you are in stay as they are, and you can still join public rooms.</source>
+        <translation>Heimaþjónninn þinn hafnar öllum boðum til aðgangsins þíns, í öllum forritum. Herbergi sem þú ert í haldast óbreytt og þú getur áfram gengið í opin herbergi.</translation>
+    </message>
+    <message>
+        <source>The list could not be loaded. Pull down to try again.</source>
+        <translation>Ekki tókst að hlaða listanum. Dragðu niður til að reyna aftur.</translation>
+    </message>
+    <message>
+        <source>Blocked servers</source>
+        <translation>Útilokaðir þjónar</translation>
+    </message>
+    <message>
+        <source>Invitations from these servers, and from every server below them, are refused by your homeserver, in every client. xmatic declines any that still arrive.</source>
+        <translation>Heimaþjónninn þinn hafnar boðum frá þessum þjónum og öllum þjónum undir þeim, í öllum forritum. xmatic hafnar þeim sem berast samt.</translation>
+    </message>
+    <message>
+        <source>xmatic declines invitations from these servers, and from every server below them, as they arrive and while it runs. Other apps show them until then. The person who invited you sees the decline.</source>
+        <translation>xmatic hafnar boðum frá þessum þjónum og öllum þjónum undir þeim um leið og þau berast, á meðan það keyrir. Önnur forrit sýna þau þangað til. Sá sem bauð þér sér höfnunina.</translation>
+    </message>
+    <message>
+        <source>No longer blocking</source>
+        <translation>Ekki lengur útilokaður</translation>
+    </message>
+    <message>
+        <source>Block a server</source>
+        <translation>Útiloka þjón</translation>
+    </message>
+    <message>
+        <source>Block this server?</source>
+        <translation>Útiloka þennan þjón?</translation>
+    </message>
+    <message>
+        <source>Invitations from it, and from every server below it, are declined from now on - the ones waiting too.</source>
+        <translation>Boðum frá honum og öllum þjónum undir honum er hafnað héðan í frá – líka þeim sem bíða nú þegar.</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Útiloka</translation>
+    </message>
 </context>
 <context>
     <name>ImageViewPage</name>
@@ -1342,6 +1394,17 @@
     <message>
         <source>This picture is not shown on this device. Save or share it from the pull-down menu.</source>
         <translation>Þessi mynd er ekki sýnd á þessu tæki. Vistaðu hana eða deildu úr fellivalmyndinni.</translation>
+    </message>
+</context>
+<context>
+    <name>InviteBlock</name>
+    <message>
+        <source>Your homeserver does not support blocking invitations.</source>
+        <translation>Heimaþjónninn þinn styður ekki að loka á boð.</translation>
+    </message>
+    <message>
+        <source>The setting could not be changed.</source>
+        <translation>Ekki tókst að breyta stillingunni.</translation>
     </message>
 </context>
 <context>
@@ -1932,6 +1995,10 @@
         <source>Remove recent messages</source>
         <translation>Fjarlægja nýleg skilaboð</translation>
     </message>
+    <message>
+        <source>Report</source>
+        <translation>Tilkynna</translation>
+    </message>
 </context>
 <context>
     <name>MessageActionsPage</name>
@@ -1986,6 +2053,10 @@
     <message>
         <source>Convert to text</source>
         <translation>Breyta í texta</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Tilkynna</translation>
     </message>
 </context>
 <context>
@@ -2191,6 +2262,10 @@
     <message>
         <source>edited</source>
         <translation>breytt</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Tilkynna</translation>
     </message>
 </context>
 <context>
@@ -2972,6 +3047,96 @@
     </message>
 </context>
 <context>
+    <name>ReportActions</name>
+    <message>
+        <source>Reported to your homeserver and declined.</source>
+        <translation>Tilkynnt til heimaþjónsins þíns og hafnað.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot take reports of rooms, so the person who invited you was reported. The invitation is declined.</source>
+        <translation>Heimaþjónninn þinn tekur ekki við tilkynningum um herbergi, svo sá sem bauð þér var tilkynntur. Boðinu er hafnað.</translation>
+    </message>
+    <message>
+        <source>Declined, but the report could not be sent.</source>
+        <translation>Hafnað, en ekki tókst að senda tilkynninguna.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver.</source>
+        <translation>Tilkynnt til heimaþjónsins þíns.</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not accept this kind of report.</source>
+        <translation>Heimaþjónninn þinn tekur ekki við þessari gerð tilkynninga.</translation>
+    </message>
+    <message>
+        <source>The reason is too long.</source>
+        <translation>Ástæðan er of löng.</translation>
+    </message>
+    <message>
+        <source>This invitation is no longer open.</source>
+        <translation>Þetta boð er ekki lengur opið.</translation>
+    </message>
+    <message>
+        <source>Only messages in a room you are in can be reported.</source>
+        <translation>Aðeins er hægt að tilkynna skilaboð í herbergjum sem þú ert í.</translation>
+    </message>
+    <message>
+        <source>This address cannot be reported.</source>
+        <translation>Ekki er hægt að tilkynna þetta vistfang.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Ekki innskráð.</translation>
+    </message>
+    <message>
+        <source>The report could not be sent.</source>
+        <translation>Ekki tókst að senda tilkynninguna.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver, but the invitation could not be declined. It is still open.</source>
+        <translation>Tilkynnt til heimaþjónsins þíns, en ekki tókst að hafna boðinu. Það er enn opið.</translation>
+    </message>
+    <message>
+        <source>Neither the report nor the decline went through. The invitation is still open.</source>
+        <translation>Hvorki tilkynningin né höfnunin gekk í gegn. Boðið er enn opið.</translation>
+    </message>
+</context>
+<context>
+    <name>ReportDialog</name>
+    <message>
+        <source>Report this invitation and decline it?</source>
+        <translation>Tilkynna þetta boð og hafna því?</translation>
+    </message>
+    <message>
+        <source>Report this message?</source>
+        <translation>Tilkynna þessi skilaboð?</translation>
+    </message>
+    <message>
+        <source>Report this person?</source>
+        <translation>Tilkynna þennan einstakling?</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Tilkynna og hafna</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Tilkynna</translation>
+    </message>
+    <message>
+        <source>Reason (optional)</source>
+        <translation>Ástæða (valfrjálst)</translation>
+    </message>
+    <message>
+        <source>The report goes to the moderators of your own homeserver. The reported side is not told.</source>
+        <translation>Tilkynningin fer til umsjónarmanna þíns eigin heimaþjóns. Sá sem er tilkynntur fær ekkert að vita.</translation>
+    </message>
+    <message>
+        <source>xmatic also declines the invitation, whether or not the report goes through. The person who invited you sees the decline, not the report.</source>
+        <translation>xmatic hafnar boðinu líka, hvort sem tilkynningin kemst í gegn eða ekki. Sá sem bauð þér sér höfnunina, ekki tilkynninguna.</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -3693,6 +3858,10 @@
         <source>Mark as unread</source>
         <translation>Merkja sem ólesið</translation>
     </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Tilkynna og hafna</translation>
+    </message>
 </context>
 <context>
     <name>RoomPage</name>
@@ -3966,6 +4135,10 @@
     <message>
         <source>It is no longer waiting to be sent.</source>
         <translation>Það bíður ekki lengur eftir að verða sent.</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Tilkynna og hafna</translation>
     </message>
 </context>
 <context>
@@ -4486,6 +4659,25 @@
     <message>
         <source>Save</source>
         <translation>Vista</translation>
+    </message>
+</context>
+<context>
+    <name>ServerBlock</name>
+    <message>
+        <source>That is not a server name. Enter it like matrix.example.org.</source>
+        <translation>Þetta er ekki heiti á þjóni. Sláðu það inn eins og matrix.example.org.</translation>
+    </message>
+    <message>
+        <source>The list is full.</source>
+        <translation>Listinn er fullur.</translation>
+    </message>
+    <message>
+        <source>The list could not be changed.</source>
+        <translation>Ekki tókst að breyta listanum.</translation>
+    </message>
+    <message>
+        <source>That is your own homeserver.</source>
+        <translation>Þetta er þinn eigin heimaþjónn.</translation>
     </message>
 </context>
 <context>

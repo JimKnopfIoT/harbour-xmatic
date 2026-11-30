@@ -1310,6 +1310,58 @@
         <source>You can ignore somebody from their profile.</source>
         <translation>Někoho můžeš ignorovat z jeho profilu.</translation>
     </message>
+    <message>
+        <source>Block all invitations</source>
+        <translation>Blokovat všechna pozvání</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not support this setting.</source>
+        <translation>Tvůj domovský server toto nastavení nepodporuje.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked. Tap to try again.</source>
+        <translation>Tvůj domovský server se nepodařilo dotázat. Klepni pro nový pokus.</translation>
+    </message>
+    <message>
+        <source>Your homeserver refuses every invitation to your account, in every client. Rooms you are in stay as they are, and you can still join public rooms.</source>
+        <translation>Tvůj domovský server odmítne každé pozvání pro tvůj účet, v každém klientu. Místnosti, ve kterých jsi, zůstanou beze změny, a do veřejných místností se můžeš dál připojovat.</translation>
+    </message>
+    <message>
+        <source>The list could not be loaded. Pull down to try again.</source>
+        <translation>Seznam se nepodařilo načíst. Stáhni dolů pro nový pokus.</translation>
+    </message>
+    <message>
+        <source>Blocked servers</source>
+        <translation>Blokované servery</translation>
+    </message>
+    <message>
+        <source>Invitations from these servers, and from every server below them, are refused by your homeserver, in every client. xmatic declines any that still arrive.</source>
+        <translation>Tvůj domovský server odmítá pozvání z těchto serverů a ze všech serverů pod nimi, v každém klientu. xmatic odmítne ta, která přesto dorazí.</translation>
+    </message>
+    <message>
+        <source>xmatic declines invitations from these servers, and from every server below them, as they arrive and while it runs. Other apps show them until then. The person who invited you sees the decline.</source>
+        <translation>xmatic odmítá pozvání z těchto serverů a ze všech serverů pod nimi, jakmile dorazí, dokud běží. Jiné aplikace je do té doby zobrazují. Kdo tě pozval, uvidí odmítnutí.</translation>
+    </message>
+    <message>
+        <source>No longer blocking</source>
+        <translation>Už neblokováno</translation>
+    </message>
+    <message>
+        <source>Block a server</source>
+        <translation>Zablokovat server</translation>
+    </message>
+    <message>
+        <source>Block this server?</source>
+        <translation>Zablokovat tento server?</translation>
+    </message>
+    <message>
+        <source>Invitations from it, and from every server below it, are declined from now on - the ones waiting too.</source>
+        <translation>Pozvání z něj a ze všech serverů pod ním budou od teď odmítána – i ta, která už čekají.</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Zablokovat</translation>
+    </message>
 </context>
 <context>
     <name>ImageViewPage</name>
@@ -1344,6 +1396,17 @@
     <message>
         <source>This picture is not shown on this device. Save or share it from the pull-down menu.</source>
         <translation>Tento obrázek se na tomto zařízení nezobrazuje. Ulož ho nebo sdílej z rozbalovací nabídky.</translation>
+    </message>
+</context>
+<context>
+    <name>InviteBlock</name>
+    <message>
+        <source>Your homeserver does not support blocking invitations.</source>
+        <translation>Tvůj domovský server nepodporuje blokování pozvání.</translation>
+    </message>
+    <message>
+        <source>The setting could not be changed.</source>
+        <translation>Nastavení se nepodařilo změnit.</translation>
     </message>
 </context>
 <context>
@@ -1937,6 +2000,10 @@
         <source>Remove recent messages</source>
         <translation>Odstranit nedávné zprávy</translation>
     </message>
+    <message>
+        <source>Report</source>
+        <translation>Nahlásit</translation>
+    </message>
 </context>
 <context>
     <name>MessageActionsPage</name>
@@ -1991,6 +2058,10 @@
     <message>
         <source>Convert to text</source>
         <translation>Převést na text</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Nahlásit</translation>
     </message>
 </context>
 <context>
@@ -2196,6 +2267,10 @@
     <message>
         <source>edited</source>
         <translation>upraveno</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Nahlásit</translation>
     </message>
 </context>
 <context>
@@ -2978,6 +3053,96 @@
     </message>
 </context>
 <context>
+    <name>ReportActions</name>
+    <message>
+        <source>Reported to your homeserver and declined.</source>
+        <translation>Nahlášeno tvému domovskému serveru a odmítnuto.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot take reports of rooms, so the person who invited you was reported. The invitation is declined.</source>
+        <translation>Tvůj domovský server nepřijímá hlášení místností, proto byla nahlášena osoba, která tě pozvala. Pozvání je odmítnuto.</translation>
+    </message>
+    <message>
+        <source>Declined, but the report could not be sent.</source>
+        <translation>Odmítnuto, ale hlášení se nepodařilo odeslat.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver.</source>
+        <translation>Nahlášeno tvému domovskému serveru.</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not accept this kind of report.</source>
+        <translation>Tvůj domovský server tento druh hlášení nepřijímá.</translation>
+    </message>
+    <message>
+        <source>The reason is too long.</source>
+        <translation>Důvod je příliš dlouhý.</translation>
+    </message>
+    <message>
+        <source>This invitation is no longer open.</source>
+        <translation>Toto pozvání už není otevřené.</translation>
+    </message>
+    <message>
+        <source>Only messages in a room you are in can be reported.</source>
+        <translation>Nahlásit můžeš jen zprávy v místnostech, ve kterých jsi.</translation>
+    </message>
+    <message>
+        <source>This address cannot be reported.</source>
+        <translation>Tuto adresu nelze nahlásit.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Nepřihlášeno.</translation>
+    </message>
+    <message>
+        <source>The report could not be sent.</source>
+        <translation>Hlášení se nepodařilo odeslat.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver, but the invitation could not be declined. It is still open.</source>
+        <translation>Nahlášeno tvému domovskému serveru, ale pozvání se nepodařilo odmítnout. Je stále otevřené.</translation>
+    </message>
+    <message>
+        <source>Neither the report nor the decline went through. The invitation is still open.</source>
+        <translation>Neprošlo ani hlášení, ani odmítnutí. Pozvání je stále otevřené.</translation>
+    </message>
+</context>
+<context>
+    <name>ReportDialog</name>
+    <message>
+        <source>Report this invitation and decline it?</source>
+        <translation>Nahlásit toto pozvání a odmítnout ho?</translation>
+    </message>
+    <message>
+        <source>Report this message?</source>
+        <translation>Nahlásit tuto zprávu?</translation>
+    </message>
+    <message>
+        <source>Report this person?</source>
+        <translation>Nahlásit tuto osobu?</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Nahlásit a odmítnout</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Nahlásit</translation>
+    </message>
+    <message>
+        <source>Reason (optional)</source>
+        <translation>Důvod (nepovinné)</translation>
+    </message>
+    <message>
+        <source>The report goes to the moderators of your own homeserver. The reported side is not told.</source>
+        <translation>Hlášení jde moderátorům tvého vlastního domovského serveru. Nahlášená strana se o něm nedozví.</translation>
+    </message>
+    <message>
+        <source>xmatic also declines the invitation, whether or not the report goes through. The person who invited you sees the decline, not the report.</source>
+        <translation>xmatic pozvání také odmítne, ať hlášení projde, nebo ne. Kdo tě pozval, uvidí odmítnutí, ne hlášení.</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -3704,6 +3869,10 @@
         <source>Mark as unread</source>
         <translation>Označit jako nepřečtené</translation>
     </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Nahlásit a odmítnout</translation>
+    </message>
 </context>
 <context>
     <name>RoomPage</name>
@@ -3978,6 +4147,10 @@
     <message>
         <source>It is no longer waiting to be sent.</source>
         <translation>Už to nečeká na odeslání.</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Nahlásit a odmítnout</translation>
     </message>
 </context>
 <context>
@@ -4498,6 +4671,25 @@
     <message>
         <source>Save</source>
         <translation>Uložit</translation>
+    </message>
+</context>
+<context>
+    <name>ServerBlock</name>
+    <message>
+        <source>That is not a server name. Enter it like matrix.example.org.</source>
+        <translation>To není název serveru. Zadej ho jako matrix.example.org.</translation>
+    </message>
+    <message>
+        <source>The list is full.</source>
+        <translation>Seznam je plný.</translation>
+    </message>
+    <message>
+        <source>The list could not be changed.</source>
+        <translation>Seznam se nepodařilo změnit.</translation>
+    </message>
+    <message>
+        <source>That is your own homeserver.</source>
+        <translation>To je tvůj vlastní domovský server.</translation>
     </message>
 </context>
 <context>

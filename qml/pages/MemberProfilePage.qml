@@ -174,6 +174,14 @@ Page {
         // on one's own profile, and an empty pulley is a gesture that does nothing.
         PullDownMenu {
             MenuItem {
+                text: qsTr("Report")
+                visible: page.loaded && !profile.isSelf
+                onClicked: pageStack.push(Qt.resolvedUrl("ReportDialog.qml"),
+                                          { kind: "user", userId: page.userId,
+                                            subject: page.userId })
+            }
+
+            MenuItem {
                 text: qsTr("Reload")
                 onClicked: page.reload()
             }

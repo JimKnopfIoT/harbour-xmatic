@@ -431,14 +431,12 @@ impl TimelineHandle {
                 continue;
             }
             found = true;
-            if let TimelineItemContent::MsgLike(content) = event.content() {
-                for (reaction_key, senders) in content.reactions.iter() {
-                    if reaction_key.as_str() != key {
-                        continue;
-                    }
-                    for user in senders.keys() {
-                        users.push(user.clone());
-                    }
+            for (reaction_key, senders) in event.reactions().iter() {
+                if reaction_key.as_str() != key {
+                    continue;
+                }
+                for user in senders.keys() {
+                    users.push(user.clone());
                 }
             }
             break;
@@ -846,8 +844,8 @@ fn utd_cause(event: &EventTimelineItem) -> &'static str {
         UtdCause::HistoricalMessageAndDeviceIsUnverified => "historicalUnverifiedDevice",
         UtdCause::WithheldForUnverifiedOrInsecureDevice => "withheldInsecure",
         UtdCause::WithheldBySender => "withheldBySender",
-        // The SDK has no explanation either; the row keeps its plain text.
-        UtdCause::Unknown => "",
+        // No explanation the user could act on; the row keeps its plain text.
+        UtdCause::Unknown | UtdCause::Malformed => "",
     }
 }
 
@@ -1205,28 +1203,25 @@ fn encode_item(room_id: &str, item: &TimelineItem, own: Option<&UserId>) -> Valu
 
     // Reactions grouped as they are drawn: key, count, and whether we are in it.
     // Keys stay as they arrived - a variation selector makes a different key.
-    let reactions = match event.content() {
-        TimelineItemContent::MsgLike(content) => content
-            .reactions
-            .iter()
-            .map(|(key, senders)| {
-                json!({
-                    // Filtered like every string a stranger wrote: a reaction is free text in a
-                    // chip. The round trip uses the original from `reactionKeys`.
-                    "key": reaction_key(key),
-                    "sendKey": key,
-                    "count": senders.len(),
-                    "mine": own.map(|user| senders.contains_key(user)).unwrap_or(false),
-                    // Own reaction the queue gave up.
-                    "failed": own
-                        .and_then(|user| senders.get(user))
-                        .and_then(|info| info.send_state.as_ref())
-                        .is_some_and(|state| matches!(state, EventSendState::SendingFailed { .. })),
-                })
+    let reactions = event
+        .reactions()
+        .iter()
+        .map(|(key, senders)| {
+            json!({
+                // Filtered like every string a stranger wrote: a reaction is free text in a
+                // chip. The round trip uses the original from `reactionKeys`.
+                "key": reaction_key(key),
+                "sendKey": key,
+                "count": senders.len(),
+                "mine": own.map(|user| senders.contains_key(user)).unwrap_or(false),
+                // Own reaction the queue gave up.
+                "failed": own
+                    .and_then(|user| senders.get(user))
+                    .and_then(|info| info.send_state.as_ref())
+                    .is_some_and(|state| matches!(state, EventSendState::SendingFailed { .. })),
             })
-            .collect::<Vec<Value>>(),
-        _ => Vec::new(),
-    };
+        })
+        .collect::<Vec<Value>>();
 
     // The caption an attachment was sent with. `body` alone cannot say: without a
     // caption it holds the file name, which would show as a message.
@@ -1772,7 +1767,7 @@ pub async fn build_thread(client: &Client, room_id: &str, root: &str) -> Result<
 
     let timeline = room
         .timeline_builder()
-        .with_focus(TimelineFocus::Thread { root_event_id: root_id })
+        .with_focus(TimelineFocus::Thread { thread_id: root_id })
         .with_internal_id_prefix(id_prefix(room_id, root))
         .build()
         .await
@@ -1781,7 +1776,7 @@ pub async fn build_thread(client: &Client, room_id: &str, root: &str) -> Result<
 }
 
 /// The local half of a thread, as `start` is for a room view.
-/// One pagination per thread: 0.19 gives every caller its own status, so two on one
+/// One pagination per thread: the SDK gives every caller its own status, so two on one
 /// thread walk the same gaps twice. Another thread's cache has gaps of its own.
 static THREAD_PAGINATION: std::sync::Mutex<Vec<(String, std::sync::Weak<tokio::sync::Mutex<()>>)>> =
     std::sync::Mutex::new(Vec::new());
@@ -1826,9 +1821,9 @@ async fn paginate_thread(
     let room = timeline.room();
     let lock = thread_pagination_lock(root);
     bounded_one_at_a_time(&lock, THREAD_PAGINATION_LIMIT, async {
-        let (cache, _handles) = room
-            .client()
-            .event_cache()
+        let client = room.client();
+        let events = client.event_cache().ok_or_else(|| "could not load the thread".to_owned())?;
+        let (cache, _handles) = events
             .thread(room.room_id(), &root_id)
             .await
             .map_err(|error| format!("could not load the thread: {error}"))?;

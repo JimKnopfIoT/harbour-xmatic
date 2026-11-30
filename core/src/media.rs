@@ -510,7 +510,7 @@ pub async fn send(
 
     timeline
         .send_attachment(AttachmentSource::Data { bytes, filename }, mime, config)
-        // Off by default in 0.19: a direct upload, no echo, lost with the network.
+        // Off by default in the SDK: a direct upload, no echo, lost with the network.
         .use_send_queue()
         .await
         .map(|_| ())

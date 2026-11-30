@@ -1312,6 +1312,58 @@
         <source>You can ignore somebody from their profile.</source>
         <translation>Tista&apos; tinjora lil xi ħadd mill-profil tiegħu.</translation>
     </message>
+    <message>
+        <source>Block all invitations</source>
+        <translation>Imblokka l-istediniet kollha</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not support this setting.</source>
+        <translation>Is-server tad-dar tiegħek ma jappoġġjax dan l-issettjar.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked. Tap to try again.</source>
+        <translation>Ma kienx possibbli li jiġi mistoqsi s-server tad-dar tiegħek. Taptap biex terġa&apos; tipprova.</translation>
+    </message>
+    <message>
+        <source>Your homeserver refuses every invitation to your account, in every client. Rooms you are in stay as they are, and you can still join public rooms.</source>
+        <translation>Is-server tad-dar tiegħek jirrifjuta kull stedina għall-kont tiegħek, f&apos;kull klijent. Il-kmamar li tinsab fihom jibqgħu kif inhuma, u xorta tista&apos; tingħaqad ma&apos; kmamar pubbliċi.</translation>
+    </message>
+    <message>
+        <source>The list could not be loaded. Pull down to try again.</source>
+        <translation>Il-lista ma setgħetx titgħabba. Iġbed &apos;l isfel biex terġa&apos; tipprova.</translation>
+    </message>
+    <message>
+        <source>Blocked servers</source>
+        <translation>Servers imblukkati</translation>
+    </message>
+    <message>
+        <source>Invitations from these servers, and from every server below them, are refused by your homeserver, in every client. xmatic declines any that still arrive.</source>
+        <translation>Is-server tad-dar tiegħek jirrifjuta l-istediniet minn dawn is-servers u minn kull server taħthom, f&apos;kull klijent. xmatic jirrifjuta dawk li jaslu xorta waħda.</translation>
+    </message>
+    <message>
+        <source>xmatic declines invitations from these servers, and from every server below them, as they arrive and while it runs. Other apps show them until then. The person who invited you sees the decline.</source>
+        <translation>xmatic jirrifjuta l-istediniet minn dawn is-servers u minn kull server taħthom hekk kif jaslu, sakemm ikun għaddej. Applikazzjonijiet oħra juruhom sa dakinhar. Min stiednek jara r-rifjut.</translation>
+    </message>
+    <message>
+        <source>No longer blocking</source>
+        <translation>M&apos;għadux imblukkat</translation>
+    </message>
+    <message>
+        <source>Block a server</source>
+        <translation>Imblokka server</translation>
+    </message>
+    <message>
+        <source>Block this server?</source>
+        <translation>Timblokka dan is-server?</translation>
+    </message>
+    <message>
+        <source>Invitations from it, and from every server below it, are declined from now on - the ones waiting too.</source>
+        <translation>L-istediniet minnu u minn kull server taħtu jiġu rrifjutati minn issa &apos;l quddiem – anke dawk li diġà qed jistennew.</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Imblokka</translation>
+    </message>
 </context>
 <context>
     <name>ImageViewPage</name>
@@ -1346,6 +1398,17 @@
     <message>
         <source>This picture is not shown on this device. Save or share it from the pull-down menu.</source>
         <translation>Din l-istampa ma tintweriex fuq dan l-apparat. Issejvjaha jew aqsamha mill-menu.</translation>
+    </message>
+</context>
+<context>
+    <name>InviteBlock</name>
+    <message>
+        <source>Your homeserver does not support blocking invitations.</source>
+        <translation>Is-server tad-dar tiegħek ma jappoġġjax l-imblokkar tal-istediniet.</translation>
+    </message>
+    <message>
+        <source>The setting could not be changed.</source>
+        <translation>L-issettjar ma setax jinbidel.</translation>
     </message>
 </context>
 <context>
@@ -1942,6 +2005,10 @@
         <source>Remove recent messages</source>
         <translation>Neħħi l-messaġġi reċenti</translation>
     </message>
+    <message>
+        <source>Report</source>
+        <translation>Irrapporta</translation>
+    </message>
 </context>
 <context>
     <name>MessageActionsPage</name>
@@ -1996,6 +2063,10 @@
     <message>
         <source>Convert to text</source>
         <translation>Ikkonverti f’test</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Irrapporta</translation>
     </message>
 </context>
 <context>
@@ -2201,6 +2272,10 @@
     <message>
         <source>edited</source>
         <translation>editjat</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Irrapporta</translation>
     </message>
 </context>
 <context>
@@ -2984,6 +3059,96 @@
     </message>
 </context>
 <context>
+    <name>ReportActions</name>
+    <message>
+        <source>Reported to your homeserver and declined.</source>
+        <translation>Irrappurtata lis-server tad-dar tiegħek u rrifjutata.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot take reports of rooms, so the person who invited you was reported. The invitation is declined.</source>
+        <translation>Is-server tad-dar tiegħek ma jaċċettax rapporti dwar kmamar, għalhekk ġiet irrappurtata l-persuna li stiednitek. L-istedina hija rrifjutata.</translation>
+    </message>
+    <message>
+        <source>Declined, but the report could not be sent.</source>
+        <translation>Irrifjutata, iżda r-rapport ma setax jintbagħat.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver.</source>
+        <translation>Irrappurtat lis-server tad-dar tiegħek.</translation>
+    </message>
+    <message>
+        <source>Your homeserver does not accept this kind of report.</source>
+        <translation>Is-server tad-dar tiegħek ma jaċċettax dan it-tip ta&apos; rapport.</translation>
+    </message>
+    <message>
+        <source>The reason is too long.</source>
+        <translation>Ir-raġuni hija twila wisq.</translation>
+    </message>
+    <message>
+        <source>This invitation is no longer open.</source>
+        <translation>Din l-istedina m&apos;għadhiex miftuħa.</translation>
+    </message>
+    <message>
+        <source>Only messages in a room you are in can be reported.</source>
+        <translation>Tista&apos; tirrapporta biss messaġġi f&apos;kamra li tinsab fiha.</translation>
+    </message>
+    <message>
+        <source>This address cannot be reported.</source>
+        <translation>Dan l-indirizz ma jistax jiġi rrappurtat.</translation>
+    </message>
+    <message>
+        <source>Not signed in.</source>
+        <translation>Mhux illoggjat.</translation>
+    </message>
+    <message>
+        <source>The report could not be sent.</source>
+        <translation>Ir-rapport ma setax jintbagħat.</translation>
+    </message>
+    <message>
+        <source>Reported to your homeserver, but the invitation could not be declined. It is still open.</source>
+        <translation>Irrappurtat lis-server tad-dar tiegħek, iżda l-istedina ma setgħetx tiġi rrifjutata. Għadha miftuħa.</translation>
+    </message>
+    <message>
+        <source>Neither the report nor the decline went through. The invitation is still open.</source>
+        <translation>La r-rapport u lanqas ir-rifjut ma rnexxew. L-istedina għadha miftuħa.</translation>
+    </message>
+</context>
+<context>
+    <name>ReportDialog</name>
+    <message>
+        <source>Report this invitation and decline it?</source>
+        <translation>Tirrapporta din l-istedina u tirrifjutaha?</translation>
+    </message>
+    <message>
+        <source>Report this message?</source>
+        <translation>Tirrapporta dan il-messaġġ?</translation>
+    </message>
+    <message>
+        <source>Report this person?</source>
+        <translation>Tirrapporta din il-persuna?</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Irrapporta u rrifjuta</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Irrapporta</translation>
+    </message>
+    <message>
+        <source>Reason (optional)</source>
+        <translation>Raġuni (mhux obbligatorja)</translation>
+    </message>
+    <message>
+        <source>The report goes to the moderators of your own homeserver. The reported side is not told.</source>
+        <translation>Ir-rapport imur għand il-moderaturi tas-server tad-dar tiegħek stess. In-naħa rrappurtata ma tiġix infurmata.</translation>
+    </message>
+    <message>
+        <source>xmatic also declines the invitation, whether or not the report goes through. The person who invited you sees the decline, not the report.</source>
+        <translation>xmatic jirrifjuta wkoll l-istedina, kemm jekk ir-rapport jgħaddi u kemm jekk le. Min stiednek jara r-rifjut, mhux ir-rapport.</translation>
+    </message>
+</context>
+<context>
     <name>RoomActionsPage</name>
     <message>
         <source>Rooms</source>
@@ -3715,6 +3880,10 @@
         <source>Mark as unread</source>
         <translation>Immarka bħala mhux moqri</translation>
     </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Irrapporta u rrifjuta</translation>
+    </message>
 </context>
 <context>
     <name>RoomPage</name>
@@ -3990,6 +4159,10 @@
     <message>
         <source>It is no longer waiting to be sent.</source>
         <translation>M&apos;għadux qed jistenna li jintbagħat.</translation>
+    </message>
+    <message>
+        <source>Report and decline</source>
+        <translation>Irrapporta u rrifjuta</translation>
     </message>
 </context>
 <context>
@@ -4510,6 +4683,25 @@
     <message>
         <source>Save</source>
         <translation>Issejvja</translation>
+    </message>
+</context>
+<context>
+    <name>ServerBlock</name>
+    <message>
+        <source>That is not a server name. Enter it like matrix.example.org.</source>
+        <translation>Dan mhuwiex isem ta&apos; server. Iktbu bħal matrix.example.org.</translation>
+    </message>
+    <message>
+        <source>The list is full.</source>
+        <translation>Il-lista hija mimlija.</translation>
+    </message>
+    <message>
+        <source>The list could not be changed.</source>
+        <translation>Il-lista ma setgħetx tinbidel.</translation>
+    </message>
+    <message>
+        <source>That is your own homeserver.</source>
+        <translation>Dan huwa s-server tad-dar tiegħek stess.</translation>
     </message>
 </context>
 <context>

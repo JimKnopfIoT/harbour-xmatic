@@ -296,6 +296,28 @@ MatrixBridge::MatrixBridge(const QString &dataDirectory,
             [this](const QString &command, const QJsonObject &arguments) {
                 send(command, arguments);
             });
+    // src/reportactions.cpp: reports to the own homeserver; an invitation is
+    // reported and declined in one command, so an open one is closed first.
+    m_reports = new ReportActions(this);
+    connect(m_reports, &ReportActions::commandReady, this,
+            [this](const QString &command, const QJsonObject &arguments) {
+                if (command == QLatin1String("report.invite")) {
+                    closeBeforeLeaving(arguments.value(QStringLiteral("roomId")).toString());
+                }
+                send(command, arguments);
+            });
+    // src/inviteblock.cpp: the homeserver refuses every invitation.
+    m_inviteBlock = new InviteBlock(this);
+    connect(m_inviteBlock, &InviteBlock::commandReady, this,
+            [this](const QString &command, const QJsonObject &arguments) {
+                send(command, arguments);
+            });
+    // src/serverblock.cpp: invitations from these servers are declined unseen.
+    m_blockedServers = new ServerBlock(this);
+    connect(m_blockedServers, &ServerBlock::commandReady, this,
+            [this](const QString &command, const QJsonObject &arguments) {
+                send(command, arguments);
+            });
     // src/draftstore.cpp: unsent text, written only into an encrypted store.
     m_drafts = new DraftStore(this);
     connect(m_drafts, &DraftStore::commandReady, this,
@@ -711,6 +733,15 @@ void MatrixBridge::checkStalledCommands()
         }
         if (it->command.startsWith(QLatin1String("push."))) {
             lostPushes.append(it.key());
+        }
+        if (it->command.startsWith(QLatin1String("report."))) {
+            m_reports->abandon(it->command);
+        }
+        if (it->command.startsWith(QLatin1String("servers.blocked"))) {
+            m_blockedServers->abandon();
+        }
+        if (it->command.startsWith(QLatin1String("invites.block"))) {
+            m_inviteBlock->abandon();
         }
         // Everything the answer would have cleared - a lost `media.fetch` kept its
         // key and refused that picture for good. Collected, not emitted: rehash.
@@ -2159,15 +2190,19 @@ void MatrixBridge::leaveRoom(const QString &roomId)
         qWarning("xmatic: leave room requested without an id");
         return;
     }
-    setLastError(QString());
-    // Leaving the room that is open would leave the timeline subscribed to a
-    // room the account is no longer in, so it is closed first.
-    if (roomId == m_openRoomId) {
-        closeRoom();
-    }
+    closeBeforeLeaving(roomId);
     QJsonObject arguments;
     arguments.insert(QStringLiteral("roomId"), roomId);
     send(QStringLiteral("room.leave"), arguments);
+}
+
+void MatrixBridge::closeBeforeLeaving(const QString &roomId)
+{
+    setLastError(QString());
+    // Left while open, the timeline would stay subscribed to a room the account is no longer in.
+    if (roomId == m_openRoomId) {
+        closeRoom();
+    }
 }
 
 void MatrixBridge::inviteToRoom(const QString &roomId, const QString &userId)
@@ -2877,6 +2912,9 @@ void MatrixBridge::handleReply(const QJsonObject &message)
         if (m_roomKeys->deliverError(command, error) || m_devices->deliverError(command, error)
                 || m_drafts->deliverError(command, error)
                 || m_roomAdmin->deliverError(command, error)
+                || m_reports->deliverError(command, error)
+                || m_inviteBlock->deliverError(command, error)
+                || m_blockedServers->deliverError(command, error)
                 || m_identityReset->deliverError(command, error)) {
             return;
         }
@@ -3090,6 +3128,8 @@ bool MatrixBridge::replyLogin(const QString &command, const QJsonObject &data)
 
     if (m_roomKeys->deliver(command, data) || m_devices->deliver(command, data)
             || m_drafts->deliver(command, data) || m_roomAdmin->deliver(command, data)
+            || m_reports->deliver(command, data) || m_inviteBlock->deliver(command, data)
+            || m_blockedServers->deliver(command, data)
             || m_identityReset->deliver(command, data)) {
         return true;
     }
@@ -4202,6 +4242,9 @@ bool MatrixBridge::eventSession(const QString &name, const QJsonObject &data)
             m_roomKeys->reset();
             m_devices->clear();
             m_roomAdmin->clear();
+            m_reports->clear();
+            m_inviteBlock->clear();
+            m_blockedServers->clear();
             m_identityReset->reset();
             m_pushRules->clear();
         }

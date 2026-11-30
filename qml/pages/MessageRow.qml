@@ -333,6 +333,17 @@ ListItem {
     // 600 px, four menu rows, and a message's menu needs six. Those move to a host.
     menu: ContextMenu {
 
+        // Topmost: a full pull, never the short tug.
+        MenuItem {
+            text: qsTr("Report")
+            visible: row.heldLink.length === 0
+                     && !row.isOwn
+                     && model.kind === "message"
+                     && (model.eventId || "").length > 0
+                     && !host.isLandscape
+            onClicked: row.actions.report(model.eventId, model.body)
+        }
+
         // A held link: its three actions and Pin; nothing else of the message.
         MenuItem {
             text: qsTr("Open link?")

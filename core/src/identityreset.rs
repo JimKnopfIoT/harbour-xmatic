@@ -2,11 +2,12 @@
 //! left: a new cross-signing identity. The SDK deletes the key backup before it
 //! asks for authorisation, so everything that can refuse is checked first.
 
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex as StdMutex};
 use std::time::Duration;
 
 use matrix_sdk::authentication::AuthApi;
-use matrix_sdk::encryption::recovery::IdentityResetHandle;
+use matrix_sdk::encryption::recovery::{IdentityResetHandle, RecoveryError};
 use matrix_sdk::encryption::CrossSigningResetAuthType;
 use matrix_sdk::ruma::api::client::uiaa;
 use matrix_sdk::Client;
@@ -18,8 +19,8 @@ use crate::runtime::Sink;
 
 /// What the page sends after its two confirmations; anything else is refused.
 pub const CONFIRMATION: &str = "reset-identity";
-/// How long an approval on the account page is waited for.
-const APPROVAL_LIMIT: Duration = Duration::from_secs(15 * 60);
+/// Beyond the SDK's own two minutes of polling, which answers as a timeout.
+const APPROVAL_LIMIT: Duration = Duration::from_secs(3 * 60);
 const RESET_LIMIT: Duration = Duration::from_secs(120);
 
 pub mod code {
@@ -36,6 +37,15 @@ pub mod code {
 
 static RUNNING: Mutex<()> = Mutex::const_new(());
 static PENDING: StdMutex<Option<Arc<IdentityResetHandle>>> = StdMutex::new(None);
+/// A cancelled reset returns `Ok` from the SDK; this is how it is told apart.
+static CANCEL_ASKED: AtomicBool = AtomicBool::new(false);
+
+/// Sign-out: a waiting reset must not keep the old client alive.
+pub fn forget() {
+    if let Ok(mut slot) = PENDING.lock() {
+        *slot = None;
+    }
+}
 
 pub async fn handle(command: Command, client: Option<Client>, sink: &Arc<Sink>) {
     let id = command.id();
@@ -57,6 +67,7 @@ pub async fn handle(command: Command, client: Option<Client>, sink: &Arc<Sink>) 
         Command::IdentityResetCancel { .. } => {
             let pending = PENDING.lock().ok().and_then(|slot| slot.clone());
             if let Some(handle) = pending {
+                CANCEL_ASKED.store(true, Ordering::SeqCst);
                 handle.cancel().await;
             }
             sink.emit(reply_ok(id, json!({ "cancelled": true })));
@@ -97,13 +108,12 @@ async fn reset(client: &Client, confirm: &str, password: Option<Secret>, sink: &
                 return Err(code::NEEDS_PASSWORD);
             };
             let user = client.user_id().ok_or(code::NOT_SIGNED_IN)?.to_string();
-            let mut auth = uiaa::Password::new(
+            let auth = info.as_password_auth_data(
                 uiaa::UserIdentifier::Matrix(uiaa::MatrixUserIdentifier::new(user)),
                 password.as_str().to_owned(),
             );
-            auth.session = info.session.clone();
             drop(password);
-            let outcome = tokio::time::timeout(RESET_LIMIT, handle.reset(Some(uiaa::AuthData::Password(auth))))
+            let outcome = tokio::time::timeout(RESET_LIMIT, handle.reset(auth))
                 .await
                 .map_err(|_| code::TIMEOUT)?;
             outcome.map_err(|error| match &error {
@@ -119,11 +129,12 @@ async fn reset(client: &Client, confirm: &str, password: Option<Secret>, sink: &
                 handle.cancel().await;
                 return Err(code::NO_APPROVAL_PAGE);
             }
+            CANCEL_ASKED.store(false, Ordering::SeqCst);
             if let Ok(mut slot) = PENDING.lock() {
                 *slot = Some(handle.clone());
             }
             sink.emit(event("identity.resetApproval", json!({ "url": info.approval_url.as_str() })));
-            let outcome = tokio::time::timeout(APPROVAL_LIMIT, handle.reset(None)).await;
+            let outcome = tokio::time::timeout(APPROVAL_LIMIT, handle.reset(info.as_auth_data())).await;
             if let Ok(mut slot) = PENDING.lock() {
                 *slot = None;
             }
@@ -132,7 +143,9 @@ async fn reset(client: &Client, confirm: &str, password: Option<Secret>, sink: &
                     handle.cancel().await;
                     return Err(code::TIMEOUT);
                 }
+                Ok(Err(RecoveryError::Sdk(matrix_sdk::Error::Timeout))) => return Err(code::TIMEOUT),
                 Ok(Err(_)) => return Err(code::CANCELLED),
+                Ok(Ok(())) if CANCEL_ASKED.load(Ordering::SeqCst) => return Err(code::CANCELLED),
                 Ok(Ok(())) => {}
             }
         }
