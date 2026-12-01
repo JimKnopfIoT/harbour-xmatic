@@ -974,6 +974,19 @@ fn reaction_key(key: &str) -> String {
     strip_bidi(key).chars().take(32).collect()
 }
 
+/// Glyph a picture reaction is drawn as until the user loads it.
+const PICTURE_REACTION: &str = "\u{1F5BC}";
+
+/// A picture reaction (MSC4027): a well-formed `mxc://` address and nothing else.
+/// Anything looser stays text; ruma's check alone lets an empty media id pass.
+fn picture_reaction(key: &str) -> bool {
+    key.len() <= 255
+        && key.starts_with("mxc://")
+        && <&matrix_sdk::ruma::MxcUri>::from(key)
+            .media_id()
+            .is_ok_and(|id| !id.is_empty())
+}
+
 /// The sender's display name, falling back to the last one seen and only then
 /// to the bare user ID.
 fn sender_name(room_id: &str, item: &EventTimelineItem) -> String {
@@ -1210,8 +1223,9 @@ fn encode_item(room_id: &str, item: &TimelineItem, own: Option<&UserId>) -> Valu
             json!({
                 // Filtered like every string a stranger wrote: a reaction is free text in a
                 // chip. The round trip uses the original from `reactionKeys`.
-                "key": reaction_key(key),
+                "key": if picture_reaction(key) { PICTURE_REACTION.to_owned() } else { reaction_key(key) },
                 "sendKey": key,
+                "picture": picture_reaction(key),
                 "count": senders.len(),
                 "mine": own.map(|user| senders.contains_key(user)).unwrap_or(false),
                 // Own reaction the queue gave up.
@@ -2362,12 +2376,25 @@ fn edited_message(kind: EditedKind, body: String, formatted: Option<String>) -> 
 #[cfg(test)]
 mod tests {
     use super::{
-        bounded_one_at_a_time, edited_message, thread_pagination_lock, EditedKind, TimelineTasks,
-        THREAD_PAGINATION_TIMEOUT,
+        bounded_one_at_a_time, edited_message, picture_reaction, thread_pagination_lock,
+        EditedKind, TimelineTasks, THREAD_PAGINATION_TIMEOUT,
     };
     use matrix_sdk::ruma::events::room::message::MessageType;
     use std::sync::Arc;
     use std::time::Duration;
+
+    #[test]
+    fn only_a_well_formed_mxc_address_is_a_picture_reaction() {
+        assert!(picture_reaction("mxc://example.org/AbC_12-x"));
+        assert!(!picture_reaction("\u{1F44D}"));
+        assert!(!picture_reaction("https://example.org/a.png"));
+        assert!(!picture_reaction("mxc://example.org/"));
+        assert!(!picture_reaction("mxc://example.org/a/../b"));
+        assert!(!picture_reaction("mxc://example.org/a?access_token=x"));
+        assert!(!picture_reaction("mxc://exa mple.org/a"));
+        assert!(!picture_reaction(" mxc://example.org/a"));
+        assert!(!picture_reaction(&format!("mxc://example.org/{}", "a".repeat(260))));
+    }
 
     #[test]
     fn one_thread_shares_its_lock_and_another_has_its_own() {

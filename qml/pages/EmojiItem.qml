@@ -15,13 +15,16 @@ Item {
                                       ? matrix.emojiSource(character)
                                       : ""
 
-    width: size
+    // A text reaction is wider than a glyph: grow with it, cut it off past six.
+    width: emojiImage.visible ? size : Math.max(size, glyph.width)
     height: size
 
     Image {
         id: emojiImage
 
-        anchors.fill: parent
+        width: item.size
+        height: item.size
+        anchors.centerIn: parent
         visible: item.picture.length > 0 && status !== Image.Error
         source: item.picture
         sourceSize.width: item.size
@@ -30,7 +33,11 @@ Item {
     }
 
     Label {
+        id: glyph
+
         anchors.centerIn: parent
+        width: Math.min(implicitWidth, item.size * 6)
+        elide: Text.ElideRight
         visible: !emojiImage.visible
         font.pixelSize: Math.round(item.size * 0.8)
         textFormat: Text.PlainText

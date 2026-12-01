@@ -2267,6 +2267,14 @@
         <source>Report</source>
         <translation>Report</translation>
     </message>
+    <message>
+        <source>The picture could not be loaded</source>
+        <translation>The picture could not be loaded</translation>
+    </message>
+    <message>
+        <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
+        <translation>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</translation>
+    </message>
 </context>
 <context>
     <name>MoveToSpacePage</name>
@@ -2833,6 +2841,14 @@
     <message>
         <source>Off, a notification says only that messages arrived, not from whom or what. On, it shows the latest message — also on the lock screen.</source>
         <translation>Off, a notification says only that messages arrived, not from whom or what. On, it shows the latest message — also on the lock screen.</translation>
+    </message>
+    <message>
+        <source>Picture reactions</source>
+        <translation>Picture reactions</translation>
+    </message>
+    <message>
+        <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
+        <translation>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</translation>
     </message>
 </context>
 <context>

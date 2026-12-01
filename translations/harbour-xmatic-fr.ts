@@ -2267,6 +2267,14 @@
         <source>Report</source>
         <translation>Signaler</translation>
     </message>
+    <message>
+        <source>The picture could not be loaded</source>
+        <translation>L&apos;image n&apos;a pas pu être chargée</translation>
+    </message>
+    <message>
+        <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
+        <translation>Les réactions en image ne sont pas chargées. Tu peux l&apos;autoriser dans Confidentialité, un toucher par image.</translation>
+    </message>
 </context>
 <context>
     <name>MoveToSpacePage</name>
@@ -2833,6 +2841,14 @@
     <message>
         <source>Off, a notification says only that messages arrived, not from whom or what. On, it shows the latest message — also on the lock screen.</source>
         <translation>Désactivé, une notification indique seulement que des messages sont arrivés, sans dire de qui ni quoi. Activé, elle affiche le dernier message — aussi sur l&apos;écran de verrouillage.</translation>
+    </message>
+    <message>
+        <source>Picture reactions</source>
+        <translation>Réactions en image</translation>
+    </message>
+    <message>
+        <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
+        <translation>Activé : toucher une réaction qui est une image charge cette seule image. Désactivé : elle reste un symbole et rien n&apos;est chargé. Chaque image est une requête au serveur d&apos;où elle provient.</translation>
     </message>
 </context>
 <context>

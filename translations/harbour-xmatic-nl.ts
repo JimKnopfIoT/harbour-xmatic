@@ -2267,6 +2267,14 @@
         <source>Report</source>
         <translation>Melden</translation>
     </message>
+    <message>
+        <source>The picture could not be loaded</source>
+        <translation>De afbeelding kon niet worden geladen</translation>
+    </message>
+    <message>
+        <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
+        <translation>Afbeeldingsreacties worden niet geladen. Onder Privacy kun je het toestaan, één tik per afbeelding.</translation>
+    </message>
 </context>
 <context>
     <name>MoveToSpacePage</name>
@@ -2833,6 +2841,14 @@
     <message>
         <source>Off, a notification says only that messages arrived, not from whom or what. On, it shows the latest message — also on the lock screen.</source>
         <translation>Uit: een melding zegt alleen dat er berichten zijn, niet van wie of wat. Aan: ze toont het nieuwste bericht — ook op het vergrendelscherm.</translation>
+    </message>
+    <message>
+        <source>Picture reactions</source>
+        <translation>Afbeeldingsreacties</translation>
+    </message>
+    <message>
+        <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
+        <translation>Aan: tik je op een reactie die een afbeelding is, dan wordt precies die afbeelding geladen. Uit: ze blijft een symbool en er wordt niets geladen. Elke afbeelding is een verzoek aan de server waar ze vandaan komt.</translation>
     </message>
 </context>
 <context>

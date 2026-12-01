@@ -2267,6 +2267,14 @@
         <source>Report</source>
         <translation>Segnala</translation>
     </message>
+    <message>
+        <source>The picture could not be loaded</source>
+        <translation>Impossibile caricare l&apos;immagine</translation>
+    </message>
+    <message>
+        <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
+        <translation>Le reazioni con immagine non vengono caricate. Puoi consentirlo in Privacy, un tocco per immagine.</translation>
+    </message>
 </context>
 <context>
     <name>MoveToSpacePage</name>
@@ -2833,6 +2841,14 @@
     <message>
         <source>Off, a notification says only that messages arrived, not from whom or what. On, it shows the latest message — also on the lock screen.</source>
         <translation>Disattivato, una notifica dice solo che sono arrivati messaggi, non da chi né cosa. Attivato, mostra l&apos;ultimo messaggio, anche sulla schermata di blocco.</translation>
+    </message>
+    <message>
+        <source>Picture reactions</source>
+        <translation>Reazioni con immagine</translation>
+    </message>
+    <message>
+        <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
+        <translation>Attivo: toccando una reazione che è un&apos;immagine si carica solo quell&apos;immagine. Disattivo: resta un simbolo e non viene caricato nulla. Ogni immagine è una richiesta al server da cui proviene.</translation>
     </message>
 </context>
 <context>

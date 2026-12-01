@@ -2267,6 +2267,14 @@
         <source>Report</source>
         <translation>Teata</translation>
     </message>
+    <message>
+        <source>The picture could not be loaded</source>
+        <translation>Pilti ei õnnestunud laadida</translation>
+    </message>
+    <message>
+        <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
+        <translation>Pildireaktsioone ei laadita. Saad seda lubada jaotises Privaatsus, üks puudutus pildi kohta.</translation>
+    </message>
 </context>
 <context>
     <name>MoveToSpacePage</name>
@@ -2833,6 +2841,14 @@
     <message>
         <source>Off, a notification says only that messages arrived, not from whom or what. On, it shows the latest message — also on the lock screen.</source>
         <translation>Väljas: teavitus ütleb ainult, et sõnumeid on saabunud, mitte kellelt ega mida. Sees: see näitab uusimat sõnumit — ka lukustuskuval.</translation>
+    </message>
+    <message>
+        <source>Picture reactions</source>
+        <translation>Pildireaktsioonid</translation>
+    </message>
+    <message>
+        <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
+        <translation>Sees: pildiks oleva reaktsiooni puudutamine laadib just selle ühe pildi. Väljas: see jääb sümboliks ja midagi ei laadita. Iga pilt on päring serverile, kust see pärineb.</translation>
     </message>
 </context>
 <context>

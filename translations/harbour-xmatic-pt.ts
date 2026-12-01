@@ -2267,6 +2267,14 @@
         <source>Report</source>
         <translation>Denunciar</translation>
     </message>
+    <message>
+        <source>The picture could not be loaded</source>
+        <translation>Não foi possível carregar a imagem</translation>
+    </message>
+    <message>
+        <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
+        <translation>As reações com imagem não são carregadas. Podes permiti-lo em Privacidade, um toque por imagem.</translation>
+    </message>
 </context>
 <context>
     <name>MoveToSpacePage</name>
@@ -2833,6 +2841,14 @@
     <message>
         <source>Off, a notification says only that messages arrived, not from whom or what. On, it shows the latest message — also on the lock screen.</source>
         <translation>Desligado, uma notificação diz só que chegaram mensagens, não de quem nem o quê. Ligado, mostra a última mensagem — também no ecrã de bloqueio.</translation>
+    </message>
+    <message>
+        <source>Picture reactions</source>
+        <translation>Reações com imagem</translation>
+    </message>
+    <message>
+        <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
+        <translation>Ligado: tocar numa reação que é uma imagem carrega apenas essa imagem. Desligado: fica um símbolo e nada é carregado. Cada imagem é um pedido ao servidor de onde vem.</translation>
     </message>
 </context>
 <context>

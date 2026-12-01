@@ -2272,6 +2272,14 @@
         <source>Report</source>
         <translation>Nahlásiť</translation>
     </message>
+    <message>
+        <source>The picture could not be loaded</source>
+        <translation>Obrázok sa nepodarilo načítať</translation>
+    </message>
+    <message>
+        <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
+        <translation>Obrázkové reakcie sa nenačítavajú. V časti Súkromie to môžeš povoliť, jedno ťuknutie na obrázok.</translation>
+    </message>
 </context>
 <context>
     <name>MoveToSpacePage</name>
@@ -2839,6 +2847,14 @@
     <message>
         <source>Off, a notification says only that messages arrived, not from whom or what. On, it shows the latest message — also on the lock screen.</source>
         <translation>Vypnuté: upozornenie hovorí len, že prišli správy, nie od koho ani čo. Zapnuté: ukazuje najnovšiu správu — aj na uzamknutej obrazovke.</translation>
+    </message>
+    <message>
+        <source>Picture reactions</source>
+        <translation>Obrázkové reakcie</translation>
+    </message>
+    <message>
+        <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
+        <translation>Zapnuté: ťuknutím na reakciu, ktorá je obrázkom, sa načíta práve tento obrázok. Vypnuté: zostane symbolom a nič sa nenačíta. Každý obrázok je požiadavka na server, z ktorého pochádza.</translation>
     </message>
 </context>
 <context>

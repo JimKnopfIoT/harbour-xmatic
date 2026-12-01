@@ -2267,6 +2267,14 @@
         <source>Report</source>
         <translation>Anmäl</translation>
     </message>
+    <message>
+        <source>The picture could not be loaded</source>
+        <translation>Bilden kunde inte läsas in</translation>
+    </message>
+    <message>
+        <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
+        <translation>Bildreaktioner läses inte in. Under Integritet kan du tillåta det, ett tryck per bild.</translation>
+    </message>
 </context>
 <context>
     <name>MoveToSpacePage</name>
@@ -2833,6 +2841,14 @@
     <message>
         <source>Off, a notification says only that messages arrived, not from whom or what. On, it shows the latest message — also on the lock screen.</source>
         <translation>Av: En avisering säger bara att meddelanden har kommit, inte från vem eller vad. På: Den visar det senaste meddelandet – även på låsskärmen.</translation>
+    </message>
+    <message>
+        <source>Picture reactions</source>
+        <translation>Bildreaktioner</translation>
+    </message>
+    <message>
+        <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
+        <translation>På: när du trycker på en reaktion som är en bild läses just den bilden in. Av: den förblir en symbol och inget läses in. Varje bild är en förfrågan till servern den kommer från.</translation>
     </message>
 </context>
 <context>

@@ -2272,6 +2272,14 @@
         <source>Report</source>
         <translation>Raportează</translation>
     </message>
+    <message>
+        <source>The picture could not be loaded</source>
+        <translation>Imaginea nu a putut fi încărcată</translation>
+    </message>
+    <message>
+        <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
+        <translation>Reacțiile cu imagine nu se încarcă. Poți permite asta în Confidențialitate, o atingere pentru fiecare imagine.</translation>
+    </message>
 </context>
 <context>
     <name>MoveToSpacePage</name>
@@ -2839,6 +2847,14 @@
     <message>
         <source>Off, a notification says only that messages arrived, not from whom or what. On, it shows the latest message — also on the lock screen.</source>
         <translation>Dezactivat: o notificare spune doar că au sosit mesaje, nu de la cine sau ce. Activat: arată cel mai nou mesaj — și pe ecranul de blocare.</translation>
+    </message>
+    <message>
+        <source>Picture reactions</source>
+        <translation>Reacții cu imagine</translation>
+    </message>
+    <message>
+        <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
+        <translation>Activat: atingerea unei reacții care este o imagine încarcă doar acea imagine. Dezactivat: rămâne un simbol și nu se încarcă nimic. Fiecare imagine este o cerere către serverul de la care provine.</translation>
     </message>
 </context>
 <context>

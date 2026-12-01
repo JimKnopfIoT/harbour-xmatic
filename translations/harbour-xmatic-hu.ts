@@ -2262,6 +2262,14 @@
         <source>Report</source>
         <translation>Jelentés</translation>
     </message>
+    <message>
+        <source>The picture could not be loaded</source>
+        <translation>A képet nem sikerült betölteni</translation>
+    </message>
+    <message>
+        <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
+        <translation>A képes reakciók nem töltődnek be. Az Adatvédelem alatt engedélyezheted, képenként egy koppintással.</translation>
+    </message>
 </context>
 <context>
     <name>MoveToSpacePage</name>
@@ -2827,6 +2835,14 @@
     <message>
         <source>Off, a notification says only that messages arrived, not from whom or what. On, it shows the latest message — also on the lock screen.</source>
         <translation>Kikapcsolva: az értesítés csak azt mondja, hogy üzenetek érkeztek, azt nem, hogy kitől vagy mi. Bekapcsolva: a legújabb üzenetet mutatja — a zárolási képernyőn is.</translation>
+    </message>
+    <message>
+        <source>Picture reactions</source>
+        <translation>Képes reakciók</translation>
+    </message>
+    <message>
+        <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
+        <translation>Be: egy képet tartalmazó reakcióra koppintva csak az az egy kép töltődik be. Ki: szimbólum marad, és semmi sem töltődik be. Minden kép egy kérés ahhoz a szerverhez, ahonnan származik.</translation>
     </message>
 </context>
 <context>

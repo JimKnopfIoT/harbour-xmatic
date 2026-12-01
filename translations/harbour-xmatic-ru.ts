@@ -2272,6 +2272,14 @@
         <source>Report</source>
         <translation>Пожаловаться</translation>
     </message>
+    <message>
+        <source>The picture could not be loaded</source>
+        <translation>Не удалось загрузить картинку</translation>
+    </message>
+    <message>
+        <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
+        <translation>Реакции-картинки не загружаются. Это можно разрешить в разделе Приватность, одно нажатие на картинку.</translation>
+    </message>
 </context>
 <context>
     <name>MoveToSpacePage</name>
@@ -2839,6 +2847,14 @@
     <message>
         <source>Off, a notification says only that messages arrived, not from whom or what. On, it shows the latest message — also on the lock screen.</source>
         <translation>Выключено: уведомление сообщает только, что пришли сообщения, но не от кого и не какие. Включено: оно показывает последнее сообщение — и на экране блокировки.</translation>
+    </message>
+    <message>
+        <source>Picture reactions</source>
+        <translation>Реакции-картинки</translation>
+    </message>
+    <message>
+        <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
+        <translation>Вкл.: нажатие на реакцию-картинку загружает только эту картинку. Выкл.: она остаётся символом, и ничего не загружается. Каждая картинка — это запрос к серверу, с которого она пришла.</translation>
     </message>
 </context>
 <context>

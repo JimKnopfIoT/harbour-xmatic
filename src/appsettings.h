@@ -47,6 +47,9 @@ class AppSettings : public QObject
     /// would run whenever the picker is open, for a PDF as much as for a photo.
     Q_PROPERTY(bool cameraLivePreview READ cameraLivePreview WRITE setCameraLivePreview
                NOTIFY cameraChanged)
+    /// Whether a tap on a picture reaction may fetch that one picture. Off: nothing.
+    Q_PROPERTY(bool reactionPictures READ reactionPictures WRITE setReactionPictures
+               NOTIFY reactionPicturesChanged)
     /// "auto", "on" or "off", and the thirds grid: the photo page's own choices.
     Q_PROPERTY(QString cameraFlash READ cameraFlash WRITE setCameraFlash NOTIFY cameraChanged)
     Q_PROPERTY(bool cameraGrid READ cameraGrid WRITE setCameraGrid NOTIFY cameraChanged)
@@ -167,6 +170,8 @@ public:
 
     bool cameraLivePreview() const;
     void setCameraLivePreview(bool enabled);
+    bool reactionPictures() const;
+    void setReactionPictures(bool enabled);
     QString cameraFlash() const;
     void setCameraFlash(const QString &mode);
     bool cameraGrid() const;
@@ -233,6 +238,7 @@ signals:
     void locationSharingChanged();
     void locationMapsChanged();
     void cameraChanged();
+    void reactionPicturesChanged();
     void pushChanged();
     void voiceMessagesChanged();
     void voiceTranscriptsChanged();

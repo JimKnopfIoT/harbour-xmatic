@@ -474,6 +474,23 @@ void AppSettings::setCameraLivePreview(bool enabled)
     emit cameraChanged();
 }
 
+bool AppSettings::reactionPictures() const
+{
+    QSettings settings(appSettingsPath(), QSettings::IniFormat);
+    return settings.value(QStringLiteral("privacy/reactionPictures"), false).toBool();
+}
+
+void AppSettings::setReactionPictures(bool enabled)
+{
+    if (enabled == reactionPictures()) {
+        return;
+    }
+    QSettings settings(writablePath(), QSettings::IniFormat);
+    store(settings, QStringLiteral("privacy/reactionPictures"), enabled,
+          "the reaction picture setting");
+    emit reactionPicturesChanged();
+}
+
 QString AppSettings::cameraFlash() const
 {
     QSettings settings(appSettingsPath(), QSettings::IniFormat);

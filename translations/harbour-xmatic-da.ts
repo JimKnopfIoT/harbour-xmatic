@@ -2267,6 +2267,14 @@
         <source>Report</source>
         <translation>Anmeld</translation>
     </message>
+    <message>
+        <source>The picture could not be loaded</source>
+        <translation>Billedet kunne ikke indlæses</translation>
+    </message>
+    <message>
+        <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
+        <translation>Billedreaktioner indlæses ikke. Under Privatliv kan du tillade det, ét tryk pr. billede.</translation>
+    </message>
 </context>
 <context>
     <name>MoveToSpacePage</name>
@@ -2833,6 +2841,14 @@
     <message>
         <source>Off, a notification says only that messages arrived, not from whom or what. On, it shows the latest message — also on the lock screen.</source>
         <translation>Fra: En notifikation siger kun, at der er kommet beskeder, ikke fra hvem eller hvad. Til: Den viser den nyeste besked – også på låseskærmen.</translation>
+    </message>
+    <message>
+        <source>Picture reactions</source>
+        <translation>Billedreaktioner</translation>
+    </message>
+    <message>
+        <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
+        <translation>Til: når du trykker på en reaktion, der er et billede, indlæses netop det billede. Fra: den forbliver et symbol, og intet indlæses. Hvert billede er en forespørgsel til den server, det kommer fra.</translation>
     </message>
 </context>
 <context>

@@ -2262,6 +2262,14 @@
         <source>Report</source>
         <translation>گزارش</translation>
     </message>
+    <message>
+        <source>The picture could not be loaded</source>
+        <translation>تصویر بارگیری نشد</translation>
+    </message>
+    <message>
+        <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
+        <translation>واکنش‌های تصویری بارگیری نمی‌شوند. می‌توانی آن را در حریم خصوصی مجاز کنی، یک لمس برای هر تصویر.</translation>
+    </message>
 </context>
 <context>
     <name>MoveToSpacePage</name>
@@ -2827,6 +2835,14 @@
     <message>
         <source>Off, a notification says only that messages arrived, not from whom or what. On, it shows the latest message — also on the lock screen.</source>
         <translation>خاموش: اعلان فقط می‌گوید پیام‌هایی رسیده‌اند، نه از چه کسی یا چه چیزی. روشن: آخرین پیام را نشان می‌دهد — روی صفحهٔ قفل هم.</translation>
+    </message>
+    <message>
+        <source>Picture reactions</source>
+        <translation>واکنش‌های تصویری</translation>
+    </message>
+    <message>
+        <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
+        <translation>روشن: با لمس واکنشی که تصویر است، فقط همان تصویر بارگیری می‌شود. خاموش: به‌صورت نماد می‌ماند و چیزی بارگیری نمی‌شود. هر تصویر درخواستی به سروری است که از آن آمده است.</translation>
     </message>
 </context>
 <context>

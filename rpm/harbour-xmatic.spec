@@ -4,8 +4,8 @@
 Name:       harbour-xmatic
 Summary:    Matrix client for Sailfish OS
 # Kept in sync with the last published release; dev builds append +main.<date>.
-Version:    0.48.2
-Release:    5
+Version:    0.48.3
+Release:    1
 License:    ASL 2.0 and MIT and MPLv2.0 and BSD and ISC and zlib and Unicode and Boost and CC0 and CDLA-Permissive and Unlicense
 URL:        https://github.com/JimKnopfIoT/harbour-xmatic
 Source0:    %{name}-%{version}.tar.bz2
@@ -127,6 +127,12 @@ strip %{buildroot}%{_bindir}/%{name}
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Tue Dec 01 2026 harbour-xmatic contributors 0.48.3-1
+- Picture reactions (custom emoji) are shown as a symbol instead of a cut-off
+  address. Nothing is downloaded for them by default; with "Picture reactions"
+  switched on under Privacy, a tap on one loads that one picture.
+- A reaction written as text no longer runs out of its chip.
+
 * Mon Nov 30 2026 harbour-xmatic contributors 0.48.2-5
 - Report to your homeserver's moderators: an invitation (reported and
   declined in one step), a message, a person. Nothing reaches the reported

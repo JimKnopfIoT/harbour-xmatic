@@ -133,6 +133,15 @@ Page {
                 onClicked: settings.autoLoadMedia = !settings.autoLoadMedia
             }
 
+            // Off: a picture reaction stays a glyph and nothing is fetched for it.
+            TextSwitch {
+                text: qsTr("Picture reactions")
+                description: qsTr("On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.")
+                checked: settings.reactionPictures
+                automaticCheck: false
+                onClicked: settings.reactionPictures = !settings.reactionPictures
+            }
+
             TextSwitch {
                 text: qsTr("Voice messages")
                 description: qsTr("On, a microphone sits next to the message field: hold it to record, let go to send - or tap it to record hands-free, and a second tap or seven seconds of silence sends. Off, it is not there.")

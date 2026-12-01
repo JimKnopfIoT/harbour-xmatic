@@ -19,6 +19,7 @@
 #include "videostill.h"
 
 #include <QProcess>
+#include <QRegularExpression>
 #include <QProcessEnvironment>
 
 
@@ -42,6 +43,7 @@ namespace {
 /// The number itself lives in `core/src/media.rs` and reaches here through
 /// cbindgen - a second copy beside it is a second number to forget.
 const qint64 MaximumAvatarBytes = MAX_AVATAR_BYTES;
+const qint64 MaximumReactionPictureBytes = MAX_REACTION_PICTURE_BYTES;
 
 
 /// Takes ownership of a string handed out by the core and releases it again.
@@ -2772,6 +2774,26 @@ QString MatrixBridge::localImageSource(const QString &path) const
 
 void MatrixBridge::requestAvatar(const QString &url)
 {
+    fetchMxcThumbnail(url, MaximumAvatarBytes);
+}
+
+void MatrixBridge::requestReactionPicture(const QString &url)
+{
+    // The switch is read here, not in the view: the view only decides what is drawn.
+    if (!m_settings || !m_settings->reactionPictures()) {
+        return;
+    }
+    // Same shape the core requires; nothing else is handed to a fetch.
+    static const QRegularExpression plainMxc(
+        QStringLiteral("^mxc://[A-Za-z0-9.:\\[\\]-]{1,230}/[A-Za-z0-9_-]{1,200}$"));
+    if (url.size() > 255 || !plainMxc.match(url).hasMatch()) {
+        return;
+    }
+    fetchMxcThumbnail(url, MaximumReactionPictureBytes);
+}
+
+void MatrixBridge::fetchMxcThumbnail(const QString &url, qint64 limit)
+{
     if (url.isEmpty()) {
         return;
     }
@@ -2791,19 +2813,17 @@ void MatrixBridge::requestAvatar(const QString &url)
         return;
     }
 
-    // The SDK's media source is a struct: `{"url": …}` unencrypted, a `file`
-    // object encrypted. A profile picture is never encrypted.
+    // The SDK's media source is a struct: `{"url": …}` unencrypted. Avatars and
+    // picture reactions are never encrypted.
     QJsonObject source;
     source.insert(QStringLiteral("url"), url);
 
     QJsonObject arguments;
     arguments.insert(QStringLiteral("source"), source);
     arguments.insert(QStringLiteral("thumbnail"), true);
-    // An avatar declares no size in an event, so the pre-download gate has nothing
-    // to weigh. Handed over as `size` this was a claim about the file and passed
-    // the general ceiling every time; `limit` is what the fetch may actually cost,
-    // and the bytes that arrive are weighed against it.
-    arguments.insert(QStringLiteral("limit"), double(MaximumAvatarBytes));
+    // No size is declared for an avatar or a reaction, so `limit` is what the fetch
+    // may cost, and the bytes that arrive are weighed against it.
+    arguments.insert(QStringLiteral("limit"), double(limit));
 
     // The id `send` really used, for the reason given in `requestMedia`.
     const quint64 id = send(QStringLiteral("media.fetch"), arguments);

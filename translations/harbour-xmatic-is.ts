@@ -2267,6 +2267,14 @@
         <source>Report</source>
         <translation>Tilkynna</translation>
     </message>
+    <message>
+        <source>The picture could not be loaded</source>
+        <translation>Ekki tókst að sækja myndina</translation>
+    </message>
+    <message>
+        <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
+        <translation>Myndaviðbrögð eru ekki sótt. Undir Persónuvernd geturðu leyft það, eitt ýt á hverja mynd.</translation>
+    </message>
 </context>
 <context>
     <name>MoveToSpacePage</name>
@@ -2833,6 +2841,14 @@
     <message>
         <source>Off, a notification says only that messages arrived, not from whom or what. On, it shows the latest message — also on the lock screen.</source>
         <translation>Af: Tilkynning segir aðeins að skilaboð hafi borist, ekki frá hverjum eða hvað. Á: Hún sýnir nýjustu skilaboðin — líka á lásskjánum.</translation>
+    </message>
+    <message>
+        <source>Picture reactions</source>
+        <translation>Myndaviðbrögð</translation>
+    </message>
+    <message>
+        <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
+        <translation>Kveikt: ef þú ýtir á viðbragð sem er mynd er nákvæmlega sú mynd sótt. Slökkt: það er áfram tákn og ekkert er sótt. Hver mynd er beiðni til þjónsins sem hún kemur frá.</translation>
     </message>
 </context>
 <context>

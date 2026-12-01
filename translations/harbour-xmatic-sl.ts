@@ -2277,6 +2277,14 @@
         <source>Report</source>
         <translation>Prijavi</translation>
     </message>
+    <message>
+        <source>The picture could not be loaded</source>
+        <translation>Slike ni bilo mogoče naložiti</translation>
+    </message>
+    <message>
+        <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
+        <translation>Slikovne reakcije se ne nalagajo. V razdelku Zasebnost lahko to dovoliš, en dotik na sliko.</translation>
+    </message>
 </context>
 <context>
     <name>MoveToSpacePage</name>
@@ -2845,6 +2853,14 @@
     <message>
         <source>Off, a notification says only that messages arrived, not from whom or what. On, it shows the latest message — also on the lock screen.</source>
         <translation>Izklopljeno: obvestilo pove le, da so prispela sporočila, ne od koga ali kaj. Vklopljeno: prikaže najnovejše sporočilo — tudi na zaklenjenem zaslonu.</translation>
+    </message>
+    <message>
+        <source>Picture reactions</source>
+        <translation>Slikovne reakcije</translation>
+    </message>
+    <message>
+        <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
+        <translation>Vklopljeno: dotik reakcije, ki je slika, naloži samo to sliko. Izklopljeno: ostane simbol in nič se ne naloži. Vsaka slika je zahteva strežniku, s katerega izvira.</translation>
     </message>
 </context>
 <context>

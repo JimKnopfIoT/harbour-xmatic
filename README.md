@@ -157,6 +157,11 @@ its colours from the one you use.
 * Reactions are drawn as the characters they are, which on this Qt means
   monochrome. Pictures of your own can be used instead (Appearance); none are
   shipped and none are downloaded.
+* A reaction that is a picture (custom emoji) is shown as a symbol. **By
+  default nothing is downloaded for it.** Only where you switch on "Picture
+  reactions" under Privacy, and only when you tap such a reaction, is that one
+  picture fetched - through your own homeserver, at most 256 KB, as a small
+  thumbnail. Each picture is a request to the server it came from.
 
 ## Requirements
 

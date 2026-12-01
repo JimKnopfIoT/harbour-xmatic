@@ -2262,6 +2262,14 @@
         <source>Report</source>
         <translation>報告</translation>
     </message>
+    <message>
+        <source>The picture could not be loaded</source>
+        <translation>画像を読み込めませんでした</translation>
+    </message>
+    <message>
+        <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
+        <translation>画像リアクションは読み込まれません。プライバシーで許可できます（画像ごとに1回タップ）。</translation>
+    </message>
 </context>
 <context>
     <name>MoveToSpacePage</name>
@@ -2827,6 +2835,14 @@
     <message>
         <source>Off, a notification says only that messages arrived, not from whom or what. On, it shows the latest message — also on the lock screen.</source>
         <translation>オフ：通知はメッセージが届いたことだけを伝え、誰から何が届いたかは伝えません。オン：最新のメッセージを表示します（ロック画面にも）。</translation>
+    </message>
+    <message>
+        <source>Picture reactions</source>
+        <translation>画像リアクション</translation>
+    </message>
+    <message>
+        <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
+        <translation>オン：画像のリアクションをタップすると、その画像だけを読み込みます。オフ：記号のままで、何も読み込みません。画像ごとに、その送信元のサーバーへリクエストが送られます。</translation>
     </message>
 </context>
 <context>

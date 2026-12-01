@@ -2272,6 +2272,14 @@
         <source>Report</source>
         <translation>Tuairiscigh</translation>
     </message>
+    <message>
+        <source>The picture could not be loaded</source>
+        <translation>Níorbh fhéidir an pictiúr a lódáil</translation>
+    </message>
+    <message>
+        <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
+        <translation>Ní lódáiltear frithghníomhartha pictiúir. Is féidir leat é a cheadú faoi Príobháideachas, tapáil amháin in aghaidh an phictiúir.</translation>
+    </message>
 </context>
 <context>
     <name>MoveToSpacePage</name>
@@ -2839,6 +2847,14 @@
     <message>
         <source>Off, a notification says only that messages arrived, not from whom or what. On, it shows the latest message — also on the lock screen.</source>
         <translation>As: ní deir fógra ach gur tháinig teachtaireachtaí, ní ó cé nó cad. Ar siúl: taispeánann sé an teachtaireacht is déanaí — ar an scáileán glasála freisin.</translation>
+    </message>
+    <message>
+        <source>Picture reactions</source>
+        <translation>Frithghníomhartha pictiúir</translation>
+    </message>
+    <message>
+        <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
+        <translation>Ar siúl: má thapálann tú frithghníomh atá ina phictiúr, lódáiltear an pictiúr sin amháin. As: fanann sé ina shiombail agus ní lódáiltear aon rud. Is iarratas é gach pictiúr chuig an bhfreastalaí as ar tháinig sé.</translation>
     </message>
 </context>
 <context>

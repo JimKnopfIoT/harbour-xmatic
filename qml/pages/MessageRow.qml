@@ -1432,6 +1432,45 @@ ListItem {
                         model: row.reactionsShown
 
                         BackgroundItem {
+                            id: reactionChip
+
+                            // A picture reaction (MSC4027) is fetched on a tap and only where Privacy
+                            // allows it; until then it is a glyph. The bridge enforces the switch too.
+                            readonly property bool isPicture: modelData.picture === true
+                            property string pictureSource: ""
+
+                            function showPicture() {
+                                pictureSource = isPicture && settings.reactionPictures
+                                        && matrix.mediaPath(modelData.sendKey).length > 0
+                                        ? matrix.imageSource(modelData.sendKey) : ""
+                            }
+
+                            Component.onCompleted: showPicture()
+
+                            Connections {
+                                target: settings
+                                onReactionPicturesChanged: reactionChip.showPicture()
+                            }
+
+                            Connections {
+                                target: matrix
+                                onMediaReady: {
+                                    if (!reactionChip.isPicture || key !== modelData.sendKey) {
+                                        return
+                                    }
+                                    reactionChip.showPicture()
+                                    // Fetched but refused by the image gate (SVG, oversized).
+                                    if (reactionChip.pictureSource.length === 0) {
+                                        host.showNotice(qsTr("The picture could not be loaded"))
+                                    }
+                                }
+                                onMediaFailed: {
+                                    if (reactionChip.isPicture && key === modelData.sendKey) {
+                                        host.showNotice(qsTr("The picture could not be loaded"))
+                                    }
+                                }
+                            }
+
                             width: chip.width + 2 * Theme.paddingSmall
                             height: chip.height + Theme.paddingSmall
                             // The delegate's model is out of scope inside the Loader; the row hands the
@@ -1440,7 +1479,16 @@ ListItem {
                                 // Drawn is filtered and cut to 32 characters, sent is the raw key: a stranger
                                 // can hide text behind zero-width characters and have it signed by one tap.
                                 var sendKey = modelData.sendKey || modelData.key
-                                if (!modelData.mine && sendKey !== modelData.key) {
+                                // An unseen picture is loaded, never adopted; an own one can always go.
+                                if (isPicture && !modelData.mine && pictureSource.length === 0) {
+                                    if (settings.reactionPictures) {
+                                        matrix.requestReactionPicture(sendKey)
+                                    } else {
+                                        host.showNotice(qsTr("Picture reactions are not loaded. Privacy can allow it, one tap per picture."))
+                                    }
+                                    return
+                                }
+                                if (!modelData.mine && !isPicture && sendKey !== modelData.key) {
                                     host.showNotice(qsTr("This reaction hides text and was not sent"))
                                     return
                                 }
@@ -1474,8 +1522,23 @@ ListItem {
 
                                 // One rule for drawing an emoji, in `EmojiItem`: the user's picture where
                                 // there is one, otherwise the character.
+                                Image {
+                                    id: reactionPicture
+
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    visible: reactionChip.pictureSource.length > 0 && status !== Image.Error
+                                    width: Math.round(Theme.iconSizeExtraSmall * 1.5)
+                                    height: width
+                                    sourceSize.width: Math.round(Theme.iconSizeExtraSmall * 1.5)
+                                    sourceSize.height: Math.round(Theme.iconSizeExtraSmall * 1.5)
+                                    fillMode: Image.PreserveAspectFit
+                                    asynchronous: true
+                                    source: reactionChip.pictureSource
+                                }
+
                                 EmojiItem {
                                     anchors.verticalCenter: parent.verticalCenter
+                                    visible: !reactionPicture.visible
                                     character: modelData.key
                                     // Half again the icon size it was drawn at: on a small screen an emoji that
                                     // size is a coloured speck.

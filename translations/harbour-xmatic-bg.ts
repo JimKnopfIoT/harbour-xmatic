@@ -2267,6 +2267,14 @@
         <source>Report</source>
         <translation>Докладвай</translation>
     </message>
+    <message>
+        <source>The picture could not be loaded</source>
+        <translation>Изображението не можа да се зареди</translation>
+    </message>
+    <message>
+        <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
+        <translation>Реакциите с изображение не се зареждат. Можеш да го разрешиш в Поверителност, едно докосване на изображение.</translation>
+    </message>
 </context>
 <context>
     <name>MoveToSpacePage</name>
@@ -2833,6 +2841,14 @@
     <message>
         <source>Off, a notification says only that messages arrived, not from whom or what. On, it shows the latest message — also on the lock screen.</source>
         <translation>Изключено: известието казва само, че са пристигнали съобщения, не от кого или какви. Включено: показва най-новото съобщение — и на заключения екран.</translation>
+    </message>
+    <message>
+        <source>Picture reactions</source>
+        <translation>Реакции с изображение</translation>
+    </message>
+    <message>
+        <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
+        <translation>Вкл.: докосването на реакция, която е изображение, зарежда само това изображение. Изкл.: остава символ и нищо не се зарежда. Всяко изображение е заявка към сървъра, от който идва.</translation>
     </message>
 </context>
 <context>

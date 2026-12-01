@@ -765,6 +765,10 @@ public:
     /// requestMedia: a bare MXC address, and always wanted as a thumbnail.
     Q_INVOKABLE void requestAvatar(const QString &url);
 
+    /// Fetches one picture reaction on the user's tap, answered by mediaReady.
+    /// Refused while Privacy says no, and for anything but a plain MXC address.
+    Q_INVOKABLE void requestReactionPicture(const QString &url);
+
     /// Sends a copy of a picture or a text to another room.
     Q_INVOKABLE void forwardToRoom(const QString &roomId,
                                    const QString &body,
@@ -1150,6 +1154,9 @@ private:
     /// The last token whose diffs were dropped, so the warning is said once
     /// per view rather than once per diff.
     QString m_lastDroppedToken;
+    /// One MXC address as a thumbnail, at most `limit` bytes; answered by mediaReady.
+    void fetchMxcThumbnail(const QString &url, qint64 limit);
+
     /// The user's preferences. Not owned - main() outlives the bridge. Read
     /// where a command needs one, and listened to where a change has to act.
     AppSettings *m_settings = nullptr;

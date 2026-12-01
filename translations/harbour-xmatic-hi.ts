@@ -2075,38 +2075,38 @@
 <context>
     <name>MatrixBridge</name>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="140"/>
+        <location filename="../src/matrixbridge.cpp" line="142"/>
         <source>The protocol core could not be started.</source>
         <translation>प्रोटोकॉल कोर शुरू नहीं हो सका।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="348"/>
+        <location filename="../src/matrixbridge.cpp" line="350"/>
         <source>Another app has set up cross-signing for this account meanwhile. Verify this device from there.</source>
         <translation>इस बीच किसी दूसरे ऐप ने इस खाते के लिए क्रॉस-साइनिंग सेट कर दी है। इस डिवाइस को वहीं से सत्यापित करो।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="594"/>
-        <location filename="../src/matrixbridge.cpp" line="625"/>
+        <location filename="../src/matrixbridge.cpp" line="596"/>
+        <location filename="../src/matrixbridge.cpp" line="627"/>
         <source>The protocol core is not available.</source>
         <translation>प्रोटोकॉल कोर उपलब्ध नहीं है।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="909"/>
-        <location filename="../src/matrixbridge.cpp" line="948"/>
-        <location filename="../src/matrixbridge.cpp" line="964"/>
+        <location filename="../src/matrixbridge.cpp" line="911"/>
+        <location filename="../src/matrixbridge.cpp" line="950"/>
+        <location filename="../src/matrixbridge.cpp" line="966"/>
         <source>Enter a homeserver first.</source>
         <translation>पहले कोई होमसर्वर दर्ज करो।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="930"/>
+        <location filename="../src/matrixbridge.cpp" line="932"/>
         <source>Enter username and password first.</source>
         <translation>पहले उपयोगकर्ता नाम और पासवर्ड दर्ज करो।</translation>
     </message>
     <message>
         <location filename="../qml/pages/SpaceColourPage.qml" line="57"/>
-        <location filename="../src/matrixbridge.cpp" line="259"/>
-        <location filename="../src/matrixbridge.cpp" line="2014"/>
-        <location filename="../src/matrixbridge.cpp" line="2029"/>
+        <location filename="../src/matrixbridge.cpp" line="261"/>
+        <location filename="../src/matrixbridge.cpp" line="2016"/>
+        <location filename="../src/matrixbridge.cpp" line="2031"/>
         <source>The stored lists cannot be read right now.</source>
         <translation>सहेजी सूचियाँ अभी पढ़ी नहीं जा सकतीं।</translation>
     </message>
@@ -2116,83 +2116,83 @@
         <translation>गेटवे एक https URL होना चाहिए।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2275"/>
+        <location filename="../src/matrixbridge.cpp" line="2277"/>
         <source>Enter your recovery key first.</source>
         <translation>पहले अपनी रिकवरी कुंजी दर्ज करो।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2512"/>
+        <location filename="../src/matrixbridge.cpp" line="2514"/>
         <source>This picture could not be made smaller, and it carries metadata such as where it was taken, so it was not sent. Send it at original resolution to send it as it is.</source>
         <translation>यह तस्वीर छोटी नहीं की जा सकी और इसमें मेटाडेटा है, जैसे यह कहाँ ली गई, इसलिए इसे नहीं भेजा गया। इसे जैसी है वैसी भेजने के लिए मूल रिज़ॉल्यूशन में भेजो।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2665"/>
-        <location filename="../src/matrixbridge.cpp" line="2693"/>
+        <location filename="../src/matrixbridge.cpp" line="2667"/>
+        <location filename="../src/matrixbridge.cpp" line="2695"/>
         <source>The file could not be saved.</source>
         <translation>फ़ाइल सहेजी नहीं जा सकी।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="3116"/>
+        <location filename="../src/matrixbridge.cpp" line="3136"/>
         <source>The homeserver did not return a login page.</source>
         <translation>होमसर्वर ने कोई लॉगिन पृष्ठ नहीं लौटाया।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="3149"/>
+        <location filename="../src/matrixbridge.cpp" line="3169"/>
         <source>The homeserver did not return a sign-in code.</source>
         <translation>होमसर्वर ने कोई साइन-इन कोड नहीं लौटाया।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4131"/>
+        <location filename="../src/matrixbridge.cpp" line="4151"/>
         <source>Your session has ended. Please sign in again.</source>
         <translation>आपका सत्र समाप्त हो गया। फिर से साइन इन करें।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4294"/>
+        <location filename="../src/matrixbridge.cpp" line="4314"/>
         <source>The push registration could not be removed from the homeserver. It is removed the next time this account signs in here.</source>
         <translation>पुश पंजीकरण होमसर्वर से हटाया नहीं जा सका। अगली बार जब यह खाता यहाँ साइन इन करेगा, तब इसे हटा दिया जाएगा।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4571"/>
+        <location filename="../src/matrixbridge.cpp" line="4591"/>
         <source>Picture</source>
         <translation>चित्र</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4574"/>
+        <location filename="../src/matrixbridge.cpp" line="4594"/>
         <source>Video</source>
         <translation>वीडियो</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4577"/>
+        <location filename="../src/matrixbridge.cpp" line="4597"/>
         <source>Voice message</source>
         <translation>वॉइस संदेश</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4580"/>
+        <location filename="../src/matrixbridge.cpp" line="4600"/>
         <source>File</source>
         <translation>फ़ाइल</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4583"/>
+        <location filename="../src/matrixbridge.cpp" line="4603"/>
         <source>Location</source>
         <translation>स्थान</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4586"/>
+        <location filename="../src/matrixbridge.cpp" line="4606"/>
         <source>Poll</source>
         <translation>मतदान</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4586"/>
+        <location filename="../src/matrixbridge.cpp" line="4606"/>
         <source>Poll: %1</source>
         <translation>मतदान: %1</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4589"/>
+        <location filename="../src/matrixbridge.cpp" line="4609"/>
         <source>Encrypted message</source>
         <translation>एन्क्रिप्टेड संदेश</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4592"/>
+        <location filename="../src/matrixbridge.cpp" line="4612"/>
         <source>Invitation</source>
         <translation>निमंत्रण</translation>
     </message>
@@ -2815,27 +2815,38 @@
         <translation>सूत्र में</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1444"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1464"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1469"/>
+        <source>The picture could not be loaded</source>
+        <translation>चित्र लोड नहीं हो सका</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MessageRow.qml" line="1487"/>
+        <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
+        <translation>चित्र प्रतिक्रियाएँ लोड नहीं होतीं। तुम निजता में इसकी अनुमति दे सकते हो, हर चित्र के लिए एक टैप।</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MessageRow.qml" line="1492"/>
         <source>This reaction hides text and was not sent</source>
         <translation>यह प्रतिक्रिया छिपा हुआ पाठ रखती है और भेजी नहीं गई</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1583"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1646"/>
         <source>not sent</source>
         <translation>भेजा नहीं गया</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1586"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1649"/>
         <source>deletion not sent</source>
         <translation>हटाना भेजा नहीं गया</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1588"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1651"/>
         <source>edit not sent</source>
         <translation>संपादन भेजा नहीं गया</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1589"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1652"/>
         <source>edited</source>
         <translation>संपादित</translation>
     </message>
@@ -3294,69 +3305,69 @@
         <translation>चालू: संदेश दिखते ही चित्र या वीडियो लोड होता है। बंद: टैप करने पर लोड होता है — उसके पास से स्क्रॉल करना भेजने वाले के सर्वर से अनुरोध है।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="138"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="147"/>
         <source>On, a microphone sits next to the message field: hold it to record, let go to send - or tap it to record hands-free, and a second tap or seven seconds of silence sends. Off, it is not there.</source>
         <translation>चालू होने पर संदेश फ़ील्ड के बगल में माइक्रोफ़ोन होता है: रिकॉर्ड करने के लिए दबाए रखो, भेजने के लिए छोड़ दो – या हैंड्स-फ़्री रिकॉर्ड करने के लिए टैप करो, फिर दूसरा टैप या सात सेकंड की चुप्पी भेज देती है। बंद होने पर वह नहीं होता।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="296"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="305"/>
         <source>Messages and keys are stored encrypted.</source>
         <translation>संदेश और कुंजियाँ एन्क्रिप्टेड रखी जाती हैं।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="297"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="306"/>
         <source>Messages and keys lie on this device unencrypted - the encryption page says why and what can be done about it.</source>
         <translation>इस डिवाइस पर संदेश और कुंजियाँ बिना एन्क्रिप्शन के पड़ी हैं — एन्क्रिप्शन पृष्ठ बताता है क्यों और क्या किया जा सकता है।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="299"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="308"/>
         <source>Pictures, videos and documents you opened are not - they lie on the device like the ones in the gallery, readable to anybody who has it.</source>
         <translation>आपने जो चित्र, वीडियो और दस्तावेज़ खोले, वे नहीं — वे गैलरी के चित्रों की तरह उपकरण पर पड़े रहते हैं, जिसके पास उपकरण हो वह पढ़ सकता है।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="300"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="309"/>
         <source>By default they are deleted when you sign out, so save what you want to keep.</source>
         <translation>डिफ़ॉल्ट रूप से वे साइन आउट करने पर हट जाते हैं, इसलिए जो रखना है उसे पहले सहेज लें।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="301"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="310"/>
         <source>&quot;Never&quot; keeps them for good - convenient, and not recommended.</source>
         <translation>„कभी नहीं“ उन्हें हमेशा रखता है — सुविधाजनक, पर अनुशंसित नहीं।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="306"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="315"/>
         <source>Delete downloaded media</source>
         <translation>डाउनलोड किया मीडिया हटाएँ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="167"/>
-        <location filename="../qml/pages/PrivacyPage.qml" line="208"/>
-        <location filename="../qml/pages/PrivacyPage.qml" line="318"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="176"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="217"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="327"/>
         <source>Never</source>
         <translation>कभी नहीं</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="319"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="328"/>
         <source>When you sign out</source>
         <translation>साइन आउट करने पर</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="320"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="329"/>
         <source>When the app is closed</source>
         <translation>ऐप बंद होने पर</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="321"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="330"/>
         <source>As soon as the app is not in front</source>
         <translation>जैसे ही ऐप सामने न रहे</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="344"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="353"/>
         <source>Allowed callers</source>
         <translation>अनुमत कॉल करने वाले</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="389"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="398"/>
         <source>The list is encrypted and its key is not available. It can be read again after the device has been unlocked and the app restarted.</source>
         <translation>सूची एन्क्रिप्टेड है और उसकी कुंजी उपलब्ध नहीं है। डिवाइस अनलॉक करने और ऐप को दोबारा शुरू करने के बाद यह फिर पढ़ी जा सकेगी।</translation>
     </message>
@@ -3396,154 +3407,164 @@
         <translation>दूसरों की पढ़ने की स्थिति दिखाएँ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="137"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="138"/>
+        <source>Picture reactions</source>
+        <translation>चित्र प्रतिक्रियाएँ</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PrivacyPage.qml" line="139"/>
+        <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
+        <translation>चालू: चित्र वाली प्रतिक्रिया पर टैप करने से केवल वही चित्र लोड होता है। बंद: वह एक चिह्न रहती है और कुछ लोड नहीं होता। हर चित्र उस सर्वर से एक अनुरोध है जहाँ से वह आया है।</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PrivacyPage.qml" line="146"/>
         <source>Voice messages</source>
         <translation>वॉइस संदेश</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="145"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="154"/>
         <source>Tappable web links</source>
         <translation>टैप करने योग्य वेब लिंक</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="146"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="155"/>
         <source>On, a link in a message opens the browser when tapped. Off, links stay plain text.</source>
         <translation>चालू होने पर संदेश में लिंक टैप करने से ब्राउज़र खुलता है। बंद होने पर लिंक सादा पाठ रहते हैं।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="156"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="165"/>
         <source>Link previews</source>
         <translation>लिंक पूर्वावलोकन</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="157"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="166"/>
         <source>Your homeserver fetches the page and shows its title. It learns every link it is asked about; in an encrypted room that is content it otherwise never sees.</source>
         <translation>तुम्हारा होमसर्वर पेज लाता है और उसका शीर्षक दिखाता है। इससे उसे हर वह लिंक पता चलता है जिसके बारे में पूछा जाए; एन्क्रिप्टेड कक्ष में यह ऐसी सामग्री है जो वह वरना कभी नहीं देखता।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="168"/>
-        <location filename="../qml/pages/PrivacyPage.qml" line="209"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="177"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="218"/>
         <source>Only in unencrypted rooms</source>
         <translation>केवल अनएन्क्रिप्टेड कक्षों में</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="169"/>
-        <location filename="../qml/pages/PrivacyPage.qml" line="210"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="178"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="219"/>
         <source>Always</source>
         <translation>हमेशा</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="182"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="191"/>
         <source>Location</source>
         <translation>लोकेशन</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="186"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="195"/>
         <source>Share your location</source>
         <translation>अपनी लोकेशन शेयर करो</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="187"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="196"/>
         <source>On, a room&apos;s pull-down menu offers to send your position, once or live for a while. Nothing is sent unless you choose it there.</source>
         <translation>चालू होने पर, रूम का पुल-डाउन मेन्यू तुम्हारी स्थिति भेजने का विकल्प देता है, एक बार या कुछ समय के लिए लाइव। जब तक तुम वहाँ न चुनो, कुछ नहीं भेजा जाता।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="197"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="206"/>
         <source>Maps for locations</source>
         <translation>लोकेशन के लिए नक्शे</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="198"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="207"/>
         <source>Map pieces come from OpenStreetMap. Its server learns your IP address and roughly where the location lies; in an encrypted room that is content it otherwise never sees. Without a map the coordinates are shown.</source>
         <translation>नक्शे के टुकड़े OpenStreetMap से आते हैं। उसके सर्वर को तुम्हारा IP पता और मोटे तौर पर लोकेशन कहाँ है, यह पता चलता है; एन्क्रिप्टेड रूम में यह ऐसी सामग्री है जो उसे वरना कभी नहीं दिखती। नक्शे के बिना निर्देशांक दिखाए जाते हैं।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="223"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="232"/>
         <source>Camera</source>
         <translation>कैमरा</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="228"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="237"/>
         <source>Live picture in the attachment picker</source>
         <translation>अटैचमेंट चुनने में लाइव तस्वीर</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="229"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="238"/>
         <source>On, the camera cell shows what the camera sees while the picker is open. Off, the camera only runs once you tap the cell.</source>
         <translation>चालू: जब तक चयन खुला है, कैमरा टाइल दिखाती है कि कैमरा क्या देख रहा है। बंद: कैमरा तभी चलता है जब तुम टाइल पर टैप करो।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="236"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="245"/>
         <source>Voice messages as text</source>
         <translation>वॉइस संदेश टेक्स्ट के रूप में</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="240"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="249"/>
         <source>Convert voice messages to text</source>
         <translation>वॉइस संदेशों को टेक्स्ट में बदलें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="241"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="250"/>
         <source>On, a long press on a voice message offers to convert it. Nothing is converted unless you ask, and the recording never leaves this phone.</source>
         <translation>चालू होने पर वॉइस संदेश पर देर तक दबाने से उसे बदलने का विकल्प मिलता है। जब तक तुम न कहो, कुछ नहीं बदला जाता, और रिकॉर्डिंग कभी इस फ़ोन से बाहर नहीं जाती।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="254"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="263"/>
         <source>This needs a program this app does not bring, from OpenRepos, installed by you: &quot;Speech Note&quot; (about 40 MB to download, 104 MB installed), and in it the model &quot;Auto (WhisperCpp Small)&quot; (190 MB), which recognises the language of each message by itself. Only on 64-bit phones.</source>
         <translation>इसके लिए एक ऐसा प्रोग्राम चाहिए जो यह ऐप साथ नहीं लाता, OpenRepos से, जिसे तुम खुद इंस्टॉल करते हो: &quot;Speech Note&quot; (लगभग 40 MB डाउनलोड, इंस्टॉल होने पर 104 MB) और उसमें मॉडल &quot;Auto (WhisperCpp Small)&quot; (190 MB), जो हर संदेश की भाषा खुद पहचानता है। केवल 64-बिट फ़ोन पर।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="260"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="269"/>
         <source>Check</source>
         <translation>जाँचें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="276"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="285"/>
         <source>Checking. The first time can take half a minute.</source>
         <translation>जाँच हो रही है। पहली बार इसमें आधा मिनट लग सकता है।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="281"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="290"/>
         <source>On this device</source>
         <translation>इस उपकरण पर</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="307"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="316"/>
         <source>Anything deleted is fetched again when you open it.</source>
         <translation>हटाया गया खोलने पर फिर से लाया जाता है।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="339"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="348"/>
         <source>Delete media now</source>
         <translation>मीडिया अभी हटाएँ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="353"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="362"/>
         <source>They may always call. The list stays on this device.</source>
         <translation>वे हमेशा कॉल कर सकते हैं। सूची इसी उपकरण पर रहती है।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="360"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="369"/>
         <source>Matrix address</source>
         <translation>Matrix पता</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="361"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="370"/>
         <source>@name:server</source>
         <translation>@name:server</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="372"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="381"/>
         <source>Allow calls</source>
         <translation>कॉल की अनुमति दें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="388"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="397"/>
         <source>Nobody yet.</source>
         <translation>अभी कोई नहीं।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="400"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="409"/>
         <source>Remove</source>
         <translation>हटाएँ</translation>
     </message>

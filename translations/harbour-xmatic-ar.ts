@@ -2287,6 +2287,14 @@
         <source>Report</source>
         <translation>إبلاغ</translation>
     </message>
+    <message>
+        <source>The picture could not be loaded</source>
+        <translation>تعذّر تحميل الصورة</translation>
+    </message>
+    <message>
+        <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
+        <translation>لا تُحمَّل تفاعلات الصور. يمكنك السماح بذلك في الخصوصية، لمسة واحدة لكل صورة.</translation>
+    </message>
 </context>
 <context>
     <name>MoveToSpacePage</name>
@@ -2857,6 +2865,14 @@
     <message>
         <source>Off, a notification says only that messages arrived, not from whom or what. On, it shows the latest message — also on the lock screen.</source>
         <translation>إيقاف: يقول الإشعار فقط إن رسائل وصلت، لا ممن ولا ما هي. تشغيل: يعرض أحدث رسالة — على شاشة القفل أيضًا.</translation>
+    </message>
+    <message>
+        <source>Picture reactions</source>
+        <translation>تفاعلات الصور</translation>
+    </message>
+    <message>
+        <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
+        <translation>تشغيل: لمس تفاعل هو صورة يحمّل تلك الصورة وحدها. إيقاف: يبقى رمزًا ولا يُحمَّل شيء. كل صورة طلب إلى الخادم الذي جاءت منه.</translation>
     </message>
 </context>
 <context>

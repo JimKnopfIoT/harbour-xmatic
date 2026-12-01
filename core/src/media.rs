@@ -41,6 +41,9 @@ const MAX_ATTACHMENT_BYTES: u64 = 50 * 1024 * 1024;
 /// it, so anything past this is a mistake rather than an intention.
 pub const MAX_AVATAR_BYTES: u64 = 10 * 1024 * 1024;
 
+/// Largest picture reaction: a chip-sized emoji, fetched only on a tap.
+pub const MAX_REACTION_PICTURE_BYTES: u64 = 256 * 1024;
+
 /// Largest attachment this app will take in. Both halves of the check use it:
 /// what the event declares, and what the download actually weighed.
 const MAX_MEDIA_BYTES: u64 = 100 * 1024 * 1024;

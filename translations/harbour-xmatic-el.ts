@@ -2267,6 +2267,14 @@
         <source>Report</source>
         <translation>Αναφορά</translation>
     </message>
+    <message>
+        <source>The picture could not be loaded</source>
+        <translation>Δεν ήταν δυνατή η φόρτωση της εικόνας</translation>
+    </message>
+    <message>
+        <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
+        <translation>Οι αντιδράσεις με εικόνα δεν φορτώνονται. Μπορείς να το επιτρέψεις στο Απόρρητο, ένα πάτημα ανά εικόνα.</translation>
+    </message>
 </context>
 <context>
     <name>MoveToSpacePage</name>
@@ -2833,6 +2841,14 @@
     <message>
         <source>Off, a notification says only that messages arrived, not from whom or what. On, it shows the latest message — also on the lock screen.</source>
         <translation>Ανενεργό: μια ειδοποίηση λέει μόνο ότι ήρθαν μηνύματα, όχι από ποιον ή τι. Ενεργό: δείχνει το πιο πρόσφατο μήνυμα — και στην οθόνη κλειδώματος.</translation>
+    </message>
+    <message>
+        <source>Picture reactions</source>
+        <translation>Αντιδράσεις με εικόνα</translation>
+    </message>
+    <message>
+        <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
+        <translation>Ενεργό: το πάτημα σε μια αντίδραση που είναι εικόνα φορτώνει μόνο αυτήν την εικόνα. Ανενεργό: παραμένει σύμβολο και δεν φορτώνεται τίποτα. Κάθε εικόνα είναι ένα αίτημα προς τον διακομιστή από τον οποίο προέρχεται.</translation>
     </message>
 </context>
 <context>

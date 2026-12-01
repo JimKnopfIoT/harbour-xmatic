@@ -2073,38 +2073,38 @@
 <context>
     <name>MatrixBridge</name>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="140"/>
+        <location filename="../src/matrixbridge.cpp" line="142"/>
         <source>The protocol core could not be started.</source>
         <translation>协议内核无法启动。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="348"/>
+        <location filename="../src/matrixbridge.cpp" line="350"/>
         <source>Another app has set up cross-signing for this account meanwhile. Verify this device from there.</source>
         <translation>在此期间，另一个应用已为此账户设置了交叉签名。请从那里验证此设备。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="594"/>
-        <location filename="../src/matrixbridge.cpp" line="625"/>
+        <location filename="../src/matrixbridge.cpp" line="596"/>
+        <location filename="../src/matrixbridge.cpp" line="627"/>
         <source>The protocol core is not available.</source>
         <translation>协议内核不可用。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="909"/>
-        <location filename="../src/matrixbridge.cpp" line="948"/>
-        <location filename="../src/matrixbridge.cpp" line="964"/>
+        <location filename="../src/matrixbridge.cpp" line="911"/>
+        <location filename="../src/matrixbridge.cpp" line="950"/>
+        <location filename="../src/matrixbridge.cpp" line="966"/>
         <source>Enter a homeserver first.</source>
         <translation>请先输入主服务器。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="930"/>
+        <location filename="../src/matrixbridge.cpp" line="932"/>
         <source>Enter username and password first.</source>
         <translation>请先输入用户名和密码。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SpaceColourPage.qml" line="57"/>
-        <location filename="../src/matrixbridge.cpp" line="259"/>
-        <location filename="../src/matrixbridge.cpp" line="2014"/>
-        <location filename="../src/matrixbridge.cpp" line="2029"/>
+        <location filename="../src/matrixbridge.cpp" line="261"/>
+        <location filename="../src/matrixbridge.cpp" line="2016"/>
+        <location filename="../src/matrixbridge.cpp" line="2031"/>
         <source>The stored lists cannot be read right now.</source>
         <translation>暂时无法读取已保存的名单。</translation>
     </message>
@@ -2114,83 +2114,83 @@
         <translation>网关必须是 https URL。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2275"/>
+        <location filename="../src/matrixbridge.cpp" line="2277"/>
         <source>Enter your recovery key first.</source>
         <translation>请先输入你的恢复密钥。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2512"/>
+        <location filename="../src/matrixbridge.cpp" line="2514"/>
         <source>This picture could not be made smaller, and it carries metadata such as where it was taken, so it was not sent. Send it at original resolution to send it as it is.</source>
         <translation>这张图片无法缩小，且包含元数据（例如拍摄地点），因此未发送。若要按原样发送，请以原始分辨率发送。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2665"/>
-        <location filename="../src/matrixbridge.cpp" line="2693"/>
+        <location filename="../src/matrixbridge.cpp" line="2667"/>
+        <location filename="../src/matrixbridge.cpp" line="2695"/>
         <source>The file could not be saved.</source>
         <translation>文件无法保存。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="3116"/>
+        <location filename="../src/matrixbridge.cpp" line="3136"/>
         <source>The homeserver did not return a login page.</source>
         <translation>主服务器没有返回登录页面。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="3149"/>
+        <location filename="../src/matrixbridge.cpp" line="3169"/>
         <source>The homeserver did not return a sign-in code.</source>
         <translation>主服务器没有返回登录代码。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4131"/>
+        <location filename="../src/matrixbridge.cpp" line="4151"/>
         <source>Your session has ended. Please sign in again.</source>
         <translation>你的会话已结束，请重新登录。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4294"/>
+        <location filename="../src/matrixbridge.cpp" line="4314"/>
         <source>The push registration could not be removed from the homeserver. It is removed the next time this account signs in here.</source>
         <translation>无法从主服务器移除推送注册。此账户下次在这里登录时会将其移除。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4571"/>
+        <location filename="../src/matrixbridge.cpp" line="4591"/>
         <source>Picture</source>
         <translation>图片</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4574"/>
+        <location filename="../src/matrixbridge.cpp" line="4594"/>
         <source>Video</source>
         <translation>视频</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4577"/>
+        <location filename="../src/matrixbridge.cpp" line="4597"/>
         <source>Voice message</source>
         <translation>语音消息</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4580"/>
+        <location filename="../src/matrixbridge.cpp" line="4600"/>
         <source>File</source>
         <translation>文件</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4583"/>
+        <location filename="../src/matrixbridge.cpp" line="4603"/>
         <source>Location</source>
         <translation>位置</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4586"/>
+        <location filename="../src/matrixbridge.cpp" line="4606"/>
         <source>Poll</source>
         <translation>投票</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4586"/>
+        <location filename="../src/matrixbridge.cpp" line="4606"/>
         <source>Poll: %1</source>
         <translation>投票：%1</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4589"/>
+        <location filename="../src/matrixbridge.cpp" line="4609"/>
         <source>Encrypted message</source>
         <translation>加密消息</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4592"/>
+        <location filename="../src/matrixbridge.cpp" line="4612"/>
         <source>Invitation</source>
         <translation>邀请</translation>
     </message>
@@ -2810,27 +2810,38 @@
         <translation>在话题中</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1444"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1464"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1469"/>
+        <source>The picture could not be loaded</source>
+        <translation>无法加载图片</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MessageRow.qml" line="1487"/>
+        <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
+        <translation>图片回应不会加载。你可以在隐私中允许，每张图片点按一次。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MessageRow.qml" line="1492"/>
         <source>This reaction hides text and was not sent</source>
         <translation>该回应隐藏了文字，未发送</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1583"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1646"/>
         <source>not sent</source>
         <translation>未发送</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1586"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1649"/>
         <source>deletion not sent</source>
         <translation>删除未发送</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1588"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1651"/>
         <source>edit not sent</source>
         <translation>编辑未发送</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1589"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1652"/>
         <source>edited</source>
         <translation>已编辑</translation>
     </message>
@@ -3288,69 +3299,69 @@
         <translation>开启时，消息出现即加载图片或视频。关闭时，点按才加载——滚动经过就是向发送者的服务器发出请求。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="138"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="147"/>
         <source>On, a microphone sits next to the message field: hold it to record, let go to send - or tap it to record hands-free, and a second tap or seven seconds of silence sends. Off, it is not there.</source>
         <translation>开启时，消息输入框旁有一个麦克风：按住录音，松开发送；或点按开始免提录音，再点一次或静音七秒即发送。关闭时不显示。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="296"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="305"/>
         <source>Messages and keys are stored encrypted.</source>
         <translation>消息和密钥以加密方式保存。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="297"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="306"/>
         <source>Messages and keys lie on this device unencrypted - the encryption page says why and what can be done about it.</source>
         <translation>本机上的消息和密钥未加密存放——加密页面说明原因以及可以怎么办。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="299"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="308"/>
         <source>Pictures, videos and documents you opened are not - they lie on the device like the ones in the gallery, readable to anybody who has it.</source>
         <translation>你打开过的图片、视频和文档则不是——它们像相册里的照片一样留在设备上，任何拿到设备的人都能读取。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="300"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="309"/>
         <source>By default they are deleted when you sign out, so save what you want to keep.</source>
         <translation>默认情况下，它们会在你退出登录时删除，所以想留下的请先保存。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="301"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="310"/>
         <source>&quot;Never&quot; keeps them for good - convenient, and not recommended.</source>
         <translation>“从不”会永久保留它们——方便，但不建议。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="306"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="315"/>
         <source>Delete downloaded media</source>
         <translation>删除已下载的媒体</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="167"/>
-        <location filename="../qml/pages/PrivacyPage.qml" line="208"/>
-        <location filename="../qml/pages/PrivacyPage.qml" line="318"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="176"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="217"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="327"/>
         <source>Never</source>
         <translation>从不</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="319"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="328"/>
         <source>When you sign out</source>
         <translation>退出登录时</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="320"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="329"/>
         <source>When the app is closed</source>
         <translation>关闭应用时</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="321"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="330"/>
         <source>As soon as the app is not in front</source>
         <translation>应用一离开前台</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="344"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="353"/>
         <source>Allowed callers</source>
         <translation>允许来电的人</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="389"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="398"/>
         <source>The list is encrypted and its key is not available. It can be read again after the device has been unlocked and the app restarted.</source>
         <translation>该列表已加密，其密钥当前不可用。解锁设备并重启应用后即可再次读取。</translation>
     </message>
@@ -3390,154 +3401,164 @@
         <translation>显示他人的已读状态</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="137"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="138"/>
+        <source>Picture reactions</source>
+        <translation>图片回应</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PrivacyPage.qml" line="139"/>
+        <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
+        <translation>开启：点按一个图片回应只会加载这一张图片。关闭：它保持为符号，不加载任何内容。每张图片都是对其来源服务器的一次请求。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PrivacyPage.qml" line="146"/>
         <source>Voice messages</source>
         <translation>语音消息</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="145"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="154"/>
         <source>Tappable web links</source>
         <translation>可点击的网址</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="146"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="155"/>
         <source>On, a link in a message opens the browser when tapped. Off, links stay plain text.</source>
         <translation>开启时，点击消息中的链接会打开浏览器；关闭时链接保持纯文本。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="156"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="165"/>
         <source>Link previews</source>
         <translation>链接预览</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="157"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="166"/>
         <source>Your homeserver fetches the page and shows its title. It learns every link it is asked about; in an encrypted room that is content it otherwise never sees.</source>
         <translation>你的主服务器会获取该页面并显示其标题。它由此得知每一个被询问的链接；在加密房间里，这是它本来永远看不到的内容。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="168"/>
-        <location filename="../qml/pages/PrivacyPage.qml" line="209"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="177"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="218"/>
         <source>Only in unencrypted rooms</source>
         <translation>仅在未加密的房间</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="169"/>
-        <location filename="../qml/pages/PrivacyPage.qml" line="210"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="178"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="219"/>
         <source>Always</source>
         <translation>总是</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="182"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="191"/>
         <source>Location</source>
         <translation>位置</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="186"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="195"/>
         <source>Share your location</source>
         <translation>共享你的位置</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="187"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="196"/>
         <source>On, a room&apos;s pull-down menu offers to send your position, once or live for a while. Nothing is sent unless you choose it there.</source>
         <translation>开启后，房间的下拉菜单会提供发送你的位置的选项，可以发送一次，也可以实时共享一段时间。除非你在那里选择，否则不会发送任何内容。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="197"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="206"/>
         <source>Maps for locations</source>
         <translation>位置地图</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="198"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="207"/>
         <source>Map pieces come from OpenStreetMap. Its server learns your IP address and roughly where the location lies; in an encrypted room that is content it otherwise never sees. Without a map the coordinates are shown.</source>
         <translation>地图图块来自 OpenStreetMap。它的服务器会得知你的 IP 地址以及该位置的大致所在；在加密房间中，这是它原本永远看不到的内容。没有地图时会显示坐标。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="223"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="232"/>
         <source>Camera</source>
         <translation>相机</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="228"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="237"/>
         <source>Live picture in the attachment picker</source>
         <translation>附件选择器中的实时画面</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="229"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="238"/>
         <source>On, the camera cell shows what the camera sees while the picker is open. Off, the camera only runs once you tap the cell.</source>
         <translation>开启时，选择器打开期间相机格子会显示相机看到的画面。关闭时，只有点按格子后相机才会启动。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="236"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="245"/>
         <source>Voice messages as text</source>
         <translation>语音消息转文字</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="240"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="249"/>
         <source>Convert voice messages to text</source>
         <translation>将语音消息转换为文字</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="241"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="250"/>
         <source>On, a long press on a voice message offers to convert it. Nothing is converted unless you ask, and the recording never leaves this phone.</source>
         <translation>开启时，长按语音消息可选择转换。只有你要求时才会转换，录音永远不会离开这部手机。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="254"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="263"/>
         <source>This needs a program this app does not bring, from OpenRepos, installed by you: &quot;Speech Note&quot; (about 40 MB to download, 104 MB installed), and in it the model &quot;Auto (WhisperCpp Small)&quot; (190 MB), which recognises the language of each message by itself. Only on 64-bit phones.</source>
         <translation>这需要一个本应用不自带的程序，需你自己从 OpenRepos 安装：“Speech Note”（下载约 40 MB，安装后 104 MB），以及其中的模型“Auto (WhisperCpp Small)”（190 MB），它会自动识别每条消息的语言。仅限 64 位手机。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="260"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="269"/>
         <source>Check</source>
         <translation>检查</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="276"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="285"/>
         <source>Checking. The first time can take half a minute.</source>
         <translation>正在检查。第一次可能需要半分钟。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="281"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="290"/>
         <source>On this device</source>
         <translation>在本设备上</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="307"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="316"/>
         <source>Anything deleted is fetched again when you open it.</source>
         <translation>被删除的内容会在你打开时重新获取。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="339"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="348"/>
         <source>Delete media now</source>
         <translation>立即删除媒体</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="353"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="362"/>
         <source>They may always call. The list stays on this device.</source>
         <translation>他们随时可以来电。名单只留在本设备上。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="360"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="369"/>
         <source>Matrix address</source>
         <translation>Matrix 地址</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="361"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="370"/>
         <source>@name:server</source>
         <translation>@name:server</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="372"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="381"/>
         <source>Allow calls</source>
         <translation>允许通话</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="388"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="397"/>
         <source>Nobody yet.</source>
         <translation>还没有人。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="400"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="409"/>
         <source>Remove</source>
         <translation>移除</translation>
     </message>

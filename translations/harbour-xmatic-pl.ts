@@ -2272,6 +2272,14 @@
         <source>Report</source>
         <translation>Zgłoś</translation>
     </message>
+    <message>
+        <source>The picture could not be loaded</source>
+        <translation>Nie udało się wczytać obrazka</translation>
+    </message>
+    <message>
+        <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
+        <translation>Reakcje obrazkowe nie są wczytywane. Możesz na to zezwolić w Prywatność, jedno dotknięcie na obrazek.</translation>
+    </message>
 </context>
 <context>
     <name>MoveToSpacePage</name>
@@ -2839,6 +2847,14 @@
     <message>
         <source>Off, a notification says only that messages arrived, not from whom or what. On, it shows the latest message — also on the lock screen.</source>
         <translation>Wyłączone: powiadomienie mówi tylko, że przyszły wiadomości, nie od kogo ani jakie. Włączone: pokazuje najnowszą wiadomość — także na ekranie blokady.</translation>
+    </message>
+    <message>
+        <source>Picture reactions</source>
+        <translation>Reakcje obrazkowe</translation>
+    </message>
+    <message>
+        <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
+        <translation>Włączone: dotknięcie reakcji, która jest obrazkiem, wczytuje tylko ten jeden obrazek. Wyłączone: pozostaje symbolem i nic nie jest wczytywane. Każdy obrazek to zapytanie do serwera, z którego pochodzi.</translation>
     </message>
 </context>
 <context>

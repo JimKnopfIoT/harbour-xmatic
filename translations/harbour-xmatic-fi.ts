@@ -2267,6 +2267,14 @@
         <source>Report</source>
         <translation>Ilmoita</translation>
     </message>
+    <message>
+        <source>The picture could not be loaded</source>
+        <translation>Kuvaa ei voitu ladata</translation>
+    </message>
+    <message>
+        <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
+        <translation>Kuvareaktioita ei ladata. Voit sallia sen kohdassa Yksityisyys, yksi napautus kuvaa kohden.</translation>
+    </message>
 </context>
 <context>
     <name>MoveToSpacePage</name>
@@ -2833,6 +2841,14 @@
     <message>
         <source>Off, a notification says only that messages arrived, not from whom or what. On, it shows the latest message — also on the lock screen.</source>
         <translation>Pois: ilmoitus kertoo vain, että viestejä on tullut, ei keneltä tai mitä. Päällä: se näyttää uusimman viestin – myös lukitusnäytöllä.</translation>
+    </message>
+    <message>
+        <source>Picture reactions</source>
+        <translation>Kuvareaktiot</translation>
+    </message>
+    <message>
+        <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
+        <translation>Päällä: reaktion napauttaminen lataa juuri sen yhden kuvan, jos reaktio on kuva. Pois: se pysyy symbolina, eikä mitään ladata. Jokainen kuva on pyyntö palvelimelle, jolta se on peräisin.</translation>
     </message>
 </context>
 <context>
