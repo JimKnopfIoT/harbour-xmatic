@@ -4,6 +4,8 @@
 #include <QAtomicInt>
 #include <memory>
 #include <QObject>
+
+#include <atomic>
 #include <QByteArray>
 #include <QTimer>
 #include <QImage>
@@ -52,6 +54,16 @@ class CallEngine : public QObject
     /// The camera's pictures come from the page's own viewfinder instead: on some
     /// devices the camera gives nothing to a surface in plain memory.
     Q_PROPERTY(bool gpuCapture READ gpuCapture NOTIFY callChanged)
+    /// The call runs over MatrixRTC: the camera can come and go during it.
+    Q_PROPERTY(bool native READ native NOTIFY callChanged)
+    /// The camera can be switched now: a native call, or one still choosing its wire.
+    Q_PROPERTY(bool videoSwitchable READ videoSwitchable NOTIFY callChanged)
+    /// The lenses a native call can switch between (CameraSource::lenses) and
+    /// the one in use; empty while the camera is off.
+    Q_PROPERTY(QVariantList lenses READ lenses NOTIFY callChanged)
+    Q_PROPERTY(QString lens READ lens NOTIFY callChanged)
+    /// The other side sends a picture: an invitation to switch our camera on.
+    Q_PROPERTY(bool remoteCamera READ remoteCamera NOTIFY callChanged)
 
 public:
     explicit CallEngine(QObject *parent = nullptr);
@@ -96,6 +108,16 @@ public:
     /// Loudspeaker or earpiece. Each call starts on the earpiece, a video call
     /// on the loudspeaker.
     Q_INVOKABLE void setSpeaker(bool on);
+
+    /// Camera on or off during a native call; a classic call keeps what it began with.
+    Q_INVOKABLE void setVideo(bool on);
+    /// Switches to `device` during a native call, switching the camera on if off.
+    Q_INVOKABLE void setLens(const QString &device);
+    QVariantList lenses() const;
+    QString lens() const { return m_withVideo ? m_camera.device() : QString(); }
+    bool native() const { return m_native; }
+    bool videoSwitchable() const { return m_native || m_picking; }
+    bool remoteCamera() const { return m_remoteCamera; }
 
     /// Tells the engine how the phone is being held, so the picture it sends
     /// stays upright. Takes a Silica Orientation value.
@@ -149,6 +171,28 @@ public:
     void onRemoteHangup(const QString &roomId, const QString &sender, const QString &callId,
                         const QString &partyId, bool reject);
 
+    // MatrixRTC (src/nativecall.cpp): same page, ringtone and router, other wire.
+    /// The core's answer to `rtc.pick`: native or classic for the waiting call.
+    /// `peerRtc`: the other side has used MatrixRTC here, so a classic ring may
+    /// never reach it.
+    void onNativePicked(const QString &roomId, bool native, bool peerRtc = false);
+    void onNativeRing(const QString &roomId, const QString &sender, const QString &eventId,
+                      bool video, bool show, bool audible, qint64 lifetimeMs);
+    /// The core's frame callback (xm_core_set_frame_callback), `user` this
+    /// engine. Any thread; copies, then queues the newest per kind.
+    static void nativeFrameArrived(void *user, unsigned kind, const unsigned char *data,
+                                   size_t length, unsigned width, unsigned height,
+                                   unsigned format, unsigned rotation);
+    void onNativeState(const QString &roomId, const QString &state, const QString &reason,
+                       bool encrypted);
+    /// A membership changed: the caller left, or another own device joined.
+    void onNativeMember(const QString &roomId, const QString &sender, bool live,
+                        const QString &ownUser);
+    /// The command failed before any state came back.
+    void onNativeFailed(const QString &command);
+    /// The other side switched its camera on or off.
+    void onNativeRemoteVideo(bool on);
+
 signals:
     void statusChanged();
     void failureChanged();
@@ -179,6 +223,17 @@ signals:
     void incomingCall(const QString &roomId, const QString &peer, bool audible);
     /// The relay credentials are expired or were never read.
     void relayRefreshNeeded();
+
+    // MatrixRTC commands, for the bridge to send.
+    void nativePickNeeded(const QString &roomId);
+    void nativeStartReady(const QString &roomId, bool answer, bool video);
+    /// One camera frame for the core: `format` and `rotation` as frames.rs names them.
+    void nativeCameraFrame(const QByteArray &data, int width, int height, int format,
+                           int rotation);
+    void nativeHangupReady();
+    void nativeDeclineReady(const QString &roomId, const QString &eventId);
+    void nativeMuteReady(bool muted);
+    void nativeVideoReady(bool on);
 
 // Every slot taking `generation` is queued from a GStreamer thread; one from a
 // torn-down pipeline is dropped.
@@ -233,6 +288,14 @@ private:
     void applyRemoteDescription(const QString &sdp, bool isOffer);
     void tearDown();
     void stopQuietly();
+    void nativeAccept(bool withVideo);
+    /// The ring goes out: now, or once the short choice between voice and video is over.
+    void nativeDial();
+    bool pushNativeCameraFrame(const QByteArray &data, int width, int height,
+                               const QString &format);
+    Q_INVOKABLE void deliverNativeFrame(int kind, const QByteArray &planes, int width, int height);
+    void nativeHangUp();
+    void endNative(const QString &status);
     void setStatus(const QString &status);
     void setFailure(const QString &failure);
     /// Asks webrtcbin for the offer. Called from the negotiation signal, or
@@ -256,6 +319,21 @@ private:
     bool m_speaker = false;
     /// True while this side is the caller, which decides offer versus answer.
     bool m_isCaller = false;
+    /// The current call runs over MatrixRTC, not m.call.
+    bool m_native = false;
+    /// A placed call waits for `rtc.pick`.
+    bool m_picking = false;
+    bool m_pickVideo = false;
+    QString m_ringEventId;
+    /// A native call waits a moment before it rings, so a camera tap makes it video.
+    bool m_dialPending = false;
+    int m_dialSerial = 0;
+    int m_nativeCameraFrames = 0;
+    bool m_remoteCamera = false;
+    /// The lens the next camera opens with; empty for the front one.
+    QString m_lens;
+    /// One queued frame per kind (remote, self): the newest wins, none pile up.
+    std::atomic<bool> m_nativeFramePending[3] = {};
     /// The answering party the caller took; later answers are ignored.
     QString m_selectedParty;
     QString m_inviteVersion;

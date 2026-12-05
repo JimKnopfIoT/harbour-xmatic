@@ -16,12 +16,12 @@
         <translation>A native Matrix client for Sailfish OS: encrypted rooms, spaces, voice and video calls.</translation>
     </message>
     <message>
-        <source>License: Apache 2.0</source>
-        <translation>License: Apache 2.0</translation>
-    </message>
-    <message>
         <source>Source code</source>
         <translation>Source code</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>License: %1</translation>
     </message>
 </context>
 <context>
@@ -584,6 +584,38 @@
     <message>
         <source>declined on another device</source>
         <translation>declined on another device</translation>
+    </message>
+    <message>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>connected — not end-to-end encrypted</translation>
+    </message>
+    <message>
+        <source>ringing</source>
+        <translation>ringing</translation>
+    </message>
+    <message>
+        <source>declined</source>
+        <translation>declined</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>no answer</translation>
+    </message>
+    <message>
+        <source>the call could not be connected</source>
+        <translation>the call could not be connected</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>the other side may only take calls through a call server, which your homeserver does not offer</translation>
+    </message>
+    <message>
+        <source>no camera</source>
+        <translation>no camera</translation>
+    </message>
+    <message>
+        <source>tap the camera to make it a video call</source>
+        <translation>tap the camera to make it a video call</translation>
     </message>
 </context>
 <context>
@@ -3960,10 +3992,6 @@
     <message>
         <source>Call</source>
         <translation>Call</translation>
-    </message>
-    <message>
-        <source>Video call</source>
-        <translation>Video call</translation>
     </message>
     <message>
         <source>Back to the call</source>

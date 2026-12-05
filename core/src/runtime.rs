@@ -26,6 +26,7 @@ use crate::linkpreview;
 use crate::location;
 use crate::leftrooms;
 use crate::poll;
+use crate::rtc;
 use crate::pushrules;
 use crate::roomsettings;
 use crate::sendqueue;
@@ -850,6 +851,18 @@ async fn handle(state: Arc<State>, command: Command) {
         | Command::RoomAdminKnock { .. }
         | Command::RoomAdminRedactRecent { .. } => {
             roomadmin::handle(command, state.client().await, &state.sink).await
+        }
+        // core/src/rtc/. The call's room stays subscribed while it runs.
+        Command::RtcStart { ref room_id, .. } => {
+            hold_call_room(&state, room_id, RTC_CALL_ID).await;
+            rtc::handle(command, state.client().await, &state.sink).await
+        }
+        Command::RtcHangup { .. } => {
+            rtc::handle(command, state.client().await, &state.sink).await;
+            release_call_room(&state, RTC_CALL_ID).await;
+        }
+        Command::RtcPick { .. } | Command::RtcMute { .. } | Command::RtcVideo { .. } | Command::RtcDecline { .. } => {
+            rtc::handle(command, state.client().await, &state.sink).await
         }
         // core/src/report.rs.
         Command::ReportInvite { .. } | Command::ReportEvent { .. } | Command::ReportUser { .. } => {

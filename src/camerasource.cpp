@@ -2,6 +2,7 @@
 
 #include <QCamera>
 #include <QCameraInfo>
+#include <QVariantMap>
 #include <QCameraViewfinderSettings>
 #include <QVideoFrame>
 #include <QVideoSurfaceFormat>
@@ -141,16 +142,60 @@ bool CameraSource::isAvailable()
     return !QCameraInfo::defaultCamera().isNull();
 }
 
-void CameraSource::open()
+QVariantList CameraSource::lenses()
+{
+    // The main back camera is device "0" on Sailfish's adaptations, as other
+    // camera apps on the platform read it; the other back ones are wider.
+    QVariantList front;
+    QVariantList wide;
+    QVariantList main;
+    const QList<QCameraInfo> cameras = QCameraInfo::availableCameras();
+    QString mainDevice;
+    for (const QCameraInfo &camera : cameras) {
+        if (camera.position() == QCamera::BackFace
+            && (mainDevice.isEmpty() || camera.deviceName() == QLatin1String("0"))) {
+            mainDevice = camera.deviceName();
+        }
+    }
+    for (const QCameraInfo &camera : cameras) {
+        QVariantMap lens;
+        lens.insert(QStringLiteral("device"), camera.deviceName());
+        if (camera.position() == QCamera::FrontFace) {
+            if (!front.isEmpty()) {
+                continue;
+            }
+            lens.insert(QStringLiteral("kind"), QStringLiteral("front"));
+            front.append(lens);
+        } else if (camera.deviceName() == mainDevice) {
+            lens.insert(QStringLiteral("kind"), QStringLiteral("main"));
+            main.append(lens);
+        } else if (wide.isEmpty()) {
+            lens.insert(QStringLiteral("kind"), QStringLiteral("wide"));
+            wide.append(lens);
+        }
+    }
+    return front + wide + main;
+}
+
+void CameraSource::open(const QString &device)
 {
     if (m_camera) {
         return;
     }
 
-    // The front camera is the one a video call wants.
+    // The named one, else the front camera: the one a video call wants.
     QCameraInfo chosen;
     const QList<QCameraInfo> cameras = QCameraInfo::availableCameras();
     for (const QCameraInfo &camera : cameras) {
+        if (!device.isEmpty() && camera.deviceName() == device) {
+            chosen = camera;
+            break;
+        }
+    }
+    for (const QCameraInfo &camera : cameras) {
+        if (!chosen.isNull()) {
+            break;
+        }
         if (camera.position() == QCamera::FrontFace) {
             chosen = camera;
             break;
@@ -160,9 +205,17 @@ void CameraSource::open()
         chosen = cameras.first();
     }
     for (const QCameraInfo &camera : cameras) {
-        qInfo("xmatic: camera %s, position %d",
-              qPrintable(camera.deviceName()), int(camera.position()));
+        qInfo("xmatic: camera %s, position %d, sensor %d, %s",
+              qPrintable(camera.deviceName()), int(camera.position()), camera.orientation(),
+              qPrintable(camera.description()));
     }
+    m_device = chosen.isNull() ? QString() : chosen.deviceName();
+    m_front = chosen.isNull() || chosen.position() != QCamera::BackFace;
+    // Sailfish's camera layer reports the mounting the other way round to
+    // Android's (J2: front 90, back 270); turned back here. Unsaid: front 270, back 90.
+    m_sensorOrientation = chosen.isNull() || chosen.orientation() == 0
+        ? (m_front ? 270 : 90)
+        : (360 - chosen.orientation()) % 360;
 
     if (chosen.isNull()) {
         // Nothing enumerated: fall back to whatever the platform considers its

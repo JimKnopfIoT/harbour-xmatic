@@ -16,12 +16,12 @@
         <translation>Natív Matrix-kliens Sailfish OS-re: titkosított szobák, terek, hang- és videohívások.</translation>
     </message>
     <message>
-        <source>License: Apache 2.0</source>
-        <translation>Licenc: Apache 2.0</translation>
-    </message>
-    <message>
         <source>Source code</source>
         <translation>Forráskód</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>Licenc: %1</translation>
     </message>
 </context>
 <context>
@@ -583,6 +583,38 @@
     <message>
         <source>declined on another device</source>
         <translation>elutasítva egy másik eszközön</translation>
+    </message>
+    <message>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>csatlakozva — nincs végponttól végpontig titkosítás</translation>
+    </message>
+    <message>
+        <source>ringing</source>
+        <translation>cseng</translation>
+    </message>
+    <message>
+        <source>declined</source>
+        <translation>elutasítva</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>nincs válasz</translation>
+    </message>
+    <message>
+        <source>the call could not be connected</source>
+        <translation>A hívás nem jött létre</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>lehet, hogy a másik fél csak hívásszerveren keresztül fogad hívásokat, amit a kiszolgálód nem biztosít</translation>
+    </message>
+    <message>
+        <source>no camera</source>
+        <translation>nincs kamera</translation>
+    </message>
+    <message>
+        <source>tap the camera to make it a video call</source>
+        <translation>koppints a kamerára, hogy videohívás legyen belőle</translation>
     </message>
 </context>
 <context>
@@ -3949,10 +3981,6 @@
     <message>
         <source>Call</source>
         <translation>Hívás</translation>
-    </message>
-    <message>
-        <source>Video call</source>
-        <translation>Videohívás</translation>
     </message>
     <message>
         <source>Back to the call</source>

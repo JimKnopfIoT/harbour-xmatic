@@ -16,12 +16,12 @@
         <translation>Um cliente Matrix nativo para Sailfish OS: salas cifradas, espaços, chamadas de voz e vídeo.</translation>
     </message>
     <message>
-        <source>License: Apache 2.0</source>
-        <translation>Licença: Apache 2.0</translation>
-    </message>
-    <message>
         <source>Source code</source>
         <translation>Código-fonte</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>Licença: %1</translation>
     </message>
 </context>
 <context>
@@ -584,6 +584,38 @@
     <message>
         <source>declined on another device</source>
         <translation>recusada noutro dispositivo</translation>
+    </message>
+    <message>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>ligada — sem encriptação de ponta a ponta</translation>
+    </message>
+    <message>
+        <source>ringing</source>
+        <translation>a tocar</translation>
+    </message>
+    <message>
+        <source>declined</source>
+        <translation>recusada</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>sem resposta</translation>
+    </message>
+    <message>
+        <source>the call could not be connected</source>
+        <translation>Não foi possível estabelecer a chamada</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>o outro lado talvez só aceite chamadas através de um servidor de chamadas, e o teu servidor não o oferece</translation>
+    </message>
+    <message>
+        <source>no camera</source>
+        <translation>sem câmara</translation>
+    </message>
+    <message>
+        <source>tap the camera to make it a video call</source>
+        <translation>toca na câmara para transformar a chamada numa videochamada</translation>
     </message>
 </context>
 <context>
@@ -3960,10 +3992,6 @@
     <message>
         <source>Call</source>
         <translation>Chamada</translation>
-    </message>
-    <message>
-        <source>Video call</source>
-        <translation>Videochamada</translation>
     </message>
     <message>
         <source>Back to the call</source>

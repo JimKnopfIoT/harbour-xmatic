@@ -16,12 +16,12 @@
         <translation>Savoji Matrix programėlė Sailfish OS: šifruoti kambariai, erdvės, balso ir vaizdo skambučiai.</translation>
     </message>
     <message>
-        <source>License: Apache 2.0</source>
-        <translation>Licencija: Apache 2.0</translation>
-    </message>
-    <message>
         <source>Source code</source>
         <translation>Pirminis kodas</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>Licencija: %1</translation>
     </message>
 </context>
 <context>
@@ -585,6 +585,38 @@
     <message>
         <source>declined on another device</source>
         <translation>atmesta kitame įrenginyje</translation>
+    </message>
+    <message>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>prijungta — nėra užšifruota nuo galo iki galo</translation>
+    </message>
+    <message>
+        <source>ringing</source>
+        <translation>skamba</translation>
+    </message>
+    <message>
+        <source>declined</source>
+        <translation>atmestas</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>niekas neatsiliepė</translation>
+    </message>
+    <message>
+        <source>the call could not be connected</source>
+        <translation>Nepavyko užmegzti skambučio</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>kita pusė gal priima skambučius tik per skambučių serverį, kurio tavo serveris neteikia</translation>
+    </message>
+    <message>
+        <source>no camera</source>
+        <translation>nėra kameros</translation>
+    </message>
+    <message>
+        <source>tap the camera to make it a video call</source>
+        <translation>paspausk kamerą, kad skambutis taptų vaizdo skambučiu</translation>
     </message>
 </context>
 <context>
@@ -3971,10 +4003,6 @@
     <message>
         <source>Call</source>
         <translation>Skambutis</translation>
-    </message>
-    <message>
-        <source>Video call</source>
-        <translation>Vaizdo skambutis</translation>
     </message>
     <message>
         <source>Back to the call</source>

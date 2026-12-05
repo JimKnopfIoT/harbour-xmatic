@@ -94,9 +94,16 @@ repository.
   than carried by every row
 * Deleting a message takes a countdown, the way leaving a room does
 * A share target for the system's share dialog, running or not
-* Voice and video calls over WebRTC. The media is encrypted between the two
-  devices either way; in an encrypted room the signalling is too, which is what
-  makes the call end-to-end and not merely encrypted on the wire
+* Voice and video calls in direct chats over **MatrixRTC**, the way Element X
+  calls today: native, no web view, every frame end-to-end encrypted with keys
+  that go only to devices their owner has cross-signed. Start a call, tap the
+  camera within two seconds and it rings as a video call; switch the camera on
+  and off at any time, long-press it to pick the front, wide or main lens. The
+  loudspeaker and the camera go together: at the ear the camera goes off
+  (aarch64; see "Calls and your homeserver" below)
+* Classic 1:1 calls (`m.call`) as before, for clients that still speak them and
+  for homeservers without a call server — and on armv7hl, where there is no
+  WebRTC build for the native calls
 * Thirty-two interface languages, picked in the app rather than only by the
   phone's setting
 
@@ -123,9 +130,10 @@ its colours from the one you use.
 * **Homeservers that sign in through their own web page (SSO).** OAuth 2.0 /
   MAS, the device code and the password flow work; the SSO redirect does not,
   and the login page says so.
-* **Clients that only speak MatrixRTC.** They dropped the classic 1:1 call
-  flow (MSC2746); where a client still offers the legacy button, that one
-  interoperates.
+* **Group calls.** Native calls work in direct chats; a call in a room with
+  more people is the next step.
+* **MatrixRTC on armv7hl** (Sailfish OS 4.6). The WebRTC library is built for
+  64-bit only; those phones call classically.
 * Received video is converted frame by frame on the CPU — functional, but not
   as smooth as the outgoing direction. No GStreamer sink on this device draws
   into a QML scene.
@@ -175,6 +183,37 @@ its colours from the one you use.
   canceller (webrtc-audio-processing and abseil, fetched at pinned hashes)
 * A homeserver supporting Simplified Sliding Sync (MSC4186) — Synapse 1.114 or
   newer
+* clang 21 or newer on the host, for the WebRTC part of native calls (aarch64);
+  the prebuilt WebRTC library is fetched from LiveKit's releases at build time
+
+### Calls and your homeserver
+
+Native calls (MatrixRTC) need a **call server** at your homeserver: a LiveKit
+SFU plus its token service, announced in `/.well-known/matrix/client` as
+`org.matrix.msc4143.rtc_foci` or through `/_matrix/client/v1/rtc/transports`.
+Without one, xmatic falls back to a classic call — which Element X no longer
+answers.
+
+* **Big public servers** such as matrix.org already have one; nothing to do.
+* **Your own server with matrix-docker-ansible-deploy:** set
+  `matrix_rtc_enabled: true` in `vars.yml` and run `just install-all`. That
+  brings LiveKit, the token service and Synapse's delayed events (MSC4140).
+* **Open these ports** in the server's firewall, or the media never connects
+  (the call then hangs at "connecting"):
+
+  | Port | Protocol | Used for |
+  |---|---|---|
+  | 7881 | TCP | ICE over TCP |
+  | 7882 | UDP | ICE (UDP mux) |
+  | 3479 | UDP | TURN |
+  | 5350 | TCP | TURN over TCP |
+  | 30000–30020 | UDP | TURN relay range |
+
+* **Recommended:** delayed events (MSC4140). Without them a call still works,
+  but if the app is killed mid-call the room shows the call as running until
+  the membership expires. matrix.org has them switched off.
+* **For classic calls** a TURN server (coturn) with its own ports open is still
+  worth having.
 
 ### Rooms missing from the list
 
@@ -259,13 +298,17 @@ Commands go into the core as JSON; events come back as JSON through one
 callback. That callback fires on a tokio thread, so the C++ side only hops into
 the Qt loop with a queued `QMetaObject::invokeMethod`. The SDK's `VectorDiff`
 streams map one-to-one onto `QAbstractListModel` insert/remove/change signals —
-that mapping is the whole reason for this design. The FFI surface is six C
-functions; everything else is a JSON message type.
+that mapping is the whole reason for this design. The FFI surface is eight C
+functions: six carry JSON messages, two carry the raw video frames of native
+MatrixRTC calls; everything else is a JSON message type.
 
 ## Licence
 
-Copyright 2026 JimKnopfIoT. Apache-2.0, matching matrix-rust-sdk. The Rust core
-links a number of upstream crates, each under its own licence - mostly
-permissive, a few weak copyleft (MPL-2.0); `THIRD-PARTY.md` lists every one.
+Copyright 2026 JimKnopfIoT. GNU Affero General Public License v3.0 or later
+(`AGPL-3.0-or-later`), from 0.49.0 on. Releases up to and including 0.48.3
+were published under Apache-2.0 and remain available under it; that includes
+the contributions merged up to then. The Rust core links a number of upstream
+crates, each under its own licence - mostly permissive, a few weak copyleft
+(MPL-2.0); `THIRD-PARTY.md` lists every one.
 
 LLM assisted development

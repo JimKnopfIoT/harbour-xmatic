@@ -88,6 +88,7 @@ SOURCES += \
     src/searchmodel.cpp \
     src/timelinemodel.cpp \
     src/callengine.cpp \
+    src/nativecall.cpp \
     src/camerasource.cpp \
     src/callaudiorouter.cpp \
     src/videostream.cpp \
@@ -208,6 +209,11 @@ TREE_SOURCE = $$system(cd $$PWD/core && find src Cargo.toml Cargo.lock -type f |
 }
 
 LIBS += $$CORE_LIB -lpthread -ldl -lm -lrt
+# libwebrtc's desktop capture talks to the portal through GIO (aarch64 core only).
+equals(QT_ARCH, arm64) {
+    LIBS += $$system(pkg-config --libs gio-2.0)
+    SOURCES += src/xteststubs.c
+}
 PRE_TARGETDEPS += $$CORE_LIB
 
 # --- echo canceller ---------------------------------------------------------
@@ -254,6 +260,12 @@ INSTALLS += urlhandler
 speechpermission.files = XmaticSpeech.permission
 speechpermission.path = /etc/sailjail/permissions
 INSTALLS += speechpermission
+
+# The audio policy's rule for the call streams: without it they are moved,
+# muted and corked during a call. PulseAudio reads this directory only.
+xpolicy.files = harbour-xmatic-xpolicy.conf
+xpolicy.path = /etc/pulse/xpolicy.conf.d
+INSTALLS += xpolicy
 
 # One second of silence in Ogg/Opus: the check runs the real path with it.
 voicecheck.files = data/voice-check.opus
@@ -334,6 +346,7 @@ DISTFILES += \
     harbour-xmatic.desktop \
     harbour-xmatic-open-url.desktop \
     XmaticSpeech.permission \
+    harbour-xmatic-xpolicy.conf \
     data/voice-check.opus \
     rpm/harbour-xmatic.spec \
     icons/xmatic-logo.svg \

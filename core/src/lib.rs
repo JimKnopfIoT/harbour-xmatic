@@ -10,6 +10,7 @@ mod call;
 mod compose;
 mod devices;
 mod drafts;
+mod frames;
 mod directory;
 mod gate;
 mod identityreset;
@@ -36,6 +37,7 @@ mod roomadmin;
 mod roomcount;
 mod roomkeys;
 mod roomlist;
+mod rtc;
 mod runtime;
 mod sdklog;
 mod search;
@@ -213,6 +215,47 @@ pub unsafe extern "C" fn xm_core_send(core: *mut XmCore, command_json: *const c_
     }));
 }
 
+/// Hands one camera frame to a running MatrixRTC call: `format` and `rotation`
+/// as in core/src/frames.rs. Copied before it returns; refused when malformed.
+/// # Safety: a handle from `xm_core_new`; `data` valid for `len` bytes.
+#[no_mangle]
+pub unsafe extern "C" fn xm_core_push_frame(
+    core: *mut XmCore,
+    kind: u32,
+    data: *const u8,
+    len: usize,
+    width: u32,
+    height: u32,
+    format: u32,
+    rotation: u32,
+) {
+    if core.is_null() || data.is_null() || kind != frames::KIND_CAMERA {
+        return;
+    }
+    let _ = catch_unwind(AssertUnwindSafe(|| {
+        if frames::expected_len(format, width, height) != Some(len) {
+            return;
+        }
+        let bytes = unsafe { std::slice::from_raw_parts(data, len) }.to_vec();
+        frames::push_camera(frames::RawFrame { data: bytes, width, height, format, rotation });
+    }));
+}
+
+/// Registers the callback for decoded frames: `kind` remote or self, always
+/// tightly packed I420, valid for that call only. Waits out running calls.
+/// # Safety: a handle from `xm_core_new`.
+#[no_mangle]
+pub unsafe extern "C" fn xm_core_set_frame_callback(
+    core: *mut XmCore,
+    callback: Option<extern "C" fn(*mut c_void, u32, *const u8, usize, u32, u32, u32, u32)>,
+    user_data: *mut c_void,
+) {
+    if core.is_null() {
+        return;
+    }
+    frames::set_callback(callback, user_data);
+}
+
 /// Releases the core and stops its runtime.
 /// # Safety: a handle from `xm_core_new`, not used afterwards.
 #[no_mangle]
@@ -224,6 +267,7 @@ pub unsafe extern "C" fn xm_core_free(core: *mut XmCore) {
     // Stop delivering into a front end that is going away, then let the
     // runtime wind down without blocking the caller's thread.
     core.sink.set_callback(None, std::ptr::null_mut());
+    frames::set_callback(None, std::ptr::null_mut());
     let XmCore {
         runtime, commands, ..
     } = *core;

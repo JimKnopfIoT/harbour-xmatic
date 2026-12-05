@@ -16,12 +16,12 @@
         <translation>Un client Matrix nativo per Sailfish OS: stanze cifrate, spazi, chiamate vocali e video.</translation>
     </message>
     <message>
-        <source>License: Apache 2.0</source>
-        <translation>Licenza: Apache 2.0</translation>
-    </message>
-    <message>
         <source>Source code</source>
         <translation>Codice sorgente</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>Licenza: %1</translation>
     </message>
 </context>
 <context>
@@ -584,6 +584,38 @@
     <message>
         <source>declined on another device</source>
         <translation>rifiutata su un altro dispositivo</translation>
+    </message>
+    <message>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>connesso — non crittografato end-to-end</translation>
+    </message>
+    <message>
+        <source>ringing</source>
+        <translation>squilla</translation>
+    </message>
+    <message>
+        <source>declined</source>
+        <translation>rifiutata</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>nessuna risposta</translation>
+    </message>
+    <message>
+        <source>the call could not be connected</source>
+        <translation>Non è stato possibile stabilire la chiamata</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>l'altra parte potrebbe accettare chiamate solo tramite un server per le chiamate, che il tuo server non offre</translation>
+    </message>
+    <message>
+        <source>no camera</source>
+        <translation>nessuna fotocamera</translation>
+    </message>
+    <message>
+        <source>tap the camera to make it a video call</source>
+        <translation>tocca la fotocamera per trasformarla in una videochiamata</translation>
     </message>
 </context>
 <context>
@@ -3960,10 +3992,6 @@
     <message>
         <source>Call</source>
         <translation>Chiamata</translation>
-    </message>
-    <message>
-        <source>Video call</source>
-        <translation>Videochiamata</translation>
     </message>
     <message>
         <source>Back to the call</source>

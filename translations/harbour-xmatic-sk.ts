@@ -16,12 +16,12 @@
         <translation>Natívny klient Matrix pre Sailfish OS: šifrované miestnosti, priestory, hlasové a videohovory.</translation>
     </message>
     <message>
-        <source>License: Apache 2.0</source>
-        <translation>Licencia: Apache 2.0</translation>
-    </message>
-    <message>
         <source>Source code</source>
         <translation>Zdrojový kód</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>Licencia: %1</translation>
     </message>
 </context>
 <context>
@@ -585,6 +585,38 @@
     <message>
         <source>declined on another device</source>
         <translation>odmietnuté na inom zariadení</translation>
+    </message>
+    <message>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>pripojené — bez šifrovania typu end-to-end</translation>
+    </message>
+    <message>
+        <source>ringing</source>
+        <translation>zvoní</translation>
+    </message>
+    <message>
+        <source>declined</source>
+        <translation>odmietnuté</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>bez odpovede</translation>
+    </message>
+    <message>
+        <source>the call could not be connected</source>
+        <translation>Hovor sa nepodarilo nadviazať</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>druhá strana možno prijíma hovory len cez server pre hovory, ktorý tvoj server neponúka</translation>
+    </message>
+    <message>
+        <source>no camera</source>
+        <translation>žiadna kamera</translation>
+    </message>
+    <message>
+        <source>tap the camera to make it a video call</source>
+        <translation>ťuknutím na kameru z hovoru urobíš videohovor</translation>
     </message>
 </context>
 <context>
@@ -3971,10 +4003,6 @@
     <message>
         <source>Call</source>
         <translation>Hovor</translation>
-    </message>
-    <message>
-        <source>Video call</source>
-        <translation>Videohovor</translation>
     </message>
     <message>
         <source>Back to the call</source>

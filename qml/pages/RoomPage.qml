@@ -1109,17 +1109,8 @@ Page {
             }
 
             // A call that is still running must always be reachable, or a
-            // stuck state leaves the menu looking broken.
-            MenuItem {
-                text: qsTr("Video call")
-                visible: !page.invited && matrix.calls.available
-                         && matrix.calls.state === "idle"
-                onClicked: {
-                    matrix.calls.placeCall(page.roomId, true)
-                    pageStack.push(Qt.resolvedUrl("CallPage.qml"))
-                }
-            }
-
+            // stuck state leaves the menu looking broken. Video is switched on
+            // in the call.
             MenuItem {
                 text: qsTr("Back to the call")
                 visible: matrix.calls.state !== "idle"

@@ -1193,6 +1193,51 @@ pub enum Command {
         thread_root: String,
     },
 
+    /// Whether "Call" in this direct chat places a MatrixRTC call; see
+    /// core/src/rtc/.
+    #[serde(rename = "rtc.pick")]
+    RtcPick {
+        id: u64,
+        #[serde(rename = "roomId")]
+        room_id: String,
+    },
+
+    /// Starts a MatrixRTC call in a direct chat, or answers its ring.
+    #[serde(rename = "rtc.start")]
+    #[cfg_attr(not(target_arch = "aarch64"), allow(dead_code))]
+    RtcStart {
+        id: u64,
+        #[serde(rename = "roomId")]
+        room_id: String,
+        #[serde(default)]
+        answer: bool,
+        /// Publish the camera once the front end pushes frames.
+        #[serde(default)]
+        video: bool,
+    },
+
+    #[serde(rename = "rtc.hangup")]
+    RtcHangup { id: u64 },
+
+    /// Camera on or off during a native call.
+    #[serde(rename = "rtc.video")]
+    #[cfg_attr(not(target_arch = "aarch64"), allow(dead_code))]
+    RtcVideo { id: u64, on: bool },
+
+    #[serde(rename = "rtc.mute")]
+    #[cfg_attr(not(target_arch = "aarch64"), allow(dead_code))]
+    RtcMute { id: u64, muted: bool },
+
+    /// Declines a ring without joining (MSC4310).
+    #[serde(rename = "rtc.decline")]
+    RtcDecline {
+        id: u64,
+        #[serde(rename = "roomId")]
+        room_id: String,
+        #[serde(rename = "eventId")]
+        event_id: String,
+    },
+
     /// The requests a room's send queue parked, first the one blocking the rest.
     #[serde(rename = "queue.stuck")]
     QueueStuck {
@@ -1623,6 +1668,12 @@ impl Command {
             | Command::RoomSettingsSetAvatar { id, .. }
             | Command::RoomSettingsRemoveAvatar { id, .. }
             | Command::PollStart { id, .. }
+            | Command::RtcPick { id, .. }
+            | Command::RtcStart { id, .. }
+            | Command::RtcHangup { id }
+            | Command::RtcMute { id, .. }
+            | Command::RtcVideo { id, .. }
+            | Command::RtcDecline { id, .. }
             | Command::KeysExport { id, .. }
             | Command::DevicesList { id }
             | Command::DraftSave { id, .. }

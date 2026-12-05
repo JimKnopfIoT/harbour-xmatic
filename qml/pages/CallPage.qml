@@ -118,6 +118,10 @@ Page {
 
     // The other side's picture hides the name and the status in the middle.
     readonly property bool videoMode: matrix.calls.remoteVideo.active
+    // From the first ring out on: a video call is chosen while it rings.
+    readonly property bool controlsShown: matrix.calls.state === "active"
+                                          || matrix.calls.state === "calling"
+                                          || matrix.calls.state === "connecting"
 
     // No `visible` on this column: it carries the answer buttons, and a container
     // that hides takes every entry with it.
@@ -205,9 +209,43 @@ Page {
         }
     }
 
+    // Front, wide, main: opened by a long press on the camera, closed by a
+    // choice, a tap on the camera, or after a few seconds.
+    property bool lensPickerOpen: false
+
+    Timer {
+        id: lensPickerTimeout
+        interval: 5000
+        onTriggered: page.lensPickerOpen = false
+    }
+
+    Row {
+        id: lensRow
+        x: Math.max(Theme.horizontalPageMargin, controlRow.x + cameraButton.x + cameraButton.width / 2 - width / 2)
+        y: controlRow.y - height - Theme.paddingMedium
+        spacing: Theme.paddingMedium
+        visible: page.lensPickerOpen && cameraButton.visible && matrix.calls.lenses.length > 1
+
+        Repeater {
+            model: matrix.calls.lenses
+            IconButton {
+                icon.source: Qt.resolvedUrl("../images/lens-" + modelData.kind + ".svg")
+                icon.sourceSize: Qt.size(Theme.iconSizeMedium, Theme.iconSizeMedium)
+                icon.color: Theme.primaryColor
+                icon.highlightColor: Theme.highlightColor
+                highlighted: matrix.calls.lens === modelData.device
+                onClicked: {
+                    page.lensPickerOpen = false
+                    matrix.calls.setLens(modelData.device)
+                }
+            }
+        }
+    }
+
     // The same controls with or without a picture; the picture only moves the
     // name and the status out of the way.
     Row {
+        id: controlRow
         // Lower left: the own picture sits in the lower right.
         anchors {
             left: parent.left
@@ -219,7 +257,7 @@ Page {
         opacity: page.videoMode ? 0.6 : 1.0
 
         IconButton {
-            visible: matrix.calls.state === "active"
+            visible: page.controlsShown
             icon.source: matrix.calls.muted
                          ? "image://theme/icon-m-mic-mute"
                          : "image://theme/icon-m-mic"
@@ -229,7 +267,7 @@ Page {
         // Loudspeaker filled and sounding, earpiece hollow and quiet: both still
         // play, so nothing here is struck through.
         IconButton {
-            visible: matrix.calls.state === "active"
+            visible: page.controlsShown
             icon.source: matrix.calls.speaker
                          ? Qt.resolvedUrl("../images/speaker-loud.svg")
                          : Qt.resolvedUrl("../images/speaker-quiet.svg")
@@ -239,12 +277,59 @@ Page {
             onClicked: matrix.calls.setSpeaker(!matrix.calls.speaker)
         }
 
+        // The camera comes and goes during a native call; a classic call keeps its start.
+        IconButton {
+            id: cameraButton
+            visible: page.controlsShown && matrix.calls.videoSwitchable
+            icon.source: "image://theme/icon-m-video"
+            highlighted: matrix.calls.video
+            onClicked: {
+                if (page.lensPickerOpen) {
+                    page.lensPickerOpen = false
+                    return
+                }
+                matrix.calls.setVideo(!matrix.calls.video)
+            }
+            onPressAndHold: {
+                if (matrix.calls.native && matrix.calls.lenses.length > 1) {
+                    page.lensPickerOpen = true
+                    lensPickerTimeout.restart()
+                }
+            }
+
+            // The symbol itself pulses green while the other side shows a picture
+            // and ours is off.
+            icon.color: Theme.primaryColor
+
+            SequentialAnimation {
+                running: cameraButton.visible && matrix.calls.remoteCamera && !matrix.calls.video
+                loops: Animation.Infinite
+                ColorAnimation {
+                    target: cameraButton.icon
+                    property: "color"
+                    to: "#3ddc84"
+                    duration: 1200
+                    easing.type: Easing.InOutQuad
+                }
+                ColorAnimation {
+                    target: cameraButton.icon
+                    property: "color"
+                    to: Theme.primaryColor
+                    duration: 1200
+                    easing.type: Easing.InOutQuad
+                }
+                onStopped: cameraButton.icon.color = Theme.primaryColor
+            }
+        }
+
         // Hangs up, and declines while ringing.
         IconButton {
             // The cover-sized icon scaled down: Silica ships no hang-up at icon-m.
             icon.source: "image://theme/icon-cover-hangup"
             icon.width: Theme.iconSizeMedium
             icon.height: Theme.iconSizeMedium
+            // Red once the call stands: this is the button that ends it.
+            icon.color: matrix.calls.state === "active" ? "#e53935" : Theme.primaryColor
             onClicked: matrix.calls.hangUp()
         }
     }

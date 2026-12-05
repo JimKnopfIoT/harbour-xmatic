@@ -25,7 +25,11 @@ void contextStateCb(pa_context *, void *userdata)
 // that skips sink.null and the deep-buffer sink, and stays device-agnostic.
 struct SinkScan {
     pa_threaded_mainloop *ml = nullptr;
+    uint32_t index = PA_INVALID_INDEX;
     QString sink;
+    /// Where the policy's call group puts a call (droid.output.low_latency).
+    QString fast;
+    uint32_t fastIndex = PA_INVALID_INDEX;
     QString speaker;
     QString earpiece;
 };
@@ -37,7 +41,17 @@ void sinkInfoCb(pa_context *, const pa_sink_info *info, int eol, void *userdata)
         pa_threaded_mainloop_signal(scan->ml, 0);
         return;
     }
-    if (!info || !scan->sink.isEmpty()) {
+    if (!info) {
+        return;
+    }
+    if (scan->fast.isEmpty() && info->proplist) {
+        const char *fast = pa_proplist_gets(info->proplist, "droid.output.low_latency");
+        if (fast && std::strcmp(fast, "true") == 0) {
+            scan->fast = QString::fromUtf8(info->name);
+            scan->fastIndex = info->index;
+        }
+    }
+    if (!scan->sink.isEmpty()) {
         return;
     }
     QString speaker;
@@ -59,6 +73,7 @@ void sinkInfoCb(pa_context *, const pa_sink_info *info, int eol, void *userdata)
     }
     if (!speaker.isEmpty() && !earpiece.isEmpty()) {
         scan->sink = QString::fromUtf8(info->name);
+        scan->index = info->index;
         scan->speaker = speaker;
         scan->earpiece = earpiece;
     }
@@ -67,6 +82,8 @@ void sinkInfoCb(pa_context *, const pa_sink_info *info, int eol, void *userdata)
 struct InputScan {
     pa_threaded_mainloop *ml = nullptr;
     uint32_t index = PA_INVALID_INDEX;
+    uint32_t sink = PA_INVALID_INDEX;
+    bool muted = false;
     uint8_t channels = 2;
     bool found = false;
 };
@@ -84,6 +101,8 @@ void sinkInputInfoCb(pa_context *, const pa_sink_input_info *info, int eol, void
     const char *app = pa_proplist_gets(info->proplist, "application.name");
     if (app && std::strstr(app, kCallStreamName)) {
         scan->index = info->index;
+        scan->sink = info->sink;
+        scan->muted = info->mute != 0;
         scan->channels = info->volume.channels > 0 ? info->volume.channels : 2;
         scan->found = true;
     }
@@ -96,10 +115,12 @@ CallAudioRouter::CallAudioRouter(QObject *parent)
     , m_retryTimer(new QTimer(this))
 {
     m_retryTimer->setInterval(500);
+    // Until routed every half second, then once a second for the whole call:
+    // the policy moves and mutes a call stream again after a port change.
     connect(m_retryTimer, &QTimer::timeout, this, [this]() {
-        if (routeCallStream()) {
+        if (routeCallStream() && !m_routed) {
             m_routed = true;
-            m_retryTimer->stop();
+            m_retryTimer->setInterval(1000);
         }
     });
 }
@@ -184,13 +205,18 @@ void CallAudioRouter::ensureConnection()
     m_mainloop = ml;
     m_context = ctx;
     m_sink = scan.sink;
+    m_sinkIndex = scan.index;
+    // The stream goes where the policy's call group wants it; the ports stay
+    // on the primary sink, and the earpiece and loudspeaker reach both.
+    m_streamSink = scan.fast.isEmpty() ? scan.sink : scan.fast;
+    m_streamSinkIndex = scan.fast.isEmpty() ? scan.index : scan.fastIndex;
     m_speakerPort = scan.speaker;
     m_earpiecePort = scan.earpiece;
     if (m_sink.isEmpty()) {
         qWarning("xmatic: audio router found no sink with speaker and earpiece");
     } else {
-        qInfo("xmatic: audio router uses %s (%s, %s)", qPrintable(m_sink),
-              qPrintable(m_speakerPort), qPrintable(m_earpiecePort));
+        qInfo("xmatic: audio router uses %s (%s, %s), call stream on %s", qPrintable(m_sink),
+              qPrintable(m_speakerPort), qPrintable(m_earpiecePort), qPrintable(m_streamSink));
     }
 }
 
@@ -219,12 +245,34 @@ bool CallAudioRouter::routeCallStream()
         pa_operation_unref(op);
     }
 
+    const bool placed = scan.found && scan.sink == m_streamSinkIndex && !scan.muted;
+    if (scan.found && m_routed && m_streamIndex == scan.index && placed) {
+        pa_threaded_mainloop_unlock(ml);
+        return true;
+    }
+    if (scan.found && m_routed && m_streamIndex == scan.index) {
+        qInfo("xmatic: call stream %u was moved or muted by the policy, putting it back", scan.index);
+        if (!m_sink.isEmpty()) {
+            if (pa_operation *o = pa_context_move_sink_input_by_name(
+                    ctx, scan.index, m_streamSink.toUtf8().constData(), nullptr, nullptr)) {
+                pa_operation_unref(o);
+            }
+        }
+        if (pa_operation *o =
+                pa_context_set_sink_input_mute(ctx, scan.index, 0, nullptr, nullptr)) {
+            pa_operation_unref(o);
+        }
+        applyPort(m_speakerOn);
+        pa_threaded_mainloop_unlock(ml);
+        return true;
+    }
     if (scan.found) {
+        m_streamIndex = scan.index;
         // Move onto the real output sink, unmute (born muted on Halium), and
         // set a sane volume in case the stream came up at zero.
         if (!m_sink.isEmpty()) {
             if (pa_operation *o = pa_context_move_sink_input_by_name(
-                    ctx, scan.index, m_sink.toUtf8().constData(), nullptr, nullptr)) {
+                    ctx, scan.index, m_streamSink.toUtf8().constData(), nullptr, nullptr)) {
                 pa_operation_unref(o);
             }
         }
@@ -240,7 +288,7 @@ bool CallAudioRouter::routeCallStream()
                 pa_context_set_sink_input_volume(ctx, scan.index, &cv, nullptr, nullptr)) {
             pa_operation_unref(o);
         }
-        qInfo("xmatic: call stream %u moved to %s", scan.index, qPrintable(m_sink));
+        qInfo("xmatic: call stream %u moved to %s", scan.index, qPrintable(m_streamSink));
         // Setting the port also wakes the sink, so a moved-in stream plays.
         applyPort(m_speakerOn);
     }
@@ -260,6 +308,12 @@ void CallAudioRouter::setSpeaker(bool on)
     pa_threaded_mainloop_lock(ml);
     applyPort(on);
     pa_threaded_mainloop_unlock(ml);
+    // The policy reacts to the port change; look again once it has.
+    QTimer::singleShot(400, this, [this]() {
+        if (m_routed) {
+            routeCallStream();
+        }
+    });
 }
 
 // Under the loop's lock.
@@ -283,8 +337,13 @@ void CallAudioRouter::applyPort(bool speaker)
 void CallAudioRouter::start()
 {
     m_routed = false;
+    m_streamIndex = PA_INVALID_INDEX;
     ensureConnection();
+    m_retryTimer->setInterval(500);
     m_routed = routeCallStream();
+    if (m_routed) {
+        m_retryTimer->setInterval(1000);
+    }
     m_retryTimer->start();
 }
 
@@ -299,4 +358,5 @@ void CallAudioRouter::stop()
         pa_threaded_mainloop_unlock(ml);
     }
     m_routed = false;
+    m_streamIndex = PA_INVALID_INDEX;
 }

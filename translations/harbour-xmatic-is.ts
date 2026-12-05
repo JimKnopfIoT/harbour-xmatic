@@ -16,12 +16,12 @@
         <translation>Innbyggður Matrix-biðlari fyrir Sailfish OS: dulkóðuð herbergi, svæði, radd- og myndsímtöl.</translation>
     </message>
     <message>
-        <source>License: Apache 2.0</source>
-        <translation>Leyfi: Apache 2.0</translation>
-    </message>
-    <message>
         <source>Source code</source>
         <translation>Frumkóði</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>Leyfi: %1</translation>
     </message>
 </context>
 <context>
@@ -584,6 +584,38 @@
     <message>
         <source>declined on another device</source>
         <translation>hafnað í öðru tæki</translation>
+    </message>
+    <message>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>tengdur — ekki end-til-enda dulkóðuð</translation>
+    </message>
+    <message>
+        <source>ringing</source>
+        <translation>hringir</translation>
+    </message>
+    <message>
+        <source>declined</source>
+        <translation>hafnað</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>ekkert svar</translation>
+    </message>
+    <message>
+        <source>the call could not be connected</source>
+        <translation>Ekki tókst að tengja símtalið</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>hinn aðilinn tekur hugsanlega aðeins við símtölum í gegnum símtalaþjón, sem þjónninn þinn býður ekki upp á</translation>
+    </message>
+    <message>
+        <source>no camera</source>
+        <translation>engin myndavél</translation>
+    </message>
+    <message>
+        <source>tap the camera to make it a video call</source>
+        <translation>Pikkaðu á myndavélina til að gera símtalið að myndsímtali</translation>
     </message>
 </context>
 <context>
@@ -3960,10 +3992,6 @@
     <message>
         <source>Call</source>
         <translation>Símtal</translation>
-    </message>
-    <message>
-        <source>Video call</source>
-        <translation>Myndsímtal</translation>
     </message>
     <message>
         <source>Back to the call</source>

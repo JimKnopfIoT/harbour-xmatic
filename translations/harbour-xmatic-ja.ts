@@ -16,12 +16,12 @@
         <translation>Sailfish OS 向けのネイティブ Matrix クライアント。暗号化されたルーム、スペース、音声通話とビデオ通話に対応します。</translation>
     </message>
     <message>
-        <source>License: Apache 2.0</source>
-        <translation>ライセンス: Apache 2.0</translation>
-    </message>
-    <message>
         <source>Source code</source>
         <translation>ソースコード</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>ライセンス：%1</translation>
     </message>
 </context>
 <context>
@@ -583,6 +583,38 @@
     <message>
         <source>declined on another device</source>
         <translation>別のデバイスで拒否されました</translation>
+    </message>
+    <message>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>接続済み — エンドツーエンド暗号化なし</translation>
+    </message>
+    <message>
+        <source>ringing</source>
+        <translation>呼び出し中</translation>
+    </message>
+    <message>
+        <source>declined</source>
+        <translation>拒否されました</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>応答なし</translation>
+    </message>
+    <message>
+        <source>the call could not be connected</source>
+        <translation>通話を接続できませんでした</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>相手は通話サーバー経由でしか通話を受けられない可能性がありますが、あなたのホームサーバーは通話サーバーを提供していません</translation>
+    </message>
+    <message>
+        <source>no camera</source>
+        <translation>カメラなし</translation>
+    </message>
+    <message>
+        <source>tap the camera to make it a video call</source>
+        <translation>カメラをタップするとビデオ通話になります</translation>
     </message>
 </context>
 <context>
@@ -3961,10 +3993,6 @@
     <message>
         <source>Call</source>
         <translation>通話</translation>
-    </message>
-    <message>
-        <source>Video call</source>
-        <translation>ビデオ通話</translation>
     </message>
     <message>
         <source>Back to the call</source>

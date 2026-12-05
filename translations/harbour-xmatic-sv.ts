@@ -16,12 +16,12 @@
         <translation>En nativ Matrix-klient för Sailfish OS: krypterade rum, spaces, röst- och videosamtal.</translation>
     </message>
     <message>
-        <source>License: Apache 2.0</source>
-        <translation>Licens: Apache 2.0</translation>
-    </message>
-    <message>
         <source>Source code</source>
         <translation>Källkod</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>Licens: %1</translation>
     </message>
 </context>
 <context>
@@ -584,6 +584,38 @@
     <message>
         <source>declined on another device</source>
         <translation>avvisat på en annan enhet</translation>
+    </message>
+    <message>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>ansluten — inte krypterad från ände till ände</translation>
+    </message>
+    <message>
+        <source>ringing</source>
+        <translation>ringer</translation>
+    </message>
+    <message>
+        <source>declined</source>
+        <translation>avvisat</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>inget svar</translation>
+    </message>
+    <message>
+        <source>the call could not be connected</source>
+        <translation>Samtalet kunde inte kopplas fram</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>den andra sidan tar kanske bara emot samtal via en samtalsserver, och din hemserver erbjuder ingen</translation>
+    </message>
+    <message>
+        <source>no camera</source>
+        <translation>ingen kamera</translation>
+    </message>
+    <message>
+        <source>tap the camera to make it a video call</source>
+        <translation>Tryck på kameran för att göra det till ett videosamtal</translation>
     </message>
 </context>
 <context>
@@ -3960,10 +3992,6 @@
     <message>
         <source>Call</source>
         <translation>Samtal</translation>
-    </message>
-    <message>
-        <source>Video call</source>
-        <translation>Videosamtal</translation>
     </message>
     <message>
         <source>Back to the call</source>

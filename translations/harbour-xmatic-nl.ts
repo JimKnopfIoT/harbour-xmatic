@@ -16,12 +16,12 @@
         <translation>Een native Matrix-client voor Sailfish OS: versleutelde kamers, spaces, spraak- en videogesprekken.</translation>
     </message>
     <message>
-        <source>License: Apache 2.0</source>
-        <translation>Licentie: Apache 2.0</translation>
-    </message>
-    <message>
         <source>Source code</source>
         <translation>Broncode</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>Licentie: %1</translation>
     </message>
 </context>
 <context>
@@ -584,6 +584,38 @@
     <message>
         <source>declined on another device</source>
         <translation>geweigerd op een ander apparaat</translation>
+    </message>
+    <message>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>verbonden — niet end-to-end versleuteld</translation>
+    </message>
+    <message>
+        <source>ringing</source>
+        <translation>gaat over</translation>
+    </message>
+    <message>
+        <source>declined</source>
+        <translation>afgewezen</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>geen antwoord</translation>
+    </message>
+    <message>
+        <source>the call could not be connected</source>
+        <translation>Het gesprek kon niet tot stand worden gebracht</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>de andere kant neemt mogelijk alleen gesprekken aan via een gespreksserver, en je server biedt die niet aan</translation>
+    </message>
+    <message>
+        <source>no camera</source>
+        <translation>geen camera</translation>
+    </message>
+    <message>
+        <source>tap the camera to make it a video call</source>
+        <translation>tik op de camera om er een videogesprek van te maken</translation>
     </message>
 </context>
 <context>
@@ -3960,10 +3992,6 @@
     <message>
         <source>Call</source>
         <translation>Oproep</translation>
-    </message>
-    <message>
-        <source>Video call</source>
-        <translation>Videogesprek</translation>
     </message>
     <message>
         <source>Back to the call</source>

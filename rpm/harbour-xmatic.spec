@@ -4,9 +4,9 @@
 Name:       harbour-xmatic
 Summary:    Matrix client for Sailfish OS
 # Kept in sync with the last published release; dev builds append +main.<date>.
-Version:    0.48.3
+Version:    0.49.0
 Release:    1
-License:    ASL 2.0 and MIT and MPLv2.0 and BSD and ISC and zlib and Unicode and Boost and CC0 and CDLA-Permissive and Unlicense
+License:    AGPLv3+ and ASL 2.0 and MIT and MPLv2.0 and BSD and ISC and zlib and Unicode and Boost and CC0 and CDLA-Permissive and Unlicense
 URL:        https://github.com/JimKnopfIoT/harbour-xmatic
 Source0:    %{name}-%{version}.tar.bz2
 Vendor:     harbour-xmatic contributors
@@ -99,6 +99,13 @@ scripts/build-core.sh.
 # carries a lot of debug info, so strip explicitly.
 strip %{buildroot}%{_bindir}/%{name}
 
+%post
+# PulseAudio reads xpolicy.conf.d only at start; systemd --user respawns it.
+P=$(pidof pulseaudio 2>/dev/null) && kill $P >/dev/null 2>&1 || :
+
+%postun
+P=$(pidof pulseaudio 2>/dev/null) && kill $P >/dev/null 2>&1 || :
+
 %files
 %defattr(-,root,root,-)
 %license LICENSE
@@ -110,6 +117,7 @@ strip %{buildroot}%{_bindir}/%{name}
 # The echo canceller's two C++ libraries, linked statically.
 %license licenses/webrtc-audio-processing-COPYING licenses/webrtc-PATENTS licenses/abseil-LICENSE
 %license licenses/pffft-LICENSE licenses/rnnoise-COPYING
+%license licenses/libwebrtc-LICENSE.md
 %{_bindir}/%{name}
 %{_datadir}/%{name}
 %{_datadir}/applications/%{name}.desktop
@@ -124,9 +132,26 @@ strip %{buildroot}%{_bindir}/%{name}
 # The sandbox's leave to talk to the offline speech service; Sailjail reads
 # permissions from /etc only.
 %config %{_sysconfdir}/sailjail/permissions/XmaticSpeech.permission
+# The audio policy's rule for the call streams.
+%config %{_sysconfdir}/pulse/xpolicy.conf.d/harbour-xmatic-xpolicy.conf
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Sat Dec 05 2026 harbour-xmatic contributors 0.49.0-1
+- Native MatrixRTC calls in direct chats, voice and video: xmatic now reaches
+  Element X, which no longer takes classic calls. No web view; every frame is
+  end-to-end encrypted, keys go only to devices their owner cross-signed.
+- One "Call" entry. Tap the camera within two seconds and it rings as a video
+  call; switch the camera on and off during the call, long-press it to pick the
+  front, wide or main lens. The camera blinks green when the other side shows
+  its picture. Loudspeaker off turns the camera off, camera on turns it on.
+- The controls are there while it rings; the hang-up turns red once connected.
+- An audio policy rule keeps the call's sound on the call output: the system
+  no longer moves, mutes or corks it.
+- Needs a call server at your homeserver (LiveKit, see the README); without
+  one, and on armv7hl, calls stay classic.
+- Licence: GNU AGPL v3 or later from this release on.
+
 * Tue Dec 01 2026 harbour-xmatic contributors 0.48.3-1
 - Picture reactions (custom emoji) are shown as a symbol instead of a cut-off
   address. Nothing is downloaded for them by default; with "Picture reactions"

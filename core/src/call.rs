@@ -340,7 +340,7 @@ pub fn set_policy(policy: CallPolicy) {
     }
 }
 
-fn policy() -> CallPolicy {
+pub(crate) fn policy() -> CallPolicy {
     POLICY
         .lock()
         .ok()
@@ -350,7 +350,7 @@ fn policy() -> CallPolicy {
 
 /// Whether this caller is due a ring. The same call never rings twice - that is
 /// the invitation arriving again - a different one waits out a short floor.
-fn ring_is_due(sender: &str, call_id: &str, brake: bool) -> bool {
+pub(crate) fn ring_is_due(sender: &str, call_id: &str, brake: bool) -> bool {
     let Ok(mut guard) = LAST_RING.lock() else {
         return true;
     };
@@ -372,7 +372,7 @@ fn ring_is_due(sender: &str, call_id: &str, brake: bool) -> bool {
 
 /// Nothing here awaits: the SDK runs handlers inline while processing a sync,
 /// so every await delays the ring itself.
-fn may_ring(sender: &str, room: &Room) -> bool {
+pub(crate) fn may_ring(sender: &str, room: &Room) -> bool {
     let policy = policy();
 
     // A room with more people is where the call id is public, which is what makes
@@ -396,13 +396,13 @@ fn may_ring(sender: &str, room: &Room) -> bool {
 
 /// How a ringing call is presented: the call page at all, and with a tone.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct Ring {
-    show: bool,
-    audible: bool,
+pub(crate) struct Ring {
+    pub(crate) show: bool,
+    pub(crate) audible: bool,
 }
 
 /// Rules that cannot be read ring: a call silenced by mistake is the harmful failure.
-const UNKNOWN_RING: Ring = Ring { show: true, audible: true };
+pub(crate) const UNKNOWN_RING: Ring = Ring { show: true, audible: true };
 
 const CALL_RULE: &str = ".m.rule.call";
 
@@ -434,7 +434,7 @@ async fn ring_mode<T>(rules: &Ruleset, event: &Raw<T>, context: &PushConditionRo
 const PUSH_BOUND: Duration = Duration::from_secs(2);
 
 /// The account's rules on this invite, from the store; `None` where they cannot be read.
-async fn invite_ring(client: &Client, room: &Room, raw: &RawEvent) -> Option<Ring> {
+pub(crate) async fn invite_ring(client: &Client, room: &Room, raw: &RawEvent) -> Option<Ring> {
     let event = Raw::<AnySyncTimelineEvent>::from_json(raw.0.clone());
     let read = async {
         let context = room.push_condition_room_ctx().await.ok()??;

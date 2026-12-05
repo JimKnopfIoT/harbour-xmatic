@@ -16,12 +16,12 @@
         <translation>Un client Matrix nativ pentru Sailfish OS: camere criptate, spații, apeluri vocale și video.</translation>
     </message>
     <message>
-        <source>License: Apache 2.0</source>
-        <translation>Licență: Apache 2.0</translation>
-    </message>
-    <message>
         <source>Source code</source>
         <translation>Cod sursă</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>Licență: %1</translation>
     </message>
 </context>
 <context>
@@ -585,6 +585,38 @@
     <message>
         <source>declined on another device</source>
         <translation>refuzat pe alt dispozitiv</translation>
+    </message>
+    <message>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>conectat — necriptat de la un capăt la altul</translation>
+    </message>
+    <message>
+        <source>ringing</source>
+        <translation>sună</translation>
+    </message>
+    <message>
+        <source>declined</source>
+        <translation>refuzat</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>fără răspuns</translation>
+    </message>
+    <message>
+        <source>the call could not be connected</source>
+        <translation>Apelul nu a putut fi conectat</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>cealaltă parte poate accepta apeluri doar printr-un server de apeluri, pe care serverul tău nu îl oferă</translation>
+    </message>
+    <message>
+        <source>no camera</source>
+        <translation>fără cameră</translation>
+    </message>
+    <message>
+        <source>tap the camera to make it a video call</source>
+        <translation>atinge camera pentru a transforma apelul într-un apel video</translation>
     </message>
 </context>
 <context>
@@ -3971,10 +4003,6 @@
     <message>
         <source>Call</source>
         <translation>Apel</translation>
-    </message>
-    <message>
-        <source>Video call</source>
-        <translation>Apel video</translation>
     </message>
     <message>
         <source>Back to the call</source>

@@ -2,6 +2,7 @@
 #define CALLAUDIOROUTER_H
 
 #include <QObject>
+#include <cstdint>
 #include <QString>
 
 class QTimer;
@@ -31,6 +32,12 @@ private:
     void *m_mainloop = nullptr; // pa_threaded_mainloop*
     void *m_context = nullptr;  // pa_context*
     QString m_sink;
+    uint32_t m_sinkIndex = 0xffffffffu;
+    /// The call stream's sink: low latency where the device has one.
+    QString m_streamSink;
+    uint32_t m_streamSinkIndex = 0xffffffffu;
+    /// The call stream once routed; a new index is a new stream to route.
+    uint32_t m_streamIndex = 0xffffffffu;
     QString m_speakerPort;
     QString m_earpiecePort;
     bool m_speakerOn = true;

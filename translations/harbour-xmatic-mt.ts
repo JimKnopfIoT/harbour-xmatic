@@ -16,12 +16,12 @@
         <translation>Klijent Matrix nattiv għal Sailfish OS: kmamar iċċifrati, spazji, sejħiet bil-vuċi u bil-video.</translation>
     </message>
     <message>
-        <source>License: Apache 2.0</source>
-        <translation>Liċenzja: Apache 2.0</translation>
-    </message>
-    <message>
         <source>Source code</source>
         <translation>Kodiċi sors</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>Liċenzja: %1</translation>
     </message>
 </context>
 <context>
@@ -586,6 +586,38 @@
     <message>
         <source>declined on another device</source>
         <translation>miċħud fuq apparat ieħor</translation>
+    </message>
+    <message>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>konness — mhux kriptat end-to-end</translation>
+    </message>
+    <message>
+        <source>ringing</source>
+        <translation>qed iċempel</translation>
+    </message>
+    <message>
+        <source>declined</source>
+        <translation>rifiutat</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>ebda tweġiba</translation>
+    </message>
+    <message>
+        <source>the call could not be connected</source>
+        <translation>il-sejħa ma setgħetx tgħaqqad</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>il-parti l-oħra forsi taċċetta sejħiet biss permezz ta' server tas-sejħiet, li s-server tiegħek ma joffrix</translation>
+    </message>
+    <message>
+        <source>no camera</source>
+        <translation>ebda kamera</translation>
+    </message>
+    <message>
+        <source>tap the camera to make it a video call</source>
+        <translation>Agħfas il-kamera biex tagħmel sejħa bil-vidjo</translation>
     </message>
 </context>
 <context>
@@ -3982,10 +4014,6 @@
     <message>
         <source>Call</source>
         <translation>Sejħa</translation>
-    </message>
-    <message>
-        <source>Video call</source>
-        <translation>Sejħa bil-video</translation>
     </message>
     <message>
         <source>Back to the call</source>

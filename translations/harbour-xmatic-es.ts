@@ -16,12 +16,12 @@
         <translation>Un cliente Matrix nativo para Sailfish OS: salas cifradas, espacios, llamadas de voz y vídeo.</translation>
     </message>
     <message>
-        <source>License: Apache 2.0</source>
-        <translation>Licencia: Apache 2.0</translation>
-    </message>
-    <message>
         <source>Source code</source>
         <translation>Código fuente</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>Licencia: %1</translation>
     </message>
 </context>
 <context>
@@ -584,6 +584,38 @@
     <message>
         <source>declined on another device</source>
         <translation>rechazada en otro dispositivo</translation>
+    </message>
+    <message>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>conectada — sin cifrado de extremo a extremo</translation>
+    </message>
+    <message>
+        <source>ringing</source>
+        <translation>sonando</translation>
+    </message>
+    <message>
+        <source>declined</source>
+        <translation>rechazada</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>no hay respuesta</translation>
+    </message>
+    <message>
+        <source>the call could not be connected</source>
+        <translation>No se ha podido establecer la llamada</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>puede que la otra persona solo acepte llamadas a través de un servidor de llamadas, y tu servidor no lo ofrece</translation>
+    </message>
+    <message>
+        <source>no camera</source>
+        <translation>sin cámara</translation>
+    </message>
+    <message>
+        <source>tap the camera to make it a video call</source>
+        <translation>Toca la cámara para convertirla en una videollamada</translation>
     </message>
 </context>
 <context>
@@ -3960,10 +3992,6 @@
     <message>
         <source>Call</source>
         <translation>Llamada</translation>
-    </message>
-    <message>
-        <source>Video call</source>
-        <translation>Videollamada</translation>
     </message>
     <message>
         <source>Back to the call</source>

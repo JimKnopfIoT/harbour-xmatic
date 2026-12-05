@@ -16,12 +16,12 @@
         <translation>Нативен Matrix клиент за Sailfish OS: шифровани стаи, пространства, гласови и видео разговори.</translation>
     </message>
     <message>
-        <source>License: Apache 2.0</source>
-        <translation>Лиценз: Apache 2.0</translation>
-    </message>
-    <message>
         <source>Source code</source>
         <translation>Изходен код</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>Лиценз: %1</translation>
     </message>
 </context>
 <context>
@@ -584,6 +584,38 @@
     <message>
         <source>declined on another device</source>
         <translation>отказано на друго устройство</translation>
+    </message>
+    <message>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>свързан — без криптиране от край до край</translation>
+    </message>
+    <message>
+        <source>ringing</source>
+        <translation>звъни</translation>
+    </message>
+    <message>
+        <source>declined</source>
+        <translation>отхвърлено</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>няма отговор</translation>
+    </message>
+    <message>
+        <source>the call could not be connected</source>
+        <translation>не е възможно да се осъществи връзката</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>другата страна може би приема разговори само чрез сървър за разговори, а твоят сървър не предлага такъв</translation>
+    </message>
+    <message>
+        <source>no camera</source>
+        <translation>няма камера</translation>
+    </message>
+    <message>
+        <source>tap the camera to make it a video call</source>
+        <translation>докосни камерата, за да стане видеоразговор</translation>
     </message>
 </context>
 <context>
@@ -3960,10 +3992,6 @@
     <message>
         <source>Call</source>
         <translation>Разговор</translation>
-    </message>
-    <message>
-        <source>Video call</source>
-        <translation>Видео разговор</translation>
     </message>
     <message>
         <source>Back to the call</source>

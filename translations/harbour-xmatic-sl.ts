@@ -16,12 +16,12 @@
         <translation>Domorodni odjemalec Matrix za Sailfish OS: šifrirane sobe, prostori, glasovni in videoklici.</translation>
     </message>
     <message>
-        <source>License: Apache 2.0</source>
-        <translation>Licenca: Apache 2.0</translation>
-    </message>
-    <message>
         <source>Source code</source>
         <translation>Izvorna koda</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>Licenca: %1</translation>
     </message>
 </context>
 <context>
@@ -586,6 +586,38 @@
     <message>
         <source>declined on another device</source>
         <translation>zavrnjeno na drugi napravi</translation>
+    </message>
+    <message>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>povezan — ni šifriran od konca do konca</translation>
+    </message>
+    <message>
+        <source>ringing</source>
+        <translation>zvoni</translation>
+    </message>
+    <message>
+        <source>declined</source>
+        <translation>zavrnjen</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>ni odgovora</translation>
+    </message>
+    <message>
+        <source>the call could not be connected</source>
+        <translation>Klic ni bil vzpostavljen</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>druga stran morda sprejema klice le prek strežnika za klice, ki ga tvoj strežnik ne ponuja</translation>
+    </message>
+    <message>
+        <source>no camera</source>
+        <translation>brez kamere</translation>
+    </message>
+    <message>
+        <source>tap the camera to make it a video call</source>
+        <translation>tapni kamero, da klic postane videoklic</translation>
     </message>
 </context>
 <context>
@@ -3982,10 +4014,6 @@
     <message>
         <source>Call</source>
         <translation>Klic</translation>
-    </message>
-    <message>
-        <source>Video call</source>
-        <translation>Videoklic</translation>
     </message>
     <message>
         <source>Back to the call</source>

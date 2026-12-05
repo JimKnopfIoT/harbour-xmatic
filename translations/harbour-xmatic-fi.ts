@@ -16,12 +16,12 @@
         <translation>Natiivi Matrix-asiakasohjelma Sailfish OS:lle: salatut huoneet, spacet, ääni- ja videopuhelut.</translation>
     </message>
     <message>
-        <source>License: Apache 2.0</source>
-        <translation>Lisenssi: Apache 2.0</translation>
-    </message>
-    <message>
         <source>Source code</source>
         <translation>Lähdekoodi</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>Lisenssi: %1</translation>
     </message>
 </context>
 <context>
@@ -584,6 +584,38 @@
     <message>
         <source>declined on another device</source>
         <translation>hylätty toisella laitteella</translation>
+    </message>
+    <message>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>yhdistetty — ei päästä päähän salattu</translation>
+    </message>
+    <message>
+        <source>ringing</source>
+        <translation>soi</translation>
+    </message>
+    <message>
+        <source>declined</source>
+        <translation>hylätty</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>ei vastausta</translation>
+    </message>
+    <message>
+        <source>the call could not be connected</source>
+        <translation>Puhelua ei voitu yhdistää</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>toinen osapuoli ottaa ehkä puheluita vastaan vain puhelupalvelimen kautta, jota kotipalvelimesi ei tarjoa</translation>
+    </message>
+    <message>
+        <source>no camera</source>
+        <translation>ei kameraa</translation>
+    </message>
+    <message>
+        <source>tap the camera to make it a video call</source>
+        <translation>napauta kameraa, niin puhelusta tulee videopuhelu</translation>
     </message>
 </context>
 <context>
@@ -3960,10 +3992,6 @@
     <message>
         <source>Call</source>
         <translation>Puhelu</translation>
-    </message>
-    <message>
-        <source>Video call</source>
-        <translation>Videopuhelu</translation>
     </message>
     <message>
         <source>Back to the call</source>

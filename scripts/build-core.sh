@@ -76,6 +76,12 @@ export "CC_${TARGET_UNDER}=${SDK_BIN}/cross-gcc"
 export "CXX_${TARGET_UNDER}=${SDK_BIN}/cross-g++"
 export "AR_${TARGET_UNDER}=${SFOS_CROSS_BIN}/${SFOS_CROSS_PREFIX}-ar"
 export "CARGO_TARGET_${TARGET_UPPER}_LINKER=${SDK_BIN}/cross-gcc"
+# webrtc-sys compiles with the host clang++ (>= 21, Chromium's libc++); it needs
+# the target's sysroot and glib headers. cxx.cc stays with the SDK's g++.
+export "CXXFLAGS_${TARGET_UNDER}=--sysroot=${SFOS_SYSROOT}"
+export PKG_CONFIG_ALLOW_CROSS=1
+export PKG_CONFIG_SYSROOT_DIR="${SFOS_SYSROOT}"
+export PKG_CONFIG_LIBDIR="${SFOS_SYSROOT}/usr/lib64/pkgconfig:${SFOS_SYSROOT}/usr/lib/pkgconfig:${SFOS_SYSROOT}/usr/share/pkgconfig"
 
 # Rust embeds the source path of every crate into its panic messages, and the
 # C parts do the same through __FILE__. Unremapped, the finished binary carries
@@ -109,6 +115,32 @@ cargo build --locked "${CARGO_PROFILE_FLAG[@]}" \
 # Sources changed during the build: the archive is from neither state.
 if [ "$(source_digest)" != "$SOURCE_DIGEST" ]; then
     echo "error: core/ changed while cargo ran — build again" >&2
+    exit 1
+fi
+
+# One object, only the xm_* functions global: libwebrtc brings libc++abi
+# (operator new, __cxa_throw) and a second WebRTC copy beside the echo canceller's.
+echo "→ hiding everything but xm_* in the core archive"
+HIDE_DIR="$(dirname "$LIB")/core-hidden"
+rm -rf "$HIDE_DIR" && mkdir -p "$HIDE_DIR"
+# Rooted at xm_*, so members are pulled as a final link would: whole-archive
+# would also take the second cxx.cc that webrtc-sys compiles for its libc++.
+ROOTS=()
+for sym in $("${SFOS_CROSS_BIN}/${SFOS_CROSS_PREFIX}-nm" --defined-only --extern-only "$LIB" | awk 'NF==3 && $3 ~ /^xm_/ {print $3}' | sort -u); do
+    ROOTS+=(-u "$sym")
+done
+[ ${#ROOTS[@]} -gt 0 ] || { echo "error: no xm_* symbols in $LIB" >&2; exit 1; }
+"${SFOS_CROSS_BIN}/${SFOS_CROSS_PREFIX}-ld" -r "${ROOTS[@]}" "$LIB" -o "$HIDE_DIR/xmatic_core.o"
+# Without its COMDAT groups too: a group keeps its name, and the linker would
+# take the core's (now local) copy for the echo canceller's own templates.
+"${SFOS_CROSS_BIN}/${SFOS_CROSS_PREFIX}-objcopy" --wildcard --keep-global-symbol='xm_*' \
+    --remove-section=.group "$HIDE_DIR/xmatic_core.o"
+rm -f "$LIB"
+"${SFOS_CROSS_BIN}/${SFOS_CROSS_PREFIX}-ar" rcs "$LIB" "$HIDE_DIR/xmatic_core.o"
+rm -rf "$HIDE_DIR"
+GLOBAL_DEFS="$("${SFOS_CROSS_BIN}/${SFOS_CROSS_PREFIX}-nm" --defined-only --extern-only "$LIB" | awk 'NF==3 {print $3}' | grep -cv '^xm_' || true)"
+if [ "$GLOBAL_DEFS" != "0" ]; then
+    echo "error: the core archive still defines $GLOBAL_DEFS global symbols besides xm_*" >&2
     exit 1
 fi
 

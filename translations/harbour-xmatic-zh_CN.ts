@@ -20,8 +20,8 @@
     </message>
     <message>
         <location filename="../qml/pages/AboutPage.qml" line="81"/>
-        <source>License: Apache 2.0</source>
-        <translation>许可证：Apache 2.0</translation>
+        <source>License: %1</source>
+        <translation>许可证：%1</translation>
     </message>
     <message>
         <location filename="../qml/pages/AboutPage.qml" line="86"/>
@@ -649,139 +649,187 @@
 <context>
     <name>CallEngine</name>
     <message>
-        <location filename="../src/callengine.cpp" line="385"/>
+        <location filename="../src/callengine.cpp" line="388"/>
+        <location filename="../src/callengine.cpp" line="399"/>
         <source>the camera did not start — continuing without video</source>
         <translation>摄像头未启动——将以无视频方式继续</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="450"/>
+        <location filename="../src/callengine.cpp" line="464"/>
         <source>GStreamer could not be started: %1</source>
         <translation>无法启动 GStreamer：%1</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="460"/>
+        <location filename="../src/callengine.cpp" line="474"/>
         <source>This device has no WebRTC support.</source>
         <translation>此设备不支持 WebRTC。</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="466"/>
+        <location filename="../src/callengine.cpp" line="480"/>
         <source>ready</source>
         <translation>就绪</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="656"/>
-        <location filename="../src/callengine.cpp" line="2213"/>
+        <location filename="../src/callengine.cpp" line="670"/>
+        <location filename="../src/callengine.cpp" line="2253"/>
         <source>pipeline failed: %1</source>
         <translation>管线失败：%1</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="677"/>
+        <location filename="../src/callengine.cpp" line="691"/>
         <source>webrtcbin is missing</source>
         <translation>缺少 webrtcbin</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="858"/>
+        <location filename="../src/callengine.cpp" line="875"/>
         <source>no camera — placing a voice call</source>
         <translation>没有摄像头——将发起语音通话</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="894"/>
-        <location filename="../src/callengine.cpp" line="1019"/>
+        <location filename="../src/callengine.cpp" line="913"/>
+        <location filename="../src/callengine.cpp" line="1042"/>
         <source>the microphone could not be opened</source>
         <translation>无法打开麦克风</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="1054"/>
-        <location filename="../src/callengine.cpp" line="1071"/>
+        <location filename="../src/callengine.cpp" line="1077"/>
+        <location filename="../src/callengine.cpp" line="1094"/>
+        <location filename="../src/nativecall.cpp" line="267"/>
         <source>answered on another device</source>
         <translation>已在其他设备上接听</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="1054"/>
+        <location filename="../src/callengine.cpp" line="1077"/>
         <source>declined on another device</source>
         <translation>已在另一台设备上拒绝</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="1142"/>
+        <location filename="../src/callengine.cpp" line="1171"/>
         <source>the session description could not be read</source>
         <translation>无法读取会话描述</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="1152"/>
+        <location filename="../src/callengine.cpp" line="1181"/>
         <source>the other side sent an unreadable session description</source>
         <translation>对方发来的会话描述无法读取</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="1296"/>
+        <location filename="../src/callengine.cpp" line="1325"/>
+        <location filename="../src/nativecall.cpp" line="249"/>
+        <location filename="../src/nativecall.cpp" line="265"/>
         <source>the other side hung up</source>
         <translation>对方挂断了</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="2110"/>
-        <location filename="../src/callengine.cpp" line="2111"/>
+        <location filename="../src/callengine.cpp" line="2150"/>
+        <location filename="../src/callengine.cpp" line="2151"/>
         <source>the connection was lost</source>
         <translation>连接已断开</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="2148"/>
+        <location filename="../src/callengine.cpp" line="2188"/>
+        <location filename="../src/nativecall.cpp" line="238"/>
         <source>connected</source>
         <translation>已连接</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="2212"/>
+        <location filename="../src/callengine.cpp" line="2252"/>
         <source>the call could not be carried on</source>
         <translation>通话无法继续</translation>
+    </message>
+    <message>
+        <location filename="../src/nativecall.cpp" line="38"/>
+        <source>tap the camera to make it a video call</source>
+        <translation>点击相机图标即可转为视频通话</translation>
+    </message>
+    <message>
+        <location filename="../src/nativecall.cpp" line="48"/>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>对方可能只能通过通话服务器接听，而你的主服务器不提供通话服务器</translation>
+    </message>
+    <message>
+        <location filename="../src/nativecall.cpp" line="238"/>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>已连接 — 未进行端到端加密</translation>
+    </message>
+    <message>
+        <location filename="../src/nativecall.cpp" line="241"/>
+        <source>ringing</source>
+        <translation>正在响铃</translation>
+    </message>
+    <message>
+        <location filename="../src/nativecall.cpp" line="245"/>
+        <source>declined</source>
+        <translation>已拒接</translation>
+    </message>
+    <message>
+        <location filename="../src/nativecall.cpp" line="247"/>
+        <source>no answer</source>
+        <translation>无人接听</translation>
+    </message>
+    <message>
+        <location filename="../src/nativecall.cpp" line="251"/>
+        <location filename="../src/nativecall.cpp" line="279"/>
+        <source>the call could not be connected</source>
+        <translation>无法接通电话</translation>
+    </message>
+    <message>
+        <location filename="../src/nativecall.cpp" line="290"/>
+        <location filename="../src/nativecall.cpp" line="304"/>
+        <location filename="../src/nativecall.cpp" line="323"/>
+        <source>no camera</source>
+        <translation>无摄像头</translation>
     </message>
 </context>
 <context>
     <name>CallPage</name>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="136"/>
+        <location filename="../qml/pages/CallPage.qml" line="140"/>
         <source>Call</source>
         <translation>通话</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="147"/>
+        <location filename="../qml/pages/CallPage.qml" line="151"/>
         <source>Ringing…</source>
         <translation>正在响铃…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="149"/>
+        <location filename="../qml/pages/CallPage.qml" line="153"/>
         <source>Incoming call</source>
         <translation>来电</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="149"/>
+        <location filename="../qml/pages/CallPage.qml" line="153"/>
         <source>Incoming video call</source>
         <translation>来电视频通话</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="150"/>
+        <location filename="../qml/pages/CallPage.qml" line="154"/>
         <source>Connecting…</source>
         <translation>正在连接…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="151"/>
+        <location filename="../qml/pages/CallPage.qml" line="155"/>
         <source>Connected</source>
         <translation>已连接</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="170"/>
+        <location filename="../qml/pages/CallPage.qml" line="174"/>
         <source>Video calls are switched off in Privacy; this one is answered as a voice call.</source>
         <translation>视频通话已在隐私中关闭；此来电按语音通话接听。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="200"/>
+        <location filename="../qml/pages/CallPage.qml" line="204"/>
         <source>Accept without camera</source>
         <translation>不用摄像头接听</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="201"/>
+        <location filename="../qml/pages/CallPage.qml" line="205"/>
         <source>Accept</source>
         <translation>接听</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="190"/>
+        <location filename="../qml/pages/CallPage.qml" line="194"/>
         <source>Accept with camera</source>
         <translation>用摄像头接听</translation>
     </message>
@@ -2083,28 +2131,28 @@
         <translation>在此期间，另一个应用已为此账户设置了交叉签名。请从那里验证此设备。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="596"/>
-        <location filename="../src/matrixbridge.cpp" line="627"/>
+        <location filename="../src/matrixbridge.cpp" line="643"/>
+        <location filename="../src/matrixbridge.cpp" line="674"/>
         <source>The protocol core is not available.</source>
         <translation>协议内核不可用。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="911"/>
-        <location filename="../src/matrixbridge.cpp" line="950"/>
-        <location filename="../src/matrixbridge.cpp" line="966"/>
+        <location filename="../src/matrixbridge.cpp" line="958"/>
+        <location filename="../src/matrixbridge.cpp" line="997"/>
+        <location filename="../src/matrixbridge.cpp" line="1013"/>
         <source>Enter a homeserver first.</source>
         <translation>请先输入主服务器。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="932"/>
+        <location filename="../src/matrixbridge.cpp" line="979"/>
         <source>Enter username and password first.</source>
         <translation>请先输入用户名和密码。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SpaceColourPage.qml" line="57"/>
         <location filename="../src/matrixbridge.cpp" line="261"/>
-        <location filename="../src/matrixbridge.cpp" line="2016"/>
-        <location filename="../src/matrixbridge.cpp" line="2031"/>
+        <location filename="../src/matrixbridge.cpp" line="2063"/>
+        <location filename="../src/matrixbridge.cpp" line="2078"/>
         <source>The stored lists cannot be read right now.</source>
         <translation>暂时无法读取已保存的名单。</translation>
     </message>
@@ -2114,83 +2162,83 @@
         <translation>网关必须是 https URL。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2277"/>
+        <location filename="../src/matrixbridge.cpp" line="2324"/>
         <source>Enter your recovery key first.</source>
         <translation>请先输入你的恢复密钥。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2514"/>
+        <location filename="../src/matrixbridge.cpp" line="2561"/>
         <source>This picture could not be made smaller, and it carries metadata such as where it was taken, so it was not sent. Send it at original resolution to send it as it is.</source>
         <translation>这张图片无法缩小，且包含元数据（例如拍摄地点），因此未发送。若要按原样发送，请以原始分辨率发送。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2667"/>
-        <location filename="../src/matrixbridge.cpp" line="2695"/>
+        <location filename="../src/matrixbridge.cpp" line="2714"/>
+        <location filename="../src/matrixbridge.cpp" line="2742"/>
         <source>The file could not be saved.</source>
         <translation>文件无法保存。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="3136"/>
+        <location filename="../src/matrixbridge.cpp" line="3186"/>
         <source>The homeserver did not return a login page.</source>
         <translation>主服务器没有返回登录页面。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="3169"/>
+        <location filename="../src/matrixbridge.cpp" line="3219"/>
         <source>The homeserver did not return a sign-in code.</source>
         <translation>主服务器没有返回登录代码。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4151"/>
+        <location filename="../src/matrixbridge.cpp" line="4239"/>
         <source>Your session has ended. Please sign in again.</source>
         <translation>你的会话已结束，请重新登录。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4314"/>
+        <location filename="../src/matrixbridge.cpp" line="4402"/>
         <source>The push registration could not be removed from the homeserver. It is removed the next time this account signs in here.</source>
         <translation>无法从主服务器移除推送注册。此账户下次在这里登录时会将其移除。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4591"/>
+        <location filename="../src/matrixbridge.cpp" line="4679"/>
         <source>Picture</source>
         <translation>图片</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4594"/>
+        <location filename="../src/matrixbridge.cpp" line="4682"/>
         <source>Video</source>
         <translation>视频</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4597"/>
+        <location filename="../src/matrixbridge.cpp" line="4685"/>
         <source>Voice message</source>
         <translation>语音消息</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4600"/>
+        <location filename="../src/matrixbridge.cpp" line="4688"/>
         <source>File</source>
         <translation>文件</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4603"/>
+        <location filename="../src/matrixbridge.cpp" line="4691"/>
         <source>Location</source>
         <translation>位置</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4606"/>
+        <location filename="../src/matrixbridge.cpp" line="4694"/>
         <source>Poll</source>
         <translation>投票</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4606"/>
+        <location filename="../src/matrixbridge.cpp" line="4694"/>
         <source>Poll: %1</source>
         <translation>投票：%1</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4609"/>
+        <location filename="../src/matrixbridge.cpp" line="4697"/>
         <source>Encrypted message</source>
         <translation>加密消息</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4612"/>
+        <location filename="../src/matrixbridge.cpp" line="4700"/>
         <source>Invitation</source>
         <translation>邀请</translation>
     </message>
@@ -3769,7 +3817,7 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/callengine.cpp" line="1564"/>
+        <location filename="../src/callengine.cpp" line="1604"/>
         <source>no session description</source>
         <translation>没有会话描述</translation>
     </message>
@@ -4947,32 +4995,27 @@
         <translation>通话</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1114"/>
-        <source>Video call</source>
-        <translation>视频通话</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1124"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1115"/>
         <source>Back to the call</source>
         <translation>返回通话</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1132"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1123"/>
         <source>Go to the new room</source>
         <translation>前往新聊天室</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1133"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1124"/>
         <source>Join the new room</source>
         <translation>加入新聊天室</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1213"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1204"/>
         <source>Load older messages</source>
         <translation>加载更早的消息</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1191"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1182"/>
         <source>Room info</source>
         <translation>聊天室信息</translation>
     </message>
@@ -4992,70 +5035,70 @@
         <translation>举报并拒绝</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1144"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1135"/>
         <source>Copy room link</source>
         <translation>复制房间链接</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1152"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1143"/>
         <source>Verify contact</source>
         <translation>验证联系人</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1202"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1193"/>
         <source>Search messages</source>
         <translation>搜索消息</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1314"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1305"/>
         <source>Offline — waiting for the network</source>
         <translation>离线——正在等待网络</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1315"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1306"/>
         <source>Invitation</source>
         <translation>邀请</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1361"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1352"/>
         <source>This room has been replaced</source>
         <translation>此聊天室已被取代</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1375"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1366"/>
         <source>Switching to the new room…</source>
         <translation>正在切换到新聊天室…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1377"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1368"/>
         <source>Tap to open the new room</source>
         <translation>点按以打开新聊天室</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1378"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1369"/>
         <source>Tap to join the new room</source>
         <translation>点按以加入新聊天室</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/RoomPage.qml" line="1434"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1425"/>
         <source>%n pinned message(s)</source>
         <translation>
             <numerusform>%n 条置顶消息</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1490"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1481"/>
         <location filename="../qml/pages/ThreadPage.qml" line="434"/>
         <source>Beginning of the conversation</source>
         <translation>会话的开头</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1163"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1154"/>
         <source>New poll</source>
         <translation>新投票</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1175"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1166"/>
         <source>Share location</source>
         <translation>共享位置</translation>
     </message>
@@ -5070,67 +5113,67 @@
         <translation>图片</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1622"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1613"/>
         <source>The conversation could not be loaded</source>
         <translation>无法加载对话</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1623"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1614"/>
         <source>No messages</source>
         <translation>没有消息</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1650"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1641"/>
         <source>Room link copied</source>
         <translation>房间链接已复制</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1722"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1713"/>
         <source>Accept invitation</source>
         <translation>接受邀请</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1744"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1735"/>
         <source>Back to the latest messages</source>
         <translation>返回最新消息</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1779"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1770"/>
         <source>Recording… %1 s. Tap the microphone to send.</source>
         <translation>正在录音… %1 秒。点击麦克风即可发送。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1781"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1772"/>
         <source>Recording… %1 s</source>
         <translation>正在录音… %1 秒</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1810"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1801"/>
         <source>Reply to %1</source>
         <translation>回复 %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1833"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1824"/>
         <source>Editing message</source>
         <translation>正在编辑消息</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1860"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1851"/>
         <source>New text</source>
         <translation>新文本</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1860"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1851"/>
         <source>Message</source>
         <translation>消息</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1908"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1899"/>
         <source>Select files</source>
         <translation>选择文件</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2070"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2061"/>
         <source>The text could not be written as a file</source>
         <translation>无法将文本写入文件</translation>
     </message>
@@ -5145,42 +5188,42 @@
         <translation>打开</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2249"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2240"/>
         <source>Nothing was said, so nothing was sent.</source>
         <translation>没有说话，因此没有发送任何内容。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2266"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2257"/>
         <source>Voting failed</source>
         <translation>投票失败</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2268"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2259"/>
         <source>The poll could not be ended</source>
         <translation>无法结束投票</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2270"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2261"/>
         <source>The poll could not be sent</source>
         <translation>无法发送投票</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2273"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2264"/>
         <source>Your vote was not sent</source>
         <translation>你的票未发送</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2280"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2271"/>
         <source>It is no longer waiting to be sent.</source>
         <translation>它已不再等待发送。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2281"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2272"/>
         <source>That did not work. Try again in a moment.</source>
         <translation>没有成功。请稍后再试。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2289"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2280"/>
         <source>Live location could not be started</source>
         <translation>无法开始实时位置</translation>
     </message>

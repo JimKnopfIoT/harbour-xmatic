@@ -16,12 +16,12 @@
         <translation>Un client Matrix natif pour Sailfish OS : salons chiffrés, espaces, appels audio et vidéo.</translation>
     </message>
     <message>
-        <source>License: Apache 2.0</source>
-        <translation>Licence : Apache 2.0</translation>
-    </message>
-    <message>
         <source>Source code</source>
         <translation>Code source</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>Licence : %1</translation>
     </message>
 </context>
 <context>
@@ -584,6 +584,38 @@
     <message>
         <source>declined on another device</source>
         <translation>refusé sur un autre appareil</translation>
+    </message>
+    <message>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>connecté — pas de chiffrement de bout en bout</translation>
+    </message>
+    <message>
+        <source>ringing</source>
+        <translation>sonne</translation>
+    </message>
+    <message>
+        <source>declined</source>
+        <translation>refusé</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>pas de réponse</translation>
+    </message>
+    <message>
+        <source>the call could not be connected</source>
+        <translation>L'appel n'a pas pu être établi</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>il se peut que ton interlocuteur ne prenne les appels que via un serveur d’appels, ce que ton serveur ne propose pas</translation>
+    </message>
+    <message>
+        <source>no camera</source>
+        <translation>pas de caméra</translation>
+    </message>
+    <message>
+        <source>tap the camera to make it a video call</source>
+        <translation>Appuie sur l'icône de l'appareil photo pour passer en appel vidéo</translation>
     </message>
 </context>
 <context>
@@ -3960,10 +3992,6 @@
     <message>
         <source>Call</source>
         <translation>Appel</translation>
-    </message>
-    <message>
-        <source>Video call</source>
-        <translation>Appel vidéo</translation>
     </message>
     <message>
         <source>Back to the call</source>

@@ -16,12 +16,12 @@
         <translation>یک کلاینت بومی Matrix برای Sailfish OS: اتاق‌های رمزگذاری‌شده، Spaceها، تماس صوتی و تصویری.</translation>
     </message>
     <message>
-        <source>License: Apache 2.0</source>
-        <translation>پروانه: Apache 2.0</translation>
-    </message>
-    <message>
         <source>Source code</source>
         <translation>کد منبع</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>مجوز: %1</translation>
     </message>
 </context>
 <context>
@@ -583,6 +583,38 @@
     <message>
         <source>declined on another device</source>
         <translation>در دستگاه دیگری رد شد</translation>
+    </message>
+    <message>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>متصل — رمزگذاری انتها به انتها نشده</translation>
+    </message>
+    <message>
+        <source>ringing</source>
+        <translation>در حال زنگ خوردن</translation>
+    </message>
+    <message>
+        <source>declined</source>
+        <translation>رد شد</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>پاسخ داده نشد</translation>
+    </message>
+    <message>
+        <source>the call could not be connected</source>
+        <translation>تماس برقرار نشد</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>طرف مقابل شاید تماس‌ها را فقط از طریق کارساز تماس بپذیرد، و کارساز خانگی‌ات چنین کارسازی ندارد</translation>
+    </message>
+    <message>
+        <source>no camera</source>
+        <translation>بدون دوربین</translation>
+    </message>
+    <message>
+        <source>tap the camera to make it a video call</source>
+        <translation>برای تماس تصویری روی دوربین بزن</translation>
     </message>
 </context>
 <context>
@@ -3961,10 +3993,6 @@
     <message>
         <source>Call</source>
         <translation>تماس</translation>
-    </message>
-    <message>
-        <source>Video call</source>
-        <translation>تماس تصویری</translation>
     </message>
     <message>
         <source>Back to the call</source>

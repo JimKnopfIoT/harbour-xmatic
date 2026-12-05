@@ -16,12 +16,12 @@
         <translation>Natiivne Matrixi klient Sailfish OS-ile: krüptitud toad, ruumid, hääl- ja videokõned.</translation>
     </message>
     <message>
-        <source>License: Apache 2.0</source>
-        <translation>Litsents: Apache 2.0</translation>
-    </message>
-    <message>
         <source>Source code</source>
         <translation>Lähtekood</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>Litsents: %1</translation>
     </message>
 </context>
 <context>
@@ -584,6 +584,38 @@
     <message>
         <source>declined on another device</source>
         <translation>teises seadmes tagasi lükatud</translation>
+    </message>
+    <message>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>ühendatud — ei ole otsast otsani krüpteeritud</translation>
+    </message>
+    <message>
+        <source>ringing</source>
+        <translation>heliseb</translation>
+    </message>
+    <message>
+        <source>declined</source>
+        <translation>keeldutud</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>vastust pole</translation>
+    </message>
+    <message>
+        <source>the call could not be connected</source>
+        <translation>Kõnet ei õnnestunud ühendada</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>teine pool võtab kõnesid ehk vastu ainult kõneserveri kaudu, mida sinu koduserver ei paku</translation>
+    </message>
+    <message>
+        <source>no camera</source>
+        <translation>kaamerat pole</translation>
+    </message>
+    <message>
+        <source>tap the camera to make it a video call</source>
+        <translation>puuduta kaamerat, et muuta kõne videokõneks</translation>
     </message>
 </context>
 <context>
@@ -3960,10 +3992,6 @@
     <message>
         <source>Call</source>
         <translation>Kõne</translation>
-    </message>
-    <message>
-        <source>Video call</source>
-        <translation>Videokõne</translation>
     </message>
     <message>
         <source>Back to the call</source>

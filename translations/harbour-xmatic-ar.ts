@@ -16,12 +16,12 @@
         <translation>عميل Matrix أصلي لنظام Sailfish OS: غرف مُعمّاة ومساحات ومكالمات صوتية ومرئية.</translation>
     </message>
     <message>
-        <source>License: Apache 2.0</source>
-        <translation>الرخصة: Apache 2.0</translation>
-    </message>
-    <message>
         <source>Source code</source>
         <translation>الشيفرة المصدرية</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>الترخيص: %1</translation>
     </message>
 </context>
 <context>
@@ -588,6 +588,38 @@
     <message>
         <source>declined on another device</source>
         <translation>رُفض على جهاز آخر</translation>
+    </message>
+    <message>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>متصل — غير مشفر من طرف إلى طرف</translation>
+    </message>
+    <message>
+        <source>ringing</source>
+        <translation>يرن</translation>
+    </message>
+    <message>
+        <source>declined</source>
+        <translation>تم رفض المكالمة</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>لا رد</translation>
+    </message>
+    <message>
+        <source>the call could not be connected</source>
+        <translation>تعذر إجراء المكالمة</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>قد لا يقبل الطرف الآخر المكالمات إلا عبر خادم مكالمات، ولا يوفّره خادمك المنزلي</translation>
+    </message>
+    <message>
+        <source>no camera</source>
+        <translation>لا توجد كاميرا</translation>
+    </message>
+    <message>
+        <source>tap the camera to make it a video call</source>
+        <translation>اضغط على الكاميرا لتحويل المكالمة إلى مكالمة فيديو</translation>
     </message>
 </context>
 <context>
@@ -4016,10 +4048,6 @@
     <message>
         <source>Call</source>
         <translation>مكالمة</translation>
-    </message>
-    <message>
-        <source>Video call</source>
-        <translation>مكالمة مرئية</translation>
     </message>
     <message>
         <source>Back to the call</source>

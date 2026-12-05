@@ -78,7 +78,7 @@ Page {
                 horizontalAlignment: Text.AlignHCenter
                 font.pixelSize: Theme.fontSizeExtraSmall
                 color: Theme.secondaryColor
-                text: qsTr("License: Apache 2.0")
+                text: qsTr("License: %1").arg("AGPL-3.0-or-later")
             }
 
             WrapButton {

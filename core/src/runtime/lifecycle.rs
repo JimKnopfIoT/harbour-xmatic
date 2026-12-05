@@ -284,6 +284,7 @@ async fn begin_session(
 ) {
     verification::install(client, state.sink.clone(), state.verification.clone());
     call::install(client, state.sink.clone());
+    crate::rtc::ring::install(client, state.sink.clone());
     // The backup unlocks itself once a verification hands the key over, and only
     // this stream says so. Kept, because it holds a client clone.
     let recovery_task = recovery::watch(client, state.sink.clone());

@@ -406,6 +406,10 @@ MatrixBridge::MatrixBridge(const QString &dataDirectory,
     connect(this, &MatrixBridge::mediaReady, m_transcripts, &VoiceTranscripts::mediaArrived);
 
     m_calls = new CallEngine(this);
+    // Decoded frames of a native call: remote and self, tight I420 (frames.rs).
+    if (m_core) {
+        xm_core_set_frame_callback(m_core, &CallEngine::nativeFrameArrived, m_calls);
+    }
 
     // The engine produces what has to be signalled and is fed what arrives;
     // neither half knows about the other.
@@ -415,6 +419,49 @@ MatrixBridge::MatrixBridge(const QString &dataDirectory,
         } else {
             m_calls->relayUnavailable();
         }
+    });
+    // MatrixRTC: the core runs the call, the engine keeps page, ring and router.
+    connect(m_calls, &CallEngine::nativePickNeeded, this, [this](const QString &room) {
+        QJsonObject arguments;
+        arguments.insert(QStringLiteral("roomId"), room);
+        send(QStringLiteral("rtc.pick"), arguments);
+    });
+    connect(m_calls, &CallEngine::nativeStartReady, this,
+            [this](const QString &room, bool answer, bool video) {
+                QJsonObject arguments;
+                arguments.insert(QStringLiteral("roomId"), room);
+                arguments.insert(QStringLiteral("answer"), answer);
+                arguments.insert(QStringLiteral("video"), video);
+                send(QStringLiteral("rtc.start"), arguments);
+            });
+    // The one raw channel beside the JSON (core/src/frames.rs): camera in.
+    connect(m_calls, &CallEngine::nativeCameraFrame, this,
+            [this](const QByteArray &data, int width, int height, int format, int rotation) {
+                if (m_core) {
+                    xm_core_push_frame(m_core, 0, reinterpret_cast<const uint8_t *>(data.constData()),
+                                       size_t(data.size()), uint32_t(width), uint32_t(height),
+                                       uint32_t(format), uint32_t(rotation));
+                }
+            });
+    connect(m_calls, &CallEngine::nativeHangupReady, this, [this]() {
+        send(QStringLiteral("rtc.hangup"));
+    });
+    connect(m_calls, &CallEngine::nativeDeclineReady, this,
+            [this](const QString &room, const QString &eventId) {
+                QJsonObject arguments;
+                arguments.insert(QStringLiteral("roomId"), room);
+                arguments.insert(QStringLiteral("eventId"), eventId);
+                send(QStringLiteral("rtc.decline"), arguments);
+            });
+    connect(m_calls, &CallEngine::nativeVideoReady, this, [this](bool on) {
+        QJsonObject arguments;
+        arguments.insert(QStringLiteral("on"), on);
+        send(QStringLiteral("rtc.video"), arguments);
+    });
+    connect(m_calls, &CallEngine::nativeMuteReady, this, [this](bool muted) {
+        QJsonObject arguments;
+        arguments.insert(QStringLiteral("muted"), muted);
+        send(QStringLiteral("rtc.mute"), arguments);
     });
     connect(m_calls, &CallEngine::inviteReady, this,
             [this](const QString &room, const QString &call, const QString &party,
@@ -2944,6 +2991,9 @@ void MatrixBridge::handleReply(const QJsonObject &message)
         if (command.startsWith(QLatin1String("poll."))) {
             m_polls->reportFailure(command);
         }
+        if (command.startsWith(QLatin1String("rtc."))) {
+            m_calls->onNativeFailed(command);
+        }
         if (command == QLatin1String("queue.retry") || command == QLatin1String("queue.discard")) {
             m_sendQueue->reportFailure(error);
         }
@@ -3716,6 +3766,15 @@ bool MatrixBridge::replyEncryption(const QString &command, const QJsonObject &da
 /// Replies about calls.
 bool MatrixBridge::replyCall(const QString &command, const QJsonObject &data)
 {
+    if (command == QLatin1String("rtc.pick")) {
+        m_calls->onNativePicked(data.value(QStringLiteral("roomId")).toString(),
+                                data.value(QStringLiteral("native")).toBool(),
+                                data.value(QStringLiteral("peerRtc")).toBool());
+        return true;
+    }
+    if (command.startsWith(QLatin1String("rtc."))) {
+        return true;
+    }
     if (command == QLatin1String("call.invite")) {
         // The one member who may answer, from the room's own membership.
         m_calls->setExpectedPeer(data.value(QStringLiteral("peer")).toString());
@@ -3781,6 +3840,35 @@ void MatrixBridge::handleEvent(const QJsonObject &message)
 /// Events about a call's signalling.
 bool MatrixBridge::eventCall(const QString &name, const QJsonObject &data)
 {
+    if (name == QLatin1String("rtc.ring")) {
+        qInfo("xmatic: incoming native call, %lld ms after it was sent",
+              static_cast<long long>(data.value(QStringLiteral("ageMs")).toDouble()));
+        m_calls->onNativeRing(data.value(QStringLiteral("roomId")).toString(),
+                              data.value(QStringLiteral("sender")).toString(),
+                              data.value(QStringLiteral("eventId")).toString(),
+                              data.value(QStringLiteral("video")).toBool(),
+                              data.value(QStringLiteral("show")).toBool(true),
+                              data.value(QStringLiteral("audible")).toBool(true),
+                              qint64(data.value(QStringLiteral("lifetimeMs")).toDouble(90000)));
+        return true;
+    }
+    if (name == QLatin1String("rtc.state")) {
+        m_calls->onNativeState(data.value(QStringLiteral("roomId")).toString(),
+                               data.value(QStringLiteral("state")).toString(),
+                               data.value(QStringLiteral("reason")).toString(),
+                               data.value(QStringLiteral("encrypted")).toBool());
+        return true;
+    }
+    if (name == QLatin1String("rtc.remoteVideo")) {
+        m_calls->onNativeRemoteVideo(data.value(QStringLiteral("on")).toBool());
+        return true;
+    }
+    if (name == QLatin1String("rtc.member")) {
+        m_calls->onNativeMember(data.value(QStringLiteral("roomId")).toString(),
+                                data.value(QStringLiteral("sender")).toString(),
+                                data.value(QStringLiteral("live")).toBool(), m_userId);
+        return true;
+    }
     if (name == QLatin1String("call.invite")) {
         // A late ring is either our fault or the delivery's; this number says
         // which, without naming anybody.

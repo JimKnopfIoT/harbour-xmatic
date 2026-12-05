@@ -33,6 +33,9 @@
 
 namespace {
 
+/// A classic ring ends after this; a native one after its own lifetime.
+const int kRingTimeoutMs = 45000;
+
 /// Audio only. The microphone in the echo canceller's 10 ms frames, nothing
 /// dropped before it; the volume element after it, so a muted call sends silence.
 /// No role: the stored recording level is per app name, a role has none.
@@ -357,7 +360,7 @@ CallEngine::CallEngine(QObject *parent)
     : QObject(parent)
 {
     m_ringTimeout.setSingleShot(true);
-    m_ringTimeout.setInterval(45000);
+    m_ringTimeout.setInterval(kRingTimeoutMs);
     connect(&m_ringTimeout, &QTimer::timeout, this, [this]() {
         if (m_state != QLatin1String("ringing")) {
             return;
@@ -378,6 +381,17 @@ CallEngine::CallEngine(QObject *parent)
     m_cameraWatchdog.setSingleShot(true);
     m_cameraWatchdog.setInterval(7000);
     connect(&m_cameraWatchdog, &QTimer::timeout, this, [this]() {
+        if (m_native) {
+            // The core waits for a frame and stays voice without one.
+            if (m_withVideo && m_nativeCameraFrames == 0 && m_state != QLatin1String("idle")) {
+                qWarning("xmatic: the camera produced nothing, the native call stays voice");
+                setStatus(tr("the camera did not start — continuing without video"));
+                m_camera.close();
+                m_withVideo = false;
+                emit callChanged();
+            }
+            return;
+        }
         if (!m_withVideo || cameraFrames() > 0 || m_state == QLatin1String("idle")) {
             return;
         }
@@ -805,6 +819,9 @@ void CallEngine::pushCameraFrame(const QByteArray &data,
                                  int height,
                                  const QString &format)
 {
+    if (pushNativeCameraFrame(data, width, height, format)) {
+        return;
+    }
     if (!m_cameraFeed || data.isEmpty()) {
         return;
     }
@@ -861,9 +878,11 @@ void CallEngine::placeCall(const QString &roomId, bool withVideo)
     m_roomId = roomId;
     m_peer.clear();
     setState(QStringLiteral("calling"));
-    if (!waitForRelay(1)) {
-        startOutgoing(m_withVideo);
-    }
+    // Which wire the call takes is the core's answer (onNativePicked).
+    m_native = false;
+    m_picking = true;
+    m_pickVideo = m_withVideo;
+    emit nativePickNeeded(roomId);
 }
 
 void CallEngine::startOutgoing(bool withVideo)
@@ -957,7 +976,7 @@ void CallEngine::onRemoteInvite(const QString &roomId,
     }
     // A ring that nobody answers ends by itself. Without this the ringtone
     // loops until the caller gives up - and a caller can choose not to.
-    m_ringTimeout.start();
+    m_ringTimeout.start(kRingTimeoutMs);
     emit incomingCall(roomId, sender, audible);
 }
 
@@ -993,6 +1012,10 @@ void CallEngine::setExpectedPeer(const QString &peer)
 
 void CallEngine::acceptCall(bool withVideo)
 {
+    if (m_native) {
+        nativeAccept(withVideo);
+        return;
+    }
     m_withVideo = withVideo && m_videoOffered;
     if (m_state != QLatin1String("ringing") || m_pendingRemoteOffer.isEmpty()) {
         return;
@@ -1082,6 +1105,12 @@ void CallEngine::noteInviteVersion(const QString &callId, const QString &version
 /// Ends the call here without a word on the wire: another party already spoke.
 void CallEngine::stopQuietly()
 {
+    m_dialPending = false;
+    m_lens.clear();
+    m_remoteCamera = false;
+    m_native = false;
+    m_picking = false;
+    m_ringEventId.clear();
     tearDown();
     m_remoteVideo.stop();
     m_withVideo = false;
@@ -1311,6 +1340,10 @@ void CallEngine::hangUp()
     if (m_state == QLatin1String("idle")) {
         return;
     }
+    if (m_native || m_picking) {
+        nativeHangUp();
+        return;
+    }
     if (m_state == QLatin1String("connecting")) {
         logCandidates("given up");
     }
@@ -1411,6 +1444,9 @@ void CallEngine::setMuted(bool muted)
         return;
     }
     m_muted = muted;
+    if (m_native) {
+        emit nativeMuteReady(muted);
+    }
     if (m_audioSource) {
         g_object_set(m_audioSource, "mute", muted ? TRUE : FALSE, nullptr);
     }
@@ -1419,6 +1455,10 @@ void CallEngine::setMuted(bool muted)
 
 void CallEngine::setSpeaker(bool on)
 {
+    // At the ear nobody looks at a screen: a native call drops its camera.
+    if (!on && m_native && m_withVideo) {
+        setVideo(false);
+    }
     m_audioRouter.setSpeaker(on);
     if (m_speaker != on) {
         m_speaker = on;

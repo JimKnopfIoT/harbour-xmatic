@@ -16,12 +16,12 @@
         <translation>En nativ Matrix-klient for Sailfish OS: krypterte rom, romgrupper, tale- og videosamtaler.</translation>
     </message>
     <message>
-        <source>License: Apache 2.0</source>
-        <translation>Lisens: Apache 2.0</translation>
-    </message>
-    <message>
         <source>Source code</source>
         <translation>Kildekode</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>Lisens: %1</translation>
     </message>
 </context>
 <context>
@@ -584,6 +584,38 @@
     <message>
         <source>declined on another device</source>
         <translation>avvist på en annen enhet</translation>
+    </message>
+    <message>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>tilkoblet — ikke kryptert fra ende til ende</translation>
+    </message>
+    <message>
+        <source>ringing</source>
+        <translation>ringer</translation>
+    </message>
+    <message>
+        <source>declined</source>
+        <translation>avvist</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>ingen svar</translation>
+    </message>
+    <message>
+        <source>the call could not be connected</source>
+        <translation>Samtalen kunne ikke kobles til</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>den andre parten tar kanskje bare imot samtaler via en samtaleserver, og hjemmetjeneren din tilbyr ingen</translation>
+    </message>
+    <message>
+        <source>no camera</source>
+        <translation>ingen kamera</translation>
+    </message>
+    <message>
+        <source>tap the camera to make it a video call</source>
+        <translation>trykk på kameraet for å gjøre det til en videosamtale</translation>
     </message>
 </context>
 <context>
@@ -3960,10 +3992,6 @@
     <message>
         <source>Call</source>
         <translation>Start samtale</translation>
-    </message>
-    <message>
-        <source>Video call</source>
-        <translation>Videosamtale</translation>
     </message>
     <message>
         <source>Back to the call</source>

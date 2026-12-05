@@ -16,12 +16,12 @@
         <translation>Εγγενής πελάτης Matrix για το Sailfish OS: κρυπτογραφημένα δωμάτια, χώροι, φωνητικές και βιντεοκλήσεις.</translation>
     </message>
     <message>
-        <source>License: Apache 2.0</source>
-        <translation>Άδεια: Apache 2.0</translation>
-    </message>
-    <message>
         <source>Source code</source>
         <translation>Πηγαίος κώδικας</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>Άδεια χρήσης: %1</translation>
     </message>
 </context>
 <context>
@@ -584,6 +584,38 @@
     <message>
         <source>declined on another device</source>
         <translation>απορρίφθηκε σε άλλη συσκευή</translation>
+    </message>
+    <message>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>συνδέθηκε — χωρίς κρυπτογράφηση από άκρο σε άκρο</translation>
+    </message>
+    <message>
+        <source>ringing</source>
+        <translation>χτυπάει</translation>
+    </message>
+    <message>
+        <source>declined</source>
+        <translation>απορρίφθηκε</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>καμία απάντηση</translation>
+    </message>
+    <message>
+        <source>the call could not be connected</source>
+        <translation>Δεν ήταν δυνατή η σύνδεση της κλήσης</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>η άλλη πλευρά ίσως δέχεται κλήσεις μόνο μέσω διακομιστή κλήσεων, που ο διακομιστής σου δεν προσφέρει</translation>
+    </message>
+    <message>
+        <source>no camera</source>
+        <translation>δεν υπάρχει κάμερα</translation>
+    </message>
+    <message>
+        <source>tap the camera to make it a video call</source>
+        <translation>πάτησε την κάμερα για να γίνει βιντεοκλήση</translation>
     </message>
 </context>
 <context>
@@ -3960,10 +3992,6 @@
     <message>
         <source>Call</source>
         <translation>Κλήση</translation>
-    </message>
-    <message>
-        <source>Video call</source>
-        <translation>Βιντεοκλήση</translation>
     </message>
     <message>
         <source>Back to the call</source>

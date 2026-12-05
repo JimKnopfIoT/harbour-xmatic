@@ -16,12 +16,12 @@
         <translation>Cliant dúchasach Matrix do Sailfish OS: seomraí criptithe, spásanna, glaonna gutha agus físe.</translation>
     </message>
     <message>
-        <source>License: Apache 2.0</source>
-        <translation>Ceadúnas: Apache 2.0</translation>
-    </message>
-    <message>
         <source>Source code</source>
         <translation>Cód foinseach</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>Ceadúnas: %1</translation>
     </message>
 </context>
 <context>
@@ -585,6 +585,38 @@
     <message>
         <source>declined on another device</source>
         <translation>diúltaithe ar ghléas eile</translation>
+    </message>
+    <message>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>ceangailte — gan criptiú ó cheann go ceann</translation>
+    </message>
+    <message>
+        <source>ringing</source>
+        <translation>ag bualadh</translation>
+    </message>
+    <message>
+        <source>declined</source>
+        <translation>diúltaithe</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>gan freagra</translation>
+    </message>
+    <message>
+        <source>the call could not be connected</source>
+        <translation>Níorbh fhéidir an glao a nascadh</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>b’fhéidir nach nglacann an taobh eile le glaonna ach trí fhreastalaí glaonna, agus ní sholáthraíonn do fhreastalaí ceann</translation>
+    </message>
+    <message>
+        <source>no camera</source>
+        <translation>gan ceamara</translation>
+    </message>
+    <message>
+        <source>tap the camera to make it a video call</source>
+        <translation>tapáil an ceamara chun glao físe a dhéanamh</translation>
     </message>
 </context>
 <context>
@@ -3971,10 +4003,6 @@
     <message>
         <source>Call</source>
         <translation>Glao</translation>
-    </message>
-    <message>
-        <source>Video call</source>
-        <translation>Físghlao</translation>
     </message>
     <message>
         <source>Back to the call</source>

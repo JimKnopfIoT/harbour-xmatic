@@ -5,6 +5,7 @@
 #include <QAtomicInt>
 #include <QByteArray>
 #include <QSet>
+#include <QVariantList>
 #include <QSize>
 #include <QString>
 
@@ -30,10 +31,20 @@ public:
     /// enumerate its cameras, so the default device counts as available.
     static bool isAvailable();
 
-    /// Opens the front camera and starts delivering frames. Not start()/stop():
-    /// the surface's stop() is virtual, and Qt calls it when it renegotiates.
-    void open();
+    /// Opens the front camera, or `device` where named, and starts delivering
+    /// frames. Not start()/stop(): the surface's stop() is virtual, and Qt
+    /// calls it when it renegotiates.
+    void open(const QString &device = QString());
     void close();
+
+    /// The lenses in the order a call offers them: front, then the back
+    /// cameras other than the main one (wide), then the main back camera.
+    /// Each a map of `device` and `kind` ("front", "wide", "main").
+    static QVariantList lenses();
+    /// The open camera's device, sensor angle (degrees) and side.
+    QString device() const { return m_device; }
+    int sensorOrientation() const { return m_sensorOrientation; }
+    bool frontFacing() const { return m_front; }
 
     /// Whether pictures arrive at all; some devices start the surface and send none.
     bool delivering() const;
@@ -49,6 +60,9 @@ private:
     void chooseResolutionAndStart();
 
     QCamera *m_camera = nullptr;
+    QString m_device;
+    int m_sensorOrientation = 270;
+    bool m_front = true;
     bool m_started = false;
     bool m_refusalLogged = false;
     bool m_surfaceStarted = false;

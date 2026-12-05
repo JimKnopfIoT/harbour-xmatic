@@ -16,12 +16,12 @@
         <translation>Нативный клиент Matrix для Sailfish OS: шифрованные комнаты, пространства, голосовые и видеозвонки.</translation>
     </message>
     <message>
-        <source>License: Apache 2.0</source>
-        <translation>Лицензия: Apache 2.0</translation>
-    </message>
-    <message>
         <source>Source code</source>
         <translation>Исходный код</translation>
+    </message>
+    <message>
+        <source>License: %1</source>
+        <translation>Лицензия: %1</translation>
     </message>
 </context>
 <context>
@@ -585,6 +585,38 @@
     <message>
         <source>declined on another device</source>
         <translation>отклонено на другом устройстве</translation>
+    </message>
+    <message>
+        <source>connected — not end-to-end encrypted</source>
+        <translation>соединено — без сквозного шифрования</translation>
+    </message>
+    <message>
+        <source>ringing</source>
+        <translation>звонит</translation>
+    </message>
+    <message>
+        <source>declined</source>
+        <translation>отклонён</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>нет ответа</translation>
+    </message>
+    <message>
+        <source>the call could not be connected</source>
+        <translation>Звонок не удалось соединить</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>собеседник, возможно, принимает звонки только через сервер звонков, а твой сервер его не предоставляет</translation>
+    </message>
+    <message>
+        <source>no camera</source>
+        <translation>нет камеры</translation>
+    </message>
+    <message>
+        <source>tap the camera to make it a video call</source>
+        <translation>нажми на камеру, чтобы превратить звонок в видеозвонок</translation>
     </message>
 </context>
 <context>
@@ -3971,10 +4003,6 @@
     <message>
         <source>Call</source>
         <translation>Звонок</translation>
-    </message>
-    <message>
-        <source>Video call</source>
-        <translation>Видеозвонок</translation>
     </message>
     <message>
         <source>Back to the call</source>

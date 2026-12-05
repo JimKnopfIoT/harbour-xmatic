@@ -4,9 +4,9 @@ name = "xmatic-core"
 # this out and the app logs it at startup, so a tester's first log line names
 # the build they are on — it read "0.2.0" for eleven releases because this was
 # never moved, which cost a round of chasing a version that was not the problem.
-version = "0.48.3"
+version = "0.49.0"
 edition = "2021"
-license = "Apache-2.0"
+license = "AGPL-3.0-or-later"
 publish = false
 description = "Matrix protocol core for xmatic, exposed over a C ABI"
 
@@ -56,6 +56,8 @@ matrix-sdk = { version = "=0.20.0", default-features = false, features = [
     # one *other* own device is verified - a single-device account produces none
     # of this - and duplicates are suppressed in the crypto store.
     "automatic-room-key-forwarding",
+    # Olm-encrypted custom to-device sends: MatrixRTC media keys (rtc.rs).
+    "experimental-send-custom-to-device",
 ] }
 matrix-sdk-ui = "=0.20.0"
 # Pinned until leghorn is on crates.io. No `macros`: `main` is C++.
@@ -120,6 +122,22 @@ hex = "=0.4.3"
 # bundled SQLite is shared: no second copy is compiled.
 rusqlite = { version = "=0.41.1", default-features = false }
 rmp-serde = "=1.3.1"
+
+[target.'cfg(target_arch = "aarch64")'.dependencies]
+# MatrixRTC calls (rtc/): aarch64 only, libwebrtc has no 32-bit Linux build.
+# Membership, media keys and ring from matrix-rust-rtc,
+# AGPL-3.0-only, by commit (not on crates.io); our own backend over SDK 0.20.
+matrix-rtc-core = { git = "https://github.com/element-hq/matrix-rust-rtc", rev = "65a6303ee8772ed3cfcf118b502d70265f669e84" }
+matrix-rtc-call = { git = "https://github.com/element-hq/matrix-rust-rtc", rev = "65a6303ee8772ed3cfcf118b502d70265f669e84" }
+matrix-rtc-call-sdk = { git = "https://github.com/element-hq/matrix-rust-rtc", rev = "65a6303ee8772ed3cfcf118b502d70265f669e84", features = ["livekit"] }
+matrix-rtc-livekit = { git = "https://github.com/element-hq/matrix-rust-rtc", rev = "65a6303ee8772ed3cfcf118b502d70265f669e84" }
+matrix-rtc-transport = { git = "https://github.com/element-hq/matrix-rust-rtc", rev = "65a6303ee8772ed3cfcf118b502d70265f669e84" }
+# The SFU client and libwebrtc (static, prebuilt linux-arm64; aarch64 only).
+livekit = { version = "0.9.7", features = ["rustls-tls-native-roots", "rustls-tls-webpki-roots"] }
+async-trait = "0.1"
+# The native call's sound: PulseAudio from the core, streams named like the
+# classic call's so the router and the policy treat them the same (rtc/audio.rs).
+libpulse-binding = { version = "2", default-features = false }
 
 [profile.release]
 lto = "thin"
