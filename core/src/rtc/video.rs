@@ -201,9 +201,9 @@ pub async fn run_camera(engine: Arc<CallEngine>, sink: Arc<Sink>) {
 const TRACK_WAIT: Duration = Duration::from_secs(3);
 
 /// The other side's camera to the front end, until its stream ends.
-pub async fn play_remote(engine: Arc<CallEngine>, member_id: String, sink: Arc<Sink>) {
+pub async fn play_remote(engine: Arc<CallEngine>, member_id: String, sink: Arc<Sink>, call_id: u64) {
     let deadline = tokio::time::Instant::now() + TRACK_WAIT;
-    let (track, mut stream) = loop {
+    let (_track, mut stream) = loop {
         if let Some(track) = engine.remote_track(&member_id, MediaStreamKind::Camera) {
             if let Some(stream) = track.video_frames() {
                 break (track, stream);
@@ -216,32 +216,11 @@ pub async fn play_remote(engine: Arc<CallEngine>, member_id: String, sink: Arc<S
         tokio::time::sleep(Duration::from_millis(100)).await;
     };
     super::note(&sink, "remote camera: reading");
-    sink.emit(crate::protocol::event("rtc.remoteVideo", serde_json::json!({ "on": true })));
-    // Until the first frame: arriving, decoding, or neither.
-    let probe = {
-        let sink = sink.clone();
-        let track = track.clone();
-        tokio::spawn(async move {
-            for _ in 0..6 {
-                tokio::time::sleep(Duration::from_secs(3)).await;
-                match track.receive_stats().await {
-                    Some(stats) => super::note(
-                        &sink,
-                        &format!(
-                            "remote camera: {} packets, {} bytes, {} decoded, {} dropped, codec {:?}",
-                            stats.packets_received, stats.bytes_received, stats.frames_decoded, stats.frames_dropped, stats.codec
-                        ),
-                    ),
-                    None => super::note(&sink, "remote camera: no receive report yet"),
-                }
-            }
-        })
-    };
+    sink.emit(crate::protocol::event("rtc.remoteVideo", serde_json::json!({ "on": true, "call": call_id })));
     let mut first = true;
     while let Some(frame) = stream.next().await {
         if first {
             first = false;
-            probe.abort();
             super::note(
                 &sink,
                 &format!("remote camera: first frame {}x{}, {:?}", frame.buffer.width, frame.buffer.height, frame.rotation),
@@ -253,11 +232,14 @@ pub async fn play_remote(engine: Arc<CallEngine>, member_id: String, sink: Arc<S
             VideoRotation::Deg180 => 180,
             VideoRotation::Deg270 => 270,
         };
+        // Before any copy: the peer chooses the size, the bound is ours.
+        if frame.buffer.width > frames::MAX_SIDE || frame.buffer.height > frames::MAX_SIDE {
+            continue;
+        }
         if let Some(bytes) = tight(&frame.buffer) {
             show(frames::KIND_REMOTE, &bytes, frame.buffer.width & !1, frame.buffer.height & !1, degrees);
         }
     }
-    probe.abort();
     super::note(&sink, "remote camera: stream ended");
 }
 

@@ -3,8 +3,8 @@
 %define _buildhost reproducible-builder
 Name:       harbour-xmatic
 Summary:    Matrix client for Sailfish OS
-# Kept in sync with the last published release; dev builds append +main.<date>.
-Version:    0.49.0
+# The release this tree is heading for; mb2 appends +main.<date> to dev builds.
+Version:    0.49.1
 Release:    1
 License:    AGPLv3+ and ASL 2.0 and MIT and MPLv2.0 and BSD and ISC and zlib and Unicode and Boost and CC0 and CDLA-Permissive and Unlicense
 URL:        https://github.com/JimKnopfIoT/harbour-xmatic
@@ -101,9 +101,24 @@ strip %{buildroot}%{_bindir}/%{name}
 
 %post
 # PulseAudio reads xpolicy.conf.d only at start; systemd --user respawns it.
+# Only for a new or changed rule, and never during a phone call: then at the next boot.
+F=%{_sysconfdir}/pulse/xpolicy.conf.d/harbour-xmatic-xpolicy.conf
+S=%{_localstatedir}/lib/%{name}/xpolicy.sha256
+N=$(sha256sum "$F" 2>/dev/null | cut -d' ' -f1)
+[ -n "$N" ] && [ "$N" = "$(cat "$S" 2>/dev/null)" ] && exit 0
+for M in $(dbus-send --system --print-reply --dest=org.ofono / org.ofono.Manager.GetModems 2>/dev/null | sed -n 's/^ *object path "\(.*\)"/\1/p'); do
+  dbus-send --system --print-reply --dest=org.ofono "$M" org.ofono.VoiceCallManager.GetCalls 2>/dev/null | grep -q 'object path' && exit 0
+done
+mkdir -p "$(dirname "$S")" && echo "$N" > "$S"
 P=$(pidof pulseaudio 2>/dev/null) && kill $P >/dev/null 2>&1 || :
 
 %postun
+# An upgrade keeps the rule; only a removal takes it out of the running server.
+[ "$1" -eq 0 ] || exit 0
+rm -rf %{_localstatedir}/lib/%{name}
+for M in $(dbus-send --system --print-reply --dest=org.ofono / org.ofono.Manager.GetModems 2>/dev/null | sed -n 's/^ *object path "\(.*\)"/\1/p'); do
+  dbus-send --system --print-reply --dest=org.ofono "$M" org.ofono.VoiceCallManager.GetCalls 2>/dev/null | grep -q 'object path' && exit 0
+done
 P=$(pidof pulseaudio 2>/dev/null) && kill $P >/dev/null 2>&1 || :
 
 %files
@@ -137,6 +152,34 @@ P=$(pidof pulseaudio 2>/dev/null) && kill $P >/dev/null 2>&1 || :
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Sat Dec 05 2026 harbour-xmatic contributors 0.49.1-1
+- Native calls, hardened after a review of 0.49.0:
+  - Hanging up right after calling or answering always ends the call; before,
+    it could stay connected in the background with the microphone open.
+  - Signing out, or a session that ends, ends a native call as well.
+  - Mute is kept from the first moment, and a new call starts unmuted; the
+    microphone stays silent while it rings.
+  - Hanging up while the call is being set up tells the other side at once.
+  - A call server named by the other side is used only over https and only
+    on a public host; the token request is bounded in time.
+  - A leftover membership of our own no longer keeps the next call from ringing.
+- An armv7hl device answers a native ring it cannot take with a signal of its
+  own, not a decline, so the account's other devices keep ringing; a caller on
+  xmatic waits eight seconds for one of them to answer natively and only then
+  rings the classic way, which replaces the native ring on every device. Calling from armv7hl, the camera can be
+  switched on again in the first two seconds.
+- In a direct chat without encryption the call page says, before anything
+  else, that the call is not encrypted either; elsewhere media are end-to-end
+  encrypted.
+- A classic call nobody answers ends after a minute ("no answer"); before, an
+  answer that could not be decrypted left it ringing for good.
+- On tall screens the own picture sits beside the controls, between the
+  hang-up button and the edge, no longer under it.
+- A Bluetooth headset connected during a call keeps the call's sound.
+- The package restarts the sound server only for a new or changed audio rule,
+  never during a phone call, and not on every update.
+- The prebuilt WebRTC library is checked against a pinned digest at build time.
+
 * Sat Dec 05 2026 harbour-xmatic contributors 0.49.0-1
 - Native MatrixRTC calls in direct chats, voice and video: xmatic now reaches
   Element X, which no longer takes classic calls. No web view; every frame is

@@ -836,6 +836,8 @@ async fn teardown(state: &Arc<State>, gate: &Gate<'_>) -> Option<Client> {
     super::pushcmd::stop_push_tasks(state).await;
     // Before the drain: a view still being built is told to stop, not cut off.
     abandon_opens(state);
+    // A native call holds a client of its own and the microphone.
+    crate::rtc::shutdown().await;
     state.drain_commands(std::time::Duration::from_secs(3)).await;
     forget_subscriptions(state).await;
     if let Some(handle) = state.timeline.lock().await.take() {

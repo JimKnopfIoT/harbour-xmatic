@@ -661,6 +661,10 @@
         <source>Video calls are switched off in Privacy; this one is answered as a voice call.</source>
         <translation>Połączenia wideo są wyłączone w Prywatności; to zostanie odebrane jako połączenie głosowe.</translation>
     </message>
+    <message>
+        <source>This direct chat is not encrypted. A call or video call held here is therefore not encrypted either.</source>
+        <translation>Ten czat bezpośredni nie jest szyfrowany. Dlatego rozmowa głosowa lub wideorozmowa prowadzona tutaj również nie jest szyfrowana.</translation>
+    </message>
 </context>
 <context>
     <name>CameraCapturePage</name>

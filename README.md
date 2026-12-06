@@ -95,8 +95,11 @@ repository.
 * Deleting a message takes a countdown, the way leaving a room does
 * A share target for the system's share dialog, running or not
 * Voice and video calls in direct chats over **MatrixRTC**, the way Element X
-  calls today: native, no web view, every frame end-to-end encrypted with keys
-  that go only to devices their owner has cross-signed. Start a call, tap the
+  calls today: native, no web view. In an encrypted chat every audio and video
+  frame is end-to-end encrypted, with keys that go only to devices their owner
+  has cross-signed; in an unencrypted chat the call is not, and the call page
+  says so before anything else. The media go through your homeserver's call
+  server, never directly between the phones. Start a call, tap the
   camera within two seconds and it rings as a video call; switch the camera on
   and off at any time, long-press it to pick the front, wide or main lens. The
   loudspeaker and the camera go together: at the ear the camera goes off
@@ -133,7 +136,21 @@ its colours from the one you use.
 * **Group calls.** Native calls work in direct chats; a call in a room with
   more people is the next step.
 * **MatrixRTC on armv7hl** (Sailfish OS 4.6). The WebRTC library is built for
-  64-bit only; those phones call classically.
+  64-bit only; those phones call classically. They answer a native ring with
+  a signal of their own rather than a decline, so the account's other devices
+  keep ringing, and a caller on 0.49.1 or newer then rings the classic way.
+* **A native call does not reach clients that speak only `m.call`**, nor
+  xmatic up to 0.48: they never see the ring. xmatic calls natively only where
+  your homeserver announces a call server and the room is a direct chat.
+* **The WebRTC library is behind on security fixes.** Native calls use
+  LiveKit's prebuilt libwebrtc (`webrtc-a545de4`, Chromium/WebRTC M150, last
+  upstream security merge 2026-06-10). At least 21 CVEs fixed in Chrome
+  M151–M158 in WebRTC and its codecs are not in it (1 critical, 8 high), and no
+  newer prebuilt exists. The other side of an answered call and the call
+  server in use can reach that code. Only answered calls get there, the call
+  server is filtered, frame sizes are checked before any copy, and the app
+  runs in Sailjail — a known, accepted risk until LiveKit publishes a newer
+  build.
 * Received video is converted frame by frame on the CPU — functional, but not
   as smooth as the outgoing direction. No GStreamer sink on this device draws
   into a QML scene.
@@ -309,6 +326,10 @@ Copyright 2026 JimKnopfIoT. GNU Affero General Public License v3.0 or later
 were published under Apache-2.0 and remain available under it; that includes
 the contributions merged up to then. The Rust core links a number of upstream
 crates, each under its own licence - mostly permissive, a few weak copyleft
-(MPL-2.0); `THIRD-PARTY.md` lists every one.
+(MPL-2.0), and the MatrixRTC library under AGPL-3.0-only. On aarch64 it also
+links LiveKit's prebuilt libwebrtc, whose parts are permissive except FFmpeg
+(LGPL-2.1). Because matrix-rtc is AGPL-3.0-*only*, the combined aarch64 binary
+is in effect AGPL-3.0-only. `THIRD-PARTY.md` lists every component and where
+the source of each, the libwebrtc build included, is published.
 
 LLM assisted development

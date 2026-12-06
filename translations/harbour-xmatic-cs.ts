@@ -661,6 +661,10 @@
         <source>Video calls are switched off in Privacy; this one is answered as a voice call.</source>
         <translation>Videohovory jsou v Soukromí vypnuté; tento se přijme jako hlasový hovor.</translation>
     </message>
+    <message>
+        <source>This direct chat is not encrypted. A call or video call held here is therefore not encrypted either.</source>
+        <translation>Tento přímý chat není šifrován. Hovor ani videohovor uskutečněný zde proto rovněž není šifrován.</translation>
+    </message>
 </context>
 <context>
     <name>CameraCapturePage</name>

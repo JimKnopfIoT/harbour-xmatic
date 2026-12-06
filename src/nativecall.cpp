@@ -9,7 +9,14 @@
 #include <QTimer>
 #include <QtGlobal>
 
-void CallEngine::onNativePicked(const QString &roomId, bool native, bool peerRtc)
+namespace {
+/// After a peer device said it cannot take a native call, before ringing classic.
+const int kUnsupportedGraceMs = 8000;
+/// After the caller left a native ring, before the page closes.
+const int kLeaveGraceMs = 1500;
+}
+
+void CallEngine::onNativePicked(const QString &roomId, bool native, bool peerRtc, int encrypted)
 {
     if (!m_picking || roomId != m_roomId || m_state != QLatin1String("calling")) {
         return;
@@ -17,6 +24,7 @@ void CallEngine::onNativePicked(const QString &roomId, bool native, bool peerRtc
     m_picking = false;
     if (native) {
         m_native = true;
+        m_unencrypted = encrypted == 0;
         m_isCaller = true;
         m_withVideo = m_pickVideo && CameraSource::isAvailable();
         m_nativeCameraFrames = 0;
@@ -47,13 +55,37 @@ void CallEngine::onNativePicked(const QString &roomId, bool native, bool peerRtc
         // Their app may show this ring as unsupported; ours would ring on.
         setStatus(tr("the other side may only take calls through a call server, which your homeserver does not offer"));
     }
+    m_withVideo = m_pickVideo;
+    if (m_withVideo) {
+        classicDial();
+        return;
+    }
+    // The same moment for the camera as on the native wire.
+    m_dialPending = true;
+    emit callChanged();
+    const int serial = ++m_dialSerial;
+    QTimer::singleShot(2000, this, [this, serial]() {
+        if (m_dialPending && serial == m_dialSerial) {
+            classicDial();
+        }
+    });
+}
+
+void CallEngine::classicDial()
+{
+    if (m_native || m_state != QLatin1String("calling")) {
+        return;
+    }
+    m_dialPending = false;
+    emit callChanged();
     if (!waitForRelay(1)) {
-        startOutgoing(m_pickVideo);
+        startOutgoing(m_withVideo);
     }
 }
 
 void CallEngine::onNativeRing(const QString &roomId, const QString &sender, const QString &eventId,
-                              bool video, bool show, bool audible, qint64 lifetimeMs)
+                              bool video, bool show, bool audible, qint64 lifetimeMs,
+                              int encrypted)
 {
     if (!m_available || !show) {
         // Push rules said nothing to show: no state, no reply.
@@ -67,6 +99,8 @@ void CallEngine::onNativeRing(const QString &roomId, const QString &sender, cons
     }
     setFailure(QString());
     m_native = true;
+    m_unencrypted = encrypted == 0;
+    m_nativeCall = 0;
     m_picking = false;
     m_roomId = roomId;
     m_peer = sender;
@@ -77,6 +111,7 @@ void CallEngine::onNativeRing(const QString &roomId, const QString &sender, cons
     m_videoRefused = video && !m_videoOffered;
     m_callId.clear();
     emit callChanged();
+    qInfo("xmatic: incoming native call, sound %d", audible ? 1 : 0);
     setState(QStringLiteral("ringing"));
     m_ringTimeout.start(int(qBound<qint64>(10000, lifetimeMs, 120000)));
     emit incomingCall(roomId, sender, audible);
@@ -89,7 +124,8 @@ void CallEngine::nativeDial()
     }
     m_dialPending = false;
     setStatus(QString());
-    emit nativeStartReady(m_roomId, false, m_withVideo);
+    emit callChanged();
+    emit nativeStartReady(m_roomId, false, m_withVideo, m_muted);
 }
 
 void CallEngine::nativeAccept(bool withVideo)
@@ -107,7 +143,7 @@ void CallEngine::nativeAccept(bool withVideo)
     }
     emit callChanged();
     setState(QStringLiteral("connecting"));
-    emit nativeStartReady(m_roomId, true, m_withVideo);
+    emit nativeStartReady(m_roomId, true, m_withVideo, m_muted);
 }
 
 bool CallEngine::pushNativeCameraFrame(const QByteArray &data, int width, int height,
@@ -206,7 +242,7 @@ void CallEngine::nativeHangUp()
     if (m_state == QLatin1String("ringing") && !m_isCaller && !m_ringEventId.isEmpty()) {
         emit nativeDeclineReady(m_roomId, m_ringEventId);
     } else {
-        emit nativeHangupReady();
+        emit nativeHangupReady(m_nativeCall);
     }
     endNative(QString());
 }
@@ -220,22 +256,24 @@ void CallEngine::endNative(const QString &status)
     stopQuietly();
 }
 
-void CallEngine::onNativeState(const QString &roomId, const QString &state, const QString &reason,
-                               bool encrypted)
+void CallEngine::onNativeState(const QString &roomId, quint64 call, const QString &state,
+                               const QString &reason, int encrypted)
 {
-    if (!m_native || roomId != m_roomId || m_state == QLatin1String("idle")) {
+    // A late event of the call before belongs to nobody.
+    if (!m_native || call != m_nativeCall || roomId != m_roomId
+        || m_state == QLatin1String("idle")) {
         return;
+    }
+    if (encrypted >= 0 && m_unencrypted != (encrypted == 0)) {
+        m_unencrypted = encrypted == 0;
+        emit callChanged();
     }
     if (state == QLatin1String("connected")) {
         if (m_state != QLatin1String("active")) {
-            // A mute chosen while it rang: the microphone is published only now.
-            if (m_muted) {
-                emit nativeMuteReady(true);
-            }
             m_audioRouter.start();
             setState(QStringLiteral("active"));
             // The SFU sees every frame where the room is not encrypted.
-            setStatus(encrypted ? tr("connected") : tr("connected — not end-to-end encrypted"));
+            setStatus(encrypted != 0 ? tr("connected") : tr("connected — not end-to-end encrypted"));
         }
     } else if (state == QLatin1String("connecting") && m_state == QLatin1String("calling")) {
         setStatus(tr("ringing"));
@@ -250,9 +288,43 @@ void CallEngine::onNativeState(const QString &roomId, const QString &state, cons
         } else if (reason == QLatin1String("failed")) {
             setFailure(tr("the call could not be connected"));
         }
-        emit nativeHangupReady();
+        emit nativeHangupReady(m_nativeCall);
         endNative(text);
     }
+}
+
+void CallEngine::onNativeUnsupported(const QString &roomId)
+{
+    // Only while it rings out: once answered elsewhere it is not ours to switch.
+    if (!m_native || !m_isCaller || roomId != m_roomId || m_state != QLatin1String("calling")) {
+        return;
+    }
+    // Another device of theirs may still take it natively: a moment for that first.
+    const quint64 call = m_nativeCall;
+    QTimer::singleShot(kUnsupportedGraceMs, this, [this, call]() {
+        if (m_native && m_nativeCall == call && m_state == QLatin1String("calling")) {
+            switchToClassic();
+        }
+    });
+}
+
+void CallEngine::switchToClassic()
+{
+    qInfo("xmatic: a device of the other side cannot take native calls, calling the classic way");
+    emit nativeHangupReady(m_nativeCall);
+    m_native = false;
+    m_nativeCall = 0;
+    m_dialPending = false;
+    m_unencrypted = false;
+    m_remoteCamera = false;
+    m_cameraRetry.stop();
+    m_cameraWatchdog.stop();
+    m_camera.close();
+    m_gpuCapture = false;
+    m_selfVideo.stop();
+    m_remoteVideo.stop();
+    emit callChanged();
+    classicDial();
 }
 
 void CallEngine::onNativeMember(const QString &roomId, const QString &sender, bool live,
@@ -262,7 +334,13 @@ void CallEngine::onNativeMember(const QString &roomId, const QString &sender, bo
         return;
     }
     if (!live && sender == m_peer) {
-        endNative(tr("the other side hung up"));
+        // A classic invite may follow the leave in the same breath and take the page over.
+        const QString ring = m_ringEventId;
+        QTimer::singleShot(kLeaveGraceMs, this, [this, ring]() {
+            if (m_native && m_state == QLatin1String("ringing") && m_ringEventId == ring) {
+                endNative(tr("the other side hung up"));
+            }
+        });
     } else if (live && sender == ownUser) {
         endNative(tr("answered on another device"));
     }
@@ -277,7 +355,7 @@ void CallEngine::onNativeFailed(const QString &command)
     }
     if (m_native && command == QLatin1String("rtc.start")) {
         setFailure(tr("the call could not be connected"));
-        emit nativeHangupReady();
+        emit nativeHangupReady(m_nativeCall);
         endNative(QString());
     }
 }
@@ -294,6 +372,20 @@ void CallEngine::setVideo(bool on)
         m_withVideo = on;
         setSpeaker(on);
         emit callChanged();
+        return;
+    }
+    if (!m_native && m_dialPending) {
+        // The classic wire before its invitation: the camera goes into the offer.
+        if (!on) {
+            return;
+        }
+        if (!CameraSource::isAvailable()) {
+            setStatus(tr("no camera"));
+            return;
+        }
+        m_withVideo = true;
+        m_pickVideo = true;
+        classicDial();
         return;
     }
     if (m_native && m_dialPending) {
@@ -342,9 +434,9 @@ void CallEngine::setVideo(bool on)
     emit nativeVideoReady(on);
 }
 
-void CallEngine::onNativeRemoteVideo(bool on)
+void CallEngine::onNativeRemoteVideo(bool on, quint64 call)
 {
-    if (!m_native || m_remoteCamera == on) {
+    if (!m_native || call != m_nativeCall || m_remoteCamera == on) {
         return;
     }
     m_remoteCamera = on;
@@ -380,5 +472,6 @@ void CallEngine::setLens(const QString &device)
     m_nativeCameraFrames = 0;
     m_camera.open(m_lens);
     m_cameraRetry.start();
+    m_cameraWatchdog.start();
     emit callChanged();
 }

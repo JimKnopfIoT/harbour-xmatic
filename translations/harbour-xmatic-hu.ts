@@ -659,6 +659,10 @@
         <source>Video calls are switched off in Privacy; this one is answered as a voice call.</source>
         <translation>A videohívások ki vannak kapcsolva az Adatvédelemben; ezt hanghívásként fogadja.</translation>
     </message>
+    <message>
+        <source>This direct chat is not encrypted. A call or video call held here is therefore not encrypted either.</source>
+        <translation>Ez a közvetlen csevegés nem titkosított. Az itt kezdeményezett hívás vagy videohívás ezért szintén nem titkosított.</translation>
+    </message>
 </context>
 <context>
     <name>CameraCapturePage</name>

@@ -664,6 +664,10 @@
         <source>Accept</source>
         <translation>قبول</translation>
     </message>
+    <message>
+        <source>This direct chat is not encrypted. A call or video call held here is therefore not encrypted either.</source>
+        <translation>هذه المحادثة المباشرة غير مشفرة. وبالتالي، فإن أي مكالمة صوتية أو مكالمة فيديو تتم هنا تكون غير مشفرة أيضًا.</translation>
+    </message>
 </context>
 <context>
     <name>CameraCapturePage</name>

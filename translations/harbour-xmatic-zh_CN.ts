@@ -649,134 +649,136 @@
 <context>
     <name>CallEngine</name>
     <message>
-        <location filename="../src/callengine.cpp" line="388"/>
-        <location filename="../src/callengine.cpp" line="399"/>
+        <location filename="../src/callengine.cpp" line="390"/>
+        <location filename="../src/callengine.cpp" line="401"/>
         <source>the camera did not start — continuing without video</source>
         <translation>摄像头未启动——将以无视频方式继续</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="464"/>
+        <location filename="../src/callengine.cpp" line="466"/>
         <source>GStreamer could not be started: %1</source>
         <translation>无法启动 GStreamer：%1</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="474"/>
+        <location filename="../src/callengine.cpp" line="476"/>
         <source>This device has no WebRTC support.</source>
         <translation>此设备不支持 WebRTC。</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="480"/>
+        <location filename="../src/callengine.cpp" line="482"/>
         <source>ready</source>
         <translation>就绪</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="670"/>
-        <location filename="../src/callengine.cpp" line="2253"/>
+        <location filename="../src/callengine.cpp" line="672"/>
+        <location filename="../src/callengine.cpp" line="2281"/>
         <source>pipeline failed: %1</source>
         <translation>管线失败：%1</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="691"/>
+        <location filename="../src/callengine.cpp" line="693"/>
         <source>webrtcbin is missing</source>
         <translation>缺少 webrtcbin</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="875"/>
+        <location filename="../src/callengine.cpp" line="877"/>
         <source>no camera — placing a voice call</source>
         <translation>没有摄像头——将发起语音通话</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="913"/>
-        <location filename="../src/callengine.cpp" line="1042"/>
+        <location filename="../src/callengine.cpp" line="915"/>
+        <location filename="../src/callengine.cpp" line="1063"/>
         <source>the microphone could not be opened</source>
         <translation>无法打开麦克风</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="1077"/>
-        <location filename="../src/callengine.cpp" line="1094"/>
-        <location filename="../src/nativecall.cpp" line="267"/>
+        <location filename="../src/callengine.cpp" line="1098"/>
+        <location filename="../src/callengine.cpp" line="1115"/>
+        <location filename="../src/nativecall.cpp" line="345"/>
         <source>answered on another device</source>
         <translation>已在其他设备上接听</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="1077"/>
+        <location filename="../src/callengine.cpp" line="1098"/>
         <source>declined on another device</source>
         <translation>已在另一台设备上拒绝</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="1171"/>
+        <location filename="../src/callengine.cpp" line="1199"/>
         <source>the session description could not be read</source>
         <translation>无法读取会话描述</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="1181"/>
+        <location filename="../src/callengine.cpp" line="1209"/>
         <source>the other side sent an unreadable session description</source>
         <translation>对方发来的会话描述无法读取</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="1325"/>
-        <location filename="../src/nativecall.cpp" line="249"/>
-        <location filename="../src/nativecall.cpp" line="265"/>
+        <location filename="../src/callengine.cpp" line="1353"/>
+        <location filename="../src/nativecall.cpp" line="287"/>
+        <location filename="../src/nativecall.cpp" line="341"/>
         <source>the other side hung up</source>
         <translation>对方挂断了</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="2150"/>
-        <location filename="../src/callengine.cpp" line="2151"/>
+        <location filename="../src/callengine.cpp" line="2178"/>
+        <location filename="../src/callengine.cpp" line="2179"/>
         <source>the connection was lost</source>
         <translation>连接已断开</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="2188"/>
-        <location filename="../src/nativecall.cpp" line="238"/>
+        <location filename="../src/callengine.cpp" line="2216"/>
+        <location filename="../src/nativecall.cpp" line="276"/>
         <source>connected</source>
         <translation>已连接</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="2252"/>
+        <location filename="../src/callengine.cpp" line="2280"/>
         <source>the call could not be carried on</source>
         <translation>通话无法继续</translation>
     </message>
     <message>
-        <location filename="../src/nativecall.cpp" line="38"/>
+        <location filename="../src/nativecall.cpp" line="46"/>
         <source>tap the camera to make it a video call</source>
         <translation>点击相机图标即可转为视频通话</translation>
     </message>
     <message>
-        <location filename="../src/nativecall.cpp" line="48"/>
+        <location filename="../src/nativecall.cpp" line="56"/>
         <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
         <translation>对方可能只能通过通话服务器接听，而你的主服务器不提供通话服务器</translation>
     </message>
     <message>
-        <location filename="../src/nativecall.cpp" line="238"/>
+        <location filename="../src/nativecall.cpp" line="276"/>
         <source>connected — not end-to-end encrypted</source>
         <translation>已连接 — 未进行端到端加密</translation>
     </message>
     <message>
-        <location filename="../src/nativecall.cpp" line="241"/>
+        <location filename="../src/nativecall.cpp" line="279"/>
         <source>ringing</source>
         <translation>正在响铃</translation>
     </message>
     <message>
-        <location filename="../src/nativecall.cpp" line="245"/>
+        <location filename="../src/nativecall.cpp" line="283"/>
         <source>declined</source>
         <translation>已拒接</translation>
     </message>
     <message>
-        <location filename="../src/nativecall.cpp" line="247"/>
+        <location filename="../src/callengine.cpp" line="922"/>
+        <location filename="../src/nativecall.cpp" line="285"/>
         <source>no answer</source>
         <translation>无人接听</translation>
     </message>
     <message>
-        <location filename="../src/nativecall.cpp" line="251"/>
-        <location filename="../src/nativecall.cpp" line="279"/>
+        <location filename="../src/nativecall.cpp" line="289"/>
+        <location filename="../src/nativecall.cpp" line="357"/>
         <source>the call could not be connected</source>
         <translation>无法接通电话</translation>
     </message>
     <message>
-        <location filename="../src/nativecall.cpp" line="290"/>
-        <location filename="../src/nativecall.cpp" line="304"/>
-        <location filename="../src/nativecall.cpp" line="323"/>
+        <location filename="../src/nativecall.cpp" line="368"/>
+        <location filename="../src/nativecall.cpp" line="383"/>
+        <location filename="../src/nativecall.cpp" line="396"/>
+        <location filename="../src/nativecall.cpp" line="415"/>
         <source>no camera</source>
         <translation>无摄像头</translation>
     </message>
@@ -784,52 +786,57 @@
 <context>
     <name>CallPage</name>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="140"/>
+        <location filename="../qml/pages/CallPage.qml" line="146"/>
         <source>Call</source>
         <translation>通话</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="151"/>
+        <location filename="../qml/pages/CallPage.qml" line="157"/>
         <source>Ringing…</source>
         <translation>正在响铃…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="153"/>
+        <location filename="../qml/pages/CallPage.qml" line="159"/>
         <source>Incoming call</source>
         <translation>来电</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="153"/>
+        <location filename="../qml/pages/CallPage.qml" line="159"/>
         <source>Incoming video call</source>
         <translation>来电视频通话</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="154"/>
+        <location filename="../qml/pages/CallPage.qml" line="160"/>
         <source>Connecting…</source>
         <translation>正在连接…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="155"/>
+        <location filename="../qml/pages/CallPage.qml" line="161"/>
         <source>Connected</source>
         <translation>已连接</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="174"/>
+        <location filename="../qml/pages/CallPage.qml" line="179"/>
+        <source>This direct chat is not encrypted. A call or video call held here is therefore not encrypted either.</source>
+        <translation>此直接聊天未加密。因此，在此进行的语音通话或视频通话同样未加密。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallPage.qml" line="193"/>
         <source>Video calls are switched off in Privacy; this one is answered as a voice call.</source>
         <translation>视频通话已在隐私中关闭；此来电按语音通话接听。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="204"/>
+        <location filename="../qml/pages/CallPage.qml" line="223"/>
         <source>Accept without camera</source>
         <translation>不用摄像头接听</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="205"/>
+        <location filename="../qml/pages/CallPage.qml" line="224"/>
         <source>Accept</source>
         <translation>接听</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="194"/>
+        <location filename="../qml/pages/CallPage.qml" line="213"/>
         <source>Accept with camera</source>
         <translation>用摄像头接听</translation>
     </message>
@@ -2131,28 +2138,28 @@
         <translation>在此期间，另一个应用已为此账户设置了交叉签名。请从那里验证此设备。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="643"/>
-        <location filename="../src/matrixbridge.cpp" line="674"/>
+        <location filename="../src/matrixbridge.cpp" line="650"/>
+        <location filename="../src/matrixbridge.cpp" line="681"/>
         <source>The protocol core is not available.</source>
         <translation>协议内核不可用。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="958"/>
-        <location filename="../src/matrixbridge.cpp" line="997"/>
-        <location filename="../src/matrixbridge.cpp" line="1013"/>
+        <location filename="../src/matrixbridge.cpp" line="965"/>
+        <location filename="../src/matrixbridge.cpp" line="1004"/>
+        <location filename="../src/matrixbridge.cpp" line="1020"/>
         <source>Enter a homeserver first.</source>
         <translation>请先输入主服务器。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="979"/>
+        <location filename="../src/matrixbridge.cpp" line="986"/>
         <source>Enter username and password first.</source>
         <translation>请先输入用户名和密码。</translation>
     </message>
     <message>
         <location filename="../qml/pages/SpaceColourPage.qml" line="57"/>
         <location filename="../src/matrixbridge.cpp" line="261"/>
-        <location filename="../src/matrixbridge.cpp" line="2063"/>
-        <location filename="../src/matrixbridge.cpp" line="2078"/>
+        <location filename="../src/matrixbridge.cpp" line="2070"/>
+        <location filename="../src/matrixbridge.cpp" line="2085"/>
         <source>The stored lists cannot be read right now.</source>
         <translation>暂时无法读取已保存的名单。</translation>
     </message>
@@ -2162,83 +2169,83 @@
         <translation>网关必须是 https URL。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2324"/>
+        <location filename="../src/matrixbridge.cpp" line="2331"/>
         <source>Enter your recovery key first.</source>
         <translation>请先输入你的恢复密钥。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2561"/>
+        <location filename="../src/matrixbridge.cpp" line="2568"/>
         <source>This picture could not be made smaller, and it carries metadata such as where it was taken, so it was not sent. Send it at original resolution to send it as it is.</source>
         <translation>这张图片无法缩小，且包含元数据（例如拍摄地点），因此未发送。若要按原样发送，请以原始分辨率发送。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2714"/>
-        <location filename="../src/matrixbridge.cpp" line="2742"/>
+        <location filename="../src/matrixbridge.cpp" line="2721"/>
+        <location filename="../src/matrixbridge.cpp" line="2749"/>
         <source>The file could not be saved.</source>
         <translation>文件无法保存。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="3186"/>
+        <location filename="../src/matrixbridge.cpp" line="3193"/>
         <source>The homeserver did not return a login page.</source>
         <translation>主服务器没有返回登录页面。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="3219"/>
+        <location filename="../src/matrixbridge.cpp" line="3226"/>
         <source>The homeserver did not return a sign-in code.</source>
         <translation>主服务器没有返回登录代码。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4239"/>
+        <location filename="../src/matrixbridge.cpp" line="4261"/>
         <source>Your session has ended. Please sign in again.</source>
         <translation>你的会话已结束，请重新登录。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4402"/>
+        <location filename="../src/matrixbridge.cpp" line="4424"/>
         <source>The push registration could not be removed from the homeserver. It is removed the next time this account signs in here.</source>
         <translation>无法从主服务器移除推送注册。此账户下次在这里登录时会将其移除。</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4679"/>
+        <location filename="../src/matrixbridge.cpp" line="4701"/>
         <source>Picture</source>
         <translation>图片</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4682"/>
+        <location filename="../src/matrixbridge.cpp" line="4704"/>
         <source>Video</source>
         <translation>视频</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4685"/>
+        <location filename="../src/matrixbridge.cpp" line="4707"/>
         <source>Voice message</source>
         <translation>语音消息</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4688"/>
+        <location filename="../src/matrixbridge.cpp" line="4710"/>
         <source>File</source>
         <translation>文件</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4691"/>
+        <location filename="../src/matrixbridge.cpp" line="4713"/>
         <source>Location</source>
         <translation>位置</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4694"/>
+        <location filename="../src/matrixbridge.cpp" line="4716"/>
         <source>Poll</source>
         <translation>投票</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4694"/>
+        <location filename="../src/matrixbridge.cpp" line="4716"/>
         <source>Poll: %1</source>
         <translation>投票：%1</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4697"/>
+        <location filename="../src/matrixbridge.cpp" line="4719"/>
         <source>Encrypted message</source>
         <translation>加密消息</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4700"/>
+        <location filename="../src/matrixbridge.cpp" line="4722"/>
         <source>Invitation</source>
         <translation>邀请</translation>
     </message>
@@ -3817,7 +3824,7 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/callengine.cpp" line="1604"/>
+        <location filename="../src/callengine.cpp" line="1632"/>
         <source>no session description</source>
         <translation>没有会话描述</translation>
     </message>

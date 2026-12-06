@@ -5,7 +5,6 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use matrix_sdk::deserialized_responses::RawAnySyncOrStrippedState;
-use matrix_sdk::event_handler::RawEvent;
 use matrix_sdk::ruma::events::{AnySyncStateEvent, AnySyncTimelineEvent, StateEventType};
 use matrix_sdk::ruma::serde::Raw;
 use matrix_sdk::ruma::{MilliSecondsSinceUnixEpoch, RoomId};
@@ -22,6 +21,9 @@ const MEMBER_TYPES: [&str; 2] = ["org.matrix.msc3401.call.member", "m.call.membe
 /// MSC4075: receivers cap the lifetime at two minutes.
 const MAX_LIFETIME_MS: u64 = 120_000;
 const DEFAULT_LIFETIME_MS: u64 = 90_000;
+/// Sent instead of a decline where this build cannot take native calls: a
+/// decline would end the ring on every device of the account.
+const UNSUPPORTED_TYPE: &str = "org.xmatic.rtc.unsupported";
 /// Clock skew between the caller and the server.
 const CLOCK_SKEW_MS: u64 = 30_000;
 /// The caller's membership may land a moment after its ring.
@@ -74,10 +76,21 @@ pub async fn peer_has_membership(room: &Room) -> bool {
     members_in_call(room, false).await.iter().any(|s| peers.contains(s))
 }
 
+/// The other member is in a call here now; our own leftover membership does not count.
+pub async fn peer_in_call(room: &Room) -> bool {
+    let peers = others(room).await;
+    members_in_call(room, true).await.iter().any(|s| peers.contains(s))
+}
+
 pub async fn decline(client: &Client, room_id: &str, event_id: &str) -> Result<(), &'static str> {
     let room = room_of(client, room_id).ok_or(super::code::BAD_ROOM)?;
+    send_reference(&room, DECLINE_TYPE, event_id).await
+}
+
+async fn send_reference(room: &Room, kind: &str, event_id: &str) -> Result<(), &'static str> {
     let content = json!({ "m.relates_to": { "rel_type": "m.reference", "event_id": event_id } });
-    room.send_raw(DECLINE_TYPE, content).await.map(|_| ()).map_err(|_| super::code::FAILED)
+    let send = room.send_raw(kind, content).with_request_config(super::request_config());
+    send.await.map(|_| ()).map_err(|_| super::code::FAILED)
 }
 
 /// Whether the ring is addressed to us: our id among the mentions, or the room.
@@ -115,20 +128,25 @@ pub fn install(client: &Client, sink: Arc<Sink>) {
         }
     });
 
-    client.add_event_handler(move |raw: Raw<AnySyncTimelineEvent>, room: Room, client: Client, original: RawEvent| {
+    client.add_event_handler(move |raw: Raw<AnySyncTimelineEvent>, room: Room, client: Client| {
         let sink = sink.clone();
         async move {
             let Ok(value) = raw.deserialize_as::<Value>() else { return };
             let kind = value.get("type").and_then(Value::as_str).unwrap_or("");
-            if !RING_TYPES.contains(&kind) {
-                return;
-            }
             let Some(own) = client.user_id().map(|u| u.to_string()) else { return };
             let sender = value.get("sender").and_then(Value::as_str).unwrap_or("").to_owned();
             if sender == own || sender.is_empty() {
                 return;
             }
             let content = value.get("content").cloned().unwrap_or(Value::Null);
+            if kind == UNSUPPORTED_TYPE {
+                // One device of the peer cannot take it; the others may still ring.
+                sink.emit(event("rtc.unsupported", json!({ "roomId": room.room_id().as_str() })));
+                return;
+            }
+            if !RING_TYPES.contains(&kind) {
+                return;
+            }
             if content.get("notification_type").and_then(Value::as_str) != Some("ring") || !mentions_us(&content, &own) {
                 return;
             }
@@ -154,7 +172,7 @@ pub fn install(client: &Client, sink: Arc<Sink>) {
                 sink.emit(event("call.blocked", json!({ "reason": "repeat", "roomId": room.room_id().as_str() })));
                 return;
             }
-            let ring = call::invite_ring(&client, &room, &original).await.unwrap_or(call::UNKNOWN_RING);
+            let ring = call::ring_as_call(&client, &room, &value).await.unwrap_or(call::UNKNOWN_RING);
             let intent = content.get("m.call.intent").and_then(Value::as_str).unwrap_or("audio").to_owned();
 
             // No noise for a session that is not there: the caller must be in it.
@@ -169,6 +187,13 @@ pub fn install(client: &Client, sink: Arc<Sink>) {
                     }
                     tokio::time::sleep(Duration::from_millis(250)).await;
                 }
+                if !cfg!(target_arch = "aarch64") {
+                    // No native calls in this build: say so; an xmatic caller rings classic.
+                    let _ = send_reference(&room, UNSUPPORTED_TYPE, &event_id).await;
+                    sink.emit(event("call.blocked", json!({ "reason": "unsupported", "roomId": room.room_id().as_str() })));
+                    return;
+                }
+                let encrypted = room.latest_encryption_state().await.ok().map(|state| state.is_encrypted());
                 sink.emit(event(
                     "rtc.ring",
                     json!({
@@ -180,6 +205,7 @@ pub fn install(client: &Client, sink: Arc<Sink>) {
                         "lifetimeMs": lifetime,
                         "show": ring.show,
                         "audible": ring.audible,
+                        "encrypted": encrypted,
                     }),
                 ));
             });

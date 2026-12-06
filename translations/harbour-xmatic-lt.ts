@@ -661,6 +661,10 @@
         <source>Video calls are switched off in Privacy; this one is answered as a voice call.</source>
         <translation>Vaizdo skambučiai išjungti Privatume; šis priimamas kaip balso skambutis.</translation>
     </message>
+    <message>
+        <source>This direct chat is not encrypted. A call or video call held here is therefore not encrypted either.</source>
+        <translation>Šis tiesioginis pokalbis nėra šifruojamas. Todėl čia vykstantis skambutis ar vaizdo skambutis taip pat nėra šifruojamas.</translation>
+    </message>
 </context>
 <context>
     <name>CameraCapturePage</name>

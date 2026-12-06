@@ -1214,10 +1214,18 @@ pub enum Command {
         /// Publish the camera once the front end pushes frames.
         #[serde(default)]
         video: bool,
+        /// Muted from the first frame on.
+        #[serde(default)]
+        muted: bool,
     },
 
+    /// `call` is the id of the `rtc.start` it ends; without it, whatever runs.
     #[serde(rename = "rtc.hangup")]
-    RtcHangup { id: u64 },
+    RtcHangup {
+        id: u64,
+        #[serde(default)]
+        call: Option<u64>,
+    },
 
     /// Camera on or off during a native call.
     #[serde(rename = "rtc.video")]
@@ -1670,7 +1678,7 @@ impl Command {
             | Command::PollStart { id, .. }
             | Command::RtcPick { id, .. }
             | Command::RtcStart { id, .. }
-            | Command::RtcHangup { id }
+            | Command::RtcHangup { id, .. }
             | Command::RtcMute { id, .. }
             | Command::RtcVideo { id, .. }
             | Command::RtcDecline { id, .. }

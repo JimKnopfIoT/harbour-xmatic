@@ -6594,7 +6594,7 @@ dependencies = [
 
 [[package]]
 name = "xmatic-core"
-version = "0.49.0"
+version = "0.49.1"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
@@ -6617,6 +6617,7 @@ dependencies = [
  "mime",
  "oauth2",
  "oauth2-reqwest",
+ "reqwest 0.12.28",
  "reqwest 0.13.5",
  "rmp-serde",
  "ruma-html",

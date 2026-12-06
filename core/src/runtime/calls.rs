@@ -12,8 +12,10 @@ pub(super) async fn set_call_room(state: &Arc<State>, room_id: Option<&str>) {
     state.subscribe(move |rooms| rooms.call = parsed).await;
 }
 
-/// The subscription key of the native call; classic calls use their call id.
-pub(super) const RTC_CALL_ID: &str = "rtc";
+/// The subscription key of a native call; classic calls use their call id.
+pub(super) fn rtc_call_key(start: u64) -> String {
+    format!("rtc-{start}")
+}
 
 pub(super) async fn hold_call_room(state: &Arc<State>, room_id: &str, call_id: &str) {
     *state

@@ -427,12 +427,14 @@ MatrixBridge::MatrixBridge(const QString &dataDirectory,
         send(QStringLiteral("rtc.pick"), arguments);
     });
     connect(m_calls, &CallEngine::nativeStartReady, this,
-            [this](const QString &room, bool answer, bool video) {
+            [this](const QString &room, bool answer, bool video, bool muted) {
                 QJsonObject arguments;
                 arguments.insert(QStringLiteral("roomId"), room);
                 arguments.insert(QStringLiteral("answer"), answer);
                 arguments.insert(QStringLiteral("video"), video);
-                send(QStringLiteral("rtc.start"), arguments);
+                arguments.insert(QStringLiteral("muted"), muted);
+                // Its id names the call in every event and in its hang up.
+                m_calls->setNativeCall(send(QStringLiteral("rtc.start"), arguments));
             });
     // The one raw channel beside the JSON (core/src/frames.rs): camera in.
     connect(m_calls, &CallEngine::nativeCameraFrame, this,
@@ -443,8 +445,13 @@ MatrixBridge::MatrixBridge(const QString &dataDirectory,
                                        uint32_t(format), uint32_t(rotation));
                 }
             });
-    connect(m_calls, &CallEngine::nativeHangupReady, this, [this]() {
-        send(QStringLiteral("rtc.hangup"));
+    connect(m_calls, &CallEngine::nativeHangupReady, this, [this](quint64 call) {
+        if (call == 0) {
+            return;
+        }
+        QJsonObject arguments;
+        arguments.insert(QStringLiteral("call"), static_cast<double>(call));
+        send(QStringLiteral("rtc.hangup"), arguments);
     });
     connect(m_calls, &CallEngine::nativeDeclineReady, this,
             [this](const QString &room, const QString &eventId) {
@@ -3763,13 +3770,21 @@ bool MatrixBridge::replyEncryption(const QString &command, const QJsonObject &da
     return false;
 }
 
+/// A room's encryption as a native call reports it: 1, 0, or -1 where unknown.
+static int encryptionOf(const QJsonObject &data)
+{
+    const QJsonValue value = data.value(QStringLiteral("encrypted"));
+    return value.isBool() ? (value.toBool() ? 1 : 0) : -1;
+}
+
 /// Replies about calls.
 bool MatrixBridge::replyCall(const QString &command, const QJsonObject &data)
 {
     if (command == QLatin1String("rtc.pick")) {
         m_calls->onNativePicked(data.value(QStringLiteral("roomId")).toString(),
                                 data.value(QStringLiteral("native")).toBool(),
-                                data.value(QStringLiteral("peerRtc")).toBool());
+                                data.value(QStringLiteral("peerRtc")).toBool(),
+                                encryptionOf(data));
         return true;
     }
     if (command.startsWith(QLatin1String("rtc."))) {
@@ -3849,18 +3864,25 @@ bool MatrixBridge::eventCall(const QString &name, const QJsonObject &data)
                               data.value(QStringLiteral("video")).toBool(),
                               data.value(QStringLiteral("show")).toBool(true),
                               data.value(QStringLiteral("audible")).toBool(true),
-                              qint64(data.value(QStringLiteral("lifetimeMs")).toDouble(90000)));
+                              qint64(data.value(QStringLiteral("lifetimeMs")).toDouble(90000)),
+                              encryptionOf(data));
         return true;
     }
     if (name == QLatin1String("rtc.state")) {
         m_calls->onNativeState(data.value(QStringLiteral("roomId")).toString(),
+                               quint64(data.value(QStringLiteral("call")).toDouble()),
                                data.value(QStringLiteral("state")).toString(),
                                data.value(QStringLiteral("reason")).toString(),
-                               data.value(QStringLiteral("encrypted")).toBool());
+                               encryptionOf(data));
         return true;
     }
     if (name == QLatin1String("rtc.remoteVideo")) {
-        m_calls->onNativeRemoteVideo(data.value(QStringLiteral("on")).toBool());
+        m_calls->onNativeRemoteVideo(data.value(QStringLiteral("on")).toBool(),
+                                     quint64(data.value(QStringLiteral("call")).toDouble()));
+        return true;
+    }
+    if (name == QLatin1String("rtc.unsupported")) {
+        m_calls->onNativeUnsupported(data.value(QStringLiteral("roomId")).toString());
         return true;
     }
     if (name == QLatin1String("rtc.member")) {

@@ -603,7 +603,7 @@
     </message>
     <message>
         <source>the call could not be connected</source>
-        <translation>L'appel n'a pas pu être établi</translation>
+        <translation>L&apos;appel n&apos;a pas pu être établi</translation>
     </message>
     <message>
         <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
@@ -615,7 +615,7 @@
     </message>
     <message>
         <source>tap the camera to make it a video call</source>
-        <translation>Appuie sur l'icône de l'appareil photo pour passer en appel vidéo</translation>
+        <translation>Appuie sur l&apos;icône de l&apos;appareil photo pour passer en appel vidéo</translation>
     </message>
 </context>
 <context>
@@ -659,6 +659,10 @@
     <message>
         <source>Video calls are switched off in Privacy; this one is answered as a voice call.</source>
         <translation>Les appels vidéo sont désactivés dans Confidentialité ; celui-ci est accepté comme appel vocal.</translation>
+    </message>
+    <message>
+        <source>This direct chat is not encrypted. A call or video call held here is therefore not encrypted either.</source>
+        <translation>Ce chat direct n&apos;est pas chiffré. Un appel ou un appel vidéo passé ici n&apos;est donc pas chiffré non plus.</translation>
     </message>
 </context>
 <context>

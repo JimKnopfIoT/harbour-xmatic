@@ -661,6 +661,10 @@
         <source>Video calls are switched off in Privacy; this one is answered as a voice call.</source>
         <translation>Tá físghlaonna múchta faoi Phríobháideachas; freagraítear an ceann seo mar ghlao gutha.</translation>
     </message>
+    <message>
+        <source>This direct chat is not encrypted. A call or video call held here is therefore not encrypted either.</source>
+        <translation>Níl an comhrá díreach seo criptithe. Dá bhrí sin, níl glao nó físchomhrá a dhéantar anseo criptithe ach an oiread.</translation>
+    </message>
 </context>
 <context>
     <name>CameraCapturePage</name>

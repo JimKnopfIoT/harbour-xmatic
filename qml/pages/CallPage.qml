@@ -45,14 +45,24 @@ Page {
 
     // The own camera, small and out of the way — the same picture the other
     // side receives, already rotated by the pipeline.
+    // Portrait: on the controls' bottom line, centred between the hang-up's outer
+    // edge and the right border.
+    readonly property real selfCenterX: (controlRow.x + controlRow.width + width) / 2
+    function selfX(itemWidth, overhang) {
+        var corner = width - itemWidth - Theme.paddingLarge - overhang
+        var beside = Math.max(selfCenterX - itemWidth / 2,
+                              controlRow.x + controlRow.width + Theme.paddingSmall)
+        return isPortrait ? Math.min(beside, corner) : corner
+    }
+    function selfY(itemHeight, overhang) {
+        return height - itemHeight - Theme.paddingLarge + overhang
+    }
+
     VideoOutput {
         id: selfView
 
-        anchors {
-            right: parent.right
-            bottom: parent.bottom
-            margins: Theme.paddingLarge
-        }
+        x: page.selfX(width, 0)
+        y: page.selfY(height, 0)
         width: Theme.itemSizeHuge * 1.4
         height: width * 3 / 4
         visible: matrix.calls.selfVideo.active && !matrix.calls.gpuCapture
@@ -83,12 +93,8 @@ Page {
         // Turned a quarter, the item still lays out upright: shift by the overhang.
         readonly property real overhang: rotation % 180 !== 0 ? (height - width) / 2 : 0
 
-        anchors {
-            right: parent.right
-            bottom: parent.bottom
-            rightMargin: Theme.paddingLarge + overhang
-            bottomMargin: Theme.paddingLarge - overhang
-        }
+        x: page.selfX(width, overhang)
+        y: page.selfY(height, overhang)
         // Portrait whatever the page does: the grab is taken in this item's own frame.
         // Turned back against the page, so the preview stays upright.
         width: Theme.itemSizeHuge * 1.05
@@ -158,6 +164,19 @@ Page {
                                 : matrix.calls.status
                 }
             }
+        }
+
+        // A plain fact, not a warning: the chat is already unencrypted.
+        Label {
+            x: Theme.horizontalPageMargin
+            width: parent.width - 2 * Theme.horizontalPageMargin
+            visible: !page.videoMode && matrix.calls.unencrypted
+                     && matrix.calls.state !== "idle"
+            wrapMode: Text.Wrap
+            horizontalAlignment: Text.AlignHCenter
+            font.pixelSize: Theme.fontSizeExtraSmall
+            color: Theme.secondaryColor
+            text: qsTr("This direct chat is not encrypted. A call or video call held here is therefore not encrypted either.")
         }
 
         // A video offer that the privacy setting turns down goes through as a
@@ -253,10 +272,12 @@ Page {
             bottom: parent.bottom
             bottomMargin: Theme.paddingLarge
         }
-        spacing: Theme.paddingLarge
+        // Fixed widths: the row reports its true edge, the own picture is placed by it.
+        spacing: Theme.paddingSmall
         opacity: page.videoMode ? 0.6 : 1.0
 
         IconButton {
+            width: Theme.itemSizeSmall
             visible: page.controlsShown
             icon.source: matrix.calls.muted
                          ? "image://theme/icon-m-mic-mute"
@@ -267,6 +288,7 @@ Page {
         // Loudspeaker filled and sounding, earpiece hollow and quiet: both still
         // play, so nothing here is struck through.
         IconButton {
+            width: Theme.itemSizeSmall
             visible: page.controlsShown
             icon.source: matrix.calls.speaker
                          ? Qt.resolvedUrl("../images/speaker-loud.svg")
@@ -279,6 +301,7 @@ Page {
 
         // The camera comes and goes during a native call; a classic call keeps its start.
         IconButton {
+            width: Theme.itemSizeSmall
             id: cameraButton
             visible: page.controlsShown && matrix.calls.videoSwitchable
             icon.source: "image://theme/icon-m-video"
@@ -324,6 +347,7 @@ Page {
 
         // Hangs up, and declines while ringing.
         IconButton {
+            width: Theme.itemSizeSmall
             // The cover-sized icon scaled down: Silica ships no hang-up at icon-m.
             icon.source: "image://theme/icon-cover-hangup"
             icon.width: Theme.iconSizeMedium

@@ -659,6 +659,10 @@
         <source>Accept</source>
         <translation>پذیرش</translation>
     </message>
+    <message>
+        <source>This direct chat is not encrypted. A call or video call held here is therefore not encrypted either.</source>
+        <translation>این چت مستقیم رمزگذاری نشده است. بنابراین تماس یا تماس ویدیویی برقرارشده در اینجا نیز رمزگذاری نشده است.</translation>
+    </message>
 </context>
 <context>
     <name>CameraCapturePage</name>

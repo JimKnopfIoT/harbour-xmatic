@@ -57,13 +57,24 @@ The licence texts ship under `licenses/` in the package.
 ## libwebrtc (aarch64 only)
 
 Native MatrixRTC calls link the WebRTC library statically, prebuilt by the
-LiveKit project (release tag `webrtc-a545de4`, `linux-arm64`), fetched by
-the `webrtc-sys` crate at build time:
+LiveKit project (release tag `webrtc-a545de4` on
+`https://github.com/livekit/rust-sdks/releases`, `linux-arm64`, Chromium/WebRTC
+milestone M150). `scripts/build-core.sh` fetches it, checks it against a pinned
+SHA-256 and hands it to the `webrtc-sys` crate:
 
-- WebRTC — BSD-3-Clause, with the WebRTC patent grant; it bundles Chromium's
+- WebRTC — BSD-3-Clause, with the WebRTC patent grant. It embeds Chromium's
   libc++/libc++abi (Apache-2.0 WITH LLVM-exception), BoringSSL (OpenSSL/ISC),
-  libvpx, libaom, libyuv, Opus and others under BSD-style licences. All of
-  them are listed with their texts in `licenses/libwebrtc-LICENSE.md`.
+  libvpx, libaom, dav1d, libyuv, libjpeg-turbo, OpenH264, Opus, abseil and
+  others under permissive licences, and **FFmpeg under LGPL-2.1** (with H.264
+  and HEVC decoders). All of them are listed with their texts in
+  `licenses/libwebrtc-LICENSE.md`.
+
+Corresponding source of this build: LiveKit's WebRTC fork,
+`https://github.com/webrtc-sdk/webrtc`, branch `m150_release`, built by the
+scripts in the `libwebrtc` directory of `webrtc-sys` 0.3.51
+(`https://crates.io/crates/webrtc-sys/0.3.51`). Nothing of it has been changed
+for this project. harbour-xmatic's own source is complete, so the binary can be
+relinked against a modified library by rebuilding it.
 
 ## Copyleft components (AGPL-3.0)
 
@@ -71,7 +82,8 @@ the `webrtc-sys` crate at build time:
   matrix-rtc-transport 0.6.1 (Element Creations Ltd.) — AGPL-3.0-only (or a
   commercial licence from Element). Their source is published at the git
   address and commit in the table below; harbour-xmatic is AGPL-3.0-or-later
-  and its own source is published, which meets the licence's terms.
+  and its own source is published, which meets the licence's terms. Because
+  these are "only", the combined aarch64 binary is in effect AGPL-3.0-only.
 
 ## All linked crates
 

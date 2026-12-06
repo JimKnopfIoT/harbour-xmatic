@@ -3,6 +3,8 @@
 #include <QTimer>
 
 #include <cstring>
+#include <string>
+#include <unistd.h>
 #include <pulse/pulseaudio.h>
 
 namespace {
@@ -86,7 +88,25 @@ struct InputScan {
     bool muted = false;
     uint8_t channels = 2;
     bool found = false;
+    std::string pid = std::to_string(getpid());
 };
+
+struct SinkName {
+    pa_threaded_mainloop *ml = nullptr;
+    std::string name;
+};
+
+void sinkNameCb(pa_context *, const pa_sink_info *info, int eol, void *userdata)
+{
+    auto *found = static_cast<SinkName *>(userdata);
+    if (eol) {
+        pa_threaded_mainloop_signal(found->ml, 0);
+        return;
+    }
+    if (info && info->name) {
+        found->name = info->name;
+    }
+}
 
 void sinkInputInfoCb(pa_context *, const pa_sink_input_info *info, int eol, void *userdata)
 {
@@ -99,7 +119,9 @@ void sinkInputInfoCb(pa_context *, const pa_sink_input_info *info, int eol, void
         return;
     }
     const char *app = pa_proplist_gets(info->proplist, "application.name");
-    if (app && std::strstr(app, kCallStreamName)) {
+    // Ours only: any client may call itself so, but not carry our process id.
+    const char *pid = pa_proplist_gets(info->proplist, "application.process.id");
+    if (app && std::strstr(app, kCallStreamName) && (!pid || scan->pid == pid)) {
         scan->index = info->index;
         scan->sink = info->sink;
         scan->muted = info->mute != 0;
@@ -249,6 +271,21 @@ bool CallAudioRouter::routeCallStream()
     if (scan.found && m_routed && m_streamIndex == scan.index && placed) {
         pa_threaded_mainloop_unlock(ml);
         return true;
+    }
+    if (scan.found && m_routed && m_streamIndex == scan.index && scan.sink != m_streamSinkIndex) {
+        // A headset the user connected is a choice, not the policy's doing.
+        SinkName where;
+        where.ml = ml;
+        if (pa_operation *o = pa_context_get_sink_info_by_index(ctx, scan.sink, &sinkNameCb, &where)) {
+            while (pa_operation_get_state(o) == PA_OPERATION_RUNNING) {
+                pa_threaded_mainloop_wait(ml);
+            }
+            pa_operation_unref(o);
+        }
+        if (where.name.find("bluez") != std::string::npos) {
+            pa_threaded_mainloop_unlock(ml);
+            return true;
+        }
     }
     if (scan.found && m_routed && m_streamIndex == scan.index) {
         qInfo("xmatic: call stream %u was moved or muted by the policy, putting it back", scan.index);

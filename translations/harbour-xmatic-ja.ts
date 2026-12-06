@@ -659,6 +659,10 @@
         <source>Accept</source>
         <translation>応答</translation>
     </message>
+    <message>
+        <source>This direct chat is not encrypted. A call or video call held here is therefore not encrypted either.</source>
+        <translation>このダイレクトチャットは暗号化されていません。そのため、ここでの通話やビデオ通話も暗号化されていません。</translation>
+    </message>
 </context>
 <context>
     <name>CameraCapturePage</name>

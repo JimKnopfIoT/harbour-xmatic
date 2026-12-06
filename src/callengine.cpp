@@ -35,6 +35,8 @@ namespace {
 
 /// A classic ring ends after this; a native one after its own lifetime.
 const int kRingTimeoutMs = 45000;
+/// Our invitation lives 60 s (core/src/call.rs); a little more before we give up.
+const int kOutgoingTimeoutMs = 65000;
 
 /// Audio only. The microphone in the echo canceller's 10 ms frames, nothing
 /// dropped before it; the volume element after it, so a muted call sends silence.
@@ -912,6 +914,14 @@ void CallEngine::startOutgoing(bool withVideo)
     if (gst_element_set_state(m_pipeline, GST_STATE_PLAYING) == GST_STATE_CHANGE_FAILURE) {
         reportFailure(tr("the microphone could not be opened"));
     }
+    // The invitation lives a minute; an answer we never read must not ring on forever.
+    const QString callId = m_callId;
+    QTimer::singleShot(kOutgoingTimeoutMs, this, [this, callId]() {
+        if (!m_native && m_callId == callId && m_state == QLatin1String("calling")) {
+            hangUp();
+            setStatus(tr("no answer"));
+        }
+    });
 }
 
 void CallEngine::onRemoteInvite(const QString &roomId,
@@ -938,7 +948,18 @@ void CallEngine::onRemoteInvite(const QString &roomId,
         qInfo("xmatic: incoming call hidden by the push rules");
         return;
     }
-    if (m_state != QLatin1String("idle")) {
+    // The caller gave up the native ring for this one: the same call, other wire.
+    // Straight over, never through idle: the page would close and not come back.
+    const bool replaces = m_native && m_state == QLatin1String("ringing") && roomId == m_roomId
+                          && sender == m_peer;
+    if (replaces) {
+        qInfo("xmatic: the native ring is replaced by a classic one");
+        m_native = false;
+        m_nativeCall = 0;
+        m_ringEventId.clear();
+        m_unencrypted = false;
+    }
+    if (m_state != QLatin1String("idle") && !replaces) {
         // Already busy: the specification wants a hangup rather than silence.
         emit hangupReady(roomId, callId, freshId(QStringLiteral("p")));
         return;
@@ -1106,6 +1127,13 @@ void CallEngine::noteInviteVersion(const QString &callId, const QString &version
 void CallEngine::stopQuietly()
 {
     m_dialPending = false;
+    m_nativeCall = 0;
+    m_unencrypted = false;
+    // Every call starts unmuted: a mute kept from the last one would be shown and not meant.
+    if (m_muted) {
+        m_muted = false;
+        emit mutedChanged();
+    }
     m_lens.clear();
     m_remoteCamera = false;
     m_native = false;

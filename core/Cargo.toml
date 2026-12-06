@@ -4,7 +4,7 @@ name = "xmatic-core"
 # this out and the app logs it at startup, so a tester's first log line names
 # the build they are on — it read "0.2.0" for eleven releases because this was
 # never moved, which cost a round of chasing a version that was not the problem.
-version = "0.49.0"
+version = "0.49.1"
 edition = "2021"
 license = "AGPL-3.0-or-later"
 publish = false
@@ -135,6 +135,8 @@ matrix-rtc-transport = { git = "https://github.com/element-hq/matrix-rust-rtc", 
 # The SFU client and libwebrtc (static, prebuilt linux-arm64; aarch64 only).
 livekit = { version = "0.9.7", features = ["rustls-tls-native-roots", "rustls-tls-webpki-roots"] }
 async-trait = "0.1"
+# The token request's own client (https only, bounded): the version matrix-rtc takes.
+reqwest-rtc = { package = "reqwest", version = "0.12", default-features = false }
 # The native call's sound: PulseAudio from the core, streams named like the
 # classic call's so the router and the policy treat them the same (rtc/audio.rs).
 libpulse-binding = { version = "2", default-features = false }

@@ -660,6 +660,10 @@
         <source>Video calls are switched off in Privacy; this one is answered as a voice call.</source>
         <translation>Видеообажданията са изключени в Поверителност; това се приема като гласово обаждане.</translation>
     </message>
+    <message>
+        <source>This direct chat is not encrypted. A call or video call held here is therefore not encrypted either.</source>
+        <translation>Този директен чат не е криптиран. Поради това провежданите тук разговори или видеоразговори също не са криптирани.</translation>
+    </message>
 </context>
 <context>
     <name>CameraCapturePage</name>

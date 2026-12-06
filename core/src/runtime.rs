@@ -853,16 +853,22 @@ async fn handle(state: Arc<State>, command: Command) {
             roomadmin::handle(command, state.client().await, &state.sink).await
         }
         // core/src/rtc/. The call's room stays subscribed while it runs.
-        Command::RtcStart { ref room_id, .. } => {
-            hold_call_room(&state, room_id, RTC_CALL_ID).await;
-            rtc::handle(command, state.client().await, &state.sink).await
+        // Keyed by the start's id: a late hang up releases only its own call.
+        Command::RtcStart { id, ref room_id, .. } => {
+            let key = rtc_call_key(id);
+            hold_call_room(&state, room_id, &key).await;
+            if !rtc::handle(command, state.client().await, &state.sink).await {
+                release_call_room(&state, &key).await;
+            }
         }
-        Command::RtcHangup { .. } => {
+        Command::RtcHangup { call, .. } => {
             rtc::handle(command, state.client().await, &state.sink).await;
-            release_call_room(&state, RTC_CALL_ID).await;
+            if let Some(call) = call {
+                release_call_room(&state, &rtc_call_key(call)).await;
+            }
         }
         Command::RtcPick { .. } | Command::RtcMute { .. } | Command::RtcVideo { .. } | Command::RtcDecline { .. } => {
-            rtc::handle(command, state.client().await, &state.sink).await
+            rtc::handle(command, state.client().await, &state.sink).await;
         }
         // core/src/report.rs.
         Command::ReportInvite { .. } | Command::ReportEvent { .. } | Command::ReportUser { .. } => {

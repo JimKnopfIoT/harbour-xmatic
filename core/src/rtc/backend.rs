@@ -38,7 +38,7 @@ use serde_json::Value;
 const SEND_TIMEOUT: Duration = Duration::from_secs(10);
 
 fn request_config() -> RequestConfig {
-    RequestConfig::new().timeout(SEND_TIMEOUT).retry_limit(1)
+    super::request_config()
 }
 
 /// The account the call runs under. Cheap to clone.
@@ -153,10 +153,25 @@ fn event_in(raw: &Value, encryption: EventEncryption) -> Option<EventIn> {
         event_type: text("type")?,
         state_key: text("state_key"),
         origin_server_ts: raw.get("origin_server_ts").and_then(Value::as_u64).unwrap_or(0),
-        content: raw.get("content").cloned().unwrap_or(Value::Null),
+        content: safe_foci(raw.get("content").cloned().unwrap_or(Value::Null)),
         encryption,
     })
 }
+
+/// A member's focus is where our OpenID token and media requests go, and the
+/// member names it: only https to a public host is kept.
+fn safe_foci(mut content: Value) -> Value {
+    if let Some(foci) = content.get_mut("foci_preferred").and_then(Value::as_array_mut) {
+        foci.retain(|focus| {
+            focus
+                .get("livekit_service_url")
+                .and_then(Value::as_str)
+                .is_none_or(super::public_https)
+        });
+    }
+    content
+}
+
 
 /// Handles removed on cancel; cancelling twice is a no-op.
 struct Handlers {

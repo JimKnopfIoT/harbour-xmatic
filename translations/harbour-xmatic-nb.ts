@@ -660,6 +660,10 @@
         <source>Video calls are switched off in Privacy; this one is answered as a voice call.</source>
         <translation>Videoanrop er slått av under Personvern; dette besvares som et taleanrop.</translation>
     </message>
+    <message>
+        <source>This direct chat is not encrypted. A call or video call held here is therefore not encrypted either.</source>
+        <translation>Denne direkte chatten er ikke kryptert. En samtale eller videosamtale som foregår her, er derfor heller ikke kryptert.</translation>
+    </message>
 </context>
 <context>
     <name>CameraCapturePage</name>

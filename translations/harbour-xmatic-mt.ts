@@ -609,7 +609,7 @@
     </message>
     <message>
         <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
-        <translation>il-parti l-oħra forsi taċċetta sejħiet biss permezz ta' server tas-sejħiet, li s-server tiegħek ma joffrix</translation>
+        <translation>il-parti l-oħra forsi taċċetta sejħiet biss permezz ta&apos; server tas-sejħiet, li s-server tiegħek ma joffrix</translation>
     </message>
     <message>
         <source>no camera</source>
@@ -661,6 +661,10 @@
     <message>
         <source>Video calls are switched off in Privacy; this one is answered as a voice call.</source>
         <translation>Iċ-ċemplijiet bil-vidjo huma mitfija fil-Privatezza; din tiġi aċċettata bħala ċemplija bil-vuċi.</translation>
+    </message>
+    <message>
+        <source>This direct chat is not encrypted. A call or video call held here is therefore not encrypted either.</source>
+        <translation>Din il-chat diretta mhix kriptata. Għalhekk, sejħa jew sejħa bil-vidjo li ssir hawnhekk mhix kriptata wkoll.</translation>
     </message>
 </context>
 <context>

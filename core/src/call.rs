@@ -444,6 +444,22 @@ pub(crate) async fn invite_ring(client: &Client, room: &Room, raw: &RawEvent) ->
     tokio::time::timeout(PUSH_BOUND, read).await.ok().flatten()
 }
 
+/// A native ring matches no push rule of its own: read it as the call it is,
+/// so mute and "calls off" decide as for a classic ring.
+pub(crate) async fn ring_as_call(client: &Client, room: &Room, value: &serde_json::Value) -> Option<Ring> {
+    // Without its content: the ring's own m.mentions would hit the mention rule first.
+    let mut call = value.clone();
+    call["type"] = serde_json::Value::from("m.call.invite");
+    call["content"] = serde_json::json!({});
+    let event = Raw::<AnySyncTimelineEvent>::from_json(serde_json::value::to_raw_value(&call).ok()?);
+    let read = async {
+        let context = room.push_condition_room_ctx().await.ok()??;
+        let rules = client.account().push_rules().await.ok()?;
+        Some(ring_mode(&rules, &event, &context).await)
+    };
+    tokio::time::timeout(PUSH_BOUND, read).await.ok().flatten()
+}
+
 /// In a room of two only the other member answers; the engine's peer may still be
 /// unset when the answer comes. A store that cannot tell leaves it to the engine.
 async fn answer_may_come_from(room: &Room, sender: &UserId) -> bool {

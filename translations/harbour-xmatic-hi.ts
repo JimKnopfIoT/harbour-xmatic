@@ -650,134 +650,136 @@
 <context>
     <name>CallEngine</name>
     <message>
-        <location filename="../src/callengine.cpp" line="388"/>
-        <location filename="../src/callengine.cpp" line="399"/>
+        <location filename="../src/callengine.cpp" line="390"/>
+        <location filename="../src/callengine.cpp" line="401"/>
         <source>the camera did not start — continuing without video</source>
         <translation>कैमरा शुरू नहीं हुआ — वीडियो के बिना जारी</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="464"/>
+        <location filename="../src/callengine.cpp" line="466"/>
         <source>GStreamer could not be started: %1</source>
         <translation>GStreamer शुरू नहीं हो सका: %1</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="474"/>
+        <location filename="../src/callengine.cpp" line="476"/>
         <source>This device has no WebRTC support.</source>
         <translation>इस उपकरण में WebRTC समर्थन नहीं है।</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="480"/>
+        <location filename="../src/callengine.cpp" line="482"/>
         <source>ready</source>
         <translation>तैयार</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="670"/>
-        <location filename="../src/callengine.cpp" line="2253"/>
+        <location filename="../src/callengine.cpp" line="672"/>
+        <location filename="../src/callengine.cpp" line="2281"/>
         <source>pipeline failed: %1</source>
         <translation>पाइपलाइन विफल: %1</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="691"/>
+        <location filename="../src/callengine.cpp" line="693"/>
         <source>webrtcbin is missing</source>
         <translation>webrtcbin मौजूद नहीं है</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="875"/>
+        <location filename="../src/callengine.cpp" line="877"/>
         <source>no camera — placing a voice call</source>
         <translation>कैमरा नहीं — वॉइस कॉल की जा रही है</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="913"/>
-        <location filename="../src/callengine.cpp" line="1042"/>
+        <location filename="../src/callengine.cpp" line="915"/>
+        <location filename="../src/callengine.cpp" line="1063"/>
         <source>the microphone could not be opened</source>
         <translation>माइक्रोफ़ोन नहीं खोला जा सका</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="1077"/>
-        <location filename="../src/callengine.cpp" line="1094"/>
-        <location filename="../src/nativecall.cpp" line="267"/>
+        <location filename="../src/callengine.cpp" line="1098"/>
+        <location filename="../src/callengine.cpp" line="1115"/>
+        <location filename="../src/nativecall.cpp" line="345"/>
         <source>answered on another device</source>
         <translation>दूसरे उपकरण पर उत्तर दिया गया</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="1077"/>
+        <location filename="../src/callengine.cpp" line="1098"/>
         <source>declined on another device</source>
         <translation>दूसरे डिवाइस पर अस्वीकार किया गया</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="1171"/>
+        <location filename="../src/callengine.cpp" line="1199"/>
         <source>the session description could not be read</source>
         <translation>सत्र विवरण पढ़ा नहीं जा सका</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="1181"/>
+        <location filename="../src/callengine.cpp" line="1209"/>
         <source>the other side sent an unreadable session description</source>
         <translation>दूसरी ओर से आया सत्र विवरण पढ़ा नहीं जा सका</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="1325"/>
-        <location filename="../src/nativecall.cpp" line="249"/>
-        <location filename="../src/nativecall.cpp" line="265"/>
+        <location filename="../src/callengine.cpp" line="1353"/>
+        <location filename="../src/nativecall.cpp" line="287"/>
+        <location filename="../src/nativecall.cpp" line="341"/>
         <source>the other side hung up</source>
         <translation>दूसरी ओर से कॉल काट दी गई</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="2150"/>
-        <location filename="../src/callengine.cpp" line="2151"/>
+        <location filename="../src/callengine.cpp" line="2178"/>
+        <location filename="../src/callengine.cpp" line="2179"/>
         <source>the connection was lost</source>
         <translation>कनेक्शन टूट गया</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="2188"/>
-        <location filename="../src/nativecall.cpp" line="238"/>
+        <location filename="../src/callengine.cpp" line="2216"/>
+        <location filename="../src/nativecall.cpp" line="276"/>
         <source>connected</source>
         <translation>जुड़ गया</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="2252"/>
+        <location filename="../src/callengine.cpp" line="2280"/>
         <source>the call could not be carried on</source>
         <translation>कॉल जारी नहीं रखी जा सकी</translation>
     </message>
     <message>
-        <location filename="../src/nativecall.cpp" line="38"/>
+        <location filename="../src/nativecall.cpp" line="46"/>
         <source>tap the camera to make it a video call</source>
         <translation>वीडियो कॉल के लिए कैमरा पर टैप करो</translation>
     </message>
     <message>
-        <location filename="../src/nativecall.cpp" line="48"/>
+        <location filename="../src/nativecall.cpp" line="56"/>
         <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
         <translation>दूसरी तरफ़ शायद केवल कॉल सर्वर के ज़रिए कॉल लेती है, जो तुम्हारा होमसर्वर नहीं देता</translation>
     </message>
     <message>
-        <location filename="../src/nativecall.cpp" line="238"/>
+        <location filename="../src/nativecall.cpp" line="276"/>
         <source>connected — not end-to-end encrypted</source>
         <translation>कनेक्टेड — एंड-टू-एंड एन्क्रिप्टेड नहीं</translation>
     </message>
     <message>
-        <location filename="../src/nativecall.cpp" line="241"/>
+        <location filename="../src/nativecall.cpp" line="279"/>
         <source>ringing</source>
         <translation>घंटी बज रही है</translation>
     </message>
     <message>
-        <location filename="../src/nativecall.cpp" line="245"/>
+        <location filename="../src/nativecall.cpp" line="283"/>
         <source>declined</source>
         <translation>अस्वीकृत</translation>
     </message>
     <message>
-        <location filename="../src/nativecall.cpp" line="247"/>
+        <location filename="../src/callengine.cpp" line="922"/>
+        <location filename="../src/nativecall.cpp" line="285"/>
         <source>no answer</source>
         <translation>कोई उत्तर नहीं</translation>
     </message>
     <message>
-        <location filename="../src/nativecall.cpp" line="251"/>
-        <location filename="../src/nativecall.cpp" line="279"/>
+        <location filename="../src/nativecall.cpp" line="289"/>
+        <location filename="../src/nativecall.cpp" line="357"/>
         <source>the call could not be connected</source>
         <translation>कॉल जुड़ नहीं सकी</translation>
     </message>
     <message>
-        <location filename="../src/nativecall.cpp" line="290"/>
-        <location filename="../src/nativecall.cpp" line="304"/>
-        <location filename="../src/nativecall.cpp" line="323"/>
+        <location filename="../src/nativecall.cpp" line="368"/>
+        <location filename="../src/nativecall.cpp" line="383"/>
+        <location filename="../src/nativecall.cpp" line="396"/>
+        <location filename="../src/nativecall.cpp" line="415"/>
         <source>no camera</source>
         <translation>कोई कैमरा नहीं</translation>
     </message>
@@ -785,52 +787,57 @@
 <context>
     <name>CallPage</name>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="140"/>
+        <location filename="../qml/pages/CallPage.qml" line="146"/>
         <source>Call</source>
         <translation>कॉल</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="151"/>
+        <location filename="../qml/pages/CallPage.qml" line="157"/>
         <source>Ringing…</source>
         <translation>घंटी बज रही है…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="153"/>
+        <location filename="../qml/pages/CallPage.qml" line="159"/>
         <source>Incoming call</source>
         <translation>आती हुई कॉल</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="153"/>
+        <location filename="../qml/pages/CallPage.qml" line="159"/>
         <source>Incoming video call</source>
         <translation>आने वाला वीडियो कॉल</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="154"/>
+        <location filename="../qml/pages/CallPage.qml" line="160"/>
         <source>Connecting…</source>
         <translation>जोड़ा जा रहा है…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="155"/>
+        <location filename="../qml/pages/CallPage.qml" line="161"/>
         <source>Connected</source>
         <translation>जुड़ा हुआ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="174"/>
+        <location filename="../qml/pages/CallPage.qml" line="179"/>
+        <source>This direct chat is not encrypted. A call or video call held here is therefore not encrypted either.</source>
+        <translation>यह सीधा चैट एन्क्रिप्टेड नहीं है। इसलिए यहाँ की गई कॉल या वीडियो कॉल भी एन्क्रिप्टेड नहीं है।</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CallPage.qml" line="193"/>
         <source>Video calls are switched off in Privacy; this one is answered as a voice call.</source>
         <translation>निजता में वीडियो कॉल बंद हैं; इसे वॉइस कॉल के रूप में स्वीकारा जाता है।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="204"/>
+        <location filename="../qml/pages/CallPage.qml" line="223"/>
         <source>Accept without camera</source>
         <translation>कैमरे के बिना स्वीकारें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="205"/>
+        <location filename="../qml/pages/CallPage.qml" line="224"/>
         <source>Accept</source>
         <translation>स्वीकारें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/CallPage.qml" line="194"/>
+        <location filename="../qml/pages/CallPage.qml" line="213"/>
         <source>Accept with camera</source>
         <translation>कैमरे के साथ स्वीकारें</translation>
     </message>
@@ -2133,28 +2140,28 @@
         <translation>इस बीच किसी दूसरे ऐप ने इस खाते के लिए क्रॉस-साइनिंग सेट कर दी है। इस डिवाइस को वहीं से सत्यापित करो।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="643"/>
-        <location filename="../src/matrixbridge.cpp" line="674"/>
+        <location filename="../src/matrixbridge.cpp" line="650"/>
+        <location filename="../src/matrixbridge.cpp" line="681"/>
         <source>The protocol core is not available.</source>
         <translation>प्रोटोकॉल कोर उपलब्ध नहीं है।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="958"/>
-        <location filename="../src/matrixbridge.cpp" line="997"/>
-        <location filename="../src/matrixbridge.cpp" line="1013"/>
+        <location filename="../src/matrixbridge.cpp" line="965"/>
+        <location filename="../src/matrixbridge.cpp" line="1004"/>
+        <location filename="../src/matrixbridge.cpp" line="1020"/>
         <source>Enter a homeserver first.</source>
         <translation>पहले कोई होमसर्वर दर्ज करो।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="979"/>
+        <location filename="../src/matrixbridge.cpp" line="986"/>
         <source>Enter username and password first.</source>
         <translation>पहले उपयोगकर्ता नाम और पासवर्ड दर्ज करो।</translation>
     </message>
     <message>
         <location filename="../qml/pages/SpaceColourPage.qml" line="57"/>
         <location filename="../src/matrixbridge.cpp" line="261"/>
-        <location filename="../src/matrixbridge.cpp" line="2063"/>
-        <location filename="../src/matrixbridge.cpp" line="2078"/>
+        <location filename="../src/matrixbridge.cpp" line="2070"/>
+        <location filename="../src/matrixbridge.cpp" line="2085"/>
         <source>The stored lists cannot be read right now.</source>
         <translation>सहेजी सूचियाँ अभी पढ़ी नहीं जा सकतीं।</translation>
     </message>
@@ -2164,83 +2171,83 @@
         <translation>गेटवे एक https URL होना चाहिए।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2324"/>
+        <location filename="../src/matrixbridge.cpp" line="2331"/>
         <source>Enter your recovery key first.</source>
         <translation>पहले अपनी रिकवरी कुंजी दर्ज करो।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2561"/>
+        <location filename="../src/matrixbridge.cpp" line="2568"/>
         <source>This picture could not be made smaller, and it carries metadata such as where it was taken, so it was not sent. Send it at original resolution to send it as it is.</source>
         <translation>यह तस्वीर छोटी नहीं की जा सकी और इसमें मेटाडेटा है, जैसे यह कहाँ ली गई, इसलिए इसे नहीं भेजा गया। इसे जैसी है वैसी भेजने के लिए मूल रिज़ॉल्यूशन में भेजो।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2714"/>
-        <location filename="../src/matrixbridge.cpp" line="2742"/>
+        <location filename="../src/matrixbridge.cpp" line="2721"/>
+        <location filename="../src/matrixbridge.cpp" line="2749"/>
         <source>The file could not be saved.</source>
         <translation>फ़ाइल सहेजी नहीं जा सकी।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="3186"/>
+        <location filename="../src/matrixbridge.cpp" line="3193"/>
         <source>The homeserver did not return a login page.</source>
         <translation>होमसर्वर ने कोई लॉगिन पृष्ठ नहीं लौटाया।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="3219"/>
+        <location filename="../src/matrixbridge.cpp" line="3226"/>
         <source>The homeserver did not return a sign-in code.</source>
         <translation>होमसर्वर ने कोई साइन-इन कोड नहीं लौटाया।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4239"/>
+        <location filename="../src/matrixbridge.cpp" line="4261"/>
         <source>Your session has ended. Please sign in again.</source>
         <translation>आपका सत्र समाप्त हो गया। फिर से साइन इन करें।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4402"/>
+        <location filename="../src/matrixbridge.cpp" line="4424"/>
         <source>The push registration could not be removed from the homeserver. It is removed the next time this account signs in here.</source>
         <translation>पुश पंजीकरण होमसर्वर से हटाया नहीं जा सका। अगली बार जब यह खाता यहाँ साइन इन करेगा, तब इसे हटा दिया जाएगा।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4679"/>
+        <location filename="../src/matrixbridge.cpp" line="4701"/>
         <source>Picture</source>
         <translation>चित्र</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4682"/>
+        <location filename="../src/matrixbridge.cpp" line="4704"/>
         <source>Video</source>
         <translation>वीडियो</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4685"/>
+        <location filename="../src/matrixbridge.cpp" line="4707"/>
         <source>Voice message</source>
         <translation>वॉइस संदेश</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4688"/>
+        <location filename="../src/matrixbridge.cpp" line="4710"/>
         <source>File</source>
         <translation>फ़ाइल</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4691"/>
+        <location filename="../src/matrixbridge.cpp" line="4713"/>
         <source>Location</source>
         <translation>स्थान</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4694"/>
+        <location filename="../src/matrixbridge.cpp" line="4716"/>
         <source>Poll</source>
         <translation>मतदान</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4694"/>
+        <location filename="../src/matrixbridge.cpp" line="4716"/>
         <source>Poll: %1</source>
         <translation>मतदान: %1</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4697"/>
+        <location filename="../src/matrixbridge.cpp" line="4719"/>
         <source>Encrypted message</source>
         <translation>एन्क्रिप्टेड संदेश</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4700"/>
+        <location filename="../src/matrixbridge.cpp" line="4722"/>
         <source>Invitation</source>
         <translation>निमंत्रण</translation>
     </message>
@@ -3823,7 +3830,7 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/callengine.cpp" line="1604"/>
+        <location filename="../src/callengine.cpp" line="1632"/>
         <source>no session description</source>
         <translation>कोई सत्र विवरण नहीं</translation>
     </message>

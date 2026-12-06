@@ -64,6 +64,8 @@ class CallEngine : public QObject
     Q_PROPERTY(QString lens READ lens NOTIFY callChanged)
     /// The other side sends a picture: an invitation to switch our camera on.
     Q_PROPERTY(bool remoteCamera READ remoteCamera NOTIFY callChanged)
+    /// A native call in a room without encryption: its media are not encrypted either.
+    Q_PROPERTY(bool unencrypted READ unencrypted NOTIFY callChanged)
 
 public:
     explicit CallEngine(QObject *parent = nullptr);
@@ -116,7 +118,10 @@ public:
     QVariantList lenses() const;
     QString lens() const { return m_withVideo ? m_camera.device() : QString(); }
     bool native() const { return m_native; }
-    bool videoSwitchable() const { return m_native || m_picking; }
+    bool videoSwitchable() const { return m_native || m_picking || m_dialPending; }
+    bool unencrypted() const { return m_native && m_unencrypted; }
+    /// The id of the `rtc.start` the bridge just sent; events of other calls are dropped.
+    void setNativeCall(quint64 call) { m_nativeCall = call; }
     bool remoteCamera() const { return m_remoteCamera; }
 
     /// Tells the engine how the phone is being held, so the picture it sends
@@ -175,23 +180,26 @@ public:
     /// The core's answer to `rtc.pick`: native or classic for the waiting call.
     /// `peerRtc`: the other side has used MatrixRTC here, so a classic ring may
     /// never reach it.
-    void onNativePicked(const QString &roomId, bool native, bool peerRtc = false);
+    /// `encrypted`: the room's state, -1 where unknown.
+    void onNativePicked(const QString &roomId, bool native, bool peerRtc = false, int encrypted = -1);
     void onNativeRing(const QString &roomId, const QString &sender, const QString &eventId,
-                      bool video, bool show, bool audible, qint64 lifetimeMs);
+                      bool video, bool show, bool audible, qint64 lifetimeMs, int encrypted = -1);
     /// The core's frame callback (xm_core_set_frame_callback), `user` this
     /// engine. Any thread; copies, then queues the newest per kind.
     static void nativeFrameArrived(void *user, unsigned kind, const unsigned char *data,
                                    size_t length, unsigned width, unsigned height,
                                    unsigned format, unsigned rotation);
-    void onNativeState(const QString &roomId, const QString &state, const QString &reason,
-                       bool encrypted);
+    void onNativeState(const QString &roomId, quint64 call, const QString &state,
+                       const QString &reason, int encrypted);
+    /// A device of the peer cannot take native calls: ring it the classic way.
+    void onNativeUnsupported(const QString &roomId);
     /// A membership changed: the caller left, or another own device joined.
     void onNativeMember(const QString &roomId, const QString &sender, bool live,
                         const QString &ownUser);
     /// The command failed before any state came back.
     void onNativeFailed(const QString &command);
     /// The other side switched its camera on or off.
-    void onNativeRemoteVideo(bool on);
+    void onNativeRemoteVideo(bool on, quint64 call);
 
 signals:
     void statusChanged();
@@ -226,11 +234,12 @@ signals:
 
     // MatrixRTC commands, for the bridge to send.
     void nativePickNeeded(const QString &roomId);
-    void nativeStartReady(const QString &roomId, bool answer, bool video);
+    void nativeStartReady(const QString &roomId, bool answer, bool video, bool muted);
     /// One camera frame for the core: `format` and `rotation` as frames.rs names them.
     void nativeCameraFrame(const QByteArray &data, int width, int height, int format,
                            int rotation);
-    void nativeHangupReady();
+    /// `call`: the `rtc.start` it ends, 0 where none went out.
+    void nativeHangupReady(quint64 call);
     void nativeDeclineReady(const QString &roomId, const QString &eventId);
     void nativeMuteReady(bool muted);
     void nativeVideoReady(bool on);
@@ -291,6 +300,9 @@ private:
     void nativeAccept(bool withVideo);
     /// The ring goes out: now, or once the short choice between voice and video is over.
     void nativeDial();
+    /// The classic wire, once its moment for the camera is over.
+    void classicDial();
+    void switchToClassic();
     bool pushNativeCameraFrame(const QByteArray &data, int width, int height,
                                const QString &format);
     Q_INVOKABLE void deliverNativeFrame(int kind, const QByteArray &planes, int width, int height);
@@ -330,6 +342,8 @@ private:
     int m_dialSerial = 0;
     int m_nativeCameraFrames = 0;
     bool m_remoteCamera = false;
+    bool m_unencrypted = false;
+    quint64 m_nativeCall = 0;
     /// The lens the next camera opens with; empty for the front one.
     QString m_lens;
     /// One queued frame per kind (remote, self): the newest wins, none pile up.

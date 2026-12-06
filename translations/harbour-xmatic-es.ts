@@ -660,6 +660,10 @@
         <source>Video calls are switched off in Privacy; this one is answered as a voice call.</source>
         <translation>Las videollamadas están desactivadas en Privacidad; esta se acepta como llamada de voz.</translation>
     </message>
+    <message>
+        <source>This direct chat is not encrypted. A call or video call held here is therefore not encrypted either.</source>
+        <translation>Este chat directo no está cifrado. Por lo tanto, las llamadas o videollamadas que se realicen aquí tampoco están cifradas.</translation>
+    </message>
 </context>
 <context>
     <name>CameraCapturePage</name>

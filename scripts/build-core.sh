@@ -95,6 +95,27 @@ export RUSTFLAGS="--remap-path-prefix=$HOME/.cargo/registry=/cargo \
 export "CFLAGS_${TARGET_UNDER}=--sysroot=${SFOS_SYSROOT} \
 -ffile-prefix-map=$HOME/.cargo/registry=/cargo -ffile-prefix-map=$ROOT=/build"
 
+# The prebuilt libwebrtc (aarch64): fetched here, checked against a pinned
+# digest, and handed to webrtc-sys, which would otherwise take it unchecked.
+WEBRTC_TAG="webrtc-a545de4"
+WEBRTC_SHA256="e87dff71422c5cb1470f6cf00ecc4ad6964e746c5039831b7206b946b5d13c5f"
+if [ "${RUST_TARGET%%-*}" = "aarch64" ]; then
+    WEBRTC_DIR="$ROOT/core/target/webrtc/$WEBRTC_TAG"
+    if [ ! -f "$WEBRTC_DIR/linux-arm64-release/lib/libwebrtc.a" ]; then
+        mkdir -p "$WEBRTC_DIR"
+        curl -sSfL -o "$WEBRTC_DIR/webrtc.zip" \
+            "https://github.com/livekit/rust-sdks/releases/download/$WEBRTC_TAG/webrtc-linux-arm64-release.zip"
+        if [ "$(sha256sum "$WEBRTC_DIR/webrtc.zip" | cut -d' ' -f1)" != "$WEBRTC_SHA256" ]; then
+            rm -f "$WEBRTC_DIR/webrtc.zip"
+            echo "error: libwebrtc download does not match the pinned digest" >&2
+            exit 1
+        fi
+        unzip -q -o "$WEBRTC_DIR/webrtc.zip" -d "$WEBRTC_DIR"
+        rm -f "$WEBRTC_DIR/webrtc.zip"
+    fi
+    export LK_CUSTOM_WEBRTC="$WEBRTC_DIR/linux-arm64-release"
+fi
+
 source_digest() {
     (cd "$ROOT/core" && find src Cargo.toml Cargo.lock -type f | LC_ALL=C sort | xargs sha256sum | sha256sum | cut -c1-16)
 }
@@ -135,6 +156,16 @@ done
 # take the core's (now local) copy for the echo canceller's own templates.
 "${SFOS_CROSS_BIN}/${SFOS_CROSS_PREFIX}-objcopy" --wildcard --keep-global-symbol='xm_*' \
     --remove-section=.group "$HIDE_DIR/xmatic_core.o"
+# cxx.cc comes twice (libstdc++ for cxx, libc++ for webrtc-sys) and the first
+# in archive order wins: libwebrtc's strings need the libc++ one (20 bytes here).
+if [ -n "${LK_CUSTOM_WEBRTC:-}" ]; then
+    CXX_LEN="$("${SFOS_CROSS_BIN}/${SFOS_CROSS_PREFIX}-readelf" -sW "$HIDE_DIR/xmatic_core.o" \
+        | awk '$8 == "cxxbridge1$cxx_string$length" && !n++ {print $3}')"
+    if [ "$CXX_LEN" != "20" ]; then
+        echo "error: cxx_string\$length is ${CXX_LEN:-missing} bytes, not libc++'s 20: wrong cxx.cc linked" >&2
+        exit 1
+    fi
+fi
 rm -f "$LIB"
 "${SFOS_CROSS_BIN}/${SFOS_CROSS_PREFIX}-ar" rcs "$LIB" "$HIDE_DIR/xmatic_core.o"
 rm -rf "$HIDE_DIR"

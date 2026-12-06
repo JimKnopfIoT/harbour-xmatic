@@ -607,7 +607,7 @@
     </message>
     <message>
         <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
-        <translation>l'altra parte potrebbe accettare chiamate solo tramite un server per le chiamate, che il tuo server non offre</translation>
+        <translation>l&apos;altra parte potrebbe accettare chiamate solo tramite un server per le chiamate, che il tuo server non offre</translation>
     </message>
     <message>
         <source>no camera</source>
@@ -659,6 +659,10 @@
     <message>
         <source>Video calls are switched off in Privacy; this one is answered as a voice call.</source>
         <translation>Le videochiamate sono disattivate in Privacy; questa viene accettata come chiamata vocale.</translation>
+    </message>
+    <message>
+        <source>This direct chat is not encrypted. A call or video call held here is therefore not encrypted either.</source>
+        <translation>Questa chat diretta non è cifrata. Di conseguenza, nemmeno le chiamate o le videochiamate effettuate qui sono cifrate.</translation>
     </message>
 </context>
 <context>
