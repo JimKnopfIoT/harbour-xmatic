@@ -115,6 +115,15 @@ repository.
   loudspeaker and the camera go together: at the ear the camera goes off.
   On aarch64 and on armv7hl (Sailfish OS 4.6) alike, with a WebRTC library
   built here for both; see "Calls and your homeserver" below
+* Classic Matrix calls (`m.call`) as well, for contacts whose app does not
+  speak MatrixRTC and for homeservers without a call server. **Off by
+  default**; switch them on in the chat list's pull-down under Account →
+  Privacy → "Classic calls". On, xmatic calls natively where it can and the
+  classic way otherwise, incoming classic calls ring, and a room's pull-down
+  offers "Classic call" to call that way directly - a native ring never reaches
+  an app that only speaks `m.call`, and xmatic cannot tell beforehand. Off, a
+  classic call does not ring here and is not answered (the room still shows it
+  as a call line), and "Call" is offered in direct chats only
 * Thirty-two interface languages, picked in the app rather than only by the
   phone's setting
 
@@ -143,18 +152,6 @@ its colours from the one you use.
   and the login page says so.
 * **Group calls.** Native calls work in direct chats; a call in a room with
   more people is the next step.
-* **Classic calls (`m.call`) are off by default** from 0.50 on. Switched off,
-  clients that speak only `m.call`, xmatic up to 0.48 and xmatic 0.49 on
-  armv7hl cannot reach this version nor be reached by it: an incoming
-  `m.call` invite does not ring and is not answered (the room still shows it
-  as a call line), "Call" is offered in direct chats only,
-  and without a call server at your homeserver there are no calls. Privacy →
-  "Classic calls" brings them back: native where the homeserver has a call
-  server and the room is a direct chat, classic otherwise, plus a "Classic
-  call" entry in the room's menu for contacts whose app does not speak
-  MatrixRTC — a native ring never reaches them, and xmatic cannot tell
-  beforehand. Unlike 0.49.1, a ring does not switch to classic on its own
-  midway.
 * **The WebRTC library is an M150 build with a selection of fixes carried on
   top.** It is built here from LiveKit's WebRTC fork (`m150_release`, commit
   `a545de4`). The upstream fixes for those CVEs of Chrome M151–M158 that the
