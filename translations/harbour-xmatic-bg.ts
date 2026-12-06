@@ -526,64 +526,20 @@
         <translation>камерата не тръгна — продължаваме без видео</translation>
     </message>
     <message>
-        <source>GStreamer could not be started: %1</source>
-        <translation>GStreamer не можа да се стартира: %1</translation>
-    </message>
-    <message>
-        <source>This device has no WebRTC support.</source>
-        <translation>Това устройство не поддържа WebRTC.</translation>
-    </message>
-    <message>
-        <source>ready</source>
-        <translation>готово</translation>
-    </message>
-    <message>
-        <source>pipeline failed: %1</source>
-        <translation>конвейерът се провали: %1</translation>
-    </message>
-    <message>
-        <source>webrtcbin is missing</source>
-        <translation>липсва webrtcbin</translation>
-    </message>
-    <message>
         <source>no camera — placing a voice call</source>
         <translation>няма камера — гласово повикване</translation>
-    </message>
-    <message>
-        <source>the microphone could not be opened</source>
-        <translation>микрофонът не можа да се отвори</translation>
-    </message>
-    <message>
-        <source>the session description could not be read</source>
-        <translation>описанието на сесията не можа да се прочете</translation>
-    </message>
-    <message>
-        <source>the other side sent an unreadable session description</source>
-        <translation>другата страна изпрати нечетимо описание на сесията</translation>
     </message>
     <message>
         <source>the other side hung up</source>
         <translation>другата страна затвори</translation>
     </message>
     <message>
-        <source>the connection was lost</source>
-        <translation>връзката се загуби</translation>
-    </message>
-    <message>
         <source>connected</source>
         <translation>свързано</translation>
     </message>
     <message>
-        <source>the call could not be carried on</source>
-        <translation>разговорът не можа да продължи</translation>
-    </message>
-    <message>
         <source>answered on another device</source>
         <translation>отговорено на друго устройство</translation>
-    </message>
-    <message>
-        <source>declined on another device</source>
-        <translation>отказано на друго устройство</translation>
     </message>
     <message>
         <source>connected — not end-to-end encrypted</source>
@@ -606,16 +562,68 @@
         <translation>не е възможно да се осъществи връзката</translation>
     </message>
     <message>
-        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
-        <translation>другата страна може би приема разговори само чрез сървър за разговори, а твоят сървър не предлага такъв</translation>
-    </message>
-    <message>
         <source>no camera</source>
         <translation>няма камера</translation>
     </message>
     <message>
         <source>tap the camera to make it a video call</source>
         <translation>докосни камерата, за да стане видеоразговор</translation>
+    </message>
+    <message>
+        <source>Calls are possible in direct chats only.</source>
+        <translation>Обажданията са възможни само в директни чатове.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked for its call server. Try again later.</source>
+        <translation>Не беше възможно да се направи запитване към домашния ти сървър за неговия сървър за обаждания. Опитай отново по-късно.</translation>
+    </message>
+    <message>
+        <source>This device has no WebRTC support.</source>
+        <translation>Това устройство не поддържа WebRTC.</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>готово</translation>
+    </message>
+    <message>
+        <source>pipeline failed: %1</source>
+        <translation>конвейерът се провали: %1</translation>
+    </message>
+    <message>
+        <source>webrtcbin is missing</source>
+        <translation>липсва webrtcbin</translation>
+    </message>
+    <message>
+        <source>the microphone could not be opened</source>
+        <translation>микрофонът не можа да се отвори</translation>
+    </message>
+    <message>
+        <source>declined on another device</source>
+        <translation>отказано на друго устройство</translation>
+    </message>
+    <message>
+        <source>the session description could not be read</source>
+        <translation>описанието на сесията не можа да се прочете</translation>
+    </message>
+    <message>
+        <source>the other side sent an unreadable session description</source>
+        <translation>другата страна изпрати нечетимо описание на сесията</translation>
+    </message>
+    <message>
+        <source>the connection was lost</source>
+        <translation>връзката се загуби</translation>
+    </message>
+    <message>
+        <source>the call could not be carried on</source>
+        <translation>разговорът не можа да продължи</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>другата страна може би приема разговори само чрез сървър за разговори, а твоят сървър не предлага такъв</translation>
+    </message>
+    <message>
+        <source>Calls need a call server at your homeserver, and it offers none. Classic calls, under Privacy, call without one.</source>
+        <translation>За разговорите е нужен сървър за разговори на твоя домашен сървър, а той не предлага такъв. Класическите разговори в „Поверителност“ работят и без него.</translation>
     </message>
 </context>
 <context>
@@ -989,6 +997,10 @@
     <message>
         <source>Pull down to ask the server again.</source>
         <translation>Дръпни надолу, за да попиташ сървъра отново.</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Свързване на ново устройство</translation>
     </message>
 </context>
 <context>
@@ -1673,6 +1685,10 @@
     <message>
         <source>Sign in via browser</source>
         <translation>Влизане през браузър</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Свързване с устройство, в което си влязъл</translation>
     </message>
 </context>
 <context>
@@ -2886,6 +2902,14 @@
         <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
         <translation>Вкл.: докосването на реакция, която е изображение, зарежда само това изображение. Изкл.: остава символ и нищо не се зарежда. Всяко изображение е заявка към сървъра, от който идва.</translation>
     </message>
+    <message>
+        <source>Classic calls</source>
+        <translation>Класически разговори</translation>
+    </message>
+    <message>
+        <source>For apps that do not speak MatrixRTC, and for homeservers without a call server. Off, xmatic calls and answers only natively; a classic call does not ring here.</source>
+        <translation>За приложения, които не поддържат MatrixRTC, и за домашни сървъри без сървър за обаждания. Когато е изключено, xmatic се обажда и отговаря само нативно, чрез MatrixRTC; класическото обаждане тук не звъни.</translation>
+    </message>
 </context>
 <context>
     <name>PushPage</name>
@@ -3050,6 +3074,116 @@
     <message>
         <source>no session description</source>
         <translation>няма описание на сесията</translation>
+    </message>
+</context>
+<context>
+    <name>QrLinkPage</name>
+    <message>
+        <source>Scan a code instead</source>
+        <translation>Вместо това сканирай код</translation>
+    </message>
+    <message>
+        <source>Show a code instead</source>
+        <translation>Вместо това покажи код</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отказ</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Свързване с устройство, в което си влязъл</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Свързване на ново устройство</translation>
+    </message>
+    <message>
+        <source>On the signed-in device, choose to link a new device and show its code, then point the camera at it.</source>
+        <translation>На устройството, на което си влязъл, избери свързване на ново устройство и показване на кода му, след това насочи камерата към него.</translation>
+    </message>
+    <message>
+        <source>On a device that is already signed in, choose to link a new device and scan this code.</source>
+        <translation>На устройство, което вече е влязло, избери свързване на ново устройство и сканирай този код.</translation>
+    </message>
+    <message>
+        <source>Enter the two digits the other device shows:</source>
+        <translation>Въведи двете цифри, които показва другото устройство:</translation>
+    </message>
+    <message>
+        <source>Check code</source>
+        <translation>Код за проверка</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Потвърди</translation>
+    </message>
+    <message>
+        <source>Enter these two digits on the other device:</source>
+        <translation>Въведи тези две цифри на другото устройство:</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device. If it asks for a code, it is %1.</source>
+        <translation>Потвърди влизането на другото устройство. Ако поиска код, той е %1.</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device.</source>
+        <translation>Потвърди влизането на другото устройство.</translation>
+    </message>
+    <message>
+        <source>Open the page</source>
+        <translation>Отвори страницата</translation>
+    </message>
+    <message>
+        <source>Confirmed, go on</source>
+        <translation>Потвърдено, продължи</translation>
+    </message>
+    <message>
+        <source>Bringing over the keys…</source>
+        <translation>Прехвърляне на ключовете…</translation>
+    </message>
+    <message>
+        <source>The new device is signed in and verified.</source>
+        <translation>Новото устройство е влязло в системата и е потвърдено.</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Готово</translation>
+    </message>
+    <message>
+        <source>Start again</source>
+        <translation>Започни отначало</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1), then point the camera at its code.</source>
+        <translation>На новото устройство избери вход с QR код (в xmatic: %1), след което насочи камерата към кода му.</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1) and scan this code.</source>
+        <translation>На новото устройство избери вход с QR код (в xmatic: %1) и сканирай този код.</translation>
+    </message>
+    <message>
+        <source>Only scan a code shown by a device in your own hands. The device you link gets your account and your keys.</source>
+        <translation>Сканирай само код, показан от устройство в собствените ти ръце. Свързаното устройство получава акаунта и ключовете ти.</translation>
+    </message>
+    <message>
+        <source>The code could not be drawn. Scan the other device&apos;s code instead.</source>
+        <translation>Кодът не можа да бъде изобразен. Вместо това сканирай кода на другото устройство.</translation>
+    </message>
+    <message>
+        <source>Your account server %1 asks on its own page whether the new device may sign in. Confirm it there, then come back.</source>
+        <translation>Сървърът на акаунта ти %1 пита на собствената си страница дали новото устройство може да влезе. Потвърди там и после се върни.</translation>
+    </message>
+    <message>
+        <source>Show the address</source>
+        <translation>Покажи адреса</translation>
+    </message>
+</context>
+<context>
+    <name>QrScanner</name>
+    <message>
+        <source>The camera is not available.</source>
+        <translation>Камерата не е налична.</translation>
     </message>
 </context>
 <context>
@@ -4187,6 +4321,10 @@
     <message>
         <source>Report and decline</source>
         <translation>Докладвай и откажи</translation>
+    </message>
+    <message>
+        <source>Classic call</source>
+        <translation>Класическо обаждане</translation>
     </message>
 </context>
 <context>

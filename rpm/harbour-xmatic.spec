@@ -4,9 +4,9 @@
 Name:       harbour-xmatic
 Summary:    Matrix client for Sailfish OS
 # The release this tree is heading for; mb2 appends +main.<date> to dev builds.
-Version:    0.49.1
+Version:    0.50.0
 Release:    1
-License:    AGPLv3+ and ASL 2.0 and MIT and MPLv2.0 and BSD and ISC and zlib and Unicode and Boost and CC0 and CDLA-Permissive and Unlicense
+License:    AGPLv3 and LGPLv2+ and ASL 2.0 and MIT and MPLv2.0 and BSD and ISC and zlib and Unicode and Boost and CC0 and CDLA-Permissive and Unlicense
 URL:        https://github.com/JimKnopfIoT/harbour-xmatic
 Source0:    %{name}-%{version}.tar.bz2
 Vendor:     harbour-xmatic contributors
@@ -33,11 +33,11 @@ Requires:   sailfish-content-graphics
 # The call page's loudspeaker and earpiece icons are SVG.
 Requires:   qt5-qtsvg-plugin-imageformat-svg
 Requires:   nemo-qml-plugin-notifications-qt5
-# Calls load these at run time rather than linking them, so they have to be
-# named explicitly: webrtcbin and DTLS live in plugins-bad, the RTP session
-# management in plugins-good, Opus in plugins-base, and the ICE agent in
-# libnice. Without them the app still runs and reports that the device has no
-# WebRTC support, but no call can be placed.
+# Classic calls load these at run time rather than linking them, so they have
+# to be named explicitly: webrtcbin and DTLS live in plugins-bad, the RTP
+# session management in plugins-good, Opus in plugins-base, and the ICE agent
+# in libnice. Without them native calls still work and a classic call says the
+# device has no WebRTC support.
 Requires:   gstreamer1.0-plugins-bad
 Requires:   gstreamer1.0-plugins-good
 Requires:   gstreamer1.0-plugins-base
@@ -79,7 +79,8 @@ BuildRequires: desktop-file-utils
 Native Matrix client for Sailfish OS with a Silica interface. The protocol
 core is built on matrix-rust-sdk, so sliding sync and end-to-end encryption
 including cross-signing, device verification and key backup work the same way
-they do in modern clients. Voice calls run over WebRTC via GStreamer. The
+they do in modern clients. Calls are MatrixRTC calls through libwebrtc;
+classic Matrix calls over GStreamer can be switched on. The
 Rust core is linked in statically and is built ahead of packaging by
 scripts/build-core.sh.
 
@@ -132,7 +133,7 @@ P=$(pidof pulseaudio 2>/dev/null) && kill $P >/dev/null 2>&1 || :
 # The echo canceller's two C++ libraries, linked statically.
 %license licenses/webrtc-audio-processing-COPYING licenses/webrtc-PATENTS licenses/abseil-LICENSE
 %license licenses/pffft-LICENSE licenses/rnnoise-COPYING
-%license licenses/libwebrtc-LICENSE.md
+%license licenses/libwebrtc-LICENSE.md licenses/webrtc-sys-NOTICE.md
 %{_bindir}/%{name}
 %{_datadir}/%{name}
 %{_datadir}/applications/%{name}.desktop
@@ -152,6 +153,25 @@ P=$(pidof pulseaudio 2>/dev/null) && kill $P >/dev/null 2>&1 || :
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Sun Dec 06 2026 harbour-xmatic contributors 0.50.0-1
+- Native MatrixRTC calls on every phone, armv7hl (Sailfish OS 4.6) included,
+  with a WebRTC library built for this app: no screen capture in it, and a
+  selection of later security fixes for WebRTC itself and its VP8 decoder
+  carried on top. Native calls no longer need GStreamer.
+- Classic Matrix calls are off by default. Privacy > Classic calls brings them
+  back for apps that do not speak MatrixRTC and homeservers without a call
+  server; with them on, a room's pull-down offers a Classic call as well. Off,
+  a classic call does not ring here and is not answered; the room shows it as
+  a call line.
+- Link devices by QR code (MSC4108), both ways: a new device signs in by
+  showing or scanning a code, and the Devices page lets a new device in. A code
+  nobody scanned yet is renewed when it expires. The confirmation page is only
+  opened on your own account server, and its address can be shown for another
+  device where this browser cannot open it.
+- Declining a ring on another of your devices ends the ring here too. Closing
+  the app or signing out while a native call rings, or being busy in another
+  call, no longer declines it for all of your devices.
+- Call is offered in direct chats only unless classic calls are on.
 * Sat Dec 05 2026 harbour-xmatic contributors 0.49.1-1
 - Native calls, hardened after a review of 0.49.0:
   - Hanging up right after calling or answering always ends the call; before,

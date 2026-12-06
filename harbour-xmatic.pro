@@ -89,6 +89,7 @@ SOURCES += \
     src/timelinemodel.cpp \
     src/callengine.cpp \
     src/nativecall.cpp \
+    src/qrlink.cpp \
     src/camerasource.cpp \
     src/callaudiorouter.cpp \
     src/videostream.cpp \
@@ -145,6 +146,7 @@ HEADERS += \
     src/searchmodel.h \
     src/timelinemodel.h \
     src/callengine.h \
+    src/qrlink.h \
     src/camerasource.h \
     src/callaudiorouter.h \
     src/echocanceller.h \
@@ -203,17 +205,12 @@ SPEC_VERSION = $$last(SPEC_VERSION)
 }
 # Same version, older sources: a core built before the last change to core/.
 CORE_SOURCE = $$cat($${CORE_LIB}.source)
-TREE_SOURCE = $$system(cd $$PWD/core && find src Cargo.toml Cargo.lock -type f | LC_ALL=C sort | xargs sha256sum | sha256sum | cut -c1-16)
+TREE_SOURCE = $$system(cd $$PWD/core && find src vendor Cargo.toml Cargo.lock -type f | LC_ALL=C sort | xargs sha256sum | sha256sum | cut -c1-16)
 !equals(CORE_SOURCE, $$TREE_SOURCE) {
     error("The Rust core was built from other sources than core/ holds now. Re-run scripts/build-core.sh.")
 }
 
 LIBS += $$CORE_LIB -lpthread -ldl -lm -lrt
-# libwebrtc's desktop capture talks to the portal through GIO (aarch64 core only).
-equals(QT_ARCH, arm64) {
-    LIBS += $$system(pkg-config --libs gio-2.0)
-    SOURCES += src/xteststubs.c
-}
 PRE_TARGETDEPS += $$CORE_LIB
 
 # --- echo canceller ---------------------------------------------------------
@@ -354,6 +351,9 @@ DISTFILES += \
     qml/cover/CoverPage.qml \
     qml/pages/AccountPage.qml \
     qml/pages/LoginPage.qml \
+    qml/pages/QrLinkPage.qml \
+    qml/pages/QrCodeView.qml \
+    qml/pages/QrScanner.qml \
     qml/pages/SendQueueBanner.qml \
     qml/pages/SessionLockedPage.qml \
     qml/pages/SessionNewerPage.qml \

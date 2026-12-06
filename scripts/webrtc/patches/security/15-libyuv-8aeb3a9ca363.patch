@@ -1,0 +1,44 @@
+libyuv 8aeb3a9ca36341a640528e59b34b5d641080dca8
+I010ToNV12: dispatch Convert16To8Row on halfwidth
+Why: row width in a 16-to-8-bit conversion
+
+diff --git a/source/convert.cc b/source/convert.cc
+index fbef68f..0caec6e 100644
+--- a/source/convert.cc
++++ b/source/convert.cc
+@@ -682,7 +682,7 @@
+ #if defined(HAS_CONVERT16TO8ROW_NEON)
+   if (TestCpuFlag(kCpuHasNEON)) {
+     Convert16To8Row = Convert16To8Row_Any_NEON;
+-    if (IS_ALIGNED(width, 16)) {
++    if (IS_ALIGNED(halfwidth, 16)) {
+       Convert16To8Row = Convert16To8Row_NEON;
+     }
+   }
+@@ -695,7 +695,7 @@
+ #if defined(HAS_CONVERT16TO8ROW_SSSE3)
+   if (TestCpuFlag(kCpuHasSSSE3)) {
+     Convert16To8Row = Convert16To8Row_Any_SSSE3;
+-    if (IS_ALIGNED(width, 16)) {
++    if (IS_ALIGNED(halfwidth, 16)) {
+       Convert16To8Row = Convert16To8Row_SSSE3;
+     }
+   }
+@@ -703,7 +703,7 @@
+ #if defined(HAS_CONVERT16TO8ROW_AVX2)
+   if (TestCpuFlag(kCpuHasAVX2)) {
+     Convert16To8Row = Convert16To8Row_Any_AVX2;
+-    if (IS_ALIGNED(width, 32)) {
++    if (IS_ALIGNED(halfwidth, 32)) {
+       Convert16To8Row = Convert16To8Row_AVX2;
+     }
+   }
+@@ -711,7 +711,7 @@
+ #if defined(HAS_CONVERT16TO8ROW_AVX512BW)
+   if (TestCpuFlag(kCpuHasAVX512BW)) {
+     Convert16To8Row = Convert16To8Row_Any_AVX512BW;
+-    if (IS_ALIGNED(width, 64)) {
++    if (IS_ALIGNED(halfwidth, 64)) {
+       Convert16To8Row = Convert16To8Row_AVX512BW;
+     }
+   }

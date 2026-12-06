@@ -231,6 +231,13 @@ MatrixBridge::MatrixBridge(const QString &dataDirectory,
                 send(command, arguments);
             });
 
+    // Linking devices by QR code. src/qrlink.cpp.
+    m_qrLink = new QrLink(this);
+    connect(m_qrLink, &QrLink::commandReady, this,
+            [this](const QString &command, const QJsonObject &arguments) {
+                send(command, arguments);
+            });
+
     // What the open room's send queue parked. src/sendqueueactions.cpp.
     m_sendQueue = new SendQueueActions(this);
     connect(m_sendQueue, &SendQueueActions::commandReady, this,
@@ -406,6 +413,9 @@ MatrixBridge::MatrixBridge(const QString &dataDirectory,
     connect(this, &MatrixBridge::mediaReady, m_transcripts, &VoiceTranscripts::mediaArrived);
 
     m_calls = new CallEngine(this);
+    if (m_settings) {
+        m_calls->setClassicCalls(m_settings->classicCalls());
+    }
     // Decoded frames of a native call: remote and self, tight I420 (frames.rs).
     if (m_core) {
         xm_core_set_frame_callback(m_core, &CallEngine::nativeFrameArrived, m_calls);
@@ -414,7 +424,7 @@ MatrixBridge::MatrixBridge(const QString &dataDirectory,
     // The engine produces what has to be signalled and is fed what arrives;
     // neither half knows about the other.
     connect(m_calls, &CallEngine::relayRefreshNeeded, this, [this]() {
-        if (m_sessionState == QLatin1String("signed-in")) {
+        if (m_sessionState == QLatin1String("signed-in") && m_calls->classicCalls()) {
             send(QStringLiteral("call.turnServers"));
         } else {
             m_calls->relayUnavailable();
@@ -1013,6 +1023,23 @@ void MatrixBridge::startDeviceCodeLogin(const QString &homeserver)
     send(QStringLiteral("login.deviceCode"), arguments);
 }
 
+void MatrixBridge::startQrLogin(const QString &homeserver, const QString &scanned)
+{
+    const QString trimmed = homeserver.trimmed();
+    if (trimmed.isEmpty()) {
+        setLastError(tr("Enter a homeserver first."));
+        return;
+    }
+    setLastError(QString());
+    setLoginRunning(true);
+    QJsonObject arguments;
+    arguments.insert(QStringLiteral("homeserver"), trimmed);
+    if (!scanned.isEmpty()) {
+        arguments.insert(QStringLiteral("scanned"), scanned);
+    }
+    send(QStringLiteral("login.qr"), arguments);
+}
+
 void MatrixBridge::requestRegistrationUrl(const QString &homeserver)
 {
     const QString trimmed = homeserver.trimmed();
@@ -1036,7 +1063,7 @@ void MatrixBridge::abortLogin()
 void MatrixBridge::logout()
 {
     // Before the core drops the client: afterwards the goodbye has nobody to send it.
-    m_calls->hangUp();
+    m_calls->leave();
     m_calls->forgetRelays();
     m_push->forget();
     send(QStringLiteral("logout"));
@@ -1239,9 +1266,10 @@ void MatrixBridge::openRoom(const QString &roomId, const QString &focus)
     }
     // Rights belong to a room, and only a successful open writes them. Kept, they
     // offer what this room's server refuses - or hide what it allows.
-    if (!m_roomPermissions.isEmpty() || !m_roomDirectPeer.isEmpty()) {
+    if (!m_roomPermissions.isEmpty() || !m_roomDirectPeer.isEmpty() || m_roomDirect) {
         m_roomPermissions.clear();
         m_roomDirectPeer.clear();
+        m_roomDirect = false;
         emit roomPermissionsChanged();
     }
     emit openRoomChanged();
@@ -2108,9 +2136,20 @@ void MatrixBridge::pushCallPolicy()
     arguments.insert(QStringLiteral("groups"), m_settings->groupCalls());
     arguments.insert(QStringLiteral("video"), m_settings->videoCalls());
     arguments.insert(QStringLiteral("flood"), m_settings->callFlood());
+    arguments.insert(QStringLiteral("classic"), m_settings->classicCalls());
     arguments.insert(QStringLiteral("allowed"),
                      QJsonArray::fromStringList(allowedCallers()));
     send(QStringLiteral("calls.setPolicy"), arguments);
+    const bool classic = m_settings->classicCalls();
+    if (m_calls) {
+        // Switched on while signed in: the relay credentials were never asked for.
+        if (classic && !m_calls->classicCalls() && m_sessionState == QLatin1String("signed-in")) {
+            send(QStringLiteral("call.turnServers"));
+        } else if (!classic && m_calls->classicCalls()) {
+            m_calls->forgetRelays();
+        }
+        m_calls->setClassicCalls(classic);
+    }
 }
 
 void MatrixBridge::setEmojiStore(EmojiStore *store)
@@ -2979,9 +3018,13 @@ void MatrixBridge::handleReply(const QJsonObject &message)
         }
         if (command == QLatin1String("login.start")
             || command == QLatin1String("login.deviceCode")
+            || command == QLatin1String("login.qr")
             || command == QLatin1String("login.password")) {
             setLoginRunning(false);
             emit loginFailed(error);
+        }
+        if (command.startsWith(QLatin1String("qr."))) {
+            m_qrLink->reportFailure(command, error);
         }
         if (m_roomKeys->deliverError(command, error) || m_devices->deliverError(command, error)
                 || m_drafts->deliverError(command, error)
@@ -3691,9 +3734,11 @@ bool MatrixBridge::replyTimeline(quint64 id, const QString &command, const QJson
         // Absent for every room that is not an encrypted two-party chat, which
         // is what takes the entry away again on the next room.
         const QString peer = data.value(QStringLiteral("directWith")).toString();
-        if (can != m_roomPermissions || peer != m_roomDirectPeer) {
+        const bool direct = data.value(QStringLiteral("direct")).toBool();
+        if (can != m_roomPermissions || peer != m_roomDirectPeer || direct != m_roomDirect) {
             m_roomPermissions = can;
             m_roomDirectPeer = peer;
+            m_roomDirect = direct;
             emit roomPermissionsChanged();
         }
         // Live view only: a focused open shows a different slice, and the room's
@@ -3780,11 +3825,19 @@ static int encryptionOf(const QJsonObject &data)
 /// Replies about calls.
 bool MatrixBridge::replyCall(const QString &command, const QJsonObject &data)
 {
+    if (command == QLatin1String("qr.decode")) {
+        m_qrLink->deliverDecoded(data);
+        return true;
+    }
+    if (command.startsWith(QLatin1String("qr."))) {
+        return true;
+    }
     if (command == QLatin1String("rtc.pick")) {
         m_calls->onNativePicked(data.value(QStringLiteral("roomId")).toString(),
                                 data.value(QStringLiteral("native")).toBool(),
                                 data.value(QStringLiteral("peerRtc")).toBool(),
-                                encryptionOf(data));
+                                encryptionOf(data),
+                                data.value(QStringLiteral("why")).toString());
         return true;
     }
     if (command.startsWith(QLatin1String("rtc."))) {
@@ -3798,8 +3851,9 @@ bool MatrixBridge::replyCall(const QString &command, const QJsonObject &data)
 
 
     if (command == QLatin1String("call.turnServers")) {
-        // A late answer must not bring a signed-out session's credentials back.
-        if (m_sessionState != QLatin1String("signed-in")) {
+        // A late answer must not bring a signed-out session's credentials back, nor
+        // ones for classic calls switched off while it was on its way.
+        if (m_sessionState != QLatin1String("signed-in") || !m_calls->classicCalls()) {
             m_calls->relayUnavailable();
             return true;
         }
@@ -3881,8 +3935,9 @@ bool MatrixBridge::eventCall(const QString &name, const QJsonObject &data)
                                      quint64(data.value(QStringLiteral("call")).toDouble()));
         return true;
     }
-    if (name == QLatin1String("rtc.unsupported")) {
-        m_calls->onNativeUnsupported(data.value(QStringLiteral("roomId")).toString());
+    if (name == QLatin1String("rtc.declined")) {
+        m_calls->onNativeDeclined(data.value(QStringLiteral("roomId")).toString(),
+                                  data.value(QStringLiteral("ring")).toString());
         return true;
     }
     if (name == QLatin1String("rtc.member")) {
@@ -4401,6 +4456,8 @@ bool MatrixBridge::eventSession(const QString &name, const QJsonObject &data)
         qWarning("xmatic: login failed: %s", qPrintable(error));
         setLastError(error);
         emit loginFailed(error);
+    } else if (name == QLatin1String("qr.progress")) {
+        m_qrLink->handleProgress(data);
     } else if (name == QLatin1String("login.aborted")) {
         setLoginRunning(false);
     } else if (name == QLatin1String("core.log")) {
@@ -4665,7 +4722,7 @@ void MatrixBridge::applySession(const QJsonObject &data)
     // A call outlives no session: the sign-in page that follows has no way back
     // to it, and its microphone would stay open.
     if (m_sessionState == QLatin1String("signed-in") && state != QLatin1String("signed-in")) {
-        m_calls->hangUp();
+        m_calls->leave();
         // The relay password belongs to the session.
         m_calls->forgetRelays();
     }
@@ -4677,8 +4734,12 @@ void MatrixBridge::applySession(const QJsonObject &data)
     // journal, which is not the place for a Matrix ID or a device ID.
     qInfo("xmatic: session state: %s", qPrintable(m_sessionState));
 
-    // Relay credentials are short-lived and only useful once signed in.
+    // A sign-out dropped the core's call policy; the first sync must not run without it.
     if (m_sessionState == QLatin1String("signed-in")) {
+        pushCallPolicy();
+    }
+    // Relay credentials are short-lived, only useful once signed in, and only for classic calls.
+    if (m_sessionState == QLatin1String("signed-in") && m_settings && m_settings->classicCalls()) {
         send(QStringLiteral("call.turnServers"));
     }
 

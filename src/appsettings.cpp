@@ -602,6 +602,22 @@ void AppSettings::setVideoCalls(bool enabled)
     emit callPolicyChanged();
 }
 
+bool AppSettings::classicCalls() const
+{
+    QSettings settings(appSettingsPath(), QSettings::IniFormat);
+    return settings.value(QStringLiteral("privacy/classicCalls"), false).toBool();
+}
+
+void AppSettings::setClassicCalls(bool enabled)
+{
+    if (enabled == classicCalls()) {
+        return;
+    }
+    QSettings settings(writablePath(), QSettings::IniFormat);
+    store(settings, QStringLiteral("privacy/classicCalls"), enabled, "the classic-call setting");
+    emit callPolicyChanged();
+}
+
 bool AppSettings::callFlood() const
 {
     QSettings settings(appSettingsPath(), QSettings::IniFormat);

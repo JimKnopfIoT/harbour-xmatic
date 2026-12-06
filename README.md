@@ -15,6 +15,15 @@ repository.
 * Sign-in through the homeserver's own page (OAuth 2.0 / MAS), by device code
   on another machine, or by password where the server offers no OAuth; the
   session survives restarts
+* Linking a device by QR code (MSC4108): a new device signs in by showing or
+  scanning a code with one that is already signed in, and the signed-in one
+  hands over the cross-signing and key-backup keys, so the new one starts
+  verified. Both directions, from the login page ("Link with a signed-in
+  device") and from the device list ("Link a new device"). It needs an OAuth
+  (MAS) account on a homeserver that offers it. Letting a new device in ends
+  on the account server's own page in the system browser; on Sailfish 4.6,
+  whose browser cannot show that page, xmatic shows its address to open on
+  another device. Only scan a code shown by a device in your own hands
 * Session and local stores encrypted with a key from Sailfish Secrets. A
   device whose system does not provide that key service creates no store at
   all: it says what is missing, how to install it and how to check the result.
@@ -88,8 +97,9 @@ repository.
 * Pinned messages, own display name and avatar, profile pictures
 * Whether a room is encrypted is a padlock in front of its name: closed, or
   open with its body struck through
-* Text typed and not sent stays in the room until it is; it is kept in memory
-  only and never written to disk
+* Text typed and not sent stays in the room until it is, per room and per
+  thread; it survives a restart in the encrypted local store, and where the
+  store is not encrypted it is kept in memory only
 * Who read a message, and who set a reaction — both asked for on demand rather
   than carried by every row
 * Deleting a message takes a countdown, the way leaving a room does
@@ -102,11 +112,9 @@ repository.
   server, never directly between the phones. Start a call, tap the
   camera within two seconds and it rings as a video call; switch the camera on
   and off at any time, long-press it to pick the front, wide or main lens. The
-  loudspeaker and the camera go together: at the ear the camera goes off
-  (aarch64; see "Calls and your homeserver" below)
-* Classic 1:1 calls (`m.call`) as before, for clients that still speak them and
-  for homeservers without a call server — and on armv7hl, where there is no
-  WebRTC build for the native calls
+  loudspeaker and the camera go together: at the ear the camera goes off.
+  On aarch64 and on armv7hl (Sailfish OS 4.6) alike, with a WebRTC library
+  built here for both; see "Calls and your homeserver" below
 * Thirty-two interface languages, picked in the app rather than only by the
   phone's setting
 
@@ -135,25 +143,30 @@ its colours from the one you use.
   and the login page says so.
 * **Group calls.** Native calls work in direct chats; a call in a room with
   more people is the next step.
-* **MatrixRTC on armv7hl** (Sailfish OS 4.6). The WebRTC library is built for
-  64-bit only; those phones call classically. They answer a native ring with
-  a signal of their own rather than a decline, so the account's other devices
-  keep ringing, and a caller on 0.49.1 or newer then rings the classic way.
-* **A native call does not reach clients that speak only `m.call`**, nor
-  xmatic up to 0.48: they never see the ring. xmatic calls natively only where
-  your homeserver announces a call server and the room is a direct chat.
-* **The WebRTC library is behind on security fixes.** Native calls use
-  LiveKit's prebuilt libwebrtc (`webrtc-a545de4`, Chromium/WebRTC M150, last
-  upstream security merge 2026-06-10). At least 21 CVEs fixed in Chrome
-  M151–M158 in WebRTC and its codecs are not in it (1 critical, 8 high), and no
-  newer prebuilt exists. The other side of an answered call and the call
-  server in use can reach that code. Only answered calls get there, the call
-  server is filtered, frame sizes are checked before any copy, and the app
-  runs in Sailjail — a known, accepted risk until LiveKit publishes a newer
-  build.
-* Received video is converted frame by frame on the CPU — functional, but not
-  as smooth as the outgoing direction. No GStreamer sink on this device draws
-  into a QML scene.
+* **Classic calls (`m.call`) are off by default** from 0.50 on. Switched off,
+  clients that speak only `m.call`, xmatic up to 0.48 and xmatic 0.49 on
+  armv7hl cannot reach this version nor be reached by it: an incoming
+  `m.call` invite does not ring and is not answered (the room still shows it
+  as a call line), "Call" is offered in direct chats only,
+  and without a call server at your homeserver there are no calls. Privacy →
+  "Classic calls" brings them back: native where the homeserver has a call
+  server and the room is a direct chat, classic otherwise, plus a "Classic
+  call" entry in the room's menu for contacts whose app does not speak
+  MatrixRTC — a native ring never reaches them, and xmatic cannot tell
+  beforehand. Unlike 0.49.1, a ring does not switch to classic on its own
+  midway.
+* **The WebRTC library is an M150 build with a selection of fixes carried on
+  top.** It is built here from LiveKit's WebRTC fork (`m150_release`, commit
+  `a545de4`). The upstream fixes for those CVEs of Chrome M151–M158 that the
+  project's own reading places in libwebrtc itself and in its VP8 decoder are
+  applied as patches (`scripts/webrtc/patches/security/`); that reading is not
+  the vendor's, and the set is a selection: some later commits are
+  deliberately not carried (`docs/SECURITY.md` names them). By the same
+  reading, most CVEs filed as "WebRTC" lie in the browser around it and do not
+  concern this build. A fix that lands upstream later is in this build only
+  once it is carried the same way.
+* **Video calls on armv7hl are noticeably slower** than on aarch64 (64-bit CPU,
+  32-bit userland on the Gemini): they work, but the picture lags.
 * The app has to stay open; its cover on the home screen is the running
   process. There is no background daemon, the same way other messengers on
   this platform work.
@@ -192,24 +205,27 @@ its colours from the one you use.
 
 * Sailfish OS 5.0 or newer on aarch64, or Sailfish OS 4.6 on armv7hl
   (community ports — see the note below), developer mode enabled
-* Sailfish OS Platform SDK with the `SailfishOS-5.0.0.62-aarch64` target, plus
-  `gstreamer1.0-devel`, `gstreamer1.0-plugins-base-devel` and
-  `gstreamer1.0-plugins-bad-devel` installed into it
+* Sailfish OS Platform SDK with the `SailfishOS-5.0.0.62-aarch64` target (and
+  `SailfishOS-4.6.0.13-armv7hl` for 32-bit), plus `gstreamer1.0-devel`
+  installed into it
 * Rust via rustup (version pinned in `rust-toolchain.toml`) and `cbindgen`
-* cmake, meson, ninja, pkg-config and curl on the host, for the call echo
-  canceller (webrtc-audio-processing and abseil, fetched at pinned hashes)
 * A homeserver supporting Simplified Sliding Sync (MSC4186) — Synapse 1.114 or
   newer
-* clang 21 or newer on the host, for the WebRTC part of native calls (aarch64);
-  the prebuilt WebRTC library is fetched from LiveKit's releases at build time
+* clang 21 or newer on the host, for the WebRTC part of the calls
+* cmake, meson, ninja, pkg-config and curl on the host, for
+  `scripts/build-aec.sh` (the echo canceller of classic calls)
+* The WebRTC library itself, built once per architecture with Chromium's
+  toolchain by `scripts/webrtc/build_linux.sh`, LiveKit's script with this
+  project's changes (about 20 GB of checkout; see
+  "Building")
 
 ### Calls and your homeserver
 
 Native calls (MatrixRTC) need a **call server** at your homeserver: a LiveKit
 SFU plus its token service, announced in `/.well-known/matrix/client` as
 `org.matrix.msc4143.rtc_foci` or through `/_matrix/client/v1/rtc/transports`.
-Without one, xmatic falls back to a classic call — which Element X no longer
-answers.
+Without one there are no native calls: xmatic says so on the call page, or
+calls the classic way where "Classic calls" is switched on under Privacy.
 
 * **Big public servers** such as matrix.org already have one; nothing to do.
 * **Your own server with matrix-docker-ansible-deploy:** set
@@ -229,8 +245,6 @@ answers.
 * **Recommended:** delayed events (MSC4140). Without them a call still works,
   but if the app is killed mid-call the room shows the call as running until
   the membership expires. matrix.org has them switched off.
-* **For classic calls** a TURN server (coturn) with its own ports open is still
-  worth having.
 
 ### Rooms missing from the list
 
@@ -268,18 +282,25 @@ rooms.
 
 ```sh
 cargo install cbindgen                     # once
-scripts/build-core.sh                      # cross-build the Rust core
-scripts/build-aec.sh                       # echo canceller, once per architecture
+XM_WEBRTC_DIR=<webrtc>/linux-arm64-release scripts/build-core.sh   # the Rust core
+scripts/build-aec.sh                       # classic-call echo canceller, once per arch
 mb2 -t SailfishOS-5.0.0.62-aarch64 build   # build the RPM
 ```
 
 32-bit, against Sailfish 4.6 with the matching SDK target:
 
 ```sh
-SFOS_RELEASE=4.6.0.13 SFOS_ARCH=armv7hl scripts/build-core.sh
+SFOS_RELEASE=4.6.0.13 SFOS_ARCH=armv7hl \
+    XM_WEBRTC_DIR=<webrtc>/linux-arm-release scripts/build-core.sh
 SFOS_RELEASE=4.6.0.13 SFOS_ARCH=armv7hl scripts/build-aec.sh
 mb2 -t SailfishOS-4.6.0.13-armv7hl build
 ```
+
+`<webrtc>` is a build of LiveKit's WebRTC fork made with `scripts/webrtc/`:
+LiveKit's own scripts with our changes (commit pinned, `--arch arm` for ARMv7-A
+with hard float and NEON, no X11 or PipeWire); see its README. Both
+architectures need it: LiveKit's prebuilt library carries desktop capture and
+no longer fits.
 
 The package lands in `RPMS/`; install it with `pkcon install-local`. If the SDK
 lives somewhere other than `$HOME/SailfishOS-Platform-SDK`, set
@@ -326,9 +347,9 @@ Copyright 2026 JimKnopfIoT. GNU Affero General Public License v3.0 or later
 were published under Apache-2.0 and remain available under it; that includes
 the contributions merged up to then. The Rust core links a number of upstream
 crates, each under its own licence - mostly permissive, a few weak copyleft
-(MPL-2.0), and the MatrixRTC library under AGPL-3.0-only. On aarch64 it also
-links LiveKit's prebuilt libwebrtc, whose parts are permissive except FFmpeg
-(LGPL-2.1). Because matrix-rtc is AGPL-3.0-*only*, the combined aarch64 binary
+(MPL-2.0), and the MatrixRTC library under AGPL-3.0-only. It also links
+libwebrtc, built from LiveKit's WebRTC fork, whose parts are permissive except
+FFmpeg (LGPL-2.1). Because matrix-rtc is AGPL-3.0-*only*, the combined binary
 is in effect AGPL-3.0-only. `THIRD-PARTY.md` lists every component and where
 the source of each, the libwebrtc build included, is published.
 

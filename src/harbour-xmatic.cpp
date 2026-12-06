@@ -269,7 +269,7 @@ int main(int argc, char *argv[])
         // up. The core sends on its own threads; a second lets the hangup leave.
         auto *calls = qobject_cast<CallEngine *>(bridge.calls());
         if (calls && calls->state() != QLatin1String("idle")) {
-            calls->hangUp();
+            calls->leave();
             QEventLoop wait;
             QTimer::singleShot(1000, &wait, &QEventLoop::quit);
             wait.exec();

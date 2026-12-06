@@ -303,6 +303,8 @@ pub struct CallPolicy {
     pub flood: bool,
     /// People who may always call, whatever `who` says.
     pub allowed: Vec<String>,
+    /// Classic m.call calls at all; off, none rings and none is answered.
+    pub classic: bool,
 }
 
 impl Default for CallPolicy {
@@ -313,6 +315,7 @@ impl Default for CallPolicy {
             video: false,
             flood: false,
             allowed: Vec::new(),
+            classic: false,
         }
     }
 }
@@ -501,6 +504,13 @@ pub fn install(client: &Client, sink: Arc<Sink>) {
 
                 // Decided here, not in the UI: a refused call must not reach the screen. The
                 // reason goes out so a silent phone can be told from one nobody called.
+                if !policy().classic {
+                    sink.emit(event(
+                        "call.blocked",
+                        json!({ "reason": "classic", "roomId": room.room_id().as_str() }),
+                    ));
+                    return;
+                }
                 if !may_ring(ev.sender.as_str(), &room) {
                     sink.emit(event(
                         "call.blocked",

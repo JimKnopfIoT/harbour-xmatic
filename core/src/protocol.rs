@@ -75,6 +75,39 @@ pub enum Command {
     #[serde(rename = "login.deviceCode")]
     LoginDeviceCode { id: u64, homeserver: String },
 
+    /// Signs this device in from one already signed in: shows a QR code, or with
+    /// `scanned` (base64 of the code's bytes) uses the one the other device shows.
+    #[serde(rename = "login.qr")]
+    LoginQr {
+        id: u64,
+        homeserver: String,
+        #[serde(default)]
+        scanned: Option<String>,
+    },
+
+    /// The two check digits the other device shows, typed where the code was shown.
+    #[serde(rename = "qr.checkCode")]
+    QrCheckCode { id: u64, code: u8 },
+
+    /// Looks for a QR code in a greyscale camera frame (base64, one byte a pixel).
+    #[serde(rename = "qr.decode")]
+    QrDecode { id: u64, image: String, width: usize, height: usize },
+
+    /// Lets a new device in: shows a QR code, or uses the scanned one.
+    #[serde(rename = "qr.grant")]
+    QrGrant {
+        id: u64,
+        #[serde(default)]
+        scanned: Option<String>,
+    },
+
+    /// The new device's sign-in was confirmed in the browser.
+    #[serde(rename = "qr.continue")]
+    QrContinue { id: u64 },
+
+    #[serde(rename = "qr.cancel")]
+    QrCancel { id: u64 },
+
     /// Sign in with `m.login.password`. Only after `login.start` answered
     /// `passwordLogin`, and the core verifies that again before sending it.
     #[serde(rename = "login.password")]
@@ -471,6 +504,8 @@ pub enum Command {
         flood: bool,
         #[serde(default)]
         allowed: Vec<String>,
+        #[serde(default)]
+        classic: bool,
     },
 
     /// A matrix.to link to the room: its address where it has one, otherwise
@@ -1204,7 +1239,7 @@ pub enum Command {
 
     /// Starts a MatrixRTC call in a direct chat, or answers its ring.
     #[serde(rename = "rtc.start")]
-    #[cfg_attr(not(target_arch = "aarch64"), allow(dead_code))]
+    #[cfg_attr(not(any(target_arch = "aarch64", target_arch = "arm")), allow(dead_code))]
     RtcStart {
         id: u64,
         #[serde(rename = "roomId")]
@@ -1229,11 +1264,11 @@ pub enum Command {
 
     /// Camera on or off during a native call.
     #[serde(rename = "rtc.video")]
-    #[cfg_attr(not(target_arch = "aarch64"), allow(dead_code))]
+    #[cfg_attr(not(any(target_arch = "aarch64", target_arch = "arm")), allow(dead_code))]
     RtcVideo { id: u64, on: bool },
 
     #[serde(rename = "rtc.mute")]
-    #[cfg_attr(not(target_arch = "aarch64"), allow(dead_code))]
+    #[cfg_attr(not(any(target_arch = "aarch64", target_arch = "arm")), allow(dead_code))]
     RtcMute { id: u64, muted: bool },
 
     /// Declines a ring without joining (MSC4310).
@@ -1572,6 +1607,7 @@ impl Command {
                 | Command::SessionRebuildStore { .. }
                 | Command::LoginStart { .. }
                 | Command::LoginDeviceCode { .. }
+                | Command::LoginQr { .. }
                 | Command::LoginPassword { .. }
                 | Command::LoginRegistrationUrl { .. }
                 | Command::LoginAbort { .. }
@@ -1591,6 +1627,12 @@ impl Command {
             | Command::LoginStart { id, .. }
             | Command::LoginPassword { id, .. }
             | Command::LoginDeviceCode { id, .. }
+            | Command::LoginQr { id, .. }
+            | Command::QrCheckCode { id, .. }
+            | Command::QrDecode { id, .. }
+            | Command::QrGrant { id, .. }
+            | Command::QrContinue { id }
+            | Command::QrCancel { id }
             | Command::LoginRegistrationUrl { id, .. }
             | Command::LoginAbort { id }
             | Command::CrossSigningSetup { id, .. }

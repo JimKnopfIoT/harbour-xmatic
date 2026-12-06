@@ -92,6 +92,9 @@ public:
     /// Rings the other side of `roomId`. With `withVideo` the offer carries a
     /// camera stream as well.
     Q_INVOKABLE void placeCall(const QString &roomId, bool withVideo = false);
+    /// The same, classic (m.call) without asking for the native wire: for peers
+    /// whose app takes no MatrixRTC ring. Only where classic calls are on.
+    Q_INVOKABLE void placeClassicCall(const QString &roomId);
 
     /// Answers the ringing call. `withVideo` opens the camera - never the caller's
     /// choice, always the user's, and only where the offer had video.
@@ -103,6 +106,9 @@ public:
 
     /// Ends or declines the current call.
     Q_INVOKABLE void hangUp();
+    /// Ends whatever runs because this app goes away: a native ring that was not
+    /// answered stops here only, the account's other devices keep ringing.
+    void leave();
 
     /// Silences the microphone without ending the call.
     Q_INVOKABLE void setMuted(bool muted);
@@ -181,7 +187,12 @@ public:
     /// `peerRtc`: the other side has used MatrixRTC here, so a classic ring may
     /// never reach it.
     /// `encrypted`: the room's state, -1 where unknown.
-    void onNativePicked(const QString &roomId, bool native, bool peerRtc = false, int encrypted = -1);
+    /// `why` names the reason where it is not native (no_transport, not_direct, unknown).
+    void onNativePicked(const QString &roomId, bool native, bool peerRtc = false, int encrypted = -1,
+                        const QString &why = QString());
+    /// Classic m.call calls, off by default: off, none rings and none is placed.
+    void setClassicCalls(bool on) { m_classic = on; }
+    bool classicCalls() const { return m_classic; }
     void onNativeRing(const QString &roomId, const QString &sender, const QString &eventId,
                       bool video, bool show, bool audible, qint64 lifetimeMs, int encrypted = -1);
     /// The core's frame callback (xm_core_set_frame_callback), `user` this
@@ -191,8 +202,8 @@ public:
                                    unsigned format, unsigned rotation);
     void onNativeState(const QString &roomId, quint64 call, const QString &state,
                        const QString &reason, int encrypted);
-    /// A device of the peer cannot take native calls: ring it the classic way.
-    void onNativeUnsupported(const QString &roomId);
+    /// Another own device declined the ring `ring` (MSC4310).
+    void onNativeDeclined(const QString &roomId, const QString &ring);
     /// A membership changed: the caller left, or another own device joined.
     void onNativeMember(const QString &roomId, const QString &sender, bool live,
                         const QString &ownUser);
@@ -302,7 +313,6 @@ private:
     void nativeDial();
     /// The classic wire, once its moment for the camera is over.
     void classicDial();
-    void switchToClassic();
     bool pushNativeCameraFrame(const QByteArray &data, int width, int height,
                                const QString &format);
     Q_INVOKABLE void deliverNativeFrame(int kind, const QByteArray &planes, int width, int height);
@@ -327,6 +337,10 @@ private:
     GstElement *m_audioSource = nullptr;
 
     bool m_available = false;
+    /// GStreamer with webrtcbin: what a classic call needs.
+    bool m_classicAvailable = false;
+    bool m_classic = false;
+    bool m_forceClassic = false;
     bool m_muted = false;
     bool m_speaker = false;
     /// True while this side is the caller, which decides offer versus answer.

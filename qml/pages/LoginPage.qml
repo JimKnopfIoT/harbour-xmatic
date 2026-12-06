@@ -134,6 +134,19 @@ Page {
                 }
             }
 
+            // A device already signed in links this one; the secrets come along.
+            WrapButton {
+                anchors.horizontalCenter: parent.horizontalCenter
+                visible: !page.passwordLogin
+                label: qsTr("Link with a signed-in device")
+                enabled: !matrix.loginRunning && homeserverField.text.trim().length > 0
+                onClicked: {
+                    homeserverField.focus = false
+                    pageStack.push(Qt.resolvedUrl("QrLinkPage.qml"),
+                                   { role: "login", homeserver: homeserverField.text })
+                }
+            }
+
             WrapButton {
                 anchors.horizontalCenter: parent.horizontalCenter
                 // Classic servers have no registration page to point at and no device-code

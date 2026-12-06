@@ -10,13 +10,12 @@
 #include <QtGlobal>
 
 namespace {
-/// After a peer device said it cannot take a native call, before ringing classic.
-const int kUnsupportedGraceMs = 8000;
 /// After the caller left a native ring, before the page closes.
 const int kLeaveGraceMs = 1500;
 }
 
-void CallEngine::onNativePicked(const QString &roomId, bool native, bool peerRtc, int encrypted)
+void CallEngine::onNativePicked(const QString &roomId, bool native, bool peerRtc, int encrypted,
+                                const QString &why)
 {
     if (!m_picking || roomId != m_roomId || m_state != QLatin1String("calling")) {
         return;
@@ -51,6 +50,18 @@ void CallEngine::onNativePicked(const QString &roomId, bool native, bool peerRtc
         });
         return;
     }
+    if (!m_classic) {
+        // Classic calls are off: say why there is no call, and leave.
+        if (why == QLatin1String("not_direct")) {
+            setFailure(tr("Calls are possible in direct chats only."));
+        } else if (why == QLatin1String("no_transport")) {
+            setFailure(tr("Calls need a call server at your homeserver, and it offers none. Classic calls, under Privacy, call without one."));
+        } else {
+            setFailure(tr("Your homeserver could not be asked for its call server. Try again later."));
+        }
+        stopQuietly();
+        return;
+    }
     if (peerRtc) {
         // Their app may show this ring as unsupported; ours would ring on.
         setStatus(tr("the other side may only take calls through a call server, which your homeserver does not offer"));
@@ -76,6 +87,11 @@ void CallEngine::classicDial()
     if (m_native || m_state != QLatin1String("calling")) {
         return;
     }
+    if (!m_classicAvailable) {
+        setFailure(tr("This device has no WebRTC support."));
+        stopQuietly();
+        return;
+    }
     m_dialPending = false;
     emit callChanged();
     if (!waitForRelay(1)) {
@@ -91,10 +107,9 @@ void CallEngine::onNativeRing(const QString &roomId, const QString &sender, cons
         // Push rules said nothing to show: no state, no reply.
         return;
     }
+    // Busy here is not busy on the account: a decline would end the ring on every
+    // device, so this one stays silent and the others ring on.
     if (m_state != QLatin1String("idle")) {
-        if (!(m_native && roomId == m_roomId)) {
-            emit nativeDeclineReady(roomId, eventId);
-        }
         return;
     }
     setFailure(QString());
@@ -237,6 +252,15 @@ void CallEngine::deliverNativeFrame(int kind, const QByteArray &planes, int widt
     }
 }
 
+void CallEngine::leave()
+{
+    if (m_native && !m_isCaller && m_state == QLatin1String("ringing")) {
+        endNative(QString());
+        return;
+    }
+    hangUp();
+}
+
 void CallEngine::nativeHangUp()
 {
     if (m_state == QLatin1String("ringing") && !m_isCaller && !m_ringEventId.isEmpty()) {
@@ -293,38 +317,11 @@ void CallEngine::onNativeState(const QString &roomId, quint64 call, const QStrin
     }
 }
 
-void CallEngine::onNativeUnsupported(const QString &roomId)
+void CallEngine::onNativeDeclined(const QString &roomId, const QString &ring)
 {
-    // Only while it rings out: once answered elsewhere it is not ours to switch.
-    if (!m_native || !m_isCaller || roomId != m_roomId || m_state != QLatin1String("calling")) {
-        return;
+    if (m_native && m_state == QLatin1String("ringing") && roomId == m_roomId && ring == m_ringEventId) {
+        endNative(tr("declined on another device"));
     }
-    // Another device of theirs may still take it natively: a moment for that first.
-    const quint64 call = m_nativeCall;
-    QTimer::singleShot(kUnsupportedGraceMs, this, [this, call]() {
-        if (m_native && m_nativeCall == call && m_state == QLatin1String("calling")) {
-            switchToClassic();
-        }
-    });
-}
-
-void CallEngine::switchToClassic()
-{
-    qInfo("xmatic: a device of the other side cannot take native calls, calling the classic way");
-    emit nativeHangupReady(m_nativeCall);
-    m_native = false;
-    m_nativeCall = 0;
-    m_dialPending = false;
-    m_unencrypted = false;
-    m_remoteCamera = false;
-    m_cameraRetry.stop();
-    m_cameraWatchdog.stop();
-    m_camera.close();
-    m_gpuCapture = false;
-    m_selfVideo.stop();
-    m_remoteVideo.stop();
-    emit callChanged();
-    classicDial();
 }
 
 void CallEngine::onNativeMember(const QString &roomId, const QString &sender, bool live,
@@ -349,8 +346,8 @@ void CallEngine::onNativeMember(const QString &roomId, const QString &sender, bo
 void CallEngine::onNativeFailed(const QString &command)
 {
     if (command == QLatin1String("rtc.pick")) {
-        // No answer about the wire: the classic call still works.
-        onNativePicked(m_roomId, false);
+        // No answer about the wire: classic where it is on, otherwise the reason.
+        onNativePicked(m_roomId, false, false, -1, QStringLiteral("unknown"));
         return;
     }
     if (m_native && command == QLatin1String("rtc.start")) {

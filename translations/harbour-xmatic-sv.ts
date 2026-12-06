@@ -526,64 +526,20 @@
         <translation>kameran startade inte — fortsätter utan video</translation>
     </message>
     <message>
-        <source>GStreamer could not be started: %1</source>
-        <translation>GStreamer kunde inte startas: %1</translation>
-    </message>
-    <message>
-        <source>This device has no WebRTC support.</source>
-        <translation>Den här enheten saknar stöd för WebRTC.</translation>
-    </message>
-    <message>
-        <source>ready</source>
-        <translation>klar</translation>
-    </message>
-    <message>
-        <source>pipeline failed: %1</source>
-        <translation>pipeline misslyckades: %1</translation>
-    </message>
-    <message>
-        <source>webrtcbin is missing</source>
-        <translation>webrtcbin saknas</translation>
-    </message>
-    <message>
         <source>no camera — placing a voice call</source>
         <translation>ingen kamera — ringer ett röstsamtal</translation>
-    </message>
-    <message>
-        <source>the microphone could not be opened</source>
-        <translation>mikrofonen kunde inte öppnas</translation>
-    </message>
-    <message>
-        <source>the session description could not be read</source>
-        <translation>sessionsbeskrivningen kunde inte läsas</translation>
-    </message>
-    <message>
-        <source>the other side sent an unreadable session description</source>
-        <translation>motparten skickade en oläslig sessionsbeskrivning</translation>
     </message>
     <message>
         <source>the other side hung up</source>
         <translation>motparten lade på</translation>
     </message>
     <message>
-        <source>the connection was lost</source>
-        <translation>anslutningen bröts</translation>
-    </message>
-    <message>
         <source>connected</source>
         <translation>ansluten</translation>
     </message>
     <message>
-        <source>the call could not be carried on</source>
-        <translation>samtalet kunde inte fortsätta</translation>
-    </message>
-    <message>
         <source>answered on another device</source>
         <translation>besvarat på en annan enhet</translation>
-    </message>
-    <message>
-        <source>declined on another device</source>
-        <translation>avvisat på en annan enhet</translation>
     </message>
     <message>
         <source>connected — not end-to-end encrypted</source>
@@ -606,16 +562,68 @@
         <translation>Samtalet kunde inte kopplas fram</translation>
     </message>
     <message>
-        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
-        <translation>den andra sidan tar kanske bara emot samtal via en samtalsserver, och din hemserver erbjuder ingen</translation>
-    </message>
-    <message>
         <source>no camera</source>
         <translation>ingen kamera</translation>
     </message>
     <message>
         <source>tap the camera to make it a video call</source>
         <translation>Tryck på kameran för att göra det till ett videosamtal</translation>
+    </message>
+    <message>
+        <source>Calls are possible in direct chats only.</source>
+        <translation>Samtal är endast möjliga i direktchattar.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked for its call server. Try again later.</source>
+        <translation>Det gick inte att fråga din hemmaserver om dess samtalsserver. Försök igen senare.</translation>
+    </message>
+    <message>
+        <source>This device has no WebRTC support.</source>
+        <translation>Den här enheten saknar stöd för WebRTC.</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>klar</translation>
+    </message>
+    <message>
+        <source>pipeline failed: %1</source>
+        <translation>pipeline misslyckades: %1</translation>
+    </message>
+    <message>
+        <source>webrtcbin is missing</source>
+        <translation>webrtcbin saknas</translation>
+    </message>
+    <message>
+        <source>the microphone could not be opened</source>
+        <translation>mikrofonen kunde inte öppnas</translation>
+    </message>
+    <message>
+        <source>declined on another device</source>
+        <translation>avvisat på en annan enhet</translation>
+    </message>
+    <message>
+        <source>the session description could not be read</source>
+        <translation>sessionsbeskrivningen kunde inte läsas</translation>
+    </message>
+    <message>
+        <source>the other side sent an unreadable session description</source>
+        <translation>motparten skickade en oläslig sessionsbeskrivning</translation>
+    </message>
+    <message>
+        <source>the connection was lost</source>
+        <translation>anslutningen bröts</translation>
+    </message>
+    <message>
+        <source>the call could not be carried on</source>
+        <translation>samtalet kunde inte fortsätta</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>den andra sidan tar kanske bara emot samtal via en samtalsserver, och din hemserver erbjuder ingen</translation>
+    </message>
+    <message>
+        <source>Calls need a call server at your homeserver, and it offers none. Classic calls, under Privacy, call without one.</source>
+        <translation>Samtal kräver en samtalsserver på din hemserver, och den erbjuder ingen sådan. Klassiska samtal, under Sekretess, ringer utan en sådan.</translation>
     </message>
 </context>
 <context>
@@ -989,6 +997,10 @@
     <message>
         <source>Pull down to ask the server again.</source>
         <translation>Dra nedåt för att fråga servern igen.</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Anslut en ny enhet</translation>
     </message>
 </context>
 <context>
@@ -1673,6 +1685,10 @@
     <message>
         <source>Sign in via browser</source>
         <translation>Logga in via webbläsare</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Koppla ihop med en inloggad enhet</translation>
     </message>
 </context>
 <context>
@@ -2886,6 +2902,14 @@
         <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
         <translation>På: när du trycker på en reaktion som är en bild läses just den bilden in. Av: den förblir en symbol och inget läses in. Varje bild är en förfrågan till servern den kommer från.</translation>
     </message>
+    <message>
+        <source>Classic calls</source>
+        <translation>Klassiska samtal</translation>
+    </message>
+    <message>
+        <source>For apps that do not speak MatrixRTC, and for homeservers without a call server. Off, xmatic calls and answers only natively; a classic call does not ring here.</source>
+        <translation>För appar som inte stöder MatrixRTC och för hemservrar utan samtalsserver. Avstängd: xmatic ringer och svarar endast inbyggt; ett klassiskt samtal ringer inte här.</translation>
+    </message>
 </context>
 <context>
     <name>PushPage</name>
@@ -3050,6 +3074,116 @@
     <message>
         <source>no session description</source>
         <translation>ingen sessionsbeskrivning</translation>
+    </message>
+</context>
+<context>
+    <name>QrLinkPage</name>
+    <message>
+        <source>Scan a code instead</source>
+        <translation>Skanna en kod istället</translation>
+    </message>
+    <message>
+        <source>Show a code instead</source>
+        <translation>Visa en kod istället</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Koppla ihop med en inloggad enhet</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Anslut en ny enhet</translation>
+    </message>
+    <message>
+        <source>On the signed-in device, choose to link a new device and show its code, then point the camera at it.</source>
+        <translation>På den inloggade enheten väljer du att koppla en ny enhet och visa dess kod, och riktar sedan kameran mot den.</translation>
+    </message>
+    <message>
+        <source>On a device that is already signed in, choose to link a new device and scan this code.</source>
+        <translation>På en enhet som redan är inloggad väljer du att koppla en ny enhet och skannar den här koden.</translation>
+    </message>
+    <message>
+        <source>Enter the two digits the other device shows:</source>
+        <translation>Ange de två siffrorna som den andra enheten visar:</translation>
+    </message>
+    <message>
+        <source>Check code</source>
+        <translation>Bekräftelsekod</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Bekräfta</translation>
+    </message>
+    <message>
+        <source>Enter these two digits on the other device:</source>
+        <translation>Ange dessa två siffror på den andra enheten:</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device. If it asks for a code, it is %1.</source>
+        <translation>Bekräfta inloggningen på den andra enheten. Om den ber om en kod är det %1.</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device.</source>
+        <translation>Bekräfta inloggningen på den andra enheten.</translation>
+    </message>
+    <message>
+        <source>Open the page</source>
+        <translation>Öppna sidan</translation>
+    </message>
+    <message>
+        <source>Confirmed, go on</source>
+        <translation>Bekräftat, fortsätt</translation>
+    </message>
+    <message>
+        <source>Bringing over the keys…</source>
+        <translation>Överföra nycklarna…</translation>
+    </message>
+    <message>
+        <source>The new device is signed in and verified.</source>
+        <translation>Den nya enheten är inloggad och verifierad.</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Klart</translation>
+    </message>
+    <message>
+        <source>Start again</source>
+        <translation>Börja om</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1), then point the camera at its code.</source>
+        <translation>På den nya enheten väljer du att logga in med en QR-kod (i xmatic: %1) och riktar sedan kameran mot koden.</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1) and scan this code.</source>
+        <translation>På den nya enheten väljer du att logga in med en QR-kod (i xmatic: %1) och skannar den här koden.</translation>
+    </message>
+    <message>
+        <source>Only scan a code shown by a device in your own hands. The device you link gets your account and your keys.</source>
+        <translation>Skanna endast en kod som visas på en enhet som du själv håller i. Den enhet du kopplar samman får tillgång till ditt konto och dina nycklar.</translation>
+    </message>
+    <message>
+        <source>The code could not be drawn. Scan the other device&apos;s code instead.</source>
+        <translation>Koden kunde inte ritas. Skanna istället koden på den andra enheten.</translation>
+    </message>
+    <message>
+        <source>Your account server %1 asks on its own page whether the new device may sign in. Confirm it there, then come back.</source>
+        <translation>Din kontoserver %1 frågar på sin egen sida om den nya enheten får logga in. Bekräfta det där och gå sedan tillbaka.</translation>
+    </message>
+    <message>
+        <source>Show the address</source>
+        <translation>Visa adressen</translation>
+    </message>
+</context>
+<context>
+    <name>QrScanner</name>
+    <message>
+        <source>The camera is not available.</source>
+        <translation>Kameran är inte tillgänglig.</translation>
     </message>
 </context>
 <context>
@@ -4187,6 +4321,10 @@
     <message>
         <source>Report and decline</source>
         <translation>Anmäl och avböj</translation>
+    </message>
+    <message>
+        <source>Classic call</source>
+        <translation>Klassiskt samtal</translation>
     </message>
 </context>
 <context>

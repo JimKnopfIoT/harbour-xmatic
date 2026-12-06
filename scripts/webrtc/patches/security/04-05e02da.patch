@@ -1,0 +1,51 @@
+WebRTC 05e02da9d17f5844e84800fa524dd1eb57d7014c
+[M150-LTS] Fail EncodeFec when packets are passed radically out of order
+Why: CVE-2026-118328
+Tests are not built; test changes some patches carry stay unused.
+
+diff --git a/modules/rtp_rtcp/BUILD.gn b/modules/rtp_rtcp/BUILD.gn
+index 75bc1b7..cb0f94b 100644
+--- a/modules/rtp_rtcp/BUILD.gn
++++ b/modules/rtp_rtcp/BUILD.gn
+@@ -690,6 +690,7 @@ if (rtc_include_tests) {
+       "../../call:rtp_receiver",
+       "../../common_video",
+       "../../common_video/test:utilities",
++      "../../rtc_base:byte_order",
+       "../../rtc_base:buffer",
+       "../../rtc_base:checks",
+       "../../rtc_base:copy_on_write_buffer",
+diff --git a/modules/rtp_rtcp/source/forward_error_correction.cc b/modules/rtp_rtcp/source/forward_error_correction.cc
+index 0bb81a8..c3e4e22 100644
+--- a/modules/rtp_rtcp/source/forward_error_correction.cc
++++ b/modules/rtp_rtcp/source/forward_error_correction.cc
+@@ -294,9 +294,13 @@ int ForwardErrorCorrection::InsertZerosInPacketMasks(
+   size_t old_bit_index = 1;
+   // Insert zeros in the bit mask for every hole in the sequence.
+   while (media_packets_it != media_packets.end()) {
+-    if (new_bit_index == max_media_packets) {
+-      // We can only cover up to 48 packets.
+-      break;
++    if (new_bit_index >= max_media_packets) {
++      // `total_missing_seq_nums` calculation above should ensure all
++      // `media_packets` fit within the `max_media_packets`. That calculation is
++      // simple and fast normally, but wrong when sequence numbers wrap around
++      // a lot. This condition catches exactly that - when number of packets
++      // to protect turned to be larger than earlier estimated.
++      return -1;
+     }
+     uint16_t seq_num = ParseSequenceNumber((*media_packets_it)->data.data());
+     const int num_zeros_to_insert =
+@@ -305,8 +309,11 @@ int ForwardErrorCorrection::InsertZerosInPacketMasks(
+       internal::InsertZeroColumns(num_zeros_to_insert, tmp_packet_masks_,
+                                   tmp_packet_mask_size, num_fec_packets,
+                                   new_bit_index);
++      new_bit_index += num_zeros_to_insert;
++      if (new_bit_index >= max_media_packets) {
++        return -1;
++      }
+     }
+-    new_bit_index += num_zeros_to_insert;
+     internal::CopyColumn(tmp_packet_masks_, tmp_packet_mask_size, packet_masks_,
+                          packet_mask_size_, num_fec_packets, new_bit_index,
+                          old_bit_index);

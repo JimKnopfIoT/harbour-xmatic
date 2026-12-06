@@ -527,64 +527,20 @@
         <translation>camera nu a pornit — continuăm fără video</translation>
     </message>
     <message>
-        <source>GStreamer could not be started: %1</source>
-        <translation>GStreamer nu a putut porni: %1</translation>
-    </message>
-    <message>
-        <source>This device has no WebRTC support.</source>
-        <translation>Acest dispozitiv nu are suport WebRTC.</translation>
-    </message>
-    <message>
-        <source>ready</source>
-        <translation>gata</translation>
-    </message>
-    <message>
-        <source>pipeline failed: %1</source>
-        <translation>conducta a eșuat: %1</translation>
-    </message>
-    <message>
-        <source>webrtcbin is missing</source>
-        <translation>lipsește webrtcbin</translation>
-    </message>
-    <message>
         <source>no camera — placing a voice call</source>
         <translation>fără cameră — se sună vocal</translation>
-    </message>
-    <message>
-        <source>the microphone could not be opened</source>
-        <translation>microfonul nu a putut fi deschis</translation>
-    </message>
-    <message>
-        <source>the session description could not be read</source>
-        <translation>descrierea sesiunii nu a putut fi citită</translation>
-    </message>
-    <message>
-        <source>the other side sent an unreadable session description</source>
-        <translation>cealaltă parte a trimis o descriere de sesiune ilizibilă</translation>
     </message>
     <message>
         <source>the other side hung up</source>
         <translation>cealaltă parte a închis</translation>
     </message>
     <message>
-        <source>the connection was lost</source>
-        <translation>conexiunea s-a pierdut</translation>
-    </message>
-    <message>
         <source>connected</source>
         <translation>conectat</translation>
     </message>
     <message>
-        <source>the call could not be carried on</source>
-        <translation>apelul nu a putut continua</translation>
-    </message>
-    <message>
         <source>answered on another device</source>
         <translation>răspuns pe alt dispozitiv</translation>
-    </message>
-    <message>
-        <source>declined on another device</source>
-        <translation>refuzat pe alt dispozitiv</translation>
     </message>
     <message>
         <source>connected — not end-to-end encrypted</source>
@@ -607,16 +563,68 @@
         <translation>Apelul nu a putut fi conectat</translation>
     </message>
     <message>
-        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
-        <translation>cealaltă parte poate accepta apeluri doar printr-un server de apeluri, pe care serverul tău nu îl oferă</translation>
-    </message>
-    <message>
         <source>no camera</source>
         <translation>fără cameră</translation>
     </message>
     <message>
         <source>tap the camera to make it a video call</source>
         <translation>atinge camera pentru a transforma apelul într-un apel video</translation>
+    </message>
+    <message>
+        <source>Calls are possible in direct chats only.</source>
+        <translation>Apelurile sunt posibile numai în conversațiile directe.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked for its call server. Try again later.</source>
+        <translation>Nu s-a putut solicita serverului tău de acasă informații despre serverul său de apeluri. Încearcă din nou mai târziu.</translation>
+    </message>
+    <message>
+        <source>This device has no WebRTC support.</source>
+        <translation>Acest dispozitiv nu are suport WebRTC.</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>gata</translation>
+    </message>
+    <message>
+        <source>pipeline failed: %1</source>
+        <translation>conducta a eșuat: %1</translation>
+    </message>
+    <message>
+        <source>webrtcbin is missing</source>
+        <translation>lipsește webrtcbin</translation>
+    </message>
+    <message>
+        <source>the microphone could not be opened</source>
+        <translation>microfonul nu a putut fi deschis</translation>
+    </message>
+    <message>
+        <source>declined on another device</source>
+        <translation>refuzat pe alt dispozitiv</translation>
+    </message>
+    <message>
+        <source>the session description could not be read</source>
+        <translation>descrierea sesiunii nu a putut fi citită</translation>
+    </message>
+    <message>
+        <source>the other side sent an unreadable session description</source>
+        <translation>cealaltă parte a trimis o descriere de sesiune ilizibilă</translation>
+    </message>
+    <message>
+        <source>the connection was lost</source>
+        <translation>conexiunea s-a pierdut</translation>
+    </message>
+    <message>
+        <source>the call could not be carried on</source>
+        <translation>apelul nu a putut continua</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>cealaltă parte poate accepta apeluri doar printr-un server de apeluri, pe care serverul tău nu îl oferă</translation>
+    </message>
+    <message>
+        <source>Calls need a call server at your homeserver, and it offers none. Classic calls, under Privacy, call without one.</source>
+        <translation>Apelurile necesită un server de apeluri pe serverul dvs. de acasă, iar acesta nu oferă niciunul. Apelurile clasice, din secțiunea Confidențialitate, se efectuează fără un astfel de server.</translation>
     </message>
 </context>
 <context>
@@ -990,6 +998,10 @@
     <message>
         <source>Pull down to ask the server again.</source>
         <translation>Trage în jos pentru a întreba din nou serverul.</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Conectează un dispozitiv nou</translation>
     </message>
 </context>
 <context>
@@ -1675,6 +1687,10 @@
     <message>
         <source>Sign in via browser</source>
         <translation>Autentificare prin browser</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Conectare cu un dispozitiv conectat</translation>
     </message>
 </context>
 <context>
@@ -2892,6 +2908,14 @@
         <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
         <translation>Activat: atingerea unei reacții care este o imagine încarcă doar acea imagine. Dezactivat: rămâne un simbol și nu se încarcă nimic. Fiecare imagine este o cerere către serverul de la care provine.</translation>
     </message>
+    <message>
+        <source>Classic calls</source>
+        <translation>Apeluri clasice</translation>
+    </message>
+    <message>
+        <source>For apps that do not speak MatrixRTC, and for homeservers without a call server. Off, xmatic calls and answers only natively; a classic call does not ring here.</source>
+        <translation>Pentru aplicațiile care nu suportă MatrixRTC și pentru serverele personale fără server de apeluri. Când este dezactivat, xmatic efectuează și preia apeluri doar în mod nativ; un apel clasic nu sună aici.</translation>
+    </message>
 </context>
 <context>
     <name>PushPage</name>
@@ -3056,6 +3080,116 @@
     <message>
         <source>no session description</source>
         <translation>nicio descriere de sesiune</translation>
+    </message>
+</context>
+<context>
+    <name>QrLinkPage</name>
+    <message>
+        <source>Scan a code instead</source>
+        <translation>Scanează un cod în schimb</translation>
+    </message>
+    <message>
+        <source>Show a code instead</source>
+        <translation>Afișează un cod în schimb</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anulare</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Conectare cu un dispozitiv conectat</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Conectează un dispozitiv nou</translation>
+    </message>
+    <message>
+        <source>On the signed-in device, choose to link a new device and show its code, then point the camera at it.</source>
+        <translation>Pe dispozitivul pe care ești conectat, alege să conectezi un dispozitiv nou și afișează codul acestuia, apoi îndreaptă camera către el.</translation>
+    </message>
+    <message>
+        <source>On a device that is already signed in, choose to link a new device and scan this code.</source>
+        <translation>Pe un dispozitiv pe care v-ați autentificat deja, alegeți să conectați un dispozitiv nou și scanați acest cod.</translation>
+    </message>
+    <message>
+        <source>Enter the two digits the other device shows:</source>
+        <translation>Introduceți cele două cifre afișate de celălalt dispozitiv:</translation>
+    </message>
+    <message>
+        <source>Check code</source>
+        <translation>Cod de verificare</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Confirmare</translation>
+    </message>
+    <message>
+        <source>Enter these two digits on the other device:</source>
+        <translation>Introduceți aceste două cifre pe celălalt dispozitiv:</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device. If it asks for a code, it is %1.</source>
+        <translation>Confirmă autentificarea pe celălalt dispozitiv. Dacă ți se solicită un cod, acesta este %1.</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device.</source>
+        <translation>Confirmați autentificarea pe celălalt dispozitiv.</translation>
+    </message>
+    <message>
+        <source>Open the page</source>
+        <translation>Deschide pagina</translation>
+    </message>
+    <message>
+        <source>Confirmed, go on</source>
+        <translation>Confirmat, continuă</translation>
+    </message>
+    <message>
+        <source>Bringing over the keys…</source>
+        <translation>Transferul cheilor…</translation>
+    </message>
+    <message>
+        <source>The new device is signed in and verified.</source>
+        <translation>Noul dispozitiv este conectat și verificat.</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Gata</translation>
+    </message>
+    <message>
+        <source>Start again</source>
+        <translation>Începe din nou</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1), then point the camera at its code.</source>
+        <translation>Pe noul dispozitiv, alege să te autentifici cu un cod QR (în xmatic: %1), apoi îndreaptă camera către codul respectiv.</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1) and scan this code.</source>
+        <translation>Pe dispozitivul nou, alege să te autentifici cu un cod QR (în xmatic: %1) și scanează acest cod.</translation>
+    </message>
+    <message>
+        <source>Only scan a code shown by a device in your own hands. The device you link gets your account and your keys.</source>
+        <translation>Scanați numai un cod afișat de un dispozitiv pe care îl aveți în mână. Dispozitivul pe care îl conectați va primi contul și cheile dvs.</translation>
+    </message>
+    <message>
+        <source>The code could not be drawn. Scan the other device&apos;s code instead.</source>
+        <translation>Codul nu a putut fi generat. Scanează în schimb codul celuilalt dispozitiv.</translation>
+    </message>
+    <message>
+        <source>Your account server %1 asks on its own page whether the new device may sign in. Confirm it there, then come back.</source>
+        <translation>Serverul contului tău%1 întreabă pe propria pagină dacă noul dispozitiv poate să se autentifice. Confirmă acolo, apoi revino.</translation>
+    </message>
+    <message>
+        <source>Show the address</source>
+        <translation>Afișați adresa</translation>
+    </message>
+</context>
+<context>
+    <name>QrScanner</name>
+    <message>
+        <source>The camera is not available.</source>
+        <translation>Camera nu este disponibilă.</translation>
     </message>
 </context>
 <context>
@@ -4199,6 +4333,10 @@
     <message>
         <source>Report and decline</source>
         <translation>Raportează și refuză</translation>
+    </message>
+    <message>
+        <source>Classic call</source>
+        <translation>Apel clasic</translation>
     </message>
 </context>
 <context>

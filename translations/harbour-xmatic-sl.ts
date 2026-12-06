@@ -528,64 +528,20 @@
         <translation>kamera se ni zagnala — nadaljujemo brez videa</translation>
     </message>
     <message>
-        <source>GStreamer could not be started: %1</source>
-        <translation>GStreamerja ni bilo mogoče zagnati: %1</translation>
-    </message>
-    <message>
-        <source>This device has no WebRTC support.</source>
-        <translation>Ta naprava ne podpira WebRTC.</translation>
-    </message>
-    <message>
-        <source>ready</source>
-        <translation>pripravljeno</translation>
-    </message>
-    <message>
-        <source>pipeline failed: %1</source>
-        <translation>cevovod je odpovedal: %1</translation>
-    </message>
-    <message>
-        <source>webrtcbin is missing</source>
-        <translation>manjka webrtcbin</translation>
-    </message>
-    <message>
         <source>no camera — placing a voice call</source>
         <translation>ni kamere — glasovni klic</translation>
-    </message>
-    <message>
-        <source>the microphone could not be opened</source>
-        <translation>mikrofona ni bilo mogoče odpreti</translation>
-    </message>
-    <message>
-        <source>the session description could not be read</source>
-        <translation>opisa seje ni bilo mogoče prebrati</translation>
-    </message>
-    <message>
-        <source>the other side sent an unreadable session description</source>
-        <translation>druga stran je poslala neberljiv opis seje</translation>
     </message>
     <message>
         <source>the other side hung up</source>
         <translation>druga stran je odložila</translation>
     </message>
     <message>
-        <source>the connection was lost</source>
-        <translation>povezava je bila izgubljena</translation>
-    </message>
-    <message>
         <source>connected</source>
         <translation>povezano</translation>
     </message>
     <message>
-        <source>the call could not be carried on</source>
-        <translation>klica ni bilo mogoče nadaljevati</translation>
-    </message>
-    <message>
         <source>answered on another device</source>
         <translation>odgovorjeno na drugi napravi</translation>
-    </message>
-    <message>
-        <source>declined on another device</source>
-        <translation>zavrnjeno na drugi napravi</translation>
     </message>
     <message>
         <source>connected — not end-to-end encrypted</source>
@@ -608,16 +564,68 @@
         <translation>Klic ni bil vzpostavljen</translation>
     </message>
     <message>
-        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
-        <translation>druga stran morda sprejema klice le prek strežnika za klice, ki ga tvoj strežnik ne ponuja</translation>
-    </message>
-    <message>
         <source>no camera</source>
         <translation>brez kamere</translation>
     </message>
     <message>
         <source>tap the camera to make it a video call</source>
         <translation>tapni kamero, da klic postane videoklic</translation>
+    </message>
+    <message>
+        <source>Calls are possible in direct chats only.</source>
+        <translation>Klici so mogoči le v neposrednih klepetih.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked for its call server. Try again later.</source>
+        <translation>Od tvojega domačega strežnika ni bilo mogoče pridobiti podatkov o njegovem strežniku za klice. Poskusi kasneje.</translation>
+    </message>
+    <message>
+        <source>This device has no WebRTC support.</source>
+        <translation>Ta naprava ne podpira WebRTC.</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>pripravljeno</translation>
+    </message>
+    <message>
+        <source>pipeline failed: %1</source>
+        <translation>cevovod je odpovedal: %1</translation>
+    </message>
+    <message>
+        <source>webrtcbin is missing</source>
+        <translation>manjka webrtcbin</translation>
+    </message>
+    <message>
+        <source>the microphone could not be opened</source>
+        <translation>mikrofona ni bilo mogoče odpreti</translation>
+    </message>
+    <message>
+        <source>declined on another device</source>
+        <translation>zavrnjeno na drugi napravi</translation>
+    </message>
+    <message>
+        <source>the session description could not be read</source>
+        <translation>opisa seje ni bilo mogoče prebrati</translation>
+    </message>
+    <message>
+        <source>the other side sent an unreadable session description</source>
+        <translation>druga stran je poslala neberljiv opis seje</translation>
+    </message>
+    <message>
+        <source>the connection was lost</source>
+        <translation>povezava je bila izgubljena</translation>
+    </message>
+    <message>
+        <source>the call could not be carried on</source>
+        <translation>klica ni bilo mogoče nadaljevati</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>druga stran morda sprejema klice le prek strežnika za klice, ki ga tvoj strežnik ne ponuja</translation>
+    </message>
+    <message>
+        <source>Calls need a call server at your homeserver, and it offers none. Classic calls, under Privacy, call without one.</source>
+        <translation>Klici potrebujejo strežnik za klice na tvojem domačem strežniku, ta pa ga ne ponuja. Klasični klici v razdelku Zasebnost delujejo tudi brez njega.</translation>
     </message>
 </context>
 <context>
@@ -991,6 +999,10 @@
     <message>
         <source>Pull down to ask the server again.</source>
         <translation>Povleci navzdol, da znova vprašaš strežnik.</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Poveži novo napravo</translation>
     </message>
 </context>
 <context>
@@ -1677,6 +1689,10 @@
     <message>
         <source>Sign in via browser</source>
         <translation>Prijava prek brskalnika</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Povezava s prijavljeno napravo</translation>
     </message>
 </context>
 <context>
@@ -2898,6 +2914,14 @@
         <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
         <translation>Vklopljeno: dotik reakcije, ki je slika, naloži samo to sliko. Izklopljeno: ostane simbol in nič se ne naloži. Vsaka slika je zahteva strežniku, s katerega izvira.</translation>
     </message>
+    <message>
+        <source>Classic calls</source>
+        <translation>Klasični klici</translation>
+    </message>
+    <message>
+        <source>For apps that do not speak MatrixRTC, and for homeservers without a call server. Off, xmatic calls and answers only natively; a classic call does not ring here.</source>
+        <translation>Za aplikacije, ki ne podpirajo MatrixRTC, in za domače strežnike brez strežnika za klice. Če je izklopljeno, xmatic kliče in sprejema klice le izvorno, prek MatrixRTC; klasični klic tu ne zazvoni.</translation>
+    </message>
 </context>
 <context>
     <name>PushPage</name>
@@ -3062,6 +3086,116 @@
     <message>
         <source>no session description</source>
         <translation>ni opisa seje</translation>
+    </message>
+</context>
+<context>
+    <name>QrLinkPage</name>
+    <message>
+        <source>Scan a code instead</source>
+        <translation>Namesto tega skeniraj kodo</translation>
+    </message>
+    <message>
+        <source>Show a code instead</source>
+        <translation>Namesto tega prikaži kodo</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Povezava s prijavljeno napravo</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Poveži novo napravo</translation>
+    </message>
+    <message>
+        <source>On the signed-in device, choose to link a new device and show its code, then point the camera at it.</source>
+        <translation>Na napravi, na kateri si prijavljen, izberi povezavo nove naprave in prikaži njeno kodo, nato vanjo usmeri kamero.</translation>
+    </message>
+    <message>
+        <source>On a device that is already signed in, choose to link a new device and scan this code.</source>
+        <translation>Na napravi, ki je že prijavljena, izberi povezavo nove naprave in skeniraj to kodo.</translation>
+    </message>
+    <message>
+        <source>Enter the two digits the other device shows:</source>
+        <translation>Vnesi dve številki, ki ju prikazuje druga naprava:</translation>
+    </message>
+    <message>
+        <source>Check code</source>
+        <translation>Preveritvena koda</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Potrdi</translation>
+    </message>
+    <message>
+        <source>Enter these two digits on the other device:</source>
+        <translation>Na drugi napravi vnesi ti dve številki:</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device. If it asks for a code, it is %1.</source>
+        <translation>Potrdi prijavo na drugi napravi. Če te prosi za kodo, je to %1.</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device.</source>
+        <translation>Potrdi prijavo na drugi napravi.</translation>
+    </message>
+    <message>
+        <source>Open the page</source>
+        <translation>Odpri stran</translation>
+    </message>
+    <message>
+        <source>Confirmed, go on</source>
+        <translation>Potrjeno, nadaljuj</translation>
+    </message>
+    <message>
+        <source>Bringing over the keys…</source>
+        <translation>Prenos ključev…</translation>
+    </message>
+    <message>
+        <source>The new device is signed in and verified.</source>
+        <translation>Nova naprava je prijavljena in preverjena.</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Končano</translation>
+    </message>
+    <message>
+        <source>Start again</source>
+        <translation>Začni znova</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1), then point the camera at its code.</source>
+        <translation>Na novi napravi izberi prijavo s kodo QR (v xmatic: %1), nato usmeri kamero v njeno kodo.</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1) and scan this code.</source>
+        <translation>Na novi napravi izberi prijavo s kodo QR (v xmatic: %1) in skeniraj to kodo.</translation>
+    </message>
+    <message>
+        <source>Only scan a code shown by a device in your own hands. The device you link gets your account and your keys.</source>
+        <translation>Skeniraj le kodo, ki jo prikazuje naprava v tvojih lastnih rokah. Povezana naprava dobi tvoj račun in tvoje ključe.</translation>
+    </message>
+    <message>
+        <source>The code could not be drawn. Scan the other device&apos;s code instead.</source>
+        <translation>Kode ni bilo mogoče izrisati. Namesto tega skeniraj kodo druge naprave.</translation>
+    </message>
+    <message>
+        <source>Your account server %1 asks on its own page whether the new device may sign in. Confirm it there, then come back.</source>
+        <translation>Tvoj strežnik računa %1 na svoji strani vpraša, ali se nova naprava lahko prijavi. Potrdi to tam, nato se vrni.</translation>
+    </message>
+    <message>
+        <source>Show the address</source>
+        <translation>Prikaži naslov</translation>
+    </message>
+</context>
+<context>
+    <name>QrScanner</name>
+    <message>
+        <source>The camera is not available.</source>
+        <translation>Kamera ni na voljo.</translation>
     </message>
 </context>
 <context>
@@ -4211,6 +4345,10 @@
     <message>
         <source>Report and decline</source>
         <translation>Prijavi in zavrni</translation>
+    </message>
+    <message>
+        <source>Classic call</source>
+        <translation>Klasični klic</translation>
     </message>
 </context>
 <context>

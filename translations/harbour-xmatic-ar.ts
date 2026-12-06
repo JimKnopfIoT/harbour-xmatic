@@ -530,64 +530,20 @@
         <translation>لم تبدأ الكاميرا - نتابع بلا فيديو</translation>
     </message>
     <message>
-        <source>GStreamer could not be started: %1</source>
-        <translation>تعذّر بدء GStreamer‏: %1</translation>
-    </message>
-    <message>
-        <source>This device has no WebRTC support.</source>
-        <translation>لا يدعم هذا الجهاز WebRTC.</translation>
-    </message>
-    <message>
-        <source>ready</source>
-        <translation>جاهز</translation>
-    </message>
-    <message>
-        <source>pipeline failed: %1</source>
-        <translation>أخفق خط المعالجة: %1</translation>
-    </message>
-    <message>
-        <source>webrtcbin is missing</source>
-        <translation>‏webrtcbin غير موجود</translation>
-    </message>
-    <message>
         <source>no camera — placing a voice call</source>
         <translation>لا كاميرا - يُجرى اتصال صوتي</translation>
-    </message>
-    <message>
-        <source>the microphone could not be opened</source>
-        <translation>تعذّر فتح الميكروفون</translation>
-    </message>
-    <message>
-        <source>the session description could not be read</source>
-        <translation>تعذّرت قراءة وصف الجلسة</translation>
-    </message>
-    <message>
-        <source>the other side sent an unreadable session description</source>
-        <translation>أرسل الطرف الآخر وصف جلسة غير مقروء</translation>
     </message>
     <message>
         <source>the other side hung up</source>
         <translation>أنهى الطرف الآخر المكالمة</translation>
     </message>
     <message>
-        <source>the connection was lost</source>
-        <translation>انقطع الاتصال</translation>
-    </message>
-    <message>
         <source>connected</source>
         <translation>متصل</translation>
     </message>
     <message>
-        <source>the call could not be carried on</source>
-        <translation>تعذّرت متابعة المكالمة</translation>
-    </message>
-    <message>
         <source>answered on another device</source>
         <translation>تمت الإجابة على جهاز آخر</translation>
-    </message>
-    <message>
-        <source>declined on another device</source>
-        <translation>رُفض على جهاز آخر</translation>
     </message>
     <message>
         <source>connected — not end-to-end encrypted</source>
@@ -610,16 +566,68 @@
         <translation>تعذر إجراء المكالمة</translation>
     </message>
     <message>
-        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
-        <translation>قد لا يقبل الطرف الآخر المكالمات إلا عبر خادم مكالمات، ولا يوفّره خادمك المنزلي</translation>
-    </message>
-    <message>
         <source>no camera</source>
         <translation>لا توجد كاميرا</translation>
     </message>
     <message>
         <source>tap the camera to make it a video call</source>
         <translation>اضغط على الكاميرا لتحويل المكالمة إلى مكالمة فيديو</translation>
+    </message>
+    <message>
+        <source>Calls are possible in direct chats only.</source>
+        <translation>لا يمكن إجراء المكالمات إلا في الدردشات المباشرة.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked for its call server. Try again later.</source>
+        <translation>تعذر الاستعلام عن خادم المكالمات الخاص بخادمك الرئيسي. حاول مرة أخرى لاحقًا.</translation>
+    </message>
+    <message>
+        <source>This device has no WebRTC support.</source>
+        <translation>لا يدعم هذا الجهاز WebRTC.</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>جاهز</translation>
+    </message>
+    <message>
+        <source>pipeline failed: %1</source>
+        <translation>أخفق خط المعالجة: %1</translation>
+    </message>
+    <message>
+        <source>webrtcbin is missing</source>
+        <translation>‏webrtcbin غير موجود</translation>
+    </message>
+    <message>
+        <source>the microphone could not be opened</source>
+        <translation>تعذّر فتح الميكروفون</translation>
+    </message>
+    <message>
+        <source>declined on another device</source>
+        <translation>رُفض على جهاز آخر</translation>
+    </message>
+    <message>
+        <source>the session description could not be read</source>
+        <translation>تعذّرت قراءة وصف الجلسة</translation>
+    </message>
+    <message>
+        <source>the other side sent an unreadable session description</source>
+        <translation>أرسل الطرف الآخر وصف جلسة غير مقروء</translation>
+    </message>
+    <message>
+        <source>the connection was lost</source>
+        <translation>انقطع الاتصال</translation>
+    </message>
+    <message>
+        <source>the call could not be carried on</source>
+        <translation>تعذّرت متابعة المكالمة</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>قد لا يقبل الطرف الآخر المكالمات إلا عبر خادم مكالمات، ولا يوفّره خادمك المنزلي</translation>
+    </message>
+    <message>
+        <source>Calls need a call server at your homeserver, and it offers none. Classic calls, under Privacy, call without one.</source>
+        <translation>تحتاج المكالمات إلى خادم مكالمات على خادمك المنزلي، وهو لا يوفر أي خادم. المكالمات الكلاسيكية، ضمن «الخصوصية»، تتم دون الحاجة إلى خادم.</translation>
     </message>
 </context>
 <context>
@@ -993,6 +1001,10 @@
     <message>
         <source>Pull down to ask the server again.</source>
         <translation>اسحب للأسفل لسؤال الخادم مجددًا.</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>ربط جهاز جديد</translation>
     </message>
 </context>
 <context>
@@ -1681,6 +1693,10 @@
     <message>
         <source>Cancel sign-in</source>
         <translation>إلغاء تسجيل الدخول</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>الربط بجهاز مسجل الدخول</translation>
     </message>
 </context>
 <context>
@@ -2910,6 +2926,14 @@
         <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
         <translation>تشغيل: لمس تفاعل هو صورة يحمّل تلك الصورة وحدها. إيقاف: يبقى رمزًا ولا يُحمَّل شيء. كل صورة طلب إلى الخادم الذي جاءت منه.</translation>
     </message>
+    <message>
+        <source>Classic calls</source>
+        <translation>المكالمات الكلاسيكية</translation>
+    </message>
+    <message>
+        <source>For apps that do not speak MatrixRTC, and for homeservers without a call server. Off, xmatic calls and answers only natively; a classic call does not ring here.</source>
+        <translation>للتطبيقات التي لا تدعم MatrixRTC، وللخوادم المنزلية التي لا تحتوي على خادم مكالمات. عند إيقاف التشغيل، لا يقوم xmatic بإجراء المكالمات والرد عليها إلا بشكل أصلي؛ ولا يرن جرس المكالمة الكلاسيكية هنا.</translation>
+    </message>
 </context>
 <context>
     <name>PushPage</name>
@@ -3074,6 +3098,116 @@
     <message>
         <source>no session description</source>
         <translation>لا وصف للجلسة</translation>
+    </message>
+</context>
+<context>
+    <name>QrLinkPage</name>
+    <message>
+        <source>Scan a code instead</source>
+        <translation>امسح الرمز ضوئيًّا بدلاً من ذلك</translation>
+    </message>
+    <message>
+        <source>Show a code instead</source>
+        <translation>عرض رمز بدلاً من ذلك</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>الربط بجهاز مسجل الدخول</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>ربط جهاز جديد</translation>
+    </message>
+    <message>
+        <source>On the signed-in device, choose to link a new device and show its code, then point the camera at it.</source>
+        <translation>على الجهاز الذي قمت بتسجيل الدخول إليه، اختر ربط جهاز جديد وعرض رمزه، ثم وجّه الكاميرا نحوه.</translation>
+    </message>
+    <message>
+        <source>On a device that is already signed in, choose to link a new device and scan this code.</source>
+        <translation>على الجهاز الذي تم تسجيل الدخول إليه بالفعل، اختر ربط جهاز جديد وقم بمسح هذا الرمز ضوئيًا.</translation>
+    </message>
+    <message>
+        <source>Enter the two digits the other device shows:</source>
+        <translation>أدخل الرقمين اللذين يعرضهما الجهاز الآخر:</translation>
+    </message>
+    <message>
+        <source>Check code</source>
+        <translation>رمز التحقق</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>تأكيد</translation>
+    </message>
+    <message>
+        <source>Enter these two digits on the other device:</source>
+        <translation>أدخل هذين الرقمين على الجهاز الآخر:</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device. If it asks for a code, it is %1.</source>
+        <translation>تأكيد تسجيل الدخول على الجهاز الآخر. إذا طلب رمزًا، فهو %1.</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device.</source>
+        <translation>تأكيد تسجيل الدخول على الجهاز الآخر.</translation>
+    </message>
+    <message>
+        <source>Open the page</source>
+        <translation>افتح الصفحة</translation>
+    </message>
+    <message>
+        <source>Confirmed, go on</source>
+        <translation>تم التأكيد، تابع</translation>
+    </message>
+    <message>
+        <source>Bringing over the keys…</source>
+        <translation>نقل المفاتيح…</translation>
+    </message>
+    <message>
+        <source>The new device is signed in and verified.</source>
+        <translation>تم تسجيل الدخول إلى الجهاز الجديد والتحقق منه.</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>تم</translation>
+    </message>
+    <message>
+        <source>Start again</source>
+        <translation>ابدأ من جديد</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1), then point the camera at its code.</source>
+        <translation>على الجهاز الجديد، اختر تسجيل الدخول باستخدام رمز QR (في xmatic: %1)، ثم وجّه الكاميرا نحو الرمز.</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1) and scan this code.</source>
+        <translation>على الجهاز الجديد، اختر تسجيل الدخول باستخدام رمز QR (في xmatic: %1) وقم بمسح هذا الرمز ضوئيًا.</translation>
+    </message>
+    <message>
+        <source>Only scan a code shown by a device in your own hands. The device you link gets your account and your keys.</source>
+        <translation>لا تقم بمسح أي رمز إلا إذا كان معروضًا على جهاز في يدك. سيحصل الجهاز الذي تربطه على حسابك ومفاتيحك.</translation>
+    </message>
+    <message>
+        <source>The code could not be drawn. Scan the other device&apos;s code instead.</source>
+        <translation>تعذر رسم الرمز. قم بمسح رمز الجهاز الآخر بدلاً من ذلك.</translation>
+    </message>
+    <message>
+        <source>Your account server %1 asks on its own page whether the new device may sign in. Confirm it there, then come back.</source>
+        <translation>يسأل خادم حسابك %1 في صفحته الخاصة عما إذا كان الجهاز الجديد يمكنه تسجيل الدخول. قم بالتأكيد هناك، ثم عد إلى هنا.</translation>
+    </message>
+    <message>
+        <source>Show the address</source>
+        <translation>اعرض العنوان</translation>
+    </message>
+</context>
+<context>
+    <name>QrScanner</name>
+    <message>
+        <source>The camera is not available.</source>
+        <translation>الكاميرا غير متوفرة.</translation>
     </message>
 </context>
 <context>
@@ -4235,6 +4369,10 @@
     <message>
         <source>Report and decline</source>
         <translation>إبلاغ ورفض</translation>
+    </message>
+    <message>
+        <source>Classic call</source>
+        <translation>المكالمة الكلاسيكية</translation>
     </message>
 </context>
 <context>

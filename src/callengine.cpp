@@ -461,10 +461,14 @@ CallEngine::CallEngine(QObject *parent)
         setStatus(message);
     });
 
+    // Native calls need no GStreamer plugins: camera and picture are Qt's, media the
+    // core's. Without them only classic calls are missing, which says so when tried.
+    m_available = true;
+    m_status = tr("ready");
     GError *error = nullptr;
     if (!gst_init_check(nullptr, nullptr, &error)) {
-        m_status = tr("GStreamer could not be started: %1")
-                       .arg(error ? QString::fromUtf8(error->message) : QString());
+        qWarning("xmatic: GStreamer could not be started, no classic calls: %s",
+                 error ? error->message : "");
         if (error) {
             g_error_free(error);
         }
@@ -473,13 +477,12 @@ CallEngine::CallEngine(QObject *parent)
 
     GstElementFactory *factory = gst_element_factory_find("webrtcbin");
     if (!factory) {
-        m_status = tr("This device has no WebRTC support.");
+        qWarning("xmatic: no webrtcbin, no classic calls");
         return;
     }
     gst_object_unref(factory);
 
-    m_available = true;
-    m_status = tr("ready");
+    m_classicAvailable = true;
 }
 
 CallEngine::~CallEngine()
@@ -860,6 +863,20 @@ void CallEngine::pushCameraFrame(const QByteArray &data,
     }
 }
 
+void CallEngine::placeClassicCall(const QString &roomId)
+{
+    if (!m_classic) {
+        return;
+    }
+    if (!m_classicAvailable) {
+        setFailure(tr("This device has no WebRTC support."));
+        return;
+    }
+    m_forceClassic = true;
+    placeCall(roomId);
+    m_forceClassic = false;
+}
+
 void CallEngine::placeCall(const QString &roomId, bool withVideo)
 {
     if (!m_available || roomId.isEmpty() || m_state != QLatin1String("idle")) {
@@ -884,6 +901,10 @@ void CallEngine::placeCall(const QString &roomId, bool withVideo)
     m_native = false;
     m_picking = true;
     m_pickVideo = m_withVideo;
+    if (m_forceClassic) {
+        onNativePicked(roomId, false);
+        return;
+    }
     emit nativePickNeeded(roomId);
 }
 
@@ -934,7 +955,12 @@ void CallEngine::onRemoteInvite(const QString &roomId,
                                 bool audible,
                                 qint64 lifetimeMs)
 {
-    if (!m_available) {
+    if (!m_classicAvailable) {
+        return;
+    }
+    // Classic calls switched off: no ring and no reply, as if this app spoke only MatrixRTC.
+    if (!m_classic) {
+        qInfo("xmatic: a classic call was not shown, classic calls are off");
         return;
     }
     // "Calls: off" takes no state: no busy reply to others, nothing sent at all.
@@ -1159,7 +1185,7 @@ void CallEngine::onRemoteAnswer(const QString &roomId,
 {
     // The id alone is not authentication - everybody in the room sees it. The
     // first answer decides the party, and every later event must match it.
-    if (callId != m_callId || !m_isCaller || roomId != m_roomId) {
+    if (m_native || callId.isEmpty() || callId != m_callId || !m_isCaller || roomId != m_roomId) {
         return;
     }
     // Unset peer: a group room, or the reply not in yet; the core holds a room
@@ -1806,7 +1832,7 @@ void CallEngine::decodedPadAdded(GstElement *, GstPad *pad, void *user)
     int chainN = 0;
 
     if (isVideo) {
-        // Straight to RGB - the frames go to Qt as images. A leaky queue keeps a slow
+        // As I420 to the video surface, which draws it. A leaky queue keeps a slow
         // video decoder from stalling the shared transport and the audio with it.
         GstElement *queue = gst_element_factory_make("queue", nullptr);
         GstElement *convert = gst_element_factory_make("videoconvert", nullptr);

@@ -527,64 +527,20 @@
         <translation>níor thosaigh an ceamara — ag leanúint ar aghaidh gan fhís</translation>
     </message>
     <message>
-        <source>GStreamer could not be started: %1</source>
-        <translation>Níorbh fhéidir GStreamer a thosú: %1</translation>
-    </message>
-    <message>
-        <source>This device has no WebRTC support.</source>
-        <translation>Níl tacaíocht WebRTC ag an ngléas seo.</translation>
-    </message>
-    <message>
-        <source>ready</source>
-        <translation>réidh</translation>
-    </message>
-    <message>
-        <source>pipeline failed: %1</source>
-        <translation>theip ar an bpíblíne: %1</translation>
-    </message>
-    <message>
-        <source>webrtcbin is missing</source>
-        <translation>tá webrtcbin ar iarraidh</translation>
-    </message>
-    <message>
         <source>no camera — placing a voice call</source>
         <translation>níl ceamara ann — glao gutha á dhéanamh</translation>
-    </message>
-    <message>
-        <source>the microphone could not be opened</source>
-        <translation>níorbh fhéidir an micreafón a oscailt</translation>
-    </message>
-    <message>
-        <source>the session description could not be read</source>
-        <translation>níorbh fhéidir cur síos an tseisiúin a léamh</translation>
-    </message>
-    <message>
-        <source>the other side sent an unreadable session description</source>
-        <translation>sheol an taobh eile cur síos seisiúin doléite</translation>
     </message>
     <message>
         <source>the other side hung up</source>
         <translation>chuir an taobh eile an fón síos</translation>
     </message>
     <message>
-        <source>the connection was lost</source>
-        <translation>cailleadh an ceangal</translation>
-    </message>
-    <message>
         <source>connected</source>
         <translation>ceangailte</translation>
     </message>
     <message>
-        <source>the call could not be carried on</source>
-        <translation>níorbh fhéidir leanúint leis an nglao</translation>
-    </message>
-    <message>
         <source>answered on another device</source>
         <translation>freagraíodh ar ghléas eile</translation>
-    </message>
-    <message>
-        <source>declined on another device</source>
-        <translation>diúltaithe ar ghléas eile</translation>
     </message>
     <message>
         <source>connected — not end-to-end encrypted</source>
@@ -607,16 +563,68 @@
         <translation>Níorbh fhéidir an glao a nascadh</translation>
     </message>
     <message>
-        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
-        <translation>b’fhéidir nach nglacann an taobh eile le glaonna ach trí fhreastalaí glaonna, agus ní sholáthraíonn do fhreastalaí ceann</translation>
-    </message>
-    <message>
         <source>no camera</source>
         <translation>gan ceamara</translation>
     </message>
     <message>
         <source>tap the camera to make it a video call</source>
         <translation>tapáil an ceamara chun glao físe a dhéanamh</translation>
+    </message>
+    <message>
+        <source>Calls are possible in direct chats only.</source>
+        <translation>Ní féidir glaonna a dhéanamh ach amháin i gcomhráite díreacha.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked for its call server. Try again later.</source>
+        <translation>Níorbh fhéidir a iarraidh ar d&apos;fhreastalaí baile a fhreastalaí glaonna. Bain triail as arís níos déanaí.</translation>
+    </message>
+    <message>
+        <source>This device has no WebRTC support.</source>
+        <translation>Níl tacaíocht WebRTC ag an ngléas seo.</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>réidh</translation>
+    </message>
+    <message>
+        <source>pipeline failed: %1</source>
+        <translation>theip ar an bpíblíne: %1</translation>
+    </message>
+    <message>
+        <source>webrtcbin is missing</source>
+        <translation>tá webrtcbin ar iarraidh</translation>
+    </message>
+    <message>
+        <source>the microphone could not be opened</source>
+        <translation>níorbh fhéidir an micreafón a oscailt</translation>
+    </message>
+    <message>
+        <source>declined on another device</source>
+        <translation>diúltaithe ar ghléas eile</translation>
+    </message>
+    <message>
+        <source>the session description could not be read</source>
+        <translation>níorbh fhéidir cur síos an tseisiúin a léamh</translation>
+    </message>
+    <message>
+        <source>the other side sent an unreadable session description</source>
+        <translation>sheol an taobh eile cur síos seisiúin doléite</translation>
+    </message>
+    <message>
+        <source>the connection was lost</source>
+        <translation>cailleadh an ceangal</translation>
+    </message>
+    <message>
+        <source>the call could not be carried on</source>
+        <translation>níorbh fhéidir leanúint leis an nglao</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>b’fhéidir nach nglacann an taobh eile le glaonna ach trí fhreastalaí glaonna, agus ní sholáthraíonn do fhreastalaí ceann</translation>
+    </message>
+    <message>
+        <source>Calls need a call server at your homeserver, and it offers none. Classic calls, under Privacy, call without one.</source>
+        <translation>Teastaíonn freastalaí glaonna ar do fhreastalaí baile do Ghlaonna, agus ní thairgeann sé a leithéid. Is féidir Classic calls, faoi &apos;Privacy&apos;, a úsáid gan freastalaí glaonna.</translation>
     </message>
 </context>
 <context>
@@ -990,6 +998,10 @@
     <message>
         <source>Pull down to ask the server again.</source>
         <translation>Tarraing anuas chun an freastalaí a cheistiú arís.</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Ceangail gléas nua</translation>
     </message>
 </context>
 <context>
@@ -1675,6 +1687,10 @@
     <message>
         <source>Sign in via browser</source>
         <translation>Logáil isteach tríd an mbrabhsálaí</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Ceangail le gléas atá sínithe isteach</translation>
     </message>
 </context>
 <context>
@@ -2892,6 +2908,14 @@
         <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
         <translation>Ar siúl: má thapálann tú frithghníomh atá ina phictiúr, lódáiltear an pictiúr sin amháin. As: fanann sé ina shiombail agus ní lódáiltear aon rud. Is iarratas é gach pictiúr chuig an bhfreastalaí as ar tháinig sé.</translation>
     </message>
+    <message>
+        <source>Classic calls</source>
+        <translation>Glaonna Clasaiceacha</translation>
+    </message>
+    <message>
+        <source>For apps that do not speak MatrixRTC, and for homeservers without a call server. Off, xmatic calls and answers only natively; a classic call does not ring here.</source>
+        <translation>Do aipeanna nach n-úsáideann MatrixRTC, agus do fhreastalaithe baile gan freastalaí glaonna. As, ní dhéanann xmatic ach glaonna a dhéanamh agus freagra a thabhairt go dúchasach; ní bhuaileann glao clasaiceach anseo.</translation>
+    </message>
 </context>
 <context>
     <name>PushPage</name>
@@ -3056,6 +3080,116 @@
     <message>
         <source>no session description</source>
         <translation>gan cur síos seisiúin</translation>
+    </message>
+</context>
+<context>
+    <name>QrLinkPage</name>
+    <message>
+        <source>Scan a code instead</source>
+        <translation>Scan cód ina ionad sin</translation>
+    </message>
+    <message>
+        <source>Show a code instead</source>
+        <translation>Taispeáin cód ina ionad sin</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cealaigh</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Ceangail le gléas atá sínithe isteach</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Ceangail gléas nua</translation>
+    </message>
+    <message>
+        <source>On the signed-in device, choose to link a new device and show its code, then point the camera at it.</source>
+        <translation>Ar an bhfeiste atá logáilte isteach, roghnaigh feiste nua a nascadh agus a cód a thaispeáint, ansin dírigh an ceamara air.</translation>
+    </message>
+    <message>
+        <source>On a device that is already signed in, choose to link a new device and scan this code.</source>
+        <translation>Ar ghléas atá sínithe isteach cheana féin, roghnaigh nasc a dhéanamh le gléas nua agus scanáil an cód seo.</translation>
+    </message>
+    <message>
+        <source>Enter the two digits the other device shows:</source>
+        <translation>Cuir isteach an dá dhigit a thaispeánann an gléas eile:</translation>
+    </message>
+    <message>
+        <source>Check code</source>
+        <translation>Cód seice</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Deimhnigh</translation>
+    </message>
+    <message>
+        <source>Enter these two digits on the other device:</source>
+        <translation>Cuir isteach an dá dhigit seo ar an ngléas eile:</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device. If it asks for a code, it is %1.</source>
+        <translation>Dearbhaigh an síniú isteach ar an ngléas eile. Má iarrtar cód ort, is é %1 an cód.</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device.</source>
+        <translation>Dearbhaigh an síniú isteach ar an ngléas eile.</translation>
+    </message>
+    <message>
+        <source>Open the page</source>
+        <translation>Oscail an leathanach</translation>
+    </message>
+    <message>
+        <source>Confirmed, go on</source>
+        <translation>Deimhnithe, lean ar aghaidh</translation>
+    </message>
+    <message>
+        <source>Bringing over the keys…</source>
+        <translation>Ag aistriú na n-eochracha…</translation>
+    </message>
+    <message>
+        <source>The new device is signed in and verified.</source>
+        <translation>Tá an gléas nua sínithe isteach agus fíoraithe.</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Déanta</translation>
+    </message>
+    <message>
+        <source>Start again</source>
+        <translation>Tosaigh arís</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1), then point the camera at its code.</source>
+        <translation>Ar an ngléas nua, roghnaigh logáil isteach le cód QR (in xmatic: %1), ansin dírigh an ceamara ar a chód.</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1) and scan this code.</source>
+        <translation>Ar an bhfearas nua, roghnaigh logáil isteach le cód QR (in xmatic: %1) agus scanáil an cód seo.</translation>
+    </message>
+    <message>
+        <source>Only scan a code shown by a device in your own hands. The device you link gets your account and your keys.</source>
+        <translation>Ná scanáil cód a thaispeánann gléas atá i do sheilbh ach amháin. Faigheann an gléas a nascann tú do chuntas agus do chuid eochracha.</translation>
+    </message>
+    <message>
+        <source>The code could not be drawn. Scan the other device&apos;s code instead.</source>
+        <translation>Níorbh fhéidir an cód a tharraingt. Scanáil cód an ghléis eile ina áit sin.</translation>
+    </message>
+    <message>
+        <source>Your account server %1 asks on its own page whether the new device may sign in. Confirm it there, then come back.</source>
+        <translation>Fiafraíonn do fhreastalaí cuntais %1 ar a leathanach féin an féidir leis an ngléas nua síniú isteach. Deimhnigh é ansin, agus ansin tar ar ais.</translation>
+    </message>
+    <message>
+        <source>Show the address</source>
+        <translation>Taispeáin an seoladh</translation>
+    </message>
+</context>
+<context>
+    <name>QrScanner</name>
+    <message>
+        <source>The camera is not available.</source>
+        <translation>Níl an ceamara ar fáil.</translation>
     </message>
 </context>
 <context>
@@ -4199,6 +4333,10 @@
     <message>
         <source>Report and decline</source>
         <translation>Tuairiscigh agus diúltaigh</translation>
+    </message>
+    <message>
+        <source>Classic call</source>
+        <translation>Glao clasaiceach</translation>
     </message>
 </context>
 <context>

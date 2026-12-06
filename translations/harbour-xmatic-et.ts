@@ -526,64 +526,20 @@
         <translation>kaamera ei käivitunud — jätkan ilma videota</translation>
     </message>
     <message>
-        <source>GStreamer could not be started: %1</source>
-        <translation>GStreameri käivitamine ebaõnnestus: %1</translation>
-    </message>
-    <message>
-        <source>This device has no WebRTC support.</source>
-        <translation>See seade ei toeta WebRTC-d.</translation>
-    </message>
-    <message>
-        <source>ready</source>
-        <translation>valmis</translation>
-    </message>
-    <message>
-        <source>pipeline failed: %1</source>
-        <translation>konveier ebaõnnestus: %1</translation>
-    </message>
-    <message>
-        <source>webrtcbin is missing</source>
-        <translation>webrtcbin puudub</translation>
-    </message>
-    <message>
         <source>no camera — placing a voice call</source>
         <translation>kaamerat pole — helistan häälkõnena</translation>
-    </message>
-    <message>
-        <source>the microphone could not be opened</source>
-        <translation>mikrofoni ei õnnestunud avada</translation>
-    </message>
-    <message>
-        <source>the session description could not be read</source>
-        <translation>seansi kirjeldust ei õnnestunud lugeda</translation>
-    </message>
-    <message>
-        <source>the other side sent an unreadable session description</source>
-        <translation>teine pool saatis loetamatu seansikirjelduse</translation>
     </message>
     <message>
         <source>the other side hung up</source>
         <translation>teine pool pani toru ära</translation>
     </message>
     <message>
-        <source>the connection was lost</source>
-        <translation>ühendus katkes</translation>
-    </message>
-    <message>
         <source>connected</source>
         <translation>ühendatud</translation>
     </message>
     <message>
-        <source>the call could not be carried on</source>
-        <translation>kõnet ei saanud jätkata</translation>
-    </message>
-    <message>
         <source>answered on another device</source>
         <translation>vastatud teises seadmes</translation>
-    </message>
-    <message>
-        <source>declined on another device</source>
-        <translation>teises seadmes tagasi lükatud</translation>
     </message>
     <message>
         <source>connected — not end-to-end encrypted</source>
@@ -606,16 +562,68 @@
         <translation>Kõnet ei õnnestunud ühendada</translation>
     </message>
     <message>
-        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
-        <translation>teine pool võtab kõnesid ehk vastu ainult kõneserveri kaudu, mida sinu koduserver ei paku</translation>
-    </message>
-    <message>
         <source>no camera</source>
         <translation>kaamerat pole</translation>
     </message>
     <message>
         <source>tap the camera to make it a video call</source>
         <translation>puuduta kaamerat, et muuta kõne videokõneks</translation>
+    </message>
+    <message>
+        <source>Calls are possible in direct chats only.</source>
+        <translation>Kõned on võimalikud ainult otsesuhtluses.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked for its call server. Try again later.</source>
+        <translation>Sinu koduserverilt ei õnnestunud küsida selle kõneserveri andmeid. Proovi hiljem uuesti.</translation>
+    </message>
+    <message>
+        <source>This device has no WebRTC support.</source>
+        <translation>See seade ei toeta WebRTC-d.</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>valmis</translation>
+    </message>
+    <message>
+        <source>pipeline failed: %1</source>
+        <translation>konveier ebaõnnestus: %1</translation>
+    </message>
+    <message>
+        <source>webrtcbin is missing</source>
+        <translation>webrtcbin puudub</translation>
+    </message>
+    <message>
+        <source>the microphone could not be opened</source>
+        <translation>mikrofoni ei õnnestunud avada</translation>
+    </message>
+    <message>
+        <source>declined on another device</source>
+        <translation>teises seadmes tagasi lükatud</translation>
+    </message>
+    <message>
+        <source>the session description could not be read</source>
+        <translation>seansi kirjeldust ei õnnestunud lugeda</translation>
+    </message>
+    <message>
+        <source>the other side sent an unreadable session description</source>
+        <translation>teine pool saatis loetamatu seansikirjelduse</translation>
+    </message>
+    <message>
+        <source>the connection was lost</source>
+        <translation>ühendus katkes</translation>
+    </message>
+    <message>
+        <source>the call could not be carried on</source>
+        <translation>kõnet ei saanud jätkata</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>teine pool võtab kõnesid ehk vastu ainult kõneserveri kaudu, mida sinu koduserver ei paku</translation>
+    </message>
+    <message>
+        <source>Calls need a call server at your homeserver, and it offers none. Classic calls, under Privacy, call without one.</source>
+        <translation>Kõned vajavad sinu koduserveris kõneserverit, kuid see seda ei paku. Klassikalised kõned jaotises Privaatsus töötavad ka ilma selleta.</translation>
     </message>
 </context>
 <context>
@@ -989,6 +997,10 @@
     <message>
         <source>Pull down to ask the server again.</source>
         <translation>Tõmba alla, et serverilt uuesti küsida.</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Uue seadme ühendamine</translation>
     </message>
 </context>
 <context>
@@ -1673,6 +1685,10 @@
     <message>
         <source>Sign in via browser</source>
         <translation>Logi sisse brauseriga</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Ühendus sisselogitud seadmega</translation>
     </message>
 </context>
 <context>
@@ -2886,6 +2902,14 @@
         <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
         <translation>Sees: pildiks oleva reaktsiooni puudutamine laadib just selle ühe pildi. Väljas: see jääb sümboliks ja midagi ei laadita. Iga pilt on päring serverile, kust see pärineb.</translation>
     </message>
+    <message>
+        <source>Classic calls</source>
+        <translation>Klassikalised kõned</translation>
+    </message>
+    <message>
+        <source>For apps that do not speak MatrixRTC, and for homeservers without a call server. Off, xmatic calls and answers only natively; a classic call does not ring here.</source>
+        <translation>Rakenduste jaoks, mis ei toeta MatrixRTC-d, ning koduserverite jaoks, millel puudub kõneserver. Väljalülitatuna teeb xmatic kõnesid ja vastab neile ainult natiivselt; klassikaline kõne siin ei helise.</translation>
+    </message>
 </context>
 <context>
     <name>PushPage</name>
@@ -3050,6 +3074,116 @@
     <message>
         <source>no session description</source>
         <translation>seansikirjeldust pole</translation>
+    </message>
+</context>
+<context>
+    <name>QrLinkPage</name>
+    <message>
+        <source>Scan a code instead</source>
+        <translation>Skaneeri hoopis kood</translation>
+    </message>
+    <message>
+        <source>Show a code instead</source>
+        <translation>Näita koodi asemel</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Tühista</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Ühendus sisselogitud seadmega</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Uue seadme ühendamine</translation>
+    </message>
+    <message>
+        <source>On the signed-in device, choose to link a new device and show its code, then point the camera at it.</source>
+        <translation>Seadmes, kus oled sisse logitud, vali uue seadme ühendamine ja näita selle kood, seejärel suuna kaamera sellele.</translation>
+    </message>
+    <message>
+        <source>On a device that is already signed in, choose to link a new device and scan this code.</source>
+        <translation>Seadmes, kus oled juba sisse logitud, vali uue seadme ühendamine ja skaneeri see kood.</translation>
+    </message>
+    <message>
+        <source>Enter the two digits the other device shows:</source>
+        <translation>Sisesta kaks numbrit, mida teine seade kuvab:</translation>
+    </message>
+    <message>
+        <source>Check code</source>
+        <translation>Kontrollkood</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Kinnita</translation>
+    </message>
+    <message>
+        <source>Enter these two digits on the other device:</source>
+        <translation>Sisesta need kaks numbrit teisele seadmele:</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device. If it asks for a code, it is %1.</source>
+        <translation>Kinnita sisselogimine teisel seadmel. Kui küsitakse koodi, on see %1.</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device.</source>
+        <translation>Kinnita sisselogimine teisel seadmel.</translation>
+    </message>
+    <message>
+        <source>Open the page</source>
+        <translation>Ava leht</translation>
+    </message>
+    <message>
+        <source>Confirmed, go on</source>
+        <translation>Kinnitatud, jätka</translation>
+    </message>
+    <message>
+        <source>Bringing over the keys…</source>
+        <translation>Võtmete ülekanne…</translation>
+    </message>
+    <message>
+        <source>The new device is signed in and verified.</source>
+        <translation>Uus seade on sisse logitud ja kinnitatud.</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Valmis</translation>
+    </message>
+    <message>
+        <source>Start again</source>
+        <translation>Alusta uuesti</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1), then point the camera at its code.</source>
+        <translation>Vali uuel seadmel sisselogimine QR-koodiga (xmaticus: %1) ja suuna siis kaamera selle koodile.</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1) and scan this code.</source>
+        <translation>Vali uuel seadmel sisselogimine QR-koodiga (xmaticus: %1) ja skanni see kood.</translation>
+    </message>
+    <message>
+        <source>Only scan a code shown by a device in your own hands. The device you link gets your account and your keys.</source>
+        <translation>Skanni ainult koodi, mida näitab sinu enda käes olev seade. Ühendatud seade saab sinu konto ja võtmed.</translation>
+    </message>
+    <message>
+        <source>The code could not be drawn. Scan the other device&apos;s code instead.</source>
+        <translation>Koodi ei õnnestunud joonistada. Skanni selle asemel teise seadme koodi.</translation>
+    </message>
+    <message>
+        <source>Your account server %1 asks on its own page whether the new device may sign in. Confirm it there, then come back.</source>
+        <translation>Sinu kontoserver %1 küsib oma lehel, kas uus seade tohib sisse logida. Kinnita see seal ja tule siis tagasi.</translation>
+    </message>
+    <message>
+        <source>Show the address</source>
+        <translation>Näita aadressi</translation>
+    </message>
+</context>
+<context>
+    <name>QrScanner</name>
+    <message>
+        <source>The camera is not available.</source>
+        <translation>Kaamera ei ole saadaval.</translation>
     </message>
 </context>
 <context>
@@ -4187,6 +4321,10 @@
     <message>
         <source>Report and decline</source>
         <translation>Teata ja keeldu</translation>
+    </message>
+    <message>
+        <source>Classic call</source>
+        <translation>Klassikaline kõne</translation>
     </message>
 </context>
 <context>

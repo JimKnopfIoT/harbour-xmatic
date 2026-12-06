@@ -1,0 +1,102 @@
+WebRTC e47a101e95a762cbbd37390640e77b35426a3074
+p2p: listen to socket close events
+Why: no CVE: socket close
+Tests are not built; test changes some patches carry stay unused.
+
+diff --git a/p2p/base/stun_port.cc b/p2p/base/stun_port.cc
+index e35c9ca..22a6b54 100644
+--- a/p2p/base/stun_port.cc
++++ b/p2p/base/stun_port.cc
+@@ -240,6 +240,10 @@ bool UDPPort::Init() {
+       this, [this](AsyncPacketSocket* socket, const SocketAddress& address) {
+         OnLocalAddressReady(socket, address);
+       });
++  socket_->SubscribeCloseEvent(this,
++                               [this](AsyncPacketSocket* socket, int error) {
++                                 OnSocketClose(socket, error);
++                               });
+   return true;
+ }
+ 
+@@ -250,6 +254,7 @@ UDPPort::~UDPPort() {
+   socket_->UnsubscribeSentPacket(this);
+   socket_->UnsubscribeReadyToSend(this);
+   socket_->UnsubscribeAddressReady(this);
++  socket_->UnsubscribeCloseEvent(this);
+ }
+ 
+ void UDPPort::PrepareAddress() {
+@@ -432,6 +437,21 @@ void UDPPort::OnReadyToSend(AsyncPacketSocket* /* socket */) {
+   Port::OnReadyToSend();
+ }
+ 
++void UDPPort::OnSocketClose(AsyncPacketSocket* socket, int error) {
++  RTC_DCHECK_EQ(socket, socket_);
++  RTC_LOG(LS_WARNING) << ToString()
++                      << ": UDP socket closed with error: " << error;
++  error_ = error;
++  request_manager_.Clear();
++  for (const SocketAddress& server : server_addresses_) {
++    if (!bind_request_succeeded_servers_.contains(server) &&
++        !bind_request_failed_servers_.contains(server)) {
++      OnStunBindingOrResolveRequestFailed(
++          server, STUN_ERROR_SERVER_NOT_REACHABLE, "UDP socket was closed.");
++    }
++  }
++}
++
+ void UDPPort::SendStunBindingRequests() {
+   // We will keep pinging the stun server to make sure our NAT pin-hole stays
+   // open until the deadline (specified in SendStunBindingRequest).
+diff --git a/p2p/base/stun_port.h b/p2p/base/stun_port.h
+index 3baaf13..2b55c45 100644
+--- a/p2p/base/stun_port.h
++++ b/p2p/base/stun_port.h
+@@ -148,6 +148,8 @@ class RTC_EXPORT UDPPort : public Port {
+ 
+   void OnReadyToSend(AsyncPacketSocket* socket);
+ 
++  void OnSocketClose(AsyncPacketSocket* socket, int error);
++
+   // This method will send STUN binding request if STUN server address is set.
+   void MaybePrepareStunCandidate();
+ 
+diff --git a/p2p/base/turn_port.cc b/p2p/base/turn_port.cc
+index 10e9d1e..1062a74 100644
+--- a/p2p/base/turn_port.cc
++++ b/p2p/base/turn_port.cc
+@@ -516,6 +516,11 @@ bool TurnPort::CreateTurnClientSocket() {
+         }
+       });
+ 
++  // A closed socket is fatal for all protocols, not just the connection
++  // oriented ones.
++  socket_->SubscribeCloseEvent(
++      this, [this](AsyncPacketSocket* s, int err) { OnSocketClose(s, err); });
++
+   // TCP and UDP with DTLS port is ready to send stun requests after the socket
+   // is connected, while pure UDP port is ready to do so once the socket is
+   // created.
+@@ -524,8 +529,6 @@ bool TurnPort::CreateTurnClientSocket() {
+       server_address_.proto == PROTO_DTLS) {
+     socket_->SubscribeConnect(
+         this, [this](AsyncPacketSocket* socket) { OnSocketConnect(socket); });
+-    socket_->SubscribeCloseEvent(
+-        this, [this](AsyncPacketSocket* s, int err) { OnSocketClose(s, err); });
+   } else {
+     state_ = STATE_CONNECTED;
+   }
+@@ -1002,9 +1005,10 @@ void TurnPort::Release() {
+ 
+ void TurnPort::Close() {
+   if (!ready()) {
+-    OnAllocateError(
+-        STUN_ERROR_SERVER_NOT_REACHABLE,
+-        GetProtocol() != PROTO_UDP ? "Failed to establish connection" : "");
++    OnAllocateError(STUN_ERROR_SERVER_NOT_REACHABLE,
++                    GetProtocol() != PROTO_UDP
++                        ? "Failed to establish connection"
++                        : "Socket was closed");
+   }
+   request_manager_.Clear();
+   // Stop the port from creating new connections.

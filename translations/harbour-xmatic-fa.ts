@@ -525,64 +525,20 @@
         <translation>دوربین آغاز نشد - بدون تصویر ادامه می‌دهیم</translation>
     </message>
     <message>
-        <source>GStreamer could not be started: %1</source>
-        <translation>GStreamer آغاز نشد: %1</translation>
-    </message>
-    <message>
-        <source>This device has no WebRTC support.</source>
-        <translation>این دستگاه پشتیبانی WebRTC ندارد.</translation>
-    </message>
-    <message>
-        <source>ready</source>
-        <translation>آماده</translation>
-    </message>
-    <message>
-        <source>pipeline failed: %1</source>
-        <translation>خط لوله شکست خورد: %1</translation>
-    </message>
-    <message>
-        <source>webrtcbin is missing</source>
-        <translation>webrtcbin موجود نیست</translation>
-    </message>
-    <message>
         <source>no camera — placing a voice call</source>
         <translation>دوربینی نیست - تماس صوتی برقرار می‌شود</translation>
-    </message>
-    <message>
-        <source>the microphone could not be opened</source>
-        <translation>میکروفون باز نشد</translation>
-    </message>
-    <message>
-        <source>the session description could not be read</source>
-        <translation>توصیف نشست خوانده نشد</translation>
-    </message>
-    <message>
-        <source>the other side sent an unreadable session description</source>
-        <translation>طرف مقابل توصیف نشستِ ناخوانا فرستاد</translation>
     </message>
     <message>
         <source>the other side hung up</source>
         <translation>طرف مقابل تماس را قطع کرد</translation>
     </message>
     <message>
-        <source>the connection was lost</source>
-        <translation>اتصال از دست رفت</translation>
-    </message>
-    <message>
         <source>connected</source>
         <translation>متصل</translation>
     </message>
     <message>
-        <source>the call could not be carried on</source>
-        <translation>تماس ادامه نیافت</translation>
-    </message>
-    <message>
         <source>answered on another device</source>
         <translation>روی دستگاه دیگری پاسخ داده شد</translation>
-    </message>
-    <message>
-        <source>declined on another device</source>
-        <translation>در دستگاه دیگری رد شد</translation>
     </message>
     <message>
         <source>connected — not end-to-end encrypted</source>
@@ -605,16 +561,68 @@
         <translation>تماس برقرار نشد</translation>
     </message>
     <message>
-        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
-        <translation>طرف مقابل شاید تماس‌ها را فقط از طریق کارساز تماس بپذیرد، و کارساز خانگی‌ات چنین کارسازی ندارد</translation>
-    </message>
-    <message>
         <source>no camera</source>
         <translation>بدون دوربین</translation>
     </message>
     <message>
         <source>tap the camera to make it a video call</source>
         <translation>برای تماس تصویری روی دوربین بزن</translation>
+    </message>
+    <message>
+        <source>Calls are possible in direct chats only.</source>
+        <translation>تماس‌ها فقط در چت‌های مستقیم امکان‌پذیر هستند.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked for its call server. Try again later.</source>
+        <translation>نمی‌توان از سرور خانگی شما برای سرور تماس استعلام گرفت. بعداً دوباره امتحان کنید.</translation>
+    </message>
+    <message>
+        <source>This device has no WebRTC support.</source>
+        <translation>این دستگاه پشتیبانی WebRTC ندارد.</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>آماده</translation>
+    </message>
+    <message>
+        <source>pipeline failed: %1</source>
+        <translation>خط لوله شکست خورد: %1</translation>
+    </message>
+    <message>
+        <source>webrtcbin is missing</source>
+        <translation>webrtcbin موجود نیست</translation>
+    </message>
+    <message>
+        <source>the microphone could not be opened</source>
+        <translation>میکروفون باز نشد</translation>
+    </message>
+    <message>
+        <source>declined on another device</source>
+        <translation>در دستگاه دیگری رد شد</translation>
+    </message>
+    <message>
+        <source>the session description could not be read</source>
+        <translation>توصیف نشست خوانده نشد</translation>
+    </message>
+    <message>
+        <source>the other side sent an unreadable session description</source>
+        <translation>طرف مقابل توصیف نشستِ ناخوانا فرستاد</translation>
+    </message>
+    <message>
+        <source>the connection was lost</source>
+        <translation>اتصال از دست رفت</translation>
+    </message>
+    <message>
+        <source>the call could not be carried on</source>
+        <translation>تماس ادامه نیافت</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>طرف مقابل شاید تماس‌ها را فقط از طریق کارساز تماس بپذیرد، و کارساز خانگی‌ات چنین کارسازی ندارد</translation>
+    </message>
+    <message>
+        <source>Calls need a call server at your homeserver, and it offers none. Classic calls, under Privacy, call without one.</source>
+        <translation>تماس‌ها به یک سرور تماس در هاست شما نیاز دارند، و این برنامه هیچ‌کدام را ارائه نمی‌دهد. تماس‌های کلاسیک، در بخش «حریم خصوصی»، بدون آن تماس می‌گیرند.</translation>
     </message>
 </context>
 <context>
@@ -988,6 +996,10 @@
     <message>
         <source>Pull down to ask the server again.</source>
         <translation>برای پرسیدن دوباره از کارساز، به پایین بکش.</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>اتصال دستگاه جدید</translation>
     </message>
 </context>
 <context>
@@ -1671,6 +1683,10 @@
     <message>
         <source>Cancel sign-in</source>
         <translation>لغو ورود</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>اتصال با دستگاهی که وارد شده است</translation>
     </message>
 </context>
 <context>
@@ -2880,6 +2896,14 @@
         <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
         <translation>روشن: با لمس واکنشی که تصویر است، فقط همان تصویر بارگیری می‌شود. خاموش: به‌صورت نماد می‌ماند و چیزی بارگیری نمی‌شود. هر تصویر درخواستی به سروری است که از آن آمده است.</translation>
     </message>
+    <message>
+        <source>Classic calls</source>
+        <translation>تماس‌های کلاسیک</translation>
+    </message>
+    <message>
+        <source>For apps that do not speak MatrixRTC, and for homeservers without a call server. Off, xmatic calls and answers only natively; a classic call does not ring here.</source>
+        <translation>برای برنامه‌هایی که از MatrixRTC پشتیبانی نمی‌کنند و برای سرورهای خانگی بدون سرور تماس. وقتی خاموش است، xmatic فقط به‌صورت بومی تماس می‌گیرد و پاسخ می‌دهد؛ تماس کلاسیک در اینجا زنگ نمی‌زند.</translation>
+    </message>
 </context>
 <context>
     <name>PushPage</name>
@@ -3044,6 +3068,116 @@
     <message>
         <source>no session description</source>
         <translation>بدون توصیف نشست</translation>
+    </message>
+</context>
+<context>
+    <name>QrLinkPage</name>
+    <message>
+        <source>Scan a code instead</source>
+        <translation>به جای آن کد را اسکن کنید</translation>
+    </message>
+    <message>
+        <source>Show a code instead</source>
+        <translation>در عوض یک کد نمایش دهید</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>لغو</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>اتصال با دستگاهی که وارد شده است</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>اتصال دستگاه جدید</translation>
+    </message>
+    <message>
+        <source>On the signed-in device, choose to link a new device and show its code, then point the camera at it.</source>
+        <translation>در دستگاهی که وارد شده‌اید، گزینهٔ اتصال دستگاه جدید را انتخاب کرده و کد آن را نمایش دهید، سپس دوربین را به سمت آن بگیرید.</translation>
+    </message>
+    <message>
+        <source>On a device that is already signed in, choose to link a new device and scan this code.</source>
+        <translation>روی دستگاهی که قبلاً وارد شده است، گزینهٔ اتصال دستگاه جدید را انتخاب کرده و این کد را اسکن کنید.</translation>
+    </message>
+    <message>
+        <source>Enter the two digits the other device shows:</source>
+        <translation>دو رقمی را که دستگاه دیگر نشان می‌دهد وارد کنید:</translation>
+    </message>
+    <message>
+        <source>Check code</source>
+        <translation>کد تأیید</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>تأیید</translation>
+    </message>
+    <message>
+        <source>Enter these two digits on the other device:</source>
+        <translation>این دو رقم را در دستگاه دیگر وارد کنید:</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device. If it asks for a code, it is %1.</source>
+        <translation>ورود به دستگاه دیگر را تأیید کنید. اگر از شما کد خواست، کد %1 است.</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device.</source>
+        <translation>ورود به دستگاه دیگر را تأیید کنید.</translation>
+    </message>
+    <message>
+        <source>Open the page</source>
+        <translation>صفحه را باز کنید</translation>
+    </message>
+    <message>
+        <source>Confirmed, go on</source>
+        <translation>تأیید شد، ادامه بده</translation>
+    </message>
+    <message>
+        <source>Bringing over the keys…</source>
+        <translation>انتقال کلیدها…</translation>
+    </message>
+    <message>
+        <source>The new device is signed in and verified.</source>
+        <translation>دستگاه جدید وارد شده و تأیید شده است.</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>انجام شد</translation>
+    </message>
+    <message>
+        <source>Start again</source>
+        <translation>از نو شروع کنید</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1), then point the camera at its code.</source>
+        <translation>در دستگاه جدید، ورود با کد QR را انتخاب کنید (در xmatic: %1)، سپس دوربین را به سمت کد آن بگیرید.</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1) and scan this code.</source>
+        <translation>در دستگاه جدید، ورود با کد QR را انتخاب کنید (در xmatic: %1) و این کد را اسکن کنید.</translation>
+    </message>
+    <message>
+        <source>Only scan a code shown by a device in your own hands. The device you link gets your account and your keys.</source>
+        <translation>فقط کدی را اسکن کنید که توسط دستگاهی که در اختیار دارید نمایش داده می‌شود. دستگاهی که لینک می‌کنید، حساب کاربری و کلیدهای شما را دریافت می‌کند.</translation>
+    </message>
+    <message>
+        <source>The code could not be drawn. Scan the other device&apos;s code instead.</source>
+        <translation>کد قابل رسم نبود. به جای آن کد دستگاه دیگر را اسکن کنید.</translation>
+    </message>
+    <message>
+        <source>Your account server %1 asks on its own page whether the new device may sign in. Confirm it there, then come back.</source>
+        <translation>سرور حساب شما %1 در صفحهٔ خود می‌پرسد که آیا دستگاه جدید می‌تواند وارد شود. آن را در آنجا تأیید کنید، سپس بازگردید.</translation>
+    </message>
+    <message>
+        <source>Show the address</source>
+        <translation>نشانی را نمایش دهید</translation>
+    </message>
+</context>
+<context>
+    <name>QrScanner</name>
+    <message>
+        <source>The camera is not available.</source>
+        <translation>دوربین در دسترس نیست.</translation>
     </message>
 </context>
 <context>
@@ -4175,6 +4309,10 @@
     <message>
         <source>Report and decline</source>
         <translation>گزارش و رد</translation>
+    </message>
+    <message>
+        <source>Classic call</source>
+        <translation>تماس کلاسیک</translation>
     </message>
 </context>
 <context>

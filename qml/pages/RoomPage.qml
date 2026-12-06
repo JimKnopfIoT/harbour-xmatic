@@ -1100,11 +1100,26 @@ Page {
 
             MenuItem {
                 text: qsTr("Call")
+                // Native calls are for direct chats; elsewhere only a classic one can ring.
                 visible: !page.invited && matrix.calls.available
                          && matrix.calls.state === "idle"
+                         && (settings.classicCalls || matrix.roomDirect)
                 onClicked: {
                     matrix.calls.placeCall(page.roomId)
                     pageStack.push(Qt.resolvedUrl("CallPage.qml"))
+                }
+            }
+
+            MenuItem {
+                text: qsTr("Classic call")
+                visible: !page.invited && matrix.calls.available
+                         && matrix.calls.state === "idle" && settings.classicCalls
+                onClicked: {
+                    matrix.calls.placeClassicCall(page.roomId)
+                    // Refused at once (no classic support here): the reason is a notification.
+                    if (matrix.calls.state !== "idle") {
+                        pageStack.push(Qt.resolvedUrl("CallPage.qml"))
+                    }
                 }
             }
 

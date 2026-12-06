@@ -644,6 +644,69 @@ pub(super) async fn start_device_login(state: &Arc<State>, id: u64, homeserver: 
     .await;
 }
 
+/// Signs this device in from one already signed in (MSC4108). Answers at once;
+/// progress comes as `qr.progress` events, the end as a session or `login.failed`.
+pub(super) async fn start_qr_login(state: &Arc<State>, id: u64, homeserver: String, scanned: Option<String>) {
+    let scanned = match scanned.as_deref().map(crate::qrlogin::parse).transpose() {
+        Ok(parsed) => parsed,
+        Err(message) => {
+            state.sink.emit(reply_error(id, message));
+            return;
+        }
+    };
+    // A code shown by a signed-in device names its homeserver; the typed one is a guess.
+    let homeserver = scanned.as_ref().and_then(crate::qrlogin::server_of).unwrap_or(homeserver);
+    let gate = state.session_gate.lock().await;
+    if let Err(message) = gate::login_entry(state.slot(), LoginKind::Start) {
+        state.sink.emit(reply_error(id, message));
+        return;
+    }
+    let (client, generation) = match fresh_login_client(state, &gate, &homeserver).await {
+        Ok(built) => built,
+        Err(message) => {
+            state.sink.emit(reply_error(id, message));
+            return;
+        }
+    };
+    let worker = state.clone();
+    spawn_login(state, &gate, id, move |answered| async move {
+        let reply = |value: Value| answer_once(&worker.sink, &answered, value);
+        if let Err(message) = require_https(&client) {
+            let gate = worker.session_gate.lock().await;
+            worker.unassign_if(&gate, generation).await;
+            drop(gate);
+            reply(reply_error(id, message));
+            return;
+        }
+        reply(reply_ok(id, json!({})));
+
+        let outcome = crate::qrlogin::login(&client, worker.sink.clone(), scanned)
+            .await
+            // The other device may have moved this one to another homeserver: https again.
+            .and_then(|()| require_https(&client));
+        let gate = worker.session_gate.lock().await;
+        if !worker.slot().holds(generation) {
+            return;
+        }
+        match outcome {
+            Ok(()) => {
+                begin_session(&worker, &gate, &client, homeserver, generation).await;
+                drop(gate);
+                let data = worker.session_data().await;
+                worker.sink.emit(event("session.changed", data));
+            }
+            Err(message) => {
+                worker.unassign_if(&gate, generation).await;
+                drop(gate);
+                worker
+                    .sink
+                    .emit(event("login.failed", json!({ "message": crate::text::scrub_ids(&message) })));
+            }
+        }
+    })
+    .await;
+}
+
 /// Writes the session to disk. A failure costs the restart, not the running
 /// session, so it is an event rather than an aborted login.
 async fn persist(state: &Arc<State>, _gate: &Gate<'_>, client: &Client, homeserver: String) {
@@ -838,7 +901,12 @@ async fn teardown(state: &Arc<State>, gate: &Gate<'_>) -> Option<Client> {
     abandon_opens(state);
     // A native call holds a client of its own and the microphone.
     crate::rtc::shutdown().await;
+    // A grant in flight holds a client clone and would export secrets after the end.
+    crate::qrlogin::cancel_grant().await;
     state.drain_commands(std::time::Duration::from_secs(3)).await;
+    // Again after the drain: a command that got the client before `Closing` may have started either.
+    crate::rtc::shutdown().await;
+    crate::qrlogin::cancel_grant().await;
     forget_subscriptions(state).await;
     if let Some(handle) = state.timeline.lock().await.take() {
         handle.close().await;

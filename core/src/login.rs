@@ -72,7 +72,7 @@ pub struct PendingLogin {
 }
 
 /// Declares what this client is and where it may be redirected to.
-fn client_metadata() -> Result<Raw<ClientMetadata>, serde_json::Error> {
+pub(crate) fn client_metadata() -> Result<Raw<ClientMetadata>, serde_json::Error> {
     let redirect_uris = vec![Url::parse(REDIRECT_URI).expect("loopback URI is well-formed")];
 
     let client_uri = Url::parse(CLIENT_URI).expect("client URI is well-formed");

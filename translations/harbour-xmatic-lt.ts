@@ -527,64 +527,20 @@
         <translation>kamera nepasileido — tęsiama be vaizdo</translation>
     </message>
     <message>
-        <source>GStreamer could not be started: %1</source>
-        <translation>Nepavyko paleisti GStreamer: %1</translation>
-    </message>
-    <message>
-        <source>This device has no WebRTC support.</source>
-        <translation>Šis įrenginys nepalaiko WebRTC.</translation>
-    </message>
-    <message>
-        <source>ready</source>
-        <translation>paruošta</translation>
-    </message>
-    <message>
-        <source>pipeline failed: %1</source>
-        <translation>konvejeris nepavyko: %1</translation>
-    </message>
-    <message>
-        <source>webrtcbin is missing</source>
-        <translation>trūksta webrtcbin</translation>
-    </message>
-    <message>
         <source>no camera — placing a voice call</source>
         <translation>nėra kameros — skambinama balsu</translation>
-    </message>
-    <message>
-        <source>the microphone could not be opened</source>
-        <translation>nepavyko atverti mikrofono</translation>
-    </message>
-    <message>
-        <source>the session description could not be read</source>
-        <translation>nepavyko perskaityti seanso aprašo</translation>
-    </message>
-    <message>
-        <source>the other side sent an unreadable session description</source>
-        <translation>kita pusė atsiuntė neįskaitomą seanso aprašą</translation>
     </message>
     <message>
         <source>the other side hung up</source>
         <translation>kita pusė padėjo ragelį</translation>
     </message>
     <message>
-        <source>the connection was lost</source>
-        <translation>ryšys nutrūko</translation>
-    </message>
-    <message>
         <source>connected</source>
         <translation>prisijungta</translation>
     </message>
     <message>
-        <source>the call could not be carried on</source>
-        <translation>skambučio nepavyko tęsti</translation>
-    </message>
-    <message>
         <source>answered on another device</source>
         <translation>atsiliepta kitame įrenginyje</translation>
-    </message>
-    <message>
-        <source>declined on another device</source>
-        <translation>atmesta kitame įrenginyje</translation>
     </message>
     <message>
         <source>connected — not end-to-end encrypted</source>
@@ -607,16 +563,68 @@
         <translation>Nepavyko užmegzti skambučio</translation>
     </message>
     <message>
-        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
-        <translation>kita pusė gal priima skambučius tik per skambučių serverį, kurio tavo serveris neteikia</translation>
-    </message>
-    <message>
         <source>no camera</source>
         <translation>nėra kameros</translation>
     </message>
     <message>
         <source>tap the camera to make it a video call</source>
         <translation>paspausk kamerą, kad skambutis taptų vaizdo skambučiu</translation>
+    </message>
+    <message>
+        <source>Calls are possible in direct chats only.</source>
+        <translation>Skambinti galima tik tiesioginiuose pokalbiuose.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked for its call server. Try again later.</source>
+        <translation>Nepavyko paklausti tavo namų serverio apie jo skambučių serverį. Bandyk vėliau.</translation>
+    </message>
+    <message>
+        <source>This device has no WebRTC support.</source>
+        <translation>Šis įrenginys nepalaiko WebRTC.</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>paruošta</translation>
+    </message>
+    <message>
+        <source>pipeline failed: %1</source>
+        <translation>konvejeris nepavyko: %1</translation>
+    </message>
+    <message>
+        <source>webrtcbin is missing</source>
+        <translation>trūksta webrtcbin</translation>
+    </message>
+    <message>
+        <source>the microphone could not be opened</source>
+        <translation>nepavyko atverti mikrofono</translation>
+    </message>
+    <message>
+        <source>declined on another device</source>
+        <translation>atmesta kitame įrenginyje</translation>
+    </message>
+    <message>
+        <source>the session description could not be read</source>
+        <translation>nepavyko perskaityti seanso aprašo</translation>
+    </message>
+    <message>
+        <source>the other side sent an unreadable session description</source>
+        <translation>kita pusė atsiuntė neįskaitomą seanso aprašą</translation>
+    </message>
+    <message>
+        <source>the connection was lost</source>
+        <translation>ryšys nutrūko</translation>
+    </message>
+    <message>
+        <source>the call could not be carried on</source>
+        <translation>skambučio nepavyko tęsti</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>kita pusė gal priima skambučius tik per skambučių serverį, kurio tavo serveris neteikia</translation>
+    </message>
+    <message>
+        <source>Calls need a call server at your homeserver, and it offers none. Classic calls, under Privacy, call without one.</source>
+        <translation>Skambučiams reikia skambučių serverio tavo namų serveryje, o jis jo neteikia. Klasikiniai skambučiai skyriuje „Privatumas“ veikia ir be jo.</translation>
     </message>
 </context>
 <context>
@@ -990,6 +998,10 @@
     <message>
         <source>Pull down to ask the server again.</source>
         <translation>Patrauk žemyn, kad dar kartą paklaustum serverio.</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Susieti naują įrenginį</translation>
     </message>
 </context>
 <context>
@@ -1675,6 +1687,10 @@
     <message>
         <source>Sign in via browser</source>
         <translation>Prisijungti per naršyklę</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Susieti su prisijungusiu įrenginiu</translation>
     </message>
 </context>
 <context>
@@ -2892,6 +2908,14 @@
         <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
         <translation>Įjungta: palietus reakciją, kuri yra paveikslėlis, įkeliamas tik tas paveikslėlis. Išjungta: lieka simbolis ir niekas neįkeliama. Kiekvienas paveikslėlis yra užklausa serveriui, iš kurio jis kilęs.</translation>
     </message>
+    <message>
+        <source>Classic calls</source>
+        <translation>Klasikiniai skambučiai</translation>
+    </message>
+    <message>
+        <source>For apps that do not speak MatrixRTC, and for homeservers without a call server. Off, xmatic calls and answers only natively; a classic call does not ring here.</source>
+        <translation>Skirta programėlėms, kurios nepalaiko „MatrixRTC“, ir namų serveriams be skambučių serverio. Išjungus „xmatic“ skambina ir atsiliepia tik natyviai, per „MatrixRTC“; klasikinis skambutis čia neskamba.</translation>
+    </message>
 </context>
 <context>
     <name>PushPage</name>
@@ -3056,6 +3080,116 @@
     <message>
         <source>no session description</source>
         <translation>nėra seanso aprašo</translation>
+    </message>
+</context>
+<context>
+    <name>QrLinkPage</name>
+    <message>
+        <source>Scan a code instead</source>
+        <translation>Nuskaityti kodą vietoj to</translation>
+    </message>
+    <message>
+        <source>Show a code instead</source>
+        <translation>Rodyti kodą vietoj to</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atšaukti</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Susieti su prisijungusiu įrenginiu</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Susieti naują įrenginį</translation>
+    </message>
+    <message>
+        <source>On the signed-in device, choose to link a new device and show its code, then point the camera at it.</source>
+        <translation>Prisijungusiame įrenginyje pasirink naujo įrenginio susiejimą ir parodyk jo kodą, tada nukreipk kamerą į jį.</translation>
+    </message>
+    <message>
+        <source>On a device that is already signed in, choose to link a new device and scan this code.</source>
+        <translation>Įrenginyje, kuriame jau esi prisijungęs, pasirink naujo įrenginio susiejimą ir nuskaityk šį kodą.</translation>
+    </message>
+    <message>
+        <source>Enter the two digits the other device shows:</source>
+        <translation>Įvesk du skaitmenis, kuriuos rodo kitas įrenginys:</translation>
+    </message>
+    <message>
+        <source>Check code</source>
+        <translation>Patikrinimo kodas</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Patvirtinti</translation>
+    </message>
+    <message>
+        <source>Enter these two digits on the other device:</source>
+        <translation>Įvesk šiuos du skaitmenis kitame įrenginyje:</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device. If it asks for a code, it is %1.</source>
+        <translation>Patvirtink prisijungimą kitame įrenginyje. Jei jis paprašys kodo, tai %1.</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device.</source>
+        <translation>Patvirtink prisijungimą kitame įrenginyje.</translation>
+    </message>
+    <message>
+        <source>Open the page</source>
+        <translation>Atidaryti puslapį</translation>
+    </message>
+    <message>
+        <source>Confirmed, go on</source>
+        <translation>Patvirtinta, tęsti</translation>
+    </message>
+    <message>
+        <source>Bringing over the keys…</source>
+        <translation>Raktų perkėlimas…</translation>
+    </message>
+    <message>
+        <source>The new device is signed in and verified.</source>
+        <translation>Naujasis įrenginys prisijungęs ir patvirtintas.</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Baigta</translation>
+    </message>
+    <message>
+        <source>Start again</source>
+        <translation>Pradėti iš naujo</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1), then point the camera at its code.</source>
+        <translation>Naujajame įrenginyje pasirink prisijungimą QR kodu (programoje „xmatic“: %1), tada nukreipk kamerą į jo kodą.</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1) and scan this code.</source>
+        <translation>Naujajame įrenginyje pasirink prisijungimą QR kodu (programoje „xmatic“: %1) ir nuskaityk šį kodą.</translation>
+    </message>
+    <message>
+        <source>Only scan a code shown by a device in your own hands. The device you link gets your account and your keys.</source>
+        <translation>Nuskaityk tik kodą, kurį rodo įrenginys tavo paties rankose. Susietas įrenginys gauna tavo paskyrą ir raktus.</translation>
+    </message>
+    <message>
+        <source>The code could not be drawn. Scan the other device&apos;s code instead.</source>
+        <translation>Kodo nepavyko nupiešti. Vietoj to nuskaityk kito įrenginio kodą.</translation>
+    </message>
+    <message>
+        <source>Your account server %1 asks on its own page whether the new device may sign in. Confirm it there, then come back.</source>
+        <translation>Tavo paskyros serveris %1 savo puslapyje klausia, ar naujasis įrenginys gali prisijungti. Patvirtink tai ten ir grįžk atgal.</translation>
+    </message>
+    <message>
+        <source>Show the address</source>
+        <translation>Rodyti adresą</translation>
+    </message>
+</context>
+<context>
+    <name>QrScanner</name>
+    <message>
+        <source>The camera is not available.</source>
+        <translation>Kamera nepasiekiama.</translation>
     </message>
 </context>
 <context>
@@ -4046,11 +4180,11 @@
     </message>
     <message>
         <source>Tap to open the new room</source>
-        <translation>Palieskite, kad atvertum naują kambarį</translation>
+        <translation>Paliesk, kad atvertum naują kambarį</translation>
     </message>
     <message>
         <source>Tap to join the new room</source>
-        <translation>Palieskite, kad prisijungtum prie naujo kambario</translation>
+        <translation>Paliesk, kad prisijungtum prie naujo kambario</translation>
     </message>
     <message numerus="yes">
         <source>%n pinned message(s)</source>
@@ -4199,6 +4333,10 @@
     <message>
         <source>Report and decline</source>
         <translation>Pranešti ir atmesti</translation>
+    </message>
+    <message>
+        <source>Classic call</source>
+        <translation>Klasikinis skambutis</translation>
     </message>
 </context>
 <context>

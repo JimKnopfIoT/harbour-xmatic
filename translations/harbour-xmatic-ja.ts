@@ -525,64 +525,20 @@
         <translation>カメラが起動しませんでした - 映像なしで続けます</translation>
     </message>
     <message>
-        <source>GStreamer could not be started: %1</source>
-        <translation>GStreamer を起動できませんでした: %1</translation>
-    </message>
-    <message>
-        <source>This device has no WebRTC support.</source>
-        <translation>このデバイスは WebRTC に対応していません。</translation>
-    </message>
-    <message>
-        <source>ready</source>
-        <translation>準備完了</translation>
-    </message>
-    <message>
-        <source>pipeline failed: %1</source>
-        <translation>パイプラインが失敗しました: %1</translation>
-    </message>
-    <message>
-        <source>webrtcbin is missing</source>
-        <translation>webrtcbin がありません</translation>
-    </message>
-    <message>
         <source>no camera — placing a voice call</source>
         <translation>カメラがありません - 音声通話にします</translation>
-    </message>
-    <message>
-        <source>the microphone could not be opened</source>
-        <translation>マイクを開けませんでした</translation>
-    </message>
-    <message>
-        <source>the session description could not be read</source>
-        <translation>セッション記述を読み取れませんでした</translation>
-    </message>
-    <message>
-        <source>the other side sent an unreadable session description</source>
-        <translation>相手から読み取れないセッション記述が届きました</translation>
     </message>
     <message>
         <source>the other side hung up</source>
         <translation>相手が通話を終了しました</translation>
     </message>
     <message>
-        <source>the connection was lost</source>
-        <translation>接続が切れました</translation>
-    </message>
-    <message>
         <source>connected</source>
         <translation>接続しました</translation>
     </message>
     <message>
-        <source>the call could not be carried on</source>
-        <translation>通話を続けられませんでした</translation>
-    </message>
-    <message>
         <source>answered on another device</source>
         <translation>別の端末で応答しました</translation>
-    </message>
-    <message>
-        <source>declined on another device</source>
-        <translation>別のデバイスで拒否されました</translation>
     </message>
     <message>
         <source>connected — not end-to-end encrypted</source>
@@ -605,16 +561,68 @@
         <translation>通話を接続できませんでした</translation>
     </message>
     <message>
-        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
-        <translation>相手は通話サーバー経由でしか通話を受けられない可能性がありますが、あなたのホームサーバーは通話サーバーを提供していません</translation>
-    </message>
-    <message>
         <source>no camera</source>
         <translation>カメラなし</translation>
     </message>
     <message>
         <source>tap the camera to make it a video call</source>
         <translation>カメラをタップするとビデオ通話になります</translation>
+    </message>
+    <message>
+        <source>Calls are possible in direct chats only.</source>
+        <translation>通話はダイレクトチャットでのみ可能です。</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked for its call server. Try again later.</source>
+        <translation>ホームサーバーにコールサーバーを問い合わせることができませんでした。後でもう一度試してください。</translation>
+    </message>
+    <message>
+        <source>This device has no WebRTC support.</source>
+        <translation>このデバイスは WebRTC に対応していません。</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>準備完了</translation>
+    </message>
+    <message>
+        <source>pipeline failed: %1</source>
+        <translation>パイプラインが失敗しました: %1</translation>
+    </message>
+    <message>
+        <source>webrtcbin is missing</source>
+        <translation>webrtcbin がありません</translation>
+    </message>
+    <message>
+        <source>the microphone could not be opened</source>
+        <translation>マイクを開けませんでした</translation>
+    </message>
+    <message>
+        <source>declined on another device</source>
+        <translation>別のデバイスで拒否されました</translation>
+    </message>
+    <message>
+        <source>the session description could not be read</source>
+        <translation>セッション記述を読み取れませんでした</translation>
+    </message>
+    <message>
+        <source>the other side sent an unreadable session description</source>
+        <translation>相手から読み取れないセッション記述が届きました</translation>
+    </message>
+    <message>
+        <source>the connection was lost</source>
+        <translation>接続が切れました</translation>
+    </message>
+    <message>
+        <source>the call could not be carried on</source>
+        <translation>通話を続けられませんでした</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>相手は通話サーバー経由でしか通話を受けられない可能性がありますが、あなたのホームサーバーは通話サーバーを提供していません</translation>
+    </message>
+    <message>
+        <source>Calls need a call server at your homeserver, and it offers none. Classic calls, under Privacy, call without one.</source>
+        <translation>通話にはホームサーバー上のコールサーバーが必要だが、本サーバーでは提供されていない。「プライバシー」内の「クラシック通話」では、コールサーバーなしで通話できる。</translation>
     </message>
 </context>
 <context>
@@ -988,6 +996,10 @@
     <message>
         <source>Pull down to ask the server again.</source>
         <translation>引き下ろすとサーバーにもう一度問い合わせます。</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>新しいデバイスを連携する</translation>
     </message>
 </context>
 <context>
@@ -1671,6 +1683,10 @@
     <message>
         <source>Cancel sign-in</source>
         <translation>サインインを中止</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>ログイン済みのデバイスと連携する</translation>
     </message>
 </context>
 <context>
@@ -2880,6 +2896,14 @@
         <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
         <translation>オン：画像のリアクションをタップすると、その画像だけを読み込みます。オフ：記号のままで、何も読み込みません。画像ごとに、その送信元のサーバーへリクエストが送られます。</translation>
     </message>
+    <message>
+        <source>Classic calls</source>
+        <translation>クラシック通話</translation>
+    </message>
+    <message>
+        <source>For apps that do not speak MatrixRTC, and for homeservers without a call server. Off, xmatic calls and answers only natively; a classic call does not ring here.</source>
+        <translation>MatrixRTCに対応していないアプリや、コールサーバーを持たないホームサーバーの場合。オフにすると、xmaticはネイティブでの通話・着信のみに対応する。クラシックコールはここで着信音は鳴らない。</translation>
+    </message>
 </context>
 <context>
     <name>PushPage</name>
@@ -3044,6 +3068,116 @@
     <message>
         <source>no session description</source>
         <translation>セッション記述がありません</translation>
+    </message>
+</context>
+<context>
+    <name>QrLinkPage</name>
+    <message>
+        <source>Scan a code instead</source>
+        <translation>代わりにコードをスキャンする</translation>
+    </message>
+    <message>
+        <source>Show a code instead</source>
+        <translation>代わりにコードを表示する</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>ログイン済みのデバイスと連携する</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>新しいデバイスを連携する</translation>
+    </message>
+    <message>
+        <source>On the signed-in device, choose to link a new device and show its code, then point the camera at it.</source>
+        <translation>ログイン済みの端末で、新しい端末を連携するオプションを選択してコードを表示し、カメラをそのコードに向ける。</translation>
+    </message>
+    <message>
+        <source>On a device that is already signed in, choose to link a new device and scan this code.</source>
+        <translation>すでにログイン済みの端末で、新しい端末を連携するオプションを選択し、このコードをスキャンする。</translation>
+    </message>
+    <message>
+        <source>Enter the two digits the other device shows:</source>
+        <translation>もう一方のデバイスに表示されている2桁の数字を入力してください：</translation>
+    </message>
+    <message>
+        <source>Check code</source>
+        <translation>確認コード</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>確認</translation>
+    </message>
+    <message>
+        <source>Enter these two digits on the other device:</source>
+        <translation>もう一方のデバイスで、この2桁の数字を入力する：</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device. If it asks for a code, it is %1.</source>
+        <translation>もう一方のデバイスでサインインを確認する。コードの入力を求められた場合は、%1である。</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device.</source>
+        <translation>もう一方のデバイスでサインインを確認する。</translation>
+    </message>
+    <message>
+        <source>Open the page</source>
+        <translation>ページを開く</translation>
+    </message>
+    <message>
+        <source>Confirmed, go on</source>
+        <translation>確認済み、続けて</translation>
+    </message>
+    <message>
+        <source>Bringing over the keys…</source>
+        <translation>鍵を引き継ぐ…</translation>
+    </message>
+    <message>
+        <source>The new device is signed in and verified.</source>
+        <translation>新しいデバイスのログインと認証が完了した。</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>完了</translation>
+    </message>
+    <message>
+        <source>Start again</source>
+        <translation>最初からやり直す</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1), then point the camera at its code.</source>
+        <translation>新しいデバイスで、QRコードによるサインインを選択し（xmatic内：%1）、カメラをそのコードに向ける。</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1) and scan this code.</source>
+        <translation>新しいデバイスで、QRコードによるサインインを選択し（xmatic内：%1）、このコードをスキャンする。</translation>
+    </message>
+    <message>
+        <source>Only scan a code shown by a device in your own hands. The device you link gets your account and your keys.</source>
+        <translation>手元にあるデバイスが表示するコードのみをスキャンすること。連携するデバイスはアカウントと鍵を取得する。</translation>
+    </message>
+    <message>
+        <source>The code could not be drawn. Scan the other device&apos;s code instead.</source>
+        <translation>コードを描画できなかった。代わりに、もう一方のデバイスのコードをスキャンする。</translation>
+    </message>
+    <message>
+        <source>Your account server %1 asks on its own page whether the new device may sign in. Confirm it there, then come back.</source>
+        <translation>アカウントサーバー%1は、独自のページで新しいデバイスのログインを許可するかどうかを尋ねてくる。そこで確認してから、このページに戻ってくる。</translation>
+    </message>
+    <message>
+        <source>Show the address</source>
+        <translation>アドレスを表示する</translation>
+    </message>
+</context>
+<context>
+    <name>QrScanner</name>
+    <message>
+        <source>The camera is not available.</source>
+        <translation>カメラは利用できない。</translation>
     </message>
 </context>
 <context>
@@ -4175,6 +4309,10 @@
     <message>
         <source>Report and decline</source>
         <translation>報告して断る</translation>
+    </message>
+    <message>
+        <source>Classic call</source>
+        <translation>クラシック通話</translation>
     </message>
 </context>
 <context>

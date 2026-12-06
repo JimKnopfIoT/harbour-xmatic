@@ -132,15 +132,17 @@ pub(super) async fn open_timeline(
     let (marker, fallback_marker) = timeline::own_read_marker(&client, &room_id).await;
     // Permissions and the two-party peer, read before the timeline lock: store
     // reads under that lock froze every room switch once.
-    let (permissions, direct_peer) = match matrix_sdk::ruma::RoomId::parse(&room_id)
+    let (permissions, direct_peer, direct) = match matrix_sdk::ruma::RoomId::parse(&room_id)
         .ok()
         .and_then(|parsed| client.get_room(&parsed))
     {
         Some(room) => (
             members::room_permissions(&client, &room).await,
             members::direct_peer(&client, &room).await,
+            // The rule a native call is placed by (rtc::pick), encrypted or not.
+            room.is_direct().await.unwrap_or(false) && room.active_members_count() <= 2,
         ),
-        None => (json!({}), None),
+        None => (json!({}), None, false),
     };
     let opened = json!({
         "open": true,
@@ -149,6 +151,7 @@ pub(super) async fn open_timeline(
         "rebuilt": true,
         "can": permissions,
         "directWith": direct_peer,
+        "direct": direct,
     });
 
     {

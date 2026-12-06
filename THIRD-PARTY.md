@@ -1,7 +1,7 @@
 # Third-party notices
 
 harbour-xmatic itself is AGPL-3.0-or-later (see `LICENSE`). The application
-binary links a static Rust library that compiles 638 further crates into
+binary links a static Rust library that compiles 644 further crates into
 it, and it bundles SQLite. Their terms are listed here because a binary
 that carries them has to carry their notices too.
 
@@ -38,43 +38,40 @@ file of theirs has been changed for this project.
 SQLite is compiled from bundled sources (`libsqlite3-sys`) instead of
 linking the device's library. SQLite itself is in the public domain.
 
-## Echo canceller (C++)
+## libwebrtc
 
-Calls cancel the echo with two C++ libraries, built from their sources by
-`scripts/build-aec.sh` and linked statically:
-
-- webrtc-audio-processing 2.1 (the WebRTC audio processing module, packaged
-  by the PulseAudio project) — BSD-3-Clause, with the WebRTC patent grant.
-  It carries, and the binary contains:
-  - PFFFT (Julien Pommier, after FFTPACK by NCAR) — FFTPACK-style BSD licence
-  - RNNoise weights (Xiph.Org, Mozilla) — BSD-3-Clause
-  - Ooura FFT (Takuya Ooura) — free use, attribution on modification
-  - `spl_sqrt_floor` — public domain
-- Abseil C++ 20240722.0 — Apache-2.0
-
-The licence texts ship under `licenses/` in the package.
-
-## libwebrtc (aarch64 only)
-
-Native MatrixRTC calls link the WebRTC library statically, prebuilt by the
-LiveKit project (release tag `webrtc-a545de4` on
-`https://github.com/livekit/rust-sdks/releases`, `linux-arm64`, Chromium/WebRTC
-milestone M150). `scripts/build-core.sh` fetches it, checks it against a pinned
-SHA-256 and hands it to the `webrtc-sys` crate:
+Calls link the WebRTC library statically. It is built for this project, on
+aarch64 and armv7hl, from LiveKit's WebRTC fork
+(`https://github.com/webrtc-sdk/webrtc`, branch `m150_release`, commit
+`a545de4`, Chromium/WebRTC milestone M150) by the scripts in the `libwebrtc`
+directory of `webrtc-sys` 0.3.51 (`https://crates.io/crates/webrtc-sys/0.3.51`),
+extended by an `--arch arm` case (ARMv7-A, hard float, NEON) that changes build
+flags only; both architectures are built without X11 and PipeWire. The
+scripts are carried in `scripts/webrtc/`; nothing prebuilt is linked.
 
 - WebRTC — BSD-3-Clause, with the WebRTC patent grant. It embeds Chromium's
   libc++/libc++abi (Apache-2.0 WITH LLVM-exception), BoringSSL (OpenSSL/ISC),
-  libvpx, libaom, dav1d, libyuv, libjpeg-turbo, OpenH264, Opus, abseil and
-  others under permissive licences, and **FFmpeg under LGPL-2.1** (with H.264
-  and HEVC decoders). All of them are listed with their texts in
-  `licenses/libwebrtc-LICENSE.md`.
+  libvpx, libaom, dav1d, libyuv, libjpeg-turbo, OpenH264, Opus, abseil, the
+  audio processing module that cancels the echo, and others under permissive
+  licences, and **FFmpeg under LGPL-2.1** (with H.264 and HEVC decoders). All
+  of them are listed with their texts in `licenses/libwebrtc-LICENSE.md`.
 
-Corresponding source of this build: LiveKit's WebRTC fork,
-`https://github.com/webrtc-sdk/webrtc`, branch `m150_release`, built by the
-scripts in the `libwebrtc` directory of `webrtc-sys` 0.3.51
-(`https://crates.io/crates/webrtc-sys/0.3.51`). Nothing of it has been changed
-for this project. harbour-xmatic's own source is complete, so the binary can be
+Changed for this project: security fixes that landed upstream after the
+fork's commit are applied on top, to WebRTC, libvpx and libyuv, as the
+patches in `scripts/webrtc/patches/security/` (each names its upstream commit
+and reason). The source that is built is therefore the fork's commit plus
+LiveKit's own patches from its build scripts plus those patches. harbour-xmatic's own source is complete, so the binary can be
 relinked against a modified library by rebuilding it.
+
+## webrtc-sys, vendored
+
+The `webrtc-sys` crate 0.3.51 (LiveKit, Apache-2.0) is carried in
+`core/vendor/webrtc-sys` with changes of this project: `build.rs` knows the
+armv7hl sysroot and triple, lazy-loads no desktop-capture libraries and is
+rebuilt whenever `libwebrtc.a` changes; `src/desktop_capturer.cpp` never
+creates a capturer (libwebrtc is built without X11 and PipeWire), and
+`include/livekit/desktop_capturer.h` reads a rectangle's corner through the
+accessor this libwebrtc has. The crate's `NOTICE.md` ships with the package.
 
 ## Copyleft components (AGPL-3.0)
 
@@ -83,7 +80,7 @@ relinked against a modified library by rebuilding it.
   commercial licence from Element). Their source is published at the git
   address and commit in the table below; harbour-xmatic is AGPL-3.0-or-later
   and its own source is published, which meets the licence's terms. Because
-  these are "only", the combined aarch64 binary is in effect AGPL-3.0-only.
+  these are "only", the combined binary is in effect AGPL-3.0-only.
 
 ## All linked crates
 
@@ -266,6 +263,9 @@ relinked against a modified library by rebuilding it.
 | futures-task | 0.3.34 | MIT OR Apache-2.0 |
 | futures-util | 0.3.34 | MIT OR Apache-2.0 |
 | fuzzy-matcher | 0.3.7 | MIT |
+| g2gen | 1.2.2 | MIT/Apache-2.0 |
+| g2p | 1.2.2 | MIT/Apache-2.0 |
+| g2poly | 1.2.2 | MIT/Apache-2.0 |
 | generator | 0.8.9 | MIT/Apache-2.0 |
 | generic-array | 0.14.7 | MIT |
 | getrandom | 0.2.17 | MIT OR Apache-2.0 |
@@ -388,6 +388,7 @@ relinked against a modified library by rebuilding it.
 | matrix-sdk-common | 0.20.0 | Apache-2.0 |
 | matrix-sdk-crypto | 0.20.0 | Apache-2.0 |
 | matrix-sdk-indexeddb | 0.20.0 | Apache-2.0 |
+| matrix-sdk-qrcode | 0.20.0 | Apache-2.0 |
 | matrix-sdk-search | 0.20.0 | Apache-2.0 |
 | matrix-sdk-sqlite | 0.20.0 | Apache-2.0 |
 | matrix-sdk-store-encryption | 0.20.0 | Apache-2.0 |
@@ -473,6 +474,7 @@ relinked against a modified library by rebuilding it.
 | prost-build | 0.14.4 | Apache-2.0 |
 | prost-derive | 0.14.4 | Apache-2.0 |
 | prost-types | 0.14.4 | Apache-2.0 |
+| qrcode | 0.14.1 | MIT OR Apache-2.0 |
 | quinn | 0.11.11 | MIT OR Apache-2.0 |
 | quinn-proto | 0.11.19 | MIT OR Apache-2.0 |
 | quinn-udp | 0.5.16 | MIT OR Apache-2.0 |
@@ -503,6 +505,7 @@ relinked against a modified library by rebuilding it.
 | ring | 0.17.14 | Apache-2.0 AND ISC |
 | rmp | 0.8.15 | MIT |
 | rmp-serde | 1.3.1 | MIT |
+| rqrr | 0.11.0 | (MIT OR Apache-2.0) AND ISC |
 | rtrb | 0.3.6 | MIT OR Apache-2.0 |
 | ruma | 0.18.0 | MIT |
 | ruma-client-api | 0.26.0 | MIT |
@@ -662,7 +665,7 @@ relinked against a modified library by rebuilding it.
 | webpki-root-certs | 1.0.10 | CDLA-Permissive-2.0 |
 | webpki-roots | 0.26.11 | CDLA-Permissive-2.0 |
 | webpki-roots | 1.0.12 | CDLA-Permissive-2.0 |
-| webrtc-sys | 0.3.51 | Apache-2.0 |
+| webrtc-sys | 0.3.51 | Apache-2.0 (vendored with changes: core/vendor/webrtc-sys) |
 | webrtc-sys-build | 0.3.21 | Apache-2.0 |
 | wide | 0.7.33 | Zlib OR Apache-2.0 OR MIT |
 | wildmatch | 2.6.1 | MIT |

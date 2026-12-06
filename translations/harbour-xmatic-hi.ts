@@ -656,130 +656,142 @@
         <translation>कैमरा शुरू नहीं हुआ — वीडियो के बिना जारी</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="466"/>
-        <source>GStreamer could not be started: %1</source>
-        <translation>GStreamer शुरू नहीं हो सका: %1</translation>
-    </message>
-    <message>
-        <location filename="../src/callengine.cpp" line="476"/>
+        <location filename="../src/callengine.cpp" line="872"/>
+        <location filename="../src/nativecall.cpp" line="91"/>
         <source>This device has no WebRTC support.</source>
         <translation>इस उपकरण में WebRTC समर्थन नहीं है।</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="482"/>
+        <location filename="../src/callengine.cpp" line="467"/>
         <source>ready</source>
         <translation>तैयार</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="672"/>
-        <location filename="../src/callengine.cpp" line="2281"/>
+        <location filename="../src/callengine.cpp" line="675"/>
+        <location filename="../src/callengine.cpp" line="2307"/>
         <source>pipeline failed: %1</source>
         <translation>पाइपलाइन विफल: %1</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="693"/>
+        <location filename="../src/callengine.cpp" line="696"/>
         <source>webrtcbin is missing</source>
         <translation>webrtcbin मौजूद नहीं है</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="877"/>
+        <location filename="../src/callengine.cpp" line="894"/>
         <source>no camera — placing a voice call</source>
         <translation>कैमरा नहीं — वॉइस कॉल की जा रही है</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="915"/>
-        <location filename="../src/callengine.cpp" line="1063"/>
+        <location filename="../src/callengine.cpp" line="936"/>
+        <location filename="../src/callengine.cpp" line="1089"/>
         <source>the microphone could not be opened</source>
         <translation>माइक्रोफ़ोन नहीं खोला जा सका</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="1098"/>
-        <location filename="../src/callengine.cpp" line="1115"/>
-        <location filename="../src/nativecall.cpp" line="345"/>
+        <location filename="../src/callengine.cpp" line="1124"/>
+        <location filename="../src/callengine.cpp" line="1141"/>
+        <location filename="../src/nativecall.cpp" line="342"/>
         <source>answered on another device</source>
         <translation>दूसरे उपकरण पर उत्तर दिया गया</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="1098"/>
+        <location filename="../src/callengine.cpp" line="1124"/>
+        <location filename="../src/nativecall.cpp" line="323"/>
         <source>declined on another device</source>
         <translation>दूसरे डिवाइस पर अस्वीकार किया गया</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="1199"/>
+        <location filename="../src/callengine.cpp" line="1225"/>
         <source>the session description could not be read</source>
         <translation>सत्र विवरण पढ़ा नहीं जा सका</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="1209"/>
+        <location filename="../src/callengine.cpp" line="1235"/>
         <source>the other side sent an unreadable session description</source>
         <translation>दूसरी ओर से आया सत्र विवरण पढ़ा नहीं जा सका</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="1353"/>
-        <location filename="../src/nativecall.cpp" line="287"/>
-        <location filename="../src/nativecall.cpp" line="341"/>
+        <location filename="../src/callengine.cpp" line="1379"/>
+        <location filename="../src/nativecall.cpp" line="311"/>
+        <location filename="../src/nativecall.cpp" line="338"/>
         <source>the other side hung up</source>
         <translation>दूसरी ओर से कॉल काट दी गई</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="2178"/>
-        <location filename="../src/callengine.cpp" line="2179"/>
+        <location filename="../src/callengine.cpp" line="2204"/>
+        <location filename="../src/callengine.cpp" line="2205"/>
         <source>the connection was lost</source>
-        <translation>कनेक्शन टूट गया</translation>
+        <translation>कनेक्शन खो गया</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="2216"/>
-        <location filename="../src/nativecall.cpp" line="276"/>
+        <location filename="../src/callengine.cpp" line="2242"/>
+        <location filename="../src/nativecall.cpp" line="300"/>
         <source>connected</source>
         <translation>जुड़ गया</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="2280"/>
+        <location filename="../src/callengine.cpp" line="2306"/>
         <source>the call could not be carried on</source>
-        <translation>कॉल जारी नहीं रखी जा सकी</translation>
+        <translation>कॉल नहीं हो सकी</translation>
     </message>
     <message>
-        <location filename="../src/nativecall.cpp" line="46"/>
+        <location filename="../src/nativecall.cpp" line="45"/>
         <source>tap the camera to make it a video call</source>
         <translation>वीडियो कॉल के लिए कैमरा पर टैप करो</translation>
     </message>
     <message>
         <location filename="../src/nativecall.cpp" line="56"/>
-        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
-        <translation>दूसरी तरफ़ शायद केवल कॉल सर्वर के ज़रिए कॉल लेती है, जो तुम्हारा होमसर्वर नहीं देता</translation>
+        <source>Calls are possible in direct chats only.</source>
+        <translation>कॉल केवल डायरेक्ट चैट्स में ही संभव हैं।</translation>
     </message>
     <message>
-        <location filename="../src/nativecall.cpp" line="276"/>
+        <location filename="../src/nativecall.cpp" line="58"/>
+        <source>Calls need a call server at your homeserver, and it offers none. Classic calls, under Privacy, call without one.</source>
+        <translation>कॉल्स के लिए आपके होमसर्वर पर एक कॉल सर्वर की आवश्यकता होती है, और यह कोई भी प्रदान नहीं करता है। प्राइवेसी के अंतर्गत क्लासिक कॉल्स, एक के बिना कॉल करती हैं।</translation>
+    </message>
+    <message>
+        <location filename="../src/nativecall.cpp" line="60"/>
+        <source>Your homeserver could not be asked for its call server. Try again later.</source>
+        <translation>आपके होमसर्वर से उसका कॉल सर्वर नहीं पूछा जा सका। बाद में फिर से प्रयास करें।</translation>
+    </message>
+    <message>
+        <location filename="../src/nativecall.cpp" line="67"/>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>दूसरी ओर केवल कॉल सर्वर के माध्यम से ही कॉल स्वीकार कर सकती है, जो आपका होम सर्वर प्रदान नहीं करता</translation>
+    </message>
+    <message>
+        <location filename="../src/nativecall.cpp" line="300"/>
         <source>connected — not end-to-end encrypted</source>
         <translation>कनेक्टेड — एंड-टू-एंड एन्क्रिप्टेड नहीं</translation>
     </message>
     <message>
-        <location filename="../src/nativecall.cpp" line="279"/>
+        <location filename="../src/nativecall.cpp" line="303"/>
         <source>ringing</source>
         <translation>घंटी बज रही है</translation>
     </message>
     <message>
-        <location filename="../src/nativecall.cpp" line="283"/>
+        <location filename="../src/nativecall.cpp" line="307"/>
         <source>declined</source>
         <translation>अस्वीकृत</translation>
     </message>
     <message>
-        <location filename="../src/callengine.cpp" line="922"/>
-        <location filename="../src/nativecall.cpp" line="285"/>
+        <location filename="../src/callengine.cpp" line="943"/>
+        <location filename="../src/nativecall.cpp" line="309"/>
         <source>no answer</source>
         <translation>कोई उत्तर नहीं</translation>
     </message>
     <message>
-        <location filename="../src/nativecall.cpp" line="289"/>
-        <location filename="../src/nativecall.cpp" line="357"/>
+        <location filename="../src/nativecall.cpp" line="313"/>
+        <location filename="../src/nativecall.cpp" line="354"/>
         <source>the call could not be connected</source>
         <translation>कॉल जुड़ नहीं सकी</translation>
     </message>
     <message>
-        <location filename="../src/nativecall.cpp" line="368"/>
-        <location filename="../src/nativecall.cpp" line="383"/>
-        <location filename="../src/nativecall.cpp" line="396"/>
-        <location filename="../src/nativecall.cpp" line="415"/>
+        <location filename="../src/nativecall.cpp" line="365"/>
+        <location filename="../src/nativecall.cpp" line="380"/>
+        <location filename="../src/nativecall.cpp" line="393"/>
+        <location filename="../src/nativecall.cpp" line="412"/>
         <source>no camera</source>
         <translation>कोई कैमरा नहीं</translation>
     </message>
@@ -1222,26 +1234,31 @@
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml" line="95"/>
+        <source>Link a new device</source>
+        <translation>एक नया डिवाइस लिंक करें</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml" line="100"/>
         <source>Refresh</source>
         <translation>ताज़ा करें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DevicesPage.qml" line="133"/>
+        <location filename="../qml/pages/DevicesPage.qml" line="138"/>
         <source>This device</source>
         <translation>यह उपकरण</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DevicesPage.qml" line="150"/>
+        <location filename="../qml/pages/DevicesPage.qml" line="155"/>
         <source>Sign out this device</source>
         <translation>इस उपकरण को साइन आउट करें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DevicesPage.qml" line="159"/>
+        <location filename="../qml/pages/DevicesPage.qml" line="164"/>
         <source>No devices listed</source>
         <translation>कोई उपकरण सूचीबद्ध नहीं</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DevicesPage.qml" line="160"/>
+        <location filename="../qml/pages/DevicesPage.qml" line="165"/>
         <source>Pull down to ask the server again.</source>
         <translation>सर्वर से फिर पूछने के लिए नीचे खींचो।</translation>
     </message>
@@ -2029,7 +2046,7 @@
         <translation>पासवर्ड</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LoginPage.qml" line="142"/>
+        <location filename="../qml/pages/LoginPage.qml" line="155"/>
         <source>Create account</source>
         <translation>खाता बनाएँ</translation>
     </message>
@@ -2049,52 +2066,57 @@
         <translation>ब्राउज़र से साइन इन करें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LoginPage.qml" line="162"/>
+        <location filename="../qml/pages/LoginPage.qml" line="141"/>
+        <source>Link with a signed-in device</source>
+        <translation>साइन-इन किए गए डिवाइस से लिंक करें</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LoginPage.qml" line="175"/>
         <source>Finish signing in in the browser, then come back.</source>
         <translation>ब्राउज़र में साइन इन पूरा करो, फिर यहाँ लौटो।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LoginPage.qml" line="173"/>
+        <location filename="../qml/pages/LoginPage.qml" line="186"/>
         <source>Open this address on any other device and sign in there:</source>
         <translation>यह पता किसी भी दूसरे उपकरण पर खोलो और वहाँ साइन इन करो:</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LoginPage.qml" line="206"/>
+        <location filename="../qml/pages/LoginPage.qml" line="219"/>
         <source>This page signs in by itself as soon as the login is approved there.</source>
         <translation>वहाँ लॉगिन स्वीकृत होते ही यह पृष्ठ अपने आप साइन इन कर लेता है।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LoginPage.qml" line="223"/>
+        <location filename="../qml/pages/LoginPage.qml" line="236"/>
         <source>Your password is entered on the homeserver&apos;s own page and never reaches this app.</source>
         <translation>तुम्हारा पासवर्ड होमसर्वर के अपने पृष्ठ पर डाला जाता है और इस ऐप तक कभी नहीं पहुँचता।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LoginPage.qml" line="233"/>
+        <location filename="../qml/pages/LoginPage.qml" line="246"/>
         <source>This server uses the classic password sign-in. The password is sent only to this server and is never saved on the device.</source>
         <translation>यह सर्वर पारंपरिक पासवर्ड साइन इन का उपयोग करता है। पासवर्ड केवल इसी सर्वर को भेजा जाता है और उपकरण पर कभी सहेजा नहीं जाता।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LoginPage.qml" line="250"/>
+        <location filename="../qml/pages/LoginPage.qml" line="263"/>
         <source>Sign-in did not work</source>
         <translation>साइन इन नहीं हो सका</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LoginPage.qml" line="275"/>
+        <location filename="../qml/pages/LoginPage.qml" line="288"/>
         <source>This is the server&apos;s own web sign-in. Your password is not wrong — the app cannot use this method yet.</source>
         <translation>यह सर्वर का अपना वेब साइन इन है। तुम्हारा पासवर्ड गलत नहीं है — यह ऐप अभी यह तरीका नहीं कर सकता।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LoginPage.qml" line="278"/>
+        <location filename="../qml/pages/LoginPage.qml" line="291"/>
         <source>Check the server address and your connection.</source>
         <translation>सर्वर का पता और अपना कनेक्शन जाँचो।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LoginPage.qml" line="281"/>
+        <location filename="../qml/pages/LoginPage.qml" line="294"/>
         <source>The server expects a sign-in this app does not implement.</source>
         <translation>सर्वर ऐसा साइन इन चाहता है जो यह ऐप नहीं करता।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/LoginPage.qml" line="291"/>
+        <location filename="../qml/pages/LoginPage.qml" line="304"/>
         <source>Cancel sign-in</source>
         <translation>साइन इन रद्द करें</translation>
     </message>
@@ -2135,33 +2157,34 @@
         <translation>प्रोटोकॉल कोर शुरू नहीं हो सका।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="350"/>
+        <location filename="../src/matrixbridge.cpp" line="357"/>
         <source>Another app has set up cross-signing for this account meanwhile. Verify this device from there.</source>
         <translation>इस बीच किसी दूसरे ऐप ने इस खाते के लिए क्रॉस-साइनिंग सेट कर दी है। इस डिवाइस को वहीं से सत्यापित करो।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="650"/>
-        <location filename="../src/matrixbridge.cpp" line="681"/>
+        <location filename="../src/matrixbridge.cpp" line="660"/>
+        <location filename="../src/matrixbridge.cpp" line="691"/>
         <source>The protocol core is not available.</source>
         <translation>प्रोटोकॉल कोर उपलब्ध नहीं है।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="965"/>
-        <location filename="../src/matrixbridge.cpp" line="1004"/>
-        <location filename="../src/matrixbridge.cpp" line="1020"/>
+        <location filename="../src/matrixbridge.cpp" line="975"/>
+        <location filename="../src/matrixbridge.cpp" line="1014"/>
+        <location filename="../src/matrixbridge.cpp" line="1030"/>
+        <location filename="../src/matrixbridge.cpp" line="1047"/>
         <source>Enter a homeserver first.</source>
         <translation>पहले कोई होमसर्वर दर्ज करो।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="986"/>
+        <location filename="../src/matrixbridge.cpp" line="996"/>
         <source>Enter username and password first.</source>
         <translation>पहले उपयोगकर्ता नाम और पासवर्ड दर्ज करो।</translation>
     </message>
     <message>
         <location filename="../qml/pages/SpaceColourPage.qml" line="57"/>
-        <location filename="../src/matrixbridge.cpp" line="261"/>
-        <location filename="../src/matrixbridge.cpp" line="2070"/>
-        <location filename="../src/matrixbridge.cpp" line="2085"/>
+        <location filename="../src/matrixbridge.cpp" line="268"/>
+        <location filename="../src/matrixbridge.cpp" line="2098"/>
+        <location filename="../src/matrixbridge.cpp" line="2113"/>
         <source>The stored lists cannot be read right now.</source>
         <translation>सहेजी सूचियाँ अभी पढ़ी नहीं जा सकतीं।</translation>
     </message>
@@ -2171,83 +2194,83 @@
         <translation>गेटवे एक https URL होना चाहिए।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2331"/>
+        <location filename="../src/matrixbridge.cpp" line="2370"/>
         <source>Enter your recovery key first.</source>
         <translation>पहले अपनी रिकवरी कुंजी दर्ज करो।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2568"/>
+        <location filename="../src/matrixbridge.cpp" line="2607"/>
         <source>This picture could not be made smaller, and it carries metadata such as where it was taken, so it was not sent. Send it at original resolution to send it as it is.</source>
         <translation>यह तस्वीर छोटी नहीं की जा सकी और इसमें मेटाडेटा है, जैसे यह कहाँ ली गई, इसलिए इसे नहीं भेजा गया। इसे जैसी है वैसी भेजने के लिए मूल रिज़ॉल्यूशन में भेजो।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2721"/>
-        <location filename="../src/matrixbridge.cpp" line="2749"/>
+        <location filename="../src/matrixbridge.cpp" line="2760"/>
+        <location filename="../src/matrixbridge.cpp" line="2788"/>
         <source>The file could not be saved.</source>
         <translation>फ़ाइल सहेजी नहीं जा सकी।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="3193"/>
+        <location filename="../src/matrixbridge.cpp" line="3236"/>
         <source>The homeserver did not return a login page.</source>
         <translation>होमसर्वर ने कोई लॉगिन पृष्ठ नहीं लौटाया।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="3226"/>
+        <location filename="../src/matrixbridge.cpp" line="3269"/>
         <source>The homeserver did not return a sign-in code.</source>
         <translation>होमसर्वर ने कोई साइन-इन कोड नहीं लौटाया।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4261"/>
+        <location filename="../src/matrixbridge.cpp" line="4316"/>
         <source>Your session has ended. Please sign in again.</source>
         <translation>आपका सत्र समाप्त हो गया। फिर से साइन इन करें।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4424"/>
+        <location filename="../src/matrixbridge.cpp" line="4481"/>
         <source>The push registration could not be removed from the homeserver. It is removed the next time this account signs in here.</source>
         <translation>पुश पंजीकरण होमसर्वर से हटाया नहीं जा सका। अगली बार जब यह खाता यहाँ साइन इन करेगा, तब इसे हटा दिया जाएगा।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4701"/>
+        <location filename="../src/matrixbridge.cpp" line="4762"/>
         <source>Picture</source>
         <translation>चित्र</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4704"/>
+        <location filename="../src/matrixbridge.cpp" line="4765"/>
         <source>Video</source>
         <translation>वीडियो</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4707"/>
+        <location filename="../src/matrixbridge.cpp" line="4768"/>
         <source>Voice message</source>
         <translation>वॉइस संदेश</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4710"/>
+        <location filename="../src/matrixbridge.cpp" line="4771"/>
         <source>File</source>
         <translation>फ़ाइल</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4713"/>
+        <location filename="../src/matrixbridge.cpp" line="4774"/>
         <source>Location</source>
         <translation>स्थान</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4716"/>
+        <location filename="../src/matrixbridge.cpp" line="4777"/>
         <source>Poll</source>
         <translation>मतदान</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4716"/>
+        <location filename="../src/matrixbridge.cpp" line="4777"/>
         <source>Poll: %1</source>
         <translation>मतदान: %1</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4719"/>
+        <location filename="../src/matrixbridge.cpp" line="4780"/>
         <source>Encrypted message</source>
         <translation>एन्क्रिप्टेड संदेश</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4722"/>
+        <location filename="../src/matrixbridge.cpp" line="4783"/>
         <source>Invitation</source>
         <translation>निमंत्रण</translation>
     </message>
@@ -3330,99 +3353,99 @@
         <translation>बंद: वीडियो वाली पेशकश को वॉइस कॉल की तरह लिया जाता है — तुम्हारा कैमरा बंद रहता है और कोई तस्वीर नहीं दिखती। सामने वाला फिर भी भेज सकता है, जिसे यह फ़ोन छोड़ देता है।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="104"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="112"/>
         <source>Off, a notification says only that messages arrived, not from whom or what. On, it shows the latest message — also on the lock screen.</source>
         <translation>बंद: सूचना केवल यह बताती है कि संदेश आए हैं, किससे या क्या नहीं। चालू: यह नवीनतम संदेश दिखाती है — लॉक स्क्रीन पर भी।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="111"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="119"/>
         <source>Send read receipts</source>
         <translation>पढ़ने की रसीदें भेजें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="114"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="122"/>
         <source>Off, nobody is told how far you have read. What others read is the setting below.</source>
         <translation>बंद: किसी को पता नहीं चलता कि तुमने कहाँ तक पढ़ा। दूसरों ने क्या पढ़ा, यह नीचे की सेटिंग तय करती है।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="122"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="130"/>
         <source>Off, who read what is neither tracked nor shown, which also keeps the conversation smoother. On, your own messages say how many people have read them.</source>
         <translation>बंद होने पर न यह ट्रैक होता है न दिखाया जाता है कि किसने क्या पढ़ा, जिससे बातचीत भी तेज़ रहती है। चालू होने पर तुम्हारे अपने संदेश बताते हैं कि कितने लोगों ने उन्हें पढ़ा।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="129"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="137"/>
         <source>Load pictures automatically</source>
         <translation>चित्र स्वतः लोड करें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="130"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="138"/>
         <source>On, a picture or video loads as soon as its message appears. Off, it loads when you tap it — scrolling past one is a request to the sender&apos;s server.</source>
         <translation>चालू: संदेश दिखते ही चित्र या वीडियो लोड होता है। बंद: टैप करने पर लोड होता है — उसके पास से स्क्रॉल करना भेजने वाले के सर्वर से अनुरोध है।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="147"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="155"/>
         <source>On, a microphone sits next to the message field: hold it to record, let go to send - or tap it to record hands-free, and a second tap or seven seconds of silence sends. Off, it is not there.</source>
         <translation>चालू होने पर संदेश फ़ील्ड के बगल में माइक्रोफ़ोन होता है: रिकॉर्ड करने के लिए दबाए रखो, भेजने के लिए छोड़ दो – या हैंड्स-फ़्री रिकॉर्ड करने के लिए टैप करो, फिर दूसरा टैप या सात सेकंड की चुप्पी भेज देती है। बंद होने पर वह नहीं होता।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="305"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="313"/>
         <source>Messages and keys are stored encrypted.</source>
         <translation>संदेश और कुंजियाँ एन्क्रिप्टेड रखी जाती हैं।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="306"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="314"/>
         <source>Messages and keys lie on this device unencrypted - the encryption page says why and what can be done about it.</source>
         <translation>इस डिवाइस पर संदेश और कुंजियाँ बिना एन्क्रिप्शन के पड़ी हैं — एन्क्रिप्शन पृष्ठ बताता है क्यों और क्या किया जा सकता है।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="308"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="316"/>
         <source>Pictures, videos and documents you opened are not - they lie on the device like the ones in the gallery, readable to anybody who has it.</source>
         <translation>आपने जो चित्र, वीडियो और दस्तावेज़ खोले, वे नहीं — वे गैलरी के चित्रों की तरह उपकरण पर पड़े रहते हैं, जिसके पास उपकरण हो वह पढ़ सकता है।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="309"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="317"/>
         <source>By default they are deleted when you sign out, so save what you want to keep.</source>
         <translation>डिफ़ॉल्ट रूप से वे साइन आउट करने पर हट जाते हैं, इसलिए जो रखना है उसे पहले सहेज लें।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="310"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="318"/>
         <source>&quot;Never&quot; keeps them for good - convenient, and not recommended.</source>
         <translation>„कभी नहीं“ उन्हें हमेशा रखता है — सुविधाजनक, पर अनुशंसित नहीं।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="315"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="323"/>
         <source>Delete downloaded media</source>
         <translation>डाउनलोड किया मीडिया हटाएँ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="176"/>
-        <location filename="../qml/pages/PrivacyPage.qml" line="217"/>
-        <location filename="../qml/pages/PrivacyPage.qml" line="327"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="184"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="225"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="335"/>
         <source>Never</source>
         <translation>कभी नहीं</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="328"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="336"/>
         <source>When you sign out</source>
         <translation>साइन आउट करने पर</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="329"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="337"/>
         <source>When the app is closed</source>
         <translation>ऐप बंद होने पर</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="330"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="338"/>
         <source>As soon as the app is not in front</source>
         <translation>जैसे ही ऐप सामने न रहे</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="353"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="361"/>
         <source>Allowed callers</source>
         <translation>अनुमत कॉल करने वाले</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="398"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="406"/>
         <source>The list is encrypted and its key is not available. It can be read again after the device has been unlocked and the app restarted.</source>
         <translation>सूची एन्क्रिप्टेड है और उसकी कुंजी उपलब्ध नहीं है। डिवाइस अनलॉक करने और ऐप को दोबारा शुरू करने के बाद यह फिर पढ़ी जा सकेगी।</translation>
     </message>
@@ -3448,178 +3471,188 @@
     </message>
     <message>
         <location filename="../qml/pages/PrivacyPage.qml" line="99"/>
+        <source>Classic calls</source>
+        <translation>क्लासिक कॉल्स</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PrivacyPage.qml" line="100"/>
+        <source>For apps that do not speak MatrixRTC, and for homeservers without a call server. Off, xmatic calls and answers only natively; a classic call does not ring here.</source>
+        <translation>MatrixRTC का समर्थन नहीं करने वाले ऐप्स और कॉल सर्वर के बिना होमसर्वर के लिए। बंद होने पर, xmatic केवल मूल रूप से कॉल करता और उत्तर देता है; एक क्लासिक कॉल यहाँ नहीं बजती।</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PrivacyPage.qml" line="107"/>
         <source>What others learn</source>
         <translation>दूसरों को क्या पता चलता है</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="103"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="111"/>
         <source>Message text in notifications</source>
         <translation>सूचनाओं में संदेश का पाठ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="121"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="129"/>
         <source>Show others&apos; read status</source>
         <translation>दूसरों की पढ़ने की स्थिति दिखाएँ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="138"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="146"/>
         <source>Picture reactions</source>
         <translation>चित्र प्रतिक्रियाएँ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="139"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="147"/>
         <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
         <translation>चालू: चित्र वाली प्रतिक्रिया पर टैप करने से केवल वही चित्र लोड होता है। बंद: वह एक चिह्न रहती है और कुछ लोड नहीं होता। हर चित्र उस सर्वर से एक अनुरोध है जहाँ से वह आया है।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="146"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="154"/>
         <source>Voice messages</source>
         <translation>वॉइस संदेश</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="154"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="162"/>
         <source>Tappable web links</source>
         <translation>टैप करने योग्य वेब लिंक</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="155"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="163"/>
         <source>On, a link in a message opens the browser when tapped. Off, links stay plain text.</source>
         <translation>चालू होने पर संदेश में लिंक टैप करने से ब्राउज़र खुलता है। बंद होने पर लिंक सादा पाठ रहते हैं।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="165"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="173"/>
         <source>Link previews</source>
         <translation>लिंक पूर्वावलोकन</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="166"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="174"/>
         <source>Your homeserver fetches the page and shows its title. It learns every link it is asked about; in an encrypted room that is content it otherwise never sees.</source>
         <translation>तुम्हारा होमसर्वर पेज लाता है और उसका शीर्षक दिखाता है। इससे उसे हर वह लिंक पता चलता है जिसके बारे में पूछा जाए; एन्क्रिप्टेड कक्ष में यह ऐसी सामग्री है जो वह वरना कभी नहीं देखता।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="177"/>
-        <location filename="../qml/pages/PrivacyPage.qml" line="218"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="185"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="226"/>
         <source>Only in unencrypted rooms</source>
         <translation>केवल अनएन्क्रिप्टेड कक्षों में</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="178"/>
-        <location filename="../qml/pages/PrivacyPage.qml" line="219"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="186"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="227"/>
         <source>Always</source>
         <translation>हमेशा</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="191"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="199"/>
         <source>Location</source>
         <translation>लोकेशन</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="195"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="203"/>
         <source>Share your location</source>
         <translation>अपनी लोकेशन शेयर करो</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="196"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="204"/>
         <source>On, a room&apos;s pull-down menu offers to send your position, once or live for a while. Nothing is sent unless you choose it there.</source>
         <translation>चालू होने पर, रूम का पुल-डाउन मेन्यू तुम्हारी स्थिति भेजने का विकल्प देता है, एक बार या कुछ समय के लिए लाइव। जब तक तुम वहाँ न चुनो, कुछ नहीं भेजा जाता।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="206"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="214"/>
         <source>Maps for locations</source>
         <translation>लोकेशन के लिए नक्शे</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="207"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="215"/>
         <source>Map pieces come from OpenStreetMap. Its server learns your IP address and roughly where the location lies; in an encrypted room that is content it otherwise never sees. Without a map the coordinates are shown.</source>
         <translation>नक्शे के टुकड़े OpenStreetMap से आते हैं। उसके सर्वर को तुम्हारा IP पता और मोटे तौर पर लोकेशन कहाँ है, यह पता चलता है; एन्क्रिप्टेड रूम में यह ऐसी सामग्री है जो उसे वरना कभी नहीं दिखती। नक्शे के बिना निर्देशांक दिखाए जाते हैं।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="232"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="240"/>
         <source>Camera</source>
         <translation>कैमरा</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="237"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="245"/>
         <source>Live picture in the attachment picker</source>
         <translation>अटैचमेंट चुनने में लाइव तस्वीर</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="238"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="246"/>
         <source>On, the camera cell shows what the camera sees while the picker is open. Off, the camera only runs once you tap the cell.</source>
         <translation>चालू: जब तक चयन खुला है, कैमरा टाइल दिखाती है कि कैमरा क्या देख रहा है। बंद: कैमरा तभी चलता है जब तुम टाइल पर टैप करो।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="245"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="253"/>
         <source>Voice messages as text</source>
         <translation>वॉइस संदेश टेक्स्ट के रूप में</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="249"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="257"/>
         <source>Convert voice messages to text</source>
         <translation>वॉइस संदेशों को टेक्स्ट में बदलें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="250"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="258"/>
         <source>On, a long press on a voice message offers to convert it. Nothing is converted unless you ask, and the recording never leaves this phone.</source>
         <translation>चालू होने पर वॉइस संदेश पर देर तक दबाने से उसे बदलने का विकल्प मिलता है। जब तक तुम न कहो, कुछ नहीं बदला जाता, और रिकॉर्डिंग कभी इस फ़ोन से बाहर नहीं जाती।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="263"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="271"/>
         <source>This needs a program this app does not bring, from OpenRepos, installed by you: &quot;Speech Note&quot; (about 40 MB to download, 104 MB installed), and in it the model &quot;Auto (WhisperCpp Small)&quot; (190 MB), which recognises the language of each message by itself. Only on 64-bit phones.</source>
         <translation>इसके लिए एक ऐसा प्रोग्राम चाहिए जो यह ऐप साथ नहीं लाता, OpenRepos से, जिसे तुम खुद इंस्टॉल करते हो: &quot;Speech Note&quot; (लगभग 40 MB डाउनलोड, इंस्टॉल होने पर 104 MB) और उसमें मॉडल &quot;Auto (WhisperCpp Small)&quot; (190 MB), जो हर संदेश की भाषा खुद पहचानता है। केवल 64-बिट फ़ोन पर।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="269"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="277"/>
         <source>Check</source>
         <translation>जाँचें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="285"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="293"/>
         <source>Checking. The first time can take half a minute.</source>
         <translation>जाँच हो रही है। पहली बार इसमें आधा मिनट लग सकता है।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="290"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="298"/>
         <source>On this device</source>
         <translation>इस उपकरण पर</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="316"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="324"/>
         <source>Anything deleted is fetched again when you open it.</source>
         <translation>हटाया गया खोलने पर फिर से लाया जाता है।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="348"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="356"/>
         <source>Delete media now</source>
         <translation>मीडिया अभी हटाएँ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="362"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="370"/>
         <source>They may always call. The list stays on this device.</source>
         <translation>वे हमेशा कॉल कर सकते हैं। सूची इसी उपकरण पर रहती है।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="369"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="377"/>
         <source>Matrix address</source>
         <translation>Matrix पता</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="370"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="378"/>
         <source>@name:server</source>
         <translation>@name:server</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="381"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="389"/>
         <source>Allow calls</source>
         <translation>कॉल की अनुमति दें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="397"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="405"/>
         <source>Nobody yet.</source>
         <translation>अभी कोई नहीं।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PrivacyPage.qml" line="409"/>
+        <location filename="../qml/pages/PrivacyPage.qml" line="417"/>
         <source>Remove</source>
         <translation>हटाएँ</translation>
     </message>
@@ -3830,9 +3863,148 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/callengine.cpp" line="1632"/>
+        <location filename="../src/callengine.cpp" line="1658"/>
         <source>no session description</source>
         <translation>कोई सत्र विवरण नहीं</translation>
+    </message>
+</context>
+<context>
+    <name>QrLinkPage</name>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="99"/>
+        <source>Scan a code instead</source>
+        <translation>इसके बजाय एक कोड स्कैन करें</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="99"/>
+        <source>Show a code instead</source>
+        <translation>इसके बजाय एक कोड दिखाएँ</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="104"/>
+        <source>Cancel</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="118"/>
+        <location filename="../qml/pages/QrLinkPage.qml" line="133"/>
+        <location filename="../qml/pages/QrLinkPage.qml" line="137"/>
+        <source>Link with a signed-in device</source>
+        <translation>साइन-इन किए गए डिवाइस से लिंक करें</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="119"/>
+        <source>Link a new device</source>
+        <translation>एक नया डिवाइस लिंक करें</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="132"/>
+        <source>On the signed-in device, choose to link a new device and show its code, then point the camera at it.</source>
+        <translation>साइन-इन किए गए डिवाइस पर एक नया डिवाइस लिंक करने का विकल्प चुनें और उसका कोड दिखाएँ, फिर कैमरे को उस पर इंगित करें।</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="133"/>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1), then point the camera at its code.</source>
+        <translation>नए डिवाइस पर, QR कोड से साइन इन करने का चयन करें (xmatic में: %1), फिर अपने कैमरे को इसके कोड की ओर इंगित करें।</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="137"/>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1) and scan this code.</source>
+        <translation>नए डिवाइस पर, QR कोड से साइन इन करने का चयन करें (xmatic में: %1) और इस कोड को स्कैन करें।</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="150"/>
+        <source>Only scan a code shown by a device in your own hands. The device you link gets your account and your keys.</source>
+        <translation>केवल अपने हाथ में मौजूद डिवाइस द्वारा दिखाए गए कोड को स्कैन करें। जिस डिवाइस को आप लिंक करते हैं, वह आपका खाता और आपकी कुंजियाँ प्राप्त करता है।</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="159"/>
+        <source>The code could not be drawn. Scan the other device&apos;s code instead.</source>
+        <translation>कोड नहीं खींचा जा सका। इसके बजाय दूसरे डिवाइस के कोड को स्कैन करें।</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="255"/>
+        <source>Your account server %1 asks on its own page whether the new device may sign in. Confirm it there, then come back.</source>
+        <translation>आपका अकाउंट सर्वर %1 अपने पेज पर ही पूछता है कि क्या नया डिवाइस साइन इन कर सकता है। वहां इसकी पुष्टि करें, फिर वापस आएं।</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="136"/>
+        <source>On a device that is already signed in, choose to link a new device and scan this code.</source>
+        <translation>पहले से साइन इन किए गए डिवाइस पर, एक नया डिवाइस लिंक करने का विकल्प चुनें और इस कोड को स्कैन करें।</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="194"/>
+        <source>Enter the two digits the other device shows:</source>
+        <translation>दूसरे डिवाइस द्वारा दिखाए गए दो अंक दर्ज करें:</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="201"/>
+        <location filename="../qml/pages/QrLinkPage.qml" line="202"/>
+        <source>Check code</source>
+        <translation>जाँच कोड</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="213"/>
+        <source>Confirm</source>
+        <translation>पुष्टि करें</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="224"/>
+        <source>Enter these two digits on the other device:</source>
+        <translation>इन दो अंकों को दूसरे डिवाइस पर दर्ज करें:</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="244"/>
+        <source>Confirm the sign-in on the other device. If it asks for a code, it is %1.</source>
+        <translation>दूसरे डिवाइस पर साइन-इन की पुष्टि करें। यदि यह कोड माँगता है, तो यह %1 है।</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="245"/>
+        <source>Confirm the sign-in on the other device.</source>
+        <translation>दूसरे डिवाइस पर साइन-इन की पुष्टि करें।</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="261"/>
+        <source>Open the page</source>
+        <translation>पृष्ठ खोलें</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="272"/>
+        <source>Show the address</source>
+        <translation>पता दिखाएँ</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="288"/>
+        <source>Confirmed, go on</source>
+        <translation>पुष्टि हुई, जारी रखें</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="301"/>
+        <source>Bringing over the keys…</source>
+        <translation>कुंजियाँ ला रहे हैं…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="310"/>
+        <source>The new device is signed in and verified.</source>
+        <translation>नया डिवाइस साइन इन और सत्यापित हो गया है।</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="316"/>
+        <source>Done</source>
+        <translation>समाप्त</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QrLinkPage.qml" line="332"/>
+        <source>Start again</source>
+        <translation>फिर से शुरू करें</translation>
+    </message>
+</context>
+<context>
+    <name>QrScanner</name>
+    <message>
+        <location filename="../qml/pages/QrScanner.qml" line="46"/>
+        <source>The camera is not available.</source>
+        <translation>कैमरा उपलब्ध नहीं है।</translation>
     </message>
 </context>
 <context>
@@ -5013,27 +5185,27 @@
         <translation>कॉल</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1115"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1130"/>
         <source>Back to the call</source>
         <translation>कॉल पर लौटें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1123"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1138"/>
         <source>Go to the new room</source>
         <translation>नए कक्ष में जाएँ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1124"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1139"/>
         <source>Join the new room</source>
         <translation>नए कक्ष में जुड़ें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1204"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1219"/>
         <source>Load older messages</source>
         <translation>पुराने संदेश लाएँ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1182"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1197"/>
         <source>Room info</source>
         <translation>कक्ष की जानकारी</translation>
     </message>
@@ -5053,52 +5225,57 @@
         <translation>रिपोर्ट करें और अस्वीकारें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1135"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1114"/>
+        <source>Classic call</source>
+        <translation>क्लासिक कॉल</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/RoomPage.qml" line="1150"/>
         <source>Copy room link</source>
         <translation>रूम लिंक कॉपी करें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1143"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1158"/>
         <source>Verify contact</source>
         <translation>संपर्क सत्यापित करें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1193"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1208"/>
         <source>Search messages</source>
         <translation>संदेश खोजो</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1305"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1320"/>
         <source>Offline — waiting for the network</source>
         <translation>ऑफ़लाइन — नेटवर्क की प्रतीक्षा</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1306"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1321"/>
         <source>Invitation</source>
         <translation>निमंत्रण</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1352"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1367"/>
         <source>This room has been replaced</source>
         <translation>यह कक्ष बदला जा चुका है</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1366"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1381"/>
         <source>Switching to the new room…</source>
         <translation>नए कक्ष में जाया जा रहा है…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1368"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1383"/>
         <source>Tap to open the new room</source>
         <translation>नया कक्ष खोलने के लिए टैप करो</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1369"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1384"/>
         <source>Tap to join the new room</source>
         <translation>नए कक्ष में जुड़ने के लिए टैप करो</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/RoomPage.qml" line="1425"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1440"/>
         <source>%n pinned message(s)</source>
         <translation>
             <numerusform>%n पिन किया संदेश</numerusform>
@@ -5106,18 +5283,18 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1481"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1496"/>
         <location filename="../qml/pages/ThreadPage.qml" line="434"/>
         <source>Beginning of the conversation</source>
         <translation>बातचीत की शुरुआत</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1154"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1169"/>
         <source>New poll</source>
         <translation>नया मतदान</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1166"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1181"/>
         <source>Share location</source>
         <translation>लोकेशन शेयर करो</translation>
     </message>
@@ -5132,67 +5309,67 @@
         <translation>चित्र</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1613"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1628"/>
         <source>The conversation could not be loaded</source>
         <translation>बातचीत लोड नहीं की जा सकी</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1614"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1629"/>
         <source>No messages</source>
         <translation>कोई संदेश नहीं</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1641"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1656"/>
         <source>Room link copied</source>
         <translation>रूम लिंक कॉपी हो गया</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1713"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1728"/>
         <source>Accept invitation</source>
         <translation>निमंत्रण स्वीकारें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1735"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1750"/>
         <source>Back to the latest messages</source>
         <translation>नवीनतम संदेशों पर वापस जाओ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1770"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1785"/>
         <source>Recording… %1 s. Tap the microphone to send.</source>
         <translation>रिकॉर्ड हो रहा है… %1 से। भेजने के लिए माइक्रोफ़ोन पर टैप करो।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1772"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1787"/>
         <source>Recording… %1 s</source>
         <translation>रिकॉर्ड हो रहा है… %1 से</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1801"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1816"/>
         <source>Reply to %1</source>
         <translation>%1 को उत्तर</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1824"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1839"/>
         <source>Editing message</source>
         <translation>संदेश संपादित हो रहा है</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1851"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1866"/>
         <source>New text</source>
         <translation>नया पाठ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1851"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1866"/>
         <source>Message</source>
         <translation>संदेश</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1899"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1914"/>
         <source>Select files</source>
         <translation>फ़ाइलें चुनें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2061"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2076"/>
         <source>The text could not be written as a file</source>
         <translation>टेक्स्ट को फ़ाइल के रूप में नहीं लिखा जा सका</translation>
     </message>
@@ -5207,42 +5384,42 @@
         <translation>खोलें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2240"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2255"/>
         <source>Nothing was said, so nothing was sent.</source>
         <translation>कुछ नहीं कहा गया, इसलिए कुछ नहीं भेजा गया।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2257"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2272"/>
         <source>Voting failed</source>
         <translation>मतदान विफल</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2259"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2274"/>
         <source>The poll could not be ended</source>
         <translation>मतदान समाप्त नहीं किया जा सका</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2261"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2276"/>
         <source>The poll could not be sent</source>
         <translation>मतदान भेजा नहीं जा सका</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2264"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2279"/>
         <source>Your vote was not sent</source>
         <translation>तुम्हारा मत भेजा नहीं गया</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2271"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2286"/>
         <source>It is no longer waiting to be sent.</source>
         <translation>यह अब भेजे जाने की प्रतीक्षा में नहीं है।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2272"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2287"/>
         <source>That did not work. Try again in a moment.</source>
         <translation>यह नहीं हुआ। थोड़ी देर बाद फिर कोशिश करो।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2280"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2295"/>
         <source>Live location could not be started</source>
         <translation>लाइव लोकेशन शुरू नहीं हो सका</translation>
     </message>

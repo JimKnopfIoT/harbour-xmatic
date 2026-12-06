@@ -525,64 +525,20 @@
         <translation>a kamera nem indult el — videó nélkül folytatjuk</translation>
     </message>
     <message>
-        <source>GStreamer could not be started: %1</source>
-        <translation>A GStreamert nem sikerült elindítani: %1</translation>
-    </message>
-    <message>
-        <source>This device has no WebRTC support.</source>
-        <translation>Ez az eszköz nem támogatja a WebRTC-t.</translation>
-    </message>
-    <message>
-        <source>ready</source>
-        <translation>kész</translation>
-    </message>
-    <message>
-        <source>pipeline failed: %1</source>
-        <translation>a pipeline meghiúsult: %1</translation>
-    </message>
-    <message>
-        <source>webrtcbin is missing</source>
-        <translation>hiányzik a webrtcbin</translation>
-    </message>
-    <message>
         <source>no camera — placing a voice call</source>
         <translation>nincs kamera — hanghívás indul</translation>
-    </message>
-    <message>
-        <source>the microphone could not be opened</source>
-        <translation>a mikrofont nem sikerült megnyitni</translation>
-    </message>
-    <message>
-        <source>the session description could not be read</source>
-        <translation>a munkamenet-leírást nem sikerült beolvasni</translation>
-    </message>
-    <message>
-        <source>the other side sent an unreadable session description</source>
-        <translation>a másik fél olvashatatlan munkamenet-leírást küldött</translation>
     </message>
     <message>
         <source>the other side hung up</source>
         <translation>a másik fél letette</translation>
     </message>
     <message>
-        <source>the connection was lost</source>
-        <translation>a kapcsolat megszakadt</translation>
-    </message>
-    <message>
         <source>connected</source>
         <translation>kapcsolódva</translation>
     </message>
     <message>
-        <source>the call could not be carried on</source>
-        <translation>a hívást nem lehetett folytatni</translation>
-    </message>
-    <message>
         <source>answered on another device</source>
         <translation>másik eszközön fogadva</translation>
-    </message>
-    <message>
-        <source>declined on another device</source>
-        <translation>elutasítva egy másik eszközön</translation>
     </message>
     <message>
         <source>connected — not end-to-end encrypted</source>
@@ -605,16 +561,68 @@
         <translation>A hívás nem jött létre</translation>
     </message>
     <message>
-        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
-        <translation>lehet, hogy a másik fél csak hívásszerveren keresztül fogad hívásokat, amit a kiszolgálód nem biztosít</translation>
-    </message>
-    <message>
         <source>no camera</source>
         <translation>nincs kamera</translation>
     </message>
     <message>
         <source>tap the camera to make it a video call</source>
         <translation>koppints a kamerára, hogy videohívás legyen belőle</translation>
+    </message>
+    <message>
+        <source>Calls are possible in direct chats only.</source>
+        <translation>Hívások csak közvetlen csevegésekben lehetségesek.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked for its call server. Try again later.</source>
+        <translation>Nem sikerült lekérdezni a homeservered hívásszerverét. Később próbáld meg újra.</translation>
+    </message>
+    <message>
+        <source>This device has no WebRTC support.</source>
+        <translation>Ez az eszköz nem támogatja a WebRTC-t.</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>kész</translation>
+    </message>
+    <message>
+        <source>pipeline failed: %1</source>
+        <translation>a pipeline meghiúsult: %1</translation>
+    </message>
+    <message>
+        <source>webrtcbin is missing</source>
+        <translation>hiányzik a webrtcbin</translation>
+    </message>
+    <message>
+        <source>the microphone could not be opened</source>
+        <translation>a mikrofont nem sikerült megnyitni</translation>
+    </message>
+    <message>
+        <source>declined on another device</source>
+        <translation>elutasítva egy másik eszközön</translation>
+    </message>
+    <message>
+        <source>the session description could not be read</source>
+        <translation>a munkamenet-leírást nem sikerült beolvasni</translation>
+    </message>
+    <message>
+        <source>the other side sent an unreadable session description</source>
+        <translation>a másik fél olvashatatlan munkamenet-leírást küldött</translation>
+    </message>
+    <message>
+        <source>the connection was lost</source>
+        <translation>a kapcsolat megszakadt</translation>
+    </message>
+    <message>
+        <source>the call could not be carried on</source>
+        <translation>a hívást nem lehetett folytatni</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>lehet, hogy a másik fél csak hívásszerveren keresztül fogad hívásokat, amit a kiszolgálód nem biztosít</translation>
+    </message>
+    <message>
+        <source>Calls need a call server at your homeserver, and it offers none. Classic calls, under Privacy, call without one.</source>
+        <translation>A hívásokhoz híváskiszolgálóra van szükség a saját szerverén, de az nem biztosít ilyet. A „Classic calls” (Klasszikus hívások) menüpont a „Privacy” (Adatvédelem) alatt lehetővé teszi a hívást ilyen kiszolgáló nélkül.</translation>
     </message>
 </context>
 <context>
@@ -988,6 +996,10 @@
     <message>
         <source>Pull down to ask the server again.</source>
         <translation>Húzd le, hogy újra megkérdezd a kiszolgálót.</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Új eszköz csatlakoztatása</translation>
     </message>
 </context>
 <context>
@@ -1671,6 +1683,10 @@
     <message>
         <source>Sign in via browser</source>
         <translation>Bejelentkezés böngészőn át</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Kapcsolat létrehozása egy bejelentkezett eszközzel</translation>
     </message>
 </context>
 <context>
@@ -2880,6 +2896,14 @@
         <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
         <translation>Be: egy képet tartalmazó reakcióra koppintva csak az az egy kép töltődik be. Ki: szimbólum marad, és semmi sem töltődik be. Minden kép egy kérés ahhoz a szerverhez, ahonnan származik.</translation>
     </message>
+    <message>
+        <source>Classic calls</source>
+        <translation>Klasszikus hívások</translation>
+    </message>
+    <message>
+        <source>For apps that do not speak MatrixRTC, and for homeservers without a call server. Off, xmatic calls and answers only natively; a classic call does not ring here.</source>
+        <translation>Azokhoz az alkalmazásokhoz, amelyek nem támogatják a MatrixRTC-t, valamint a híváskiszolgálóval nem rendelkező otthoni szerverekhez. Ki kapcsolva az xmatic csak natívan kezdeményez és fogad hívásokat; a klasszikus hívás itt nem cseng.</translation>
+    </message>
 </context>
 <context>
     <name>PushPage</name>
@@ -3044,6 +3068,116 @@
     <message>
         <source>no session description</source>
         <translation>nincs munkamenet-leírás</translation>
+    </message>
+</context>
+<context>
+    <name>QrLinkPage</name>
+    <message>
+        <source>Scan a code instead</source>
+        <translation>Inkább olvassa be a kódot</translation>
+    </message>
+    <message>
+        <source>Show a code instead</source>
+        <translation>Kód megjelenítése helyette</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Kapcsolat létrehozása egy bejelentkezett eszközzel</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Új eszköz csatlakoztatása</translation>
+    </message>
+    <message>
+        <source>On the signed-in device, choose to link a new device and show its code, then point the camera at it.</source>
+        <translation>A bejelentkezett eszközön válassza ki az új eszköz összekapcsolását, és jelenítse meg annak kódját, majd irányítsa a kamerát rá.</translation>
+    </message>
+    <message>
+        <source>On a device that is already signed in, choose to link a new device and scan this code.</source>
+        <translation>Egy már bejelentkezett eszközön válaszd az új eszköz összekapcsolását, majd olvassd be ezt a kódot.</translation>
+    </message>
+    <message>
+        <source>Enter the two digits the other device shows:</source>
+        <translation>Írja be a másik eszközön megjelenő két számjegyet:</translation>
+    </message>
+    <message>
+        <source>Check code</source>
+        <translation>Ellenőrző kód</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Megerősítés</translation>
+    </message>
+    <message>
+        <source>Enter these two digits on the other device:</source>
+        <translation>Írja be ezt a két számjegyet a másik eszközön:</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device. If it asks for a code, it is %1.</source>
+        <translation>Erősítse meg a bejelentkezést a másik eszközön. Ha kódot kér, az a %1.</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device.</source>
+        <translation>Erősítse meg a bejelentkezést a másik eszközön.</translation>
+    </message>
+    <message>
+        <source>Open the page</source>
+        <translation>Nyissa meg az oldalt</translation>
+    </message>
+    <message>
+        <source>Confirmed, go on</source>
+        <translation>Megerősítve, folytathatja</translation>
+    </message>
+    <message>
+        <source>Bringing over the keys…</source>
+        <translation>A kulcsok átvitele…</translation>
+    </message>
+    <message>
+        <source>The new device is signed in and verified.</source>
+        <translation>Az új eszköz be van jelentkezve és hitelesítve.</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Kész</translation>
+    </message>
+    <message>
+        <source>Start again</source>
+        <translation>Újrakezdés</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1), then point the camera at its code.</source>
+        <translation>Az új eszközön válassza a QR-kóddal való bejelentkezést (az xmatic-ban: %1), majd irányítsa a kamerát a kódra.</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1) and scan this code.</source>
+        <translation>Az új eszközön válassza a QR-kóddal való bejelentkezést (az xmatic-ban: %1), majd olvassa be ezt a kódot.</translation>
+    </message>
+    <message>
+        <source>Only scan a code shown by a device in your own hands. The device you link gets your account and your keys.</source>
+        <translation>Csak olyan kódot olvasson be, amelyet a saját kezében tartott eszköz jelenít meg. A csatlakoztatott eszköz megkapja a fiókját és a kulcsait.</translation>
+    </message>
+    <message>
+        <source>The code could not be drawn. Scan the other device&apos;s code instead.</source>
+        <translation>A kódot nem sikerült beolvasni. Ehelyett olvassa be a másik eszköz kódját.</translation>
+    </message>
+    <message>
+        <source>Your account server %1 asks on its own page whether the new device may sign in. Confirm it there, then come back.</source>
+        <translation>A fiókszervered %1 a saját oldalán kéri, hogy az új eszköz bejelentkezhessen-e. Ott erősítsd meg, majd térj vissza ide.</translation>
+    </message>
+    <message>
+        <source>Show the address</source>
+        <translation>A cím megjelenítése</translation>
+    </message>
+</context>
+<context>
+    <name>QrScanner</name>
+    <message>
+        <source>The camera is not available.</source>
+        <translation>A kamera nem elérhető.</translation>
     </message>
 </context>
 <context>
@@ -4175,6 +4309,10 @@
     <message>
         <source>Report and decline</source>
         <translation>Jelentés és elutasítás</translation>
+    </message>
+    <message>
+        <source>Classic call</source>
+        <translation>Klasszikus hívás</translation>
     </message>
 </context>
 <context>

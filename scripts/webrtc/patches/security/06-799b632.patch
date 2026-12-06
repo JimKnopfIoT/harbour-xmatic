@@ -1,0 +1,137 @@
+WebRTC 799b63246d090625ea53864a8ec5293c357807d9
+Restrict max resolution in Vp9FrameBufferPool
+Why: prerequisite of 3cdeaaa
+Tests are not built; test changes some patches carry stay unused.
+
+diff --git a/api/video/video_codec_constants.h b/api/video/video_codec_constants.h
+index 0f84968..6cbffe6 100644
+--- a/api/video/video_codec_constants.h
++++ b/api/video/video_codec_constants.h
+@@ -20,6 +20,9 @@ inline constexpr size_t kMaxSimulcastStreams = 3;
+ inline constexpr size_t kMaxSpatialLayers = 5;
+ inline constexpr size_t kMaxTemporalStreams = 4;
+ inline constexpr size_t kMaxPreferredPixelFormats = 5;
++inline constexpr int kMaxFrameSidePixels = 16384;
++inline constexpr int kMaxFrameSizePixels =
++    kMaxFrameSidePixels * kMaxFrameSidePixels;
+ 
+ }  // namespace webrtc
+ 
+diff --git a/modules/video_coding/BUILD.gn b/modules/video_coding/BUILD.gn
+index e61afe7..f590be6 100644
+--- a/modules/video_coding/BUILD.gn
++++ b/modules/video_coding/BUILD.gn
+@@ -1252,6 +1252,10 @@ if (rtc_include_tests) {
+       "timing:timing_module",
+       "//third_party/abseil-cpp/absl/container:inlined_vector",
+     ]
++    if (rtc_libvpx_build_vp9) {
++      sources += [ "codecs/vp9/vp9_frame_buffer_pool_unittest.cc" ]
++      deps += [ ":webrtc_vp9" ]
++    }
+     if (rtc_build_libvpx) {
+       deps += [ rtc_libvpx_dir ]
+     }
+diff --git a/modules/video_coding/codecs/av1/BUILD.gn b/modules/video_coding/codecs/av1/BUILD.gn
+index c102c7e..7fe488f 100644
+--- a/modules/video_coding/codecs/av1/BUILD.gn
++++ b/modules/video_coding/codecs/av1/BUILD.gn
+@@ -42,6 +42,7 @@ rtc_library("dav1d_decoder") {
+     "../../../../api:scoped_refptr",
+     "../../../../api/environment",
+     "../../../../api/video:encoded_image",
++    "../../../../api/video:video_codec_constants",
+     "../../../../api/video:video_frame",
+     "../../../../api/video:video_rtp_headers",
+     "../../../../api/video_codecs:video_codecs_api",
+diff --git a/modules/video_coding/codecs/av1/dav1d_decoder.cc b/modules/video_coding/codecs/av1/dav1d_decoder.cc
+index 9356dcb..75d5f7f 100644
+--- a/modules/video_coding/codecs/av1/dav1d_decoder.cc
++++ b/modules/video_coding/codecs/av1/dav1d_decoder.cc
+@@ -20,6 +20,7 @@
+ #include "api/scoped_refptr.h"
+ #include "api/video/color_space.h"
+ #include "api/video/encoded_image.h"
++#include "api/video/video_codec_constants.h"
+ #include "api/video/video_frame.h"
+ #include "api/video/video_frame_buffer.h"
+ #include "api/video_codecs/video_decoder.h"
+@@ -100,7 +101,7 @@ bool Dav1dDecoder::Configure(const Settings& settings) {
+   s.max_frame_delay = 1;  // For low latency decoding.
+   s.all_layers = 0;       // Don't output a frame for every spatial layer.
+   // Limit max frame size to avoid OOM'ing fuzzers. crbug.com/325284120.
+-  s.frame_size_limit = 16384 * 16384;
++  s.frame_size_limit = kMaxFrameSizePixels;
+   s.operating_point = 31;  // Decode all operating points.
+ 
+   return dav1d_open(&context_, &s) == 0;
+diff --git a/modules/video_coding/codecs/vp9/vp9_frame_buffer_pool.cc b/modules/video_coding/codecs/vp9/vp9_frame_buffer_pool.cc
+index bcb8531..dc23362 100644
+--- a/modules/video_coding/codecs/vp9/vp9_frame_buffer_pool.cc
++++ b/modules/video_coding/codecs/vp9/vp9_frame_buffer_pool.cc
+@@ -17,6 +17,7 @@
+ #include <cstdint>
+ 
+ #include "api/scoped_refptr.h"
++#include "api/video/video_codec_constants.h"
+ #include "rtc_base/checks.h"
+ #include "rtc_base/logging.h"
+ #include "rtc_base/synchronization/mutex.h"
+@@ -145,12 +146,11 @@ int32_t Vp9FrameBufferPool::VpxGetFrameBuffer(void* user_priv,
+   RTC_DCHECK(user_priv);
+   RTC_DCHECK(fb);
+ 
+-#ifdef FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION
+-  // Limit size of 8k YUV highdef frame
+-  size_t size_limit = 7680 * 4320 * 3 / 2 * 2;
++  // Limit size to the maximum supported YUV 4:4:4 12-bit frame buffer, which
++  // requires 2 bytes per sample.
++  size_t size_limit = static_cast<size_t>(kMaxFrameSizePixels) * 3 * 2;
+   if (min_size > size_limit)
+     return -1;
+-#endif
+ 
+   Vp9FrameBufferPool* pool = static_cast<Vp9FrameBufferPool*>(user_priv);
+ 
+diff --git a/modules/video_coding/codecs/vp9/vp9_frame_buffer_pool_unittest.cc b/modules/video_coding/codecs/vp9/vp9_frame_buffer_pool_unittest.cc
+new file mode 100644
+index 0000000..10a3768
+--- /dev/null
++++ b/modules/video_coding/codecs/vp9/vp9_frame_buffer_pool_unittest.cc
+@@ -0,0 +1,36 @@
++/*
++ *  Copyright (c) 2026 The WebRTC project authors. All Rights Reserved.
++ *
++ *  Use of this source code is governed by a BSD-style license
++ *  that can be found in the LICENSE file in the root of the source
++ *  tree. An additional intellectual property rights grant can be found
++ *  in the file PATENTS.  All contributing project authors may
++ *  be found in the AUTHORS file in the root of the source tree.
++ */
++
++#include "modules/video_coding/codecs/vp9/vp9_frame_buffer_pool.h"
++
++#include <cstddef>
++
++#include "api/video/video_codec_constants.h"
++#include "test/gtest.h"
++#include "third_party/libvpx/source/libvpx/vpx/vpx_frame_buffer.h"
++
++namespace webrtc {
++
++TEST(Vp9FrameBufferPoolTest, VpxGetFrameBufferEnforcesSizeLimit) {
++  Vp9FrameBufferPool pool;
++  vpx_codec_frame_buffer fb;
++
++  const size_t kSizeLimit = static_cast<size_t>(kMaxFrameSizePixels) * 3 * 2;
++
++  // Valid size under/equal to the limit should succeed (returns 0).
++  EXPECT_EQ(Vp9FrameBufferPool::VpxGetFrameBuffer(&pool, kSizeLimit, &fb), 0);
++  EXPECT_EQ(Vp9FrameBufferPool::VpxReleaseFrameBuffer(&pool, &fb), 0);
++
++  // Large size exceeding the limit should be rejected (returns -1).
++  EXPECT_EQ(Vp9FrameBufferPool::VpxGetFrameBuffer(&pool, kSizeLimit + 1, &fb),
++            -1);
++}
++
++}  // namespace webrtc

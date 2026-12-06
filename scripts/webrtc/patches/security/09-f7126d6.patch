@@ -1,0 +1,388 @@
+WebRTC f7126d621eb47305291a912939d064f9cacdc4fa
+Check libyuv return values in VideoFrameBuffer conversions
+Why: CVE-2026-131086
+Tests are not built; test changes some patches carry stay unused.
+
+diff --git a/api/video/i010_buffer.cc b/api/video/i010_buffer.cc
+index 59da7fb..3be30ee 100644
+--- a/api/video/i010_buffer.cc
++++ b/api/video/i010_buffer.cc
+@@ -80,7 +80,7 @@ scoped_refptr<I010Buffer> I010Buffer::Copy(const I010BufferInterface& source) {
+       source.DataV(), source.StrideV(), buffer->MutableDataY(),
+       buffer->StrideY(), buffer->MutableDataU(), buffer->StrideU(),
+       buffer->MutableDataV(), buffer->StrideV(), width, height);
+-  RTC_DCHECK_EQ(res, 0);
++  RTC_CHECK_EQ(res, 0);
+ 
+   return buffer;
+ }
+@@ -95,7 +95,7 @@ scoped_refptr<I010Buffer> I010Buffer::Copy(const I420BufferInterface& source) {
+       source.DataV(), source.StrideV(), buffer->MutableDataY(),
+       buffer->StrideY(), buffer->MutableDataU(), buffer->StrideU(),
+       buffer->MutableDataV(), buffer->StrideV(), width, height);
+-  RTC_DCHECK_EQ(res, 0);
++  RTC_CHECK_EQ(res, 0);
+ 
+   return buffer;
+ }
+@@ -123,7 +123,7 @@ scoped_refptr<I010Buffer> I010Buffer::Rotate(const I010BufferInterface& src,
+       buffer->MutableDataU(), buffer->StrideU(), buffer->MutableDataV(),
+       buffer->StrideV(), src.width(), src.height(),
+       static_cast<libyuv::RotationMode>(rotation));
+-  RTC_DCHECK_EQ(res, 0);
++  RTC_CHECK_EQ(res, 0);
+ 
+   return buffer;
+ }
+@@ -135,7 +135,9 @@ scoped_refptr<I420BufferInterface> I010Buffer::ToI420() {
+       i420_buffer->MutableDataY(), i420_buffer->StrideY(),
+       i420_buffer->MutableDataU(), i420_buffer->StrideU(),
+       i420_buffer->MutableDataV(), i420_buffer->StrideV(), width(), height());
+-  RTC_DCHECK_EQ(res, 0);
++  if (res != 0) {
++    return nullptr;
++  }
+ 
+   return i420_buffer;
+ }
+@@ -207,7 +209,7 @@ void I010Buffer::CropAndScaleFrom(const I010BufferInterface& src,
+       StrideU(), MutableDataV(), StrideV(), width(), height(),
+       libyuv::kFilterBox);
+ 
+-  RTC_DCHECK_EQ(res, 0);
++  RTC_CHECK_EQ(res, 0);
+ }
+ 
+ void I010Buffer::ScaleFrom(const I010BufferInterface& src) {
+diff --git a/api/video/i210_buffer.cc b/api/video/i210_buffer.cc
+index 1f7919e..cf91fd1 100644
+--- a/api/video/i210_buffer.cc
++++ b/api/video/i210_buffer.cc
+@@ -130,11 +130,13 @@ scoped_refptr<I210Buffer> I210Buffer::Rotate(const I210BufferInterface& src,
+ 
+ scoped_refptr<I420BufferInterface> I210Buffer::ToI420() {
+   scoped_refptr<I420Buffer> i420_buffer = I420Buffer::Create(width(), height());
+-  libyuv::I210ToI420(DataY(), StrideY(), DataU(), StrideU(), DataV(), StrideV(),
+-                     i420_buffer->MutableDataY(), i420_buffer->StrideY(),
+-                     i420_buffer->MutableDataU(), i420_buffer->StrideU(),
+-                     i420_buffer->MutableDataV(), i420_buffer->StrideV(),
+-                     width(), height());
++  if (libyuv::I210ToI420(DataY(), StrideY(), DataU(), StrideU(), DataV(),
++                         StrideV(), i420_buffer->MutableDataY(),
++                         i420_buffer->StrideY(), i420_buffer->MutableDataU(),
++                         i420_buffer->StrideU(), i420_buffer->MutableDataV(),
++                         i420_buffer->StrideV(), width(), height()) != 0) {
++    return nullptr;
++  }
+   return i420_buffer;
+ }
+ 
+@@ -206,7 +208,7 @@ void I210Buffer::CropAndScaleFrom(const I210BufferInterface& src,
+       StrideU(), MutableDataV(), StrideV(), width(), height(),
+       libyuv::kFilterBox);
+ 
+-  RTC_DCHECK_EQ(res, 0);
++  RTC_CHECK_EQ(res, 0);
+ }
+ 
+ void I210Buffer::ScaleFrom(const I210BufferInterface& src) {
+diff --git a/api/video/i410_buffer.cc b/api/video/i410_buffer.cc
+index a09a5a5..54c5d3e 100644
+--- a/api/video/i410_buffer.cc
++++ b/api/video/i410_buffer.cc
+@@ -107,7 +107,7 @@ scoped_refptr<I410Buffer> I410Buffer::Copy(int width,
+                              buffer->StrideY(), buffer->MutableDataU(),
+                              buffer->StrideU(), buffer->MutableDataV(),
+                              buffer->StrideV(), width, height);
+-  RTC_DCHECK_EQ(res, 0);
++  RTC_CHECK_EQ(res, 0);
+ 
+   return buffer;
+ }
+@@ -134,7 +134,7 @@ scoped_refptr<I410Buffer> I410Buffer::Rotate(const I410BufferInterface& src,
+       buffer->MutableDataU(), buffer->StrideU(), buffer->MutableDataV(),
+       buffer->StrideV(), src.width(), src.height(),
+       static_cast<libyuv::RotationMode>(rotation));
+-  RTC_DCHECK_EQ(res, 0);
++  RTC_CHECK_EQ(res, 0);
+ 
+   return buffer;
+ }
+@@ -146,7 +146,9 @@ scoped_refptr<I420BufferInterface> I410Buffer::ToI420() {
+       i420_buffer->MutableDataY(), i420_buffer->StrideY(),
+       i420_buffer->MutableDataU(), i420_buffer->StrideU(),
+       i420_buffer->MutableDataV(), i420_buffer->StrideV(), width(), height());
+-  RTC_DCHECK_EQ(res, 0);
++  if (res != 0) {
++    return nullptr;
++  }
+ 
+   return i420_buffer;
+ }
+@@ -215,7 +217,7 @@ void I410Buffer::CropAndScaleFrom(const I410BufferInterface& src,
+       StrideU(), MutableDataV(), StrideV(), width(), height(),
+       libyuv::kFilterBox);
+ 
+-  RTC_DCHECK_EQ(res, 0);
++  RTC_CHECK_EQ(res, 0);
+ }
+ 
+ void I410Buffer::ScaleFrom(const I410BufferInterface& src) {
+diff --git a/api/video/i420_buffer.cc b/api/video/i420_buffer.cc
+index e9320ce..bea6e07 100644
+--- a/api/video/i420_buffer.cc
++++ b/api/video/i420_buffer.cc
+@@ -218,7 +218,7 @@ void I420Buffer::CropAndScaleFrom(const I420BufferInterface& src,
+                         StrideY(), MutableDataU(), StrideU(), MutableDataV(),
+                         StrideV(), width(), height(), libyuv::kFilterBox);
+ 
+-  RTC_DCHECK_EQ(res, 0);
++  RTC_CHECK_EQ(res, 0);
+ }
+ 
+ void I420Buffer::CropAndScaleFrom(const I420BufferInterface& src) {
+diff --git a/api/video/i422_buffer.cc b/api/video/i422_buffer.cc
+index fb6dd34..3cdeb3d 100644
+--- a/api/video/i422_buffer.cc
++++ b/api/video/i422_buffer.cc
+@@ -100,7 +100,7 @@ scoped_refptr<I422Buffer> I422Buffer::Copy(const I420BufferInterface& source) {
+       source.DataV(), source.StrideV(), buffer->MutableDataY(),
+       buffer->StrideY(), buffer->MutableDataU(), buffer->StrideU(),
+       buffer->MutableDataV(), buffer->StrideV(), width, height);
+-  RTC_DCHECK_EQ(res, 0);
++  RTC_CHECK_EQ(res, 0);
+ 
+   return buffer;
+ }
+@@ -121,7 +121,7 @@ scoped_refptr<I422Buffer> I422Buffer::Copy(int width,
+                              buffer->StrideY(), buffer->MutableDataU(),
+                              buffer->StrideU(), buffer->MutableDataV(),
+                              buffer->StrideV(), width, height);
+-  RTC_DCHECK_EQ(res, 0);
++  RTC_CHECK_EQ(res, 0);
+ 
+   return buffer;
+ }
+@@ -148,7 +148,7 @@ scoped_refptr<I422Buffer> I422Buffer::Rotate(const I422BufferInterface& src,
+       buffer->MutableDataU(), buffer->StrideU(), buffer->MutableDataV(),
+       buffer->StrideV(), src.width(), src.height(),
+       static_cast<libyuv::RotationMode>(rotation));
+-  RTC_DCHECK_EQ(res, 0);
++  RTC_CHECK_EQ(res, 0);
+ 
+   return buffer;
+ }
+@@ -160,7 +160,9 @@ scoped_refptr<I420BufferInterface> I422Buffer::ToI420() {
+       i420_buffer->MutableDataY(), i420_buffer->StrideY(),
+       i420_buffer->MutableDataU(), i420_buffer->StrideU(),
+       i420_buffer->MutableDataV(), i420_buffer->StrideV(), width(), height());
+-  RTC_DCHECK_EQ(res, 0);
++  if (res != 0) {
++    return nullptr;
++  }
+ 
+   return i420_buffer;
+ }
+@@ -236,7 +238,7 @@ void I422Buffer::CropAndScaleFrom(const I422BufferInterface& src,
+                         src.StrideV(), crop_width, crop_height, MutableDataY(),
+                         StrideY(), MutableDataU(), StrideU(), MutableDataV(),
+                         StrideV(), width(), height(), libyuv::kFilterBox);
+-  RTC_DCHECK_EQ(res, 0);
++  RTC_CHECK_EQ(res, 0);
+ }
+ 
+ }  // namespace webrtc
+diff --git a/api/video/i444_buffer.cc b/api/video/i444_buffer.cc
+index 452777e..4d3f20b 100644
+--- a/api/video/i444_buffer.cc
++++ b/api/video/i444_buffer.cc
+@@ -138,11 +138,13 @@ scoped_refptr<I444Buffer> I444Buffer::Rotate(const I444BufferInterface& src,
+ 
+ scoped_refptr<I420BufferInterface> I444Buffer::ToI420() {
+   scoped_refptr<I420Buffer> i420_buffer = I420Buffer::Create(width(), height());
+-  libyuv::I444ToI420(DataY(), StrideY(), DataU(), StrideU(), DataV(), StrideV(),
+-                     i420_buffer->MutableDataY(), i420_buffer->StrideY(),
+-                     i420_buffer->MutableDataU(), i420_buffer->StrideU(),
+-                     i420_buffer->MutableDataV(), i420_buffer->StrideV(),
+-                     width(), height());
++  if (libyuv::I444ToI420(DataY(), StrideY(), DataU(), StrideU(), DataV(),
++                         StrideV(), i420_buffer->MutableDataY(),
++                         i420_buffer->StrideY(), i420_buffer->MutableDataU(),
++                         i420_buffer->StrideU(), i420_buffer->MutableDataV(),
++                         i420_buffer->StrideV(), width(), height()) != 0) {
++    return nullptr;
++  }
+   return i420_buffer;
+ }
+ 
+@@ -210,7 +212,7 @@ void I444Buffer::CropAndScaleFrom(const I444BufferInterface& src,
+                         StrideY(), MutableDataU(), StrideU(), MutableDataV(),
+                         StrideV(), width(), height(), libyuv::kFilterBox);
+ 
+-  RTC_DCHECK_EQ(res, 0);
++  RTC_CHECK_EQ(res, 0);
+ }
+ 
+ }  // namespace webrtc
+diff --git a/api/video/nv12_buffer.cc b/api/video/nv12_buffer.cc
+index 270dbde..e0cb1d0 100644
+--- a/api/video/nv12_buffer.cc
++++ b/api/video/nv12_buffer.cc
+@@ -73,21 +73,24 @@ scoped_refptr<NV12Buffer> NV12Buffer::Copy(
+     const I420BufferInterface& i420_buffer) {
+   scoped_refptr<NV12Buffer> buffer =
+       NV12Buffer::Create(i420_buffer.width(), i420_buffer.height());
+-  libyuv::I420ToNV12(
++  int res = libyuv::I420ToNV12(
+       i420_buffer.DataY(), i420_buffer.StrideY(), i420_buffer.DataU(),
+       i420_buffer.StrideU(), i420_buffer.DataV(), i420_buffer.StrideV(),
+       buffer->MutableDataY(), buffer->StrideY(), buffer->MutableDataUV(),
+       buffer->StrideUV(), buffer->width(), buffer->height());
++  RTC_CHECK_EQ(res, 0);
+   return buffer;
+ }
+ 
+ scoped_refptr<I420BufferInterface> NV12Buffer::ToI420() {
+   scoped_refptr<I420Buffer> i420_buffer = I420Buffer::Create(width(), height());
+-  libyuv::NV12ToI420(DataY(), StrideY(), DataUV(), StrideUV(),
+-                     i420_buffer->MutableDataY(), i420_buffer->StrideY(),
+-                     i420_buffer->MutableDataU(), i420_buffer->StrideU(),
+-                     i420_buffer->MutableDataV(), i420_buffer->StrideV(),
+-                     width(), height());
++  if (libyuv::NV12ToI420(DataY(), StrideY(), DataUV(), StrideUV(),
++                         i420_buffer->MutableDataY(), i420_buffer->StrideY(),
++                         i420_buffer->MutableDataU(), i420_buffer->StrideU(),
++                         i420_buffer->MutableDataV(), i420_buffer->StrideV(),
++                         width(), height()) != 0) {
++    return nullptr;
++  }
+   return i420_buffer;
+ }
+ 
+@@ -156,7 +159,7 @@ void NV12Buffer::CropAndScaleFrom(const NV12BufferInterface& src,
+                               StrideY(), MutableDataUV(), StrideUV(), width(),
+                               height(), libyuv::kFilterBox);
+ 
+-  RTC_DCHECK_EQ(res, 0);
++  RTC_CHECK_EQ(res, 0);
+ }
+ 
+ }  // namespace webrtc
+diff --git a/api/video/video_frame_buffer.cc b/api/video/video_frame_buffer.cc
+index 131aa3e..a9d25c1 100644
+--- a/api/video/video_frame_buffer.cc
++++ b/api/video/video_frame_buffer.cc
+@@ -30,9 +30,13 @@ scoped_refptr<VideoFrameBuffer> VideoFrameBuffer::CropAndScale(
+     int crop_height,
+     int scaled_width,
+     int scaled_height) {
++  scoped_refptr<I420BufferInterface> i420_buffer = this->ToI420();
++  if (!i420_buffer) {
++    return nullptr;
++  }
+   scoped_refptr<I420Buffer> result =
+       I420Buffer::Create(scaled_width, scaled_height);
+-  result->CropAndScaleFrom(*this->ToI420(), offset_x, offset_y, crop_width,
++  result->CropAndScaleFrom(*i420_buffer, offset_x, offset_y, crop_width,
+                            crop_height);
+   return result;
+ }
+diff --git a/common_video/video_frame_buffer.cc b/common_video/video_frame_buffer.cc
+index 0b043b6..24f531d 100644
+--- a/common_video/video_frame_buffer.cc
++++ b/common_video/video_frame_buffer.cc
+@@ -121,11 +121,13 @@ class I444BufferBase : public I444BufferInterface {
+ 
+ scoped_refptr<I420BufferInterface> I444BufferBase::ToI420() {
+   scoped_refptr<I420Buffer> i420_buffer = I420Buffer::Create(width(), height());
+-  libyuv::I444ToI420(DataY(), StrideY(), DataU(), StrideU(), DataV(), StrideV(),
+-                     i420_buffer->MutableDataY(), i420_buffer->StrideY(),
+-                     i420_buffer->MutableDataU(), i420_buffer->StrideU(),
+-                     i420_buffer->MutableDataV(), i420_buffer->StrideV(),
+-                     width(), height());
++  if (libyuv::I444ToI420(DataY(), StrideY(), DataU(), StrideU(), DataV(),
++                         StrideV(), i420_buffer->MutableDataY(),
++                         i420_buffer->StrideY(), i420_buffer->MutableDataU(),
++                         i420_buffer->StrideU(), i420_buffer->MutableDataV(),
++                         i420_buffer->StrideV(), width(), height()) != 0) {
++    return nullptr;
++  }
+   return i420_buffer;
+ }
+ 
+@@ -136,11 +138,13 @@ class I422BufferBase : public I422BufferInterface {
+ 
+ scoped_refptr<I420BufferInterface> I422BufferBase::ToI420() {
+   scoped_refptr<I420Buffer> i420_buffer = I420Buffer::Create(width(), height());
+-  libyuv::I422ToI420(DataY(), StrideY(), DataU(), StrideU(), DataV(), StrideV(),
+-                     i420_buffer->MutableDataY(), i420_buffer->StrideY(),
+-                     i420_buffer->MutableDataU(), i420_buffer->StrideU(),
+-                     i420_buffer->MutableDataV(), i420_buffer->StrideV(),
+-                     width(), height());
++  if (libyuv::I422ToI420(DataY(), StrideY(), DataU(), StrideU(), DataV(),
++                         StrideV(), i420_buffer->MutableDataY(),
++                         i420_buffer->StrideY(), i420_buffer->MutableDataU(),
++                         i420_buffer->StrideU(), i420_buffer->MutableDataV(),
++                         i420_buffer->StrideV(), width(), height()) != 0) {
++    return nullptr;
++  }
+   return i420_buffer;
+ }
+ 
+@@ -206,11 +210,13 @@ class I010BufferBase : public I010BufferInterface {
+ 
+ scoped_refptr<I420BufferInterface> I010BufferBase::ToI420() {
+   scoped_refptr<I420Buffer> i420_buffer = I420Buffer::Create(width(), height());
+-  libyuv::I010ToI420(DataY(), StrideY(), DataU(), StrideU(), DataV(), StrideV(),
+-                     i420_buffer->MutableDataY(), i420_buffer->StrideY(),
+-                     i420_buffer->MutableDataU(), i420_buffer->StrideU(),
+-                     i420_buffer->MutableDataV(), i420_buffer->StrideV(),
+-                     width(), height());
++  if (libyuv::I010ToI420(DataY(), StrideY(), DataU(), StrideU(), DataV(),
++                         StrideV(), i420_buffer->MutableDataY(),
++                         i420_buffer->StrideY(), i420_buffer->MutableDataU(),
++                         i420_buffer->StrideU(), i420_buffer->MutableDataV(),
++                         i420_buffer->StrideV(), width(), height()) != 0) {
++    return nullptr;
++  }
+   return i420_buffer;
+ }
+ 
+@@ -221,11 +227,13 @@ class I210BufferBase : public I210BufferInterface {
+ 
+ scoped_refptr<I420BufferInterface> I210BufferBase::ToI420() {
+   scoped_refptr<I420Buffer> i420_buffer = I420Buffer::Create(width(), height());
+-  libyuv::I210ToI420(DataY(), StrideY(), DataU(), StrideU(), DataV(), StrideV(),
+-                     i420_buffer->MutableDataY(), i420_buffer->StrideY(),
+-                     i420_buffer->MutableDataU(), i420_buffer->StrideU(),
+-                     i420_buffer->MutableDataV(), i420_buffer->StrideV(),
+-                     width(), height());
++  if (libyuv::I210ToI420(DataY(), StrideY(), DataU(), StrideU(), DataV(),
++                         StrideV(), i420_buffer->MutableDataY(),
++                         i420_buffer->StrideY(), i420_buffer->MutableDataU(),
++                         i420_buffer->StrideU(), i420_buffer->MutableDataV(),
++                         i420_buffer->StrideV(), width(), height()) != 0) {
++    return nullptr;
++  }
+   return i420_buffer;
+ }
+ 
+@@ -236,11 +244,13 @@ class I410BufferBase : public I410BufferInterface {
+ 
+ scoped_refptr<I420BufferInterface> I410BufferBase::ToI420() {
+   scoped_refptr<I420Buffer> i420_buffer = I420Buffer::Create(width(), height());
+-  libyuv::I410ToI420(DataY(), StrideY(), DataU(), StrideU(), DataV(), StrideV(),
+-                     i420_buffer->MutableDataY(), i420_buffer->StrideY(),
+-                     i420_buffer->MutableDataU(), i420_buffer->StrideU(),
+-                     i420_buffer->MutableDataV(), i420_buffer->StrideV(),
+-                     width(), height());
++  if (libyuv::I410ToI420(DataY(), StrideY(), DataU(), StrideU(), DataV(),
++                         StrideV(), i420_buffer->MutableDataY(),
++                         i420_buffer->StrideY(), i420_buffer->MutableDataU(),
++                         i420_buffer->StrideU(), i420_buffer->MutableDataV(),
++                         i420_buffer->StrideV(), width(), height()) != 0) {
++    return nullptr;
++  }
+   return i420_buffer;
+ }
+ 

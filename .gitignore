@@ -39,7 +39,6 @@ PUBLISH.md
 docs/*
 !docs/PUSH.md
 research/
-.claude/
 *.local.sh
 *.local.*
 *.local

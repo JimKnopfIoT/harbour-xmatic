@@ -1,0 +1,103 @@
+WebRTC 2a0b27762f1e05d7ac86c1c36fc2b51cca7fe229
+Drop encrypted frames that are too short to decrypt (#324)
+Why: E2EE: out-of-bounds read in decryptFrame
+Tests are not built; test changes some patches carry stay unused.
+
+diff --git a/api/crypto/frame_crypto_transformer.cc b/api/crypto/frame_crypto_transformer.cc
+index bd7eafd..9daa1ca 100644
+--- a/api/crypto/frame_crypto_transformer.cc
++++ b/api/crypto/frame_crypto_transformer.cc
+@@ -374,6 +374,8 @@ int ParticipantKeyHandler::DoKeyDerivation(const std::vector<uint8_t>& key,
+ 
+ namespace {
+ 
++constexpr size_t kAesGcmTagLengthBytes = 16;
++
+ // Blank frames the LiveKit SFU injects on mute and track close, byte-for-byte
+ // from livekit-server pkg/sfu/downtrack.go (client-sdk-js: sifPayload.ts).
+ constexpr uint8_t kSifVp8KeyFrame8x8[] = {
+@@ -679,6 +681,20 @@ void FrameCryptorTransformer::decryptFrame(
+ 
+   uint8_t unencrypted_bytes = get_unencrypted_bytes(frame.get(), type_);
+ 
++  // The frame comes from the network: make sure that it can hold the header,
++  // the IV, the trailer and the AES-GCM tag before any offset is computed.
++  if (data_in.size() <
++      unencrypted_bytes + getIvSize() + 2 + kAesGcmTagLengthBytes) {
++    RTC_LOG(LS_WARNING) << "FrameCryptorTransformer::decryptFrame() frame "
++                           "too short, size "
++                        << data_in.size();
++    if (last_dec_error_ != FrameCryptionState::kDecryptionFailed) {
++      last_dec_error_ = FrameCryptionState::kDecryptionFailed;
++      onFrameCryptionStateChanged(last_dec_error_);
++    }
++    return;
++  }
++
+   webrtc::Buffer frame_header =
+       webrtc::Buffer::CreateUninitializedWithSize(unencrypted_bytes);
+   for (size_t i = 0; i < unencrypted_bytes; i++) {
+@@ -750,6 +766,18 @@ void FrameCryptorTransformer::decryptFrame(
+ #endif // RTC_ENABLE_H265
+   }
+ 
++  // RBSP unescaping can make the buffer shorter than the check above allowed.
++  if (encrypted_buffer.size() < ivLength + 2 + kAesGcmTagLengthBytes) {
++    RTC_LOG(LS_WARNING) << "FrameCryptorTransformer::decryptFrame() frame "
++                           "too short after RBSP unescaping, size "
++                        << encrypted_buffer.size();
++    if (last_dec_error_ != FrameCryptionState::kDecryptionFailed) {
++      last_dec_error_ = FrameCryptionState::kDecryptionFailed;
++      onFrameCryptionStateChanged(last_dec_error_);
++    }
++    return;
++  }
++
+   webrtc::Buffer encrypted_payload =
+       webrtc::Buffer::CreateUninitializedWithSize(encrypted_buffer.size() - ivLength - 2);
+   for (size_t i = 0; i < encrypted_payload.size(); i++) {
+diff --git a/api/crypto/sif_payload_unittest.cc b/api/crypto/sif_payload_unittest.cc
+index 0c5be24..e65f3a4 100644
+--- a/api/crypto/sif_payload_unittest.cc
++++ b/api/crypto/sif_payload_unittest.cc
+@@ -173,9 +173,12 @@ class SifTransformTest : public ::testing::Test {
+ 
+   // Feeds `payload + trailer` as an incoming video frame; returns the bytes the
+   // transformer wrote back with SetData, if any.
+-  std::vector<uint8_t> Transform(std::vector<uint8_t> payload) {
++  std::vector<uint8_t> Transform(std::vector<uint8_t> payload,
++                                 bool with_sif_trailer = true) {
+     data_ = payload;
+-    data_.insert(data_.end(), trailer_.begin(), trailer_.end());
++    if (with_sif_trailer) {
++      data_.insert(data_.end(), trailer_.begin(), trailer_.end());
++    }
+     auto frame = std::make_unique<NiceMock<MockTransformableVideoFrame>>();
+     ON_CALL(*frame, GetDirection())
+         .WillByDefault(Return(TransformableFrameInterface::Direction::kReceiver));
+@@ -226,5 +229,25 @@ TEST_F(SifTransformTest, DropsForeignPayloadCarryingTrailerWithKey) {
+   EXPECT_EQ(sink_->count, 0);
+ }
+ 
++// An encrypted frame shorter than IV + frame trailer + AES-GCM tag must be
++// dropped before the transformer computes offsets from its size.
++TEST_F(SifTransformTest, DropsEncryptedFrameTooShortForIvTrailerAndTag) {
++  key_provider_->SetSharedKey(0, std::vector<uint8_t>(16, 0x42));
++  constexpr size_t kIvLength = 12;
++  constexpr size_t kMinEncryptedSize = kIvLength + 2 + 16;
++  for (size_t size = 1; size < kMinEncryptedSize; ++size) {
++    std::vector<uint8_t> frame(size, 0x00);
++    // A valid frame trailer: IV length, then key index 0.
++    if (size >= 2) {
++      frame[size - 2] = kIvLength;
++    }
++    Transform(frame, /*with_sif_trailer=*/false);
++  }
++  ASSERT_TRUE(observer_->event.Wait(TimeDelta::Seconds(5)));
++  EXPECT_EQ(observer_->last, FrameCryptionState::kDecryptionFailed);
++  EXPECT_FALSE(sink_->event.Wait(TimeDelta::Millis(200)));
++  EXPECT_EQ(sink_->count, 0);
++}
++
+ }  // namespace
+ }  // namespace webrtc

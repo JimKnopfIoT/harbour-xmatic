@@ -21,13 +21,17 @@ const MEMBER_TYPES: [&str; 2] = ["org.matrix.msc3401.call.member", "m.call.membe
 /// MSC4075: receivers cap the lifetime at two minutes.
 const MAX_LIFETIME_MS: u64 = 120_000;
 const DEFAULT_LIFETIME_MS: u64 = 90_000;
-/// Sent instead of a decline where this build cannot take native calls: a
-/// decline would end the ring on every device of the account.
-const UNSUPPORTED_TYPE: &str = "org.xmatic.rtc.unsupported";
 /// Clock skew between the caller and the server.
 const CLOCK_SKEW_MS: u64 = 30_000;
 /// The caller's membership may land a moment after its ring.
 const MEMBERSHIP_WAIT: Duration = Duration::from_secs(4);
+/// Rings another own device declined; one arriving in the same sync stays silent.
+static DECLINED: std::sync::Mutex<std::collections::VecDeque<String>> =
+    std::sync::Mutex::new(std::collections::VecDeque::new());
+
+fn declined(ring: &str) -> bool {
+    DECLINED.lock().unwrap_or_else(|p| p.into_inner()).iter().any(|seen| seen == ring)
+}
 
 pub fn room_of(client: &Client, room_id: &str) -> Option<Room> {
     client.get_room(&RoomId::parse(room_id).ok()?)
@@ -135,15 +139,23 @@ pub fn install(client: &Client, sink: Arc<Sink>) {
             let kind = value.get("type").and_then(Value::as_str).unwrap_or("");
             let Some(own) = client.user_id().map(|u| u.to_string()) else { return };
             let sender = value.get("sender").and_then(Value::as_str).unwrap_or("").to_owned();
+            // Declined on another own device (MSC4310): the ring ends here too.
+            if sender == own && (kind == DECLINE_TYPE || kind == "m.rtc.decline") {
+                let ring = value.pointer("/content/m.relates_to/event_id").and_then(Value::as_str).unwrap_or("");
+                {
+                    let mut seen = DECLINED.lock().unwrap_or_else(|p| p.into_inner());
+                    seen.push_back(ring.to_owned());
+                    if seen.len() > 16 {
+                        seen.pop_front();
+                    }
+                }
+                sink.emit(event("rtc.declined", json!({ "roomId": room.room_id().as_str(), "ring": ring })));
+                return;
+            }
             if sender == own || sender.is_empty() {
                 return;
             }
             let content = value.get("content").cloned().unwrap_or(Value::Null);
-            if kind == UNSUPPORTED_TYPE {
-                // One device of the peer cannot take it; the others may still ring.
-                sink.emit(event("rtc.unsupported", json!({ "roomId": room.room_id().as_str() })));
-                return;
-            }
             if !RING_TYPES.contains(&kind) {
                 return;
             }
@@ -187,13 +199,11 @@ pub fn install(client: &Client, sink: Arc<Sink>) {
                     }
                     tokio::time::sleep(Duration::from_millis(250)).await;
                 }
-                if !cfg!(target_arch = "aarch64") {
-                    // No native calls in this build: say so; an xmatic caller rings classic.
-                    let _ = send_reference(&room, UNSUPPORTED_TYPE, &event_id).await;
-                    sink.emit(event("call.blocked", json!({ "reason": "unsupported", "roomId": room.room_id().as_str() })));
+                let encrypted = room.latest_encryption_state().await.ok().map(|state| state.is_encrypted());
+                // Checked last, right before the ring: a decline may have come in while waiting.
+                if declined(&event_id) {
                     return;
                 }
-                let encrypted = room.latest_encryption_state().await.ok().map(|state| state.is_encrypted());
                 sink.emit(event(
                     "rtc.ring",
                     json!({

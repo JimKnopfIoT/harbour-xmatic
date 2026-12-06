@@ -75,6 +75,8 @@ class AppSettings : public QObject
     Q_PROPERTY(QString callPolicy READ callPolicy WRITE setCallPolicy NOTIFY callPolicyChanged)
     Q_PROPERTY(bool groupCalls READ groupCalls WRITE setGroupCalls NOTIFY callPolicyChanged)
     Q_PROPERTY(bool videoCalls READ videoCalls WRITE setVideoCalls NOTIFY callPolicyChanged)
+    /// Classic m.call calls beside MatrixRTC; off by default.
+    Q_PROPERTY(bool classicCalls READ classicCalls WRITE setClassicCalls NOTIFY callPolicyChanged)
     Q_PROPERTY(bool callFlood READ callFlood WRITE setCallFlood NOTIFY callPolicyChanged)
     Q_PROPERTY(bool sendReadReceipts READ sendReadReceipts WRITE setSendReadReceipts
                NOTIFY sendReadReceiptsChanged)
@@ -123,6 +125,8 @@ public:
     /// Off: an offer with video is answered as a voice call.
     bool videoCalls() const;
     void setVideoCalls(bool enabled);
+    bool classicCalls() const;
+    void setClassicCalls(bool enabled);
 
     /// Whether a caller has to wait between two calls. Off by default: it
     /// costs a genuine second attempt, and most people never need it.

@@ -527,64 +527,20 @@
         <translation>kamera neieslēdzās — turpinām bez video</translation>
     </message>
     <message>
-        <source>GStreamer could not be started: %1</source>
-        <translation>Neizdevās palaist GStreamer: %1</translation>
-    </message>
-    <message>
-        <source>This device has no WebRTC support.</source>
-        <translation>Šī ierīce neatbalsta WebRTC.</translation>
-    </message>
-    <message>
-        <source>ready</source>
-        <translation>gatavs</translation>
-    </message>
-    <message>
-        <source>pipeline failed: %1</source>
-        <translation>konveijers neizdevās: %1</translation>
-    </message>
-    <message>
-        <source>webrtcbin is missing</source>
-        <translation>trūkst webrtcbin</translation>
-    </message>
-    <message>
         <source>no camera — placing a voice call</source>
         <translation>nav kameras — zvana balsī</translation>
-    </message>
-    <message>
-        <source>the microphone could not be opened</source>
-        <translation>neizdevās atvērt mikrofonu</translation>
-    </message>
-    <message>
-        <source>the session description could not be read</source>
-        <translation>neizdevās nolasīt sesijas aprakstu</translation>
-    </message>
-    <message>
-        <source>the other side sent an unreadable session description</source>
-        <translation>otra puse atsūtīja nesalasāmu sesijas aprakstu</translation>
     </message>
     <message>
         <source>the other side hung up</source>
         <translation>otra puse nolika klausuli</translation>
     </message>
     <message>
-        <source>the connection was lost</source>
-        <translation>savienojums pazuda</translation>
-    </message>
-    <message>
         <source>connected</source>
         <translation>savienots</translation>
     </message>
     <message>
-        <source>the call could not be carried on</source>
-        <translation>zvanu nevarēja turpināt</translation>
-    </message>
-    <message>
         <source>answered on another device</source>
         <translation>atbildēts citā ierīcē</translation>
-    </message>
-    <message>
-        <source>declined on another device</source>
-        <translation>noraidīts citā ierīcē</translation>
     </message>
     <message>
         <source>connected — not end-to-end encrypted</source>
@@ -607,16 +563,68 @@
         <translation>Zvanu neizdevās savienot</translation>
     </message>
     <message>
-        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
-        <translation>otrā puse, iespējams, pieņem zvanus tikai caur zvanu serveri, ko tavs serveris nenodrošina</translation>
-    </message>
-    <message>
         <source>no camera</source>
         <translation>nav kameras</translation>
     </message>
     <message>
         <source>tap the camera to make it a video call</source>
         <translation>pieskaries kamerai, lai zvans kļūtu par videozvanu</translation>
+    </message>
+    <message>
+        <source>Calls are possible in direct chats only.</source>
+        <translation>Zvani ir iespējami tikai tiešajos tērzēšanas logos.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked for its call server. Try again later.</source>
+        <translation>No tava mājas servera neizdevās noskaidrot tā zvanu serveri. Mēģini vēlāk.</translation>
+    </message>
+    <message>
+        <source>This device has no WebRTC support.</source>
+        <translation>Šī ierīce neatbalsta WebRTC.</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>gatavs</translation>
+    </message>
+    <message>
+        <source>pipeline failed: %1</source>
+        <translation>konveijers neizdevās: %1</translation>
+    </message>
+    <message>
+        <source>webrtcbin is missing</source>
+        <translation>trūkst webrtcbin</translation>
+    </message>
+    <message>
+        <source>the microphone could not be opened</source>
+        <translation>neizdevās atvērt mikrofonu</translation>
+    </message>
+    <message>
+        <source>declined on another device</source>
+        <translation>noraidīts citā ierīcē</translation>
+    </message>
+    <message>
+        <source>the session description could not be read</source>
+        <translation>neizdevās nolasīt sesijas aprakstu</translation>
+    </message>
+    <message>
+        <source>the other side sent an unreadable session description</source>
+        <translation>otra puse atsūtīja nesalasāmu sesijas aprakstu</translation>
+    </message>
+    <message>
+        <source>the connection was lost</source>
+        <translation>savienojums pazuda</translation>
+    </message>
+    <message>
+        <source>the call could not be carried on</source>
+        <translation>zvanu nevarēja turpināt</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>otrā puse, iespējams, pieņem zvanus tikai caur zvanu serveri, ko tavs serveris nenodrošina</translation>
+    </message>
+    <message>
+        <source>Calls need a call server at your homeserver, and it offers none. Classic calls, under Privacy, call without one.</source>
+        <translation>Zvaniem vajadzīgs zvanu serveris tavā mājas serverī, bet tas tādu nepiedāvā. Klasiskie zvani sadaļā „Privātums” darbojas arī bez tā.</translation>
     </message>
 </context>
 <context>
@@ -990,6 +998,10 @@
     <message>
         <source>Pull down to ask the server again.</source>
         <translation>Pavelc uz leju, lai vēlreiz pajautātu serverim.</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Pievienot jaunu ierīci</translation>
     </message>
 </context>
 <context>
@@ -1675,6 +1687,10 @@
     <message>
         <source>Sign in via browser</source>
         <translation>Pieteikties ar pārlūku</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Savienošana ar ierīci, kurā ir veikta pieteikšanās</translation>
     </message>
 </context>
 <context>
@@ -2892,6 +2908,14 @@
         <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
         <translation>Ieslēgts: pieskaroties reakcijai, kas ir attēls, tiek ielādēts tieši šis attēls. Izslēgts: tā paliek simbols, un nekas netiek ielādēts. Katrs attēls ir pieprasījums serverim, no kura tas nāk.</translation>
     </message>
+    <message>
+        <source>Classic calls</source>
+        <translation>Klasiskie zvani</translation>
+    </message>
+    <message>
+        <source>For apps that do not speak MatrixRTC, and for homeservers without a call server. Off, xmatic calls and answers only natively; a classic call does not ring here.</source>
+        <translation>Lietotnēm, kas neatbalsta MatrixRTC, un mājas serveriem bez zvanu servera. Izslēgts — xmatic zvani un atbildes darbojas tikai nativā veidā; klasiskais zvans šeit neskan.</translation>
+    </message>
 </context>
 <context>
     <name>PushPage</name>
@@ -3056,6 +3080,116 @@
     <message>
         <source>no session description</source>
         <translation>nav sesijas apraksta</translation>
+    </message>
+</context>
+<context>
+    <name>QrLinkPage</name>
+    <message>
+        <source>Scan a code instead</source>
+        <translation>Noskenēt kodu tā vietā</translation>
+    </message>
+    <message>
+        <source>Show a code instead</source>
+        <translation>Rādīt kodu tā vietā</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Savienošana ar ierīci, kurā ir veikta pieteikšanās</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Pievienot jaunu ierīci</translation>
+    </message>
+    <message>
+        <source>On the signed-in device, choose to link a new device and show its code, then point the camera at it.</source>
+        <translation>Ierīcē, kurā esi pieteicies, izvēlies jaunas ierīces savienošanu un parādi tās kodu, pēc tam pavērs kameru pret to.</translation>
+    </message>
+    <message>
+        <source>On a device that is already signed in, choose to link a new device and scan this code.</source>
+        <translation>Ierīcē, kurā jau esi pieteicies, izvēlies jaunas ierīces savienošanu un noskenē šo kodu.</translation>
+    </message>
+    <message>
+        <source>Enter the two digits the other device shows:</source>
+        <translation>Ievadi divus ciparus, ko rāda otra ierīce:</translation>
+    </message>
+    <message>
+        <source>Check code</source>
+        <translation>Pārbaudes kods</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Apstiprināt</translation>
+    </message>
+    <message>
+        <source>Enter these two digits on the other device:</source>
+        <translation>Ievadi šos divus ciparus otrajā ierīcē:</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device. If it asks for a code, it is %1.</source>
+        <translation>Apstiprini pieteikšanos otrajā ierīcē. Ja tā prasa kodu, tas ir %1.</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device.</source>
+        <translation>Apstiprini pieteikšanos otrajā ierīcē.</translation>
+    </message>
+    <message>
+        <source>Open the page</source>
+        <translation>Atvērt lapu</translation>
+    </message>
+    <message>
+        <source>Confirmed, go on</source>
+        <translation>Apstiprināts, turpināt</translation>
+    </message>
+    <message>
+        <source>Bringing over the keys…</source>
+        <translation>Atslēgu pārnešana…</translation>
+    </message>
+    <message>
+        <source>The new device is signed in and verified.</source>
+        <translation>Jaunā ierīce ir pieteikta un apstiprināta.</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Gatavs</translation>
+    </message>
+    <message>
+        <source>Start again</source>
+        <translation>Sākt no jauna</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1), then point the camera at its code.</source>
+        <translation>Jaunajā ierīcē izvēlies pieteikšanos ar QR kodu (lietotnē „xmatic”: %1), pēc tam pavērs kameru pret tās kodu.</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1) and scan this code.</source>
+        <translation>Jaunajā ierīcē izvēlies pieteikšanos ar QR kodu (lietotnē „xmatic”: %1) un noskenē šo kodu.</translation>
+    </message>
+    <message>
+        <source>Only scan a code shown by a device in your own hands. The device you link gets your account and your keys.</source>
+        <translation>Skenē tikai kodu, ko rāda ierīce tavās paša rokās. Savienotā ierīce saņem tavu kontu un tavas atslēgas.</translation>
+    </message>
+    <message>
+        <source>The code could not be drawn. Scan the other device&apos;s code instead.</source>
+        <translation>Kodu neizdevās uzzīmēt. Tā vietā noskenē otras ierīces kodu.</translation>
+    </message>
+    <message>
+        <source>Your account server %1 asks on its own page whether the new device may sign in. Confirm it there, then come back.</source>
+        <translation>Tava konta serveris %1 savā lapā jautā, vai jaunā ierīce drīkst pieteikties. Apstiprini to tur un tad atgriezies.</translation>
+    </message>
+    <message>
+        <source>Show the address</source>
+        <translation>Parādīt adresi</translation>
+    </message>
+</context>
+<context>
+    <name>QrScanner</name>
+    <message>
+        <source>The camera is not available.</source>
+        <translation>Kamera nav pieejama.</translation>
     </message>
 </context>
 <context>
@@ -4199,6 +4333,10 @@
     <message>
         <source>Report and decline</source>
         <translation>Ziņot un noraidīt</translation>
+    </message>
+    <message>
+        <source>Classic call</source>
+        <translation>Klasiskais zvans</translation>
     </message>
 </context>
 <context>

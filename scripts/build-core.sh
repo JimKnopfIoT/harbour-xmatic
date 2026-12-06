@@ -95,29 +95,16 @@ export RUSTFLAGS="--remap-path-prefix=$HOME/.cargo/registry=/cargo \
 export "CFLAGS_${TARGET_UNDER}=--sysroot=${SFOS_SYSROOT} \
 -ffile-prefix-map=$HOME/.cargo/registry=/cargo -ffile-prefix-map=$ROOT=/build"
 
-# The prebuilt libwebrtc (aarch64): fetched here, checked against a pinned
-# digest, and handed to webrtc-sys, which would otherwise take it unchecked.
-WEBRTC_TAG="webrtc-a545de4"
-WEBRTC_SHA256="e87dff71422c5cb1470f6cf00ecc4ad6964e746c5039831b7206b946b5d13c5f"
-if [ "${RUST_TARGET%%-*}" = "aarch64" ]; then
-    WEBRTC_DIR="$ROOT/core/target/webrtc/$WEBRTC_TAG"
-    if [ ! -f "$WEBRTC_DIR/linux-arm64-release/lib/libwebrtc.a" ]; then
-        mkdir -p "$WEBRTC_DIR"
-        curl -sSfL -o "$WEBRTC_DIR/webrtc.zip" \
-            "https://github.com/livekit/rust-sdks/releases/download/$WEBRTC_TAG/webrtc-linux-arm64-release.zip"
-        if [ "$(sha256sum "$WEBRTC_DIR/webrtc.zip" | cut -d' ' -f1)" != "$WEBRTC_SHA256" ]; then
-            rm -f "$WEBRTC_DIR/webrtc.zip"
-            echo "error: libwebrtc download does not match the pinned digest" >&2
-            exit 1
-        fi
-        unzip -q -o "$WEBRTC_DIR/webrtc.zip" -d "$WEBRTC_DIR"
-        rm -f "$WEBRTC_DIR/webrtc.zip"
-    fi
-    export LK_CUSTOM_WEBRTC="$WEBRTC_DIR/linux-arm64-release"
+# libwebrtc is built here (LiveKit's fork and scripts, without X11 and PipeWire;
+# docs/BUILD.md) and handed to webrtc-sys, for both architectures.
+if [ -z "${XM_WEBRTC_DIR:-}" ] || [ ! -f "$XM_WEBRTC_DIR/lib/libwebrtc.a" ]; then
+    echo "error: set XM_WEBRTC_DIR to a libwebrtc build for $RUST_TARGET (lib/libwebrtc.a)" >&2
+    exit 1
 fi
+export LK_CUSTOM_WEBRTC="$XM_WEBRTC_DIR"
 
 source_digest() {
-    (cd "$ROOT/core" && find src Cargo.toml Cargo.lock -type f | LC_ALL=C sort | xargs sha256sum | sha256sum | cut -c1-16)
+    (cd "$ROOT/core" && find src vendor Cargo.toml Cargo.lock -type f | LC_ALL=C sort | xargs sha256sum | sha256sum | cut -c1-16)
 }
 # Taken before cargo, written after it: the stamp names what was compiled.
 SOURCE_DIGEST="$(source_digest)"
@@ -140,7 +127,7 @@ if [ "$(source_digest)" != "$SOURCE_DIGEST" ]; then
 fi
 
 # One object, only the xm_* functions global: libwebrtc brings libc++abi
-# (operator new, __cxa_throw) and a second WebRTC copy beside the echo canceller's.
+# (operator new, __cxa_throw), which must not stand in for the app's libstdc++.
 echo "→ hiding everything but xm_* in the core archive"
 HIDE_DIR="$(dirname "$LIB")/core-hidden"
 rm -rf "$HIDE_DIR" && mkdir -p "$HIDE_DIR"
@@ -153,7 +140,7 @@ done
 [ ${#ROOTS[@]} -gt 0 ] || { echo "error: no xm_* symbols in $LIB" >&2; exit 1; }
 "${SFOS_CROSS_BIN}/${SFOS_CROSS_PREFIX}-ld" -r "${ROOTS[@]}" "$LIB" -o "$HIDE_DIR/xmatic_core.o"
 # Without its COMDAT groups too: a group keeps its name, and the linker would
-# take the core's (now local) copy for the echo canceller's own templates.
+# take the core's (now local) copy for the app's own C++ templates.
 "${SFOS_CROSS_BIN}/${SFOS_CROSS_PREFIX}-objcopy" --wildcard --keep-global-symbol='xm_*' \
     --remove-section=.group "$HIDE_DIR/xmatic_core.o"
 # cxx.cc comes twice (libstdc++ for cxx, libc++ for webrtc-sys) and the first
@@ -163,6 +150,12 @@ if [ -n "${LK_CUSTOM_WEBRTC:-}" ]; then
         | awk '$8 == "cxxbridge1$cxx_string$length" && !n++ {print $3}')"
     if [ "$CXX_LEN" != "20" ]; then
         echo "error: cxx_string\$length is ${CXX_LEN:-missing} bytes, not libc++'s 20: wrong cxx.cc linked" >&2
+        exit 1
+    fi
+    # A libwebrtc without scripts/webrtc/patches/security (13, VP9 frame size) is refused.
+    if ! LC_ALL=C grep -q -a -F 'Unsupported frame dimensions produced by the decoder' \
+            "$HIDE_DIR/xmatic_core.o"; then
+        echo "error: the linked libwebrtc lacks the security patches; rebuild it with scripts/webrtc" >&2
         exit 1
     fi
 fi

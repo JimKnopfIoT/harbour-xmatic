@@ -527,64 +527,20 @@
         <translation>kamera nie ruszyła — kontynuacja bez wideo</translation>
     </message>
     <message>
-        <source>GStreamer could not be started: %1</source>
-        <translation>Nie udało się uruchomić GStreamera: %1</translation>
-    </message>
-    <message>
-        <source>This device has no WebRTC support.</source>
-        <translation>To urządzenie nie obsługuje WebRTC.</translation>
-    </message>
-    <message>
-        <source>ready</source>
-        <translation>gotowe</translation>
-    </message>
-    <message>
-        <source>pipeline failed: %1</source>
-        <translation>potok zawiódł: %1</translation>
-    </message>
-    <message>
-        <source>webrtcbin is missing</source>
-        <translation>brakuje webrtcbin</translation>
-    </message>
-    <message>
         <source>no camera — placing a voice call</source>
         <translation>brak kamery — połączenie głosowe</translation>
-    </message>
-    <message>
-        <source>the microphone could not be opened</source>
-        <translation>nie udało się otworzyć mikrofonu</translation>
-    </message>
-    <message>
-        <source>the session description could not be read</source>
-        <translation>nie udało się odczytać opisu sesji</translation>
-    </message>
-    <message>
-        <source>the other side sent an unreadable session description</source>
-        <translation>druga strona przysłała nieczytelny opis sesji</translation>
     </message>
     <message>
         <source>the other side hung up</source>
         <translation>druga strona się rozłączyła</translation>
     </message>
     <message>
-        <source>the connection was lost</source>
-        <translation>połączenie zostało utracone</translation>
-    </message>
-    <message>
         <source>connected</source>
         <translation>połączono</translation>
     </message>
     <message>
-        <source>the call could not be carried on</source>
-        <translation>nie udało się kontynuować połączenia</translation>
-    </message>
-    <message>
         <source>answered on another device</source>
         <translation>odebrano na innym urządzeniu</translation>
-    </message>
-    <message>
-        <source>declined on another device</source>
-        <translation>odrzucono na innym urządzeniu</translation>
     </message>
     <message>
         <source>connected — not end-to-end encrypted</source>
@@ -607,16 +563,68 @@
         <translation>Nie udało się nawiązać połączenia</translation>
     </message>
     <message>
-        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
-        <translation>druga strona może odbierać połączenia tylko przez serwer połączeń, a twój serwer go nie oferuje</translation>
-    </message>
-    <message>
         <source>no camera</source>
         <translation>brak kamery</translation>
     </message>
     <message>
         <source>tap the camera to make it a video call</source>
         <translation>dotknij ikony aparatu, żeby zmienić połączenie na wideorozmowę</translation>
+    </message>
+    <message>
+        <source>Calls are possible in direct chats only.</source>
+        <translation>Połączenia są możliwe tylko w czatach bezpośrednich.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked for its call server. Try again later.</source>
+        <translation>Nie udało się zapytać twojego serwera domowego o serwer połączeń. Spróbuj ponownie później.</translation>
+    </message>
+    <message>
+        <source>This device has no WebRTC support.</source>
+        <translation>To urządzenie nie obsługuje WebRTC.</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>gotowe</translation>
+    </message>
+    <message>
+        <source>pipeline failed: %1</source>
+        <translation>potok zawiódł: %1</translation>
+    </message>
+    <message>
+        <source>webrtcbin is missing</source>
+        <translation>brakuje webrtcbin</translation>
+    </message>
+    <message>
+        <source>the microphone could not be opened</source>
+        <translation>nie udało się otworzyć mikrofonu</translation>
+    </message>
+    <message>
+        <source>declined on another device</source>
+        <translation>odrzucono na innym urządzeniu</translation>
+    </message>
+    <message>
+        <source>the session description could not be read</source>
+        <translation>nie udało się odczytać opisu sesji</translation>
+    </message>
+    <message>
+        <source>the other side sent an unreadable session description</source>
+        <translation>druga strona przysłała nieczytelny opis sesji</translation>
+    </message>
+    <message>
+        <source>the connection was lost</source>
+        <translation>połączenie zostało utracone</translation>
+    </message>
+    <message>
+        <source>the call could not be carried on</source>
+        <translation>nie udało się kontynuować połączenia</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>druga strona może odbierać połączenia tylko przez serwer połączeń, a twój serwer go nie oferuje</translation>
+    </message>
+    <message>
+        <source>Calls need a call server at your homeserver, and it offers none. Classic calls, under Privacy, call without one.</source>
+        <translation>Połączenia wymagają serwera połączeń na twoim serwerze domowym, a ten go nie oferuje. Klasyczne połączenia, w sekcji Prywatność, działają bez niego.</translation>
     </message>
 </context>
 <context>
@@ -990,6 +998,10 @@
     <message>
         <source>Pull down to ask the server again.</source>
         <translation>Przeciągnij w dół, aby ponownie zapytać serwer.</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Połącz nowe urządzenie</translation>
     </message>
 </context>
 <context>
@@ -1675,6 +1687,10 @@
     <message>
         <source>Sign in via browser</source>
         <translation>Zaloguj przez przeglądarkę</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Połącz z zalogowanym urządzeniem</translation>
     </message>
 </context>
 <context>
@@ -2892,6 +2908,14 @@
         <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
         <translation>Włączone: dotknięcie reakcji, która jest obrazkiem, wczytuje tylko ten jeden obrazek. Wyłączone: pozostaje symbolem i nic nie jest wczytywane. Każdy obrazek to zapytanie do serwera, z którego pochodzi.</translation>
     </message>
+    <message>
+        <source>Classic calls</source>
+        <translation>Klasyczne połączenia</translation>
+    </message>
+    <message>
+        <source>For apps that do not speak MatrixRTC, and for homeservers without a call server. Off, xmatic calls and answers only natively; a classic call does not ring here.</source>
+        <translation>Dla aplikacji, które nie obsługują MatrixRTC, oraz dla serwerów domowych bez serwera połączeń. Gdy opcja jest wyłączona, xmatic nawiązuje i odbiera połączenia tylko natywnie; klasyczne połączenie tutaj nie dzwoni.</translation>
+    </message>
 </context>
 <context>
     <name>PushPage</name>
@@ -3056,6 +3080,116 @@
     <message>
         <source>no session description</source>
         <translation>brak opisu sesji</translation>
+    </message>
+</context>
+<context>
+    <name>QrLinkPage</name>
+    <message>
+        <source>Scan a code instead</source>
+        <translation>Zamiast tego zeskanuj kod</translation>
+    </message>
+    <message>
+        <source>Show a code instead</source>
+        <translation>Pokaż kod zamiast tego</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuluj</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Połącz z zalogowanym urządzeniem</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Połącz nowe urządzenie</translation>
+    </message>
+    <message>
+        <source>On the signed-in device, choose to link a new device and show its code, then point the camera at it.</source>
+        <translation>Na urządzeniu, na którym jesteś zalogowany, wybierz opcję połączenia nowego urządzenia i wyświetl jego kod, a potem skieruj na niego aparat.</translation>
+    </message>
+    <message>
+        <source>On a device that is already signed in, choose to link a new device and scan this code.</source>
+        <translation>Na urządzeniu, na którym jesteś już zalogowany, wybierz opcję połączenia nowego urządzenia i zeskanuj ten kod.</translation>
+    </message>
+    <message>
+        <source>Enter the two digits the other device shows:</source>
+        <translation>Wpisz dwie cyfry, które wyświetla drugie urządzenie:</translation>
+    </message>
+    <message>
+        <source>Check code</source>
+        <translation>Kod weryfikacyjny</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Potwierdź</translation>
+    </message>
+    <message>
+        <source>Enter these two digits on the other device:</source>
+        <translation>Wpisz te dwie cyfry na drugim urządzeniu:</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device. If it asks for a code, it is %1.</source>
+        <translation>Potwierdź logowanie na drugim urządzeniu. Jeśli pojawi się prośba o kod, to jest to %1.</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device.</source>
+        <translation>Potwierdź logowanie na drugim urządzeniu.</translation>
+    </message>
+    <message>
+        <source>Open the page</source>
+        <translation>Otwórz stronę</translation>
+    </message>
+    <message>
+        <source>Confirmed, go on</source>
+        <translation>Potwierdzono, kontynuuj</translation>
+    </message>
+    <message>
+        <source>Bringing over the keys…</source>
+        <translation>Przenoszenie kluczy…</translation>
+    </message>
+    <message>
+        <source>The new device is signed in and verified.</source>
+        <translation>Nowe urządzenie jest zalogowane i zweryfikowane.</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Gotowe</translation>
+    </message>
+    <message>
+        <source>Start again</source>
+        <translation>Zacznij od nowa</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1), then point the camera at its code.</source>
+        <translation>Na nowym urządzeniu wybierz opcję zalogowania się za pomocą kodu QR (w xmatic: %1), a potem skieruj aparat na ten kod.</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1) and scan this code.</source>
+        <translation>Na nowym urządzeniu wybierz opcję zalogowania się za pomocą kodu QR (w xmatic: %1) i zeskanuj ten kod.</translation>
+    </message>
+    <message>
+        <source>Only scan a code shown by a device in your own hands. The device you link gets your account and your keys.</source>
+        <translation>Skanuj tylko kod wyświetlany na urządzeniu, które trzymasz w rękach. Urządzenie, które połączysz, otrzyma dostęp do twojego konta i twoich kluczy.</translation>
+    </message>
+    <message>
+        <source>The code could not be drawn. Scan the other device&apos;s code instead.</source>
+        <translation>Nie udało się wygenerować kodu. Zeskanuj zamiast tego kod z innego urządzenia.</translation>
+    </message>
+    <message>
+        <source>Your account server %1 asks on its own page whether the new device may sign in. Confirm it there, then come back.</source>
+        <translation>Twój serwer konta %1 pyta na swojej stronie, czy nowe urządzenie może się zalogować. Potwierdź to tam, a potem wróć.</translation>
+    </message>
+    <message>
+        <source>Show the address</source>
+        <translation>Pokaż adres</translation>
+    </message>
+</context>
+<context>
+    <name>QrScanner</name>
+    <message>
+        <source>The camera is not available.</source>
+        <translation>Aparat nie jest dostępny.</translation>
     </message>
 </context>
 <context>
@@ -4199,6 +4333,10 @@
     <message>
         <source>Report and decline</source>
         <translation>Zgłoś i odrzuć</translation>
+    </message>
+    <message>
+        <source>Classic call</source>
+        <translation>Klasyczne połączenie</translation>
     </message>
 </context>
 <context>

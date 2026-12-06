@@ -526,64 +526,20 @@
         <translation>η κάμερα δεν ξεκίνησε — συνεχίζουμε χωρίς βίντεο</translation>
     </message>
     <message>
-        <source>GStreamer could not be started: %1</source>
-        <translation>Δεν ήταν δυνατή η εκκίνηση του GStreamer: %1</translation>
-    </message>
-    <message>
-        <source>This device has no WebRTC support.</source>
-        <translation>Αυτή η συσκευή δεν υποστηρίζει WebRTC.</translation>
-    </message>
-    <message>
-        <source>ready</source>
-        <translation>έτοιμο</translation>
-    </message>
-    <message>
-        <source>pipeline failed: %1</source>
-        <translation>το pipeline απέτυχε: %1</translation>
-    </message>
-    <message>
-        <source>webrtcbin is missing</source>
-        <translation>λείπει το webrtcbin</translation>
-    </message>
-    <message>
         <source>no camera — placing a voice call</source>
         <translation>χωρίς κάμερα — γίνεται φωνητική κλήση</translation>
-    </message>
-    <message>
-        <source>the microphone could not be opened</source>
-        <translation>δεν ήταν δυνατό το άνοιγμα του μικροφώνου</translation>
-    </message>
-    <message>
-        <source>the session description could not be read</source>
-        <translation>δεν ήταν δυνατή η ανάγνωση της περιγραφής συνεδρίας</translation>
-    </message>
-    <message>
-        <source>the other side sent an unreadable session description</source>
-        <translation>η άλλη πλευρά έστειλε μη αναγνώσιμη περιγραφή συνεδρίας</translation>
     </message>
     <message>
         <source>the other side hung up</source>
         <translation>η άλλη πλευρά έκλεισε</translation>
     </message>
     <message>
-        <source>the connection was lost</source>
-        <translation>η σύνδεση χάθηκε</translation>
-    </message>
-    <message>
         <source>connected</source>
         <translation>συνδέθηκε</translation>
     </message>
     <message>
-        <source>the call could not be carried on</source>
-        <translation>η κλήση δεν μπόρεσε να συνεχιστεί</translation>
-    </message>
-    <message>
         <source>answered on another device</source>
         <translation>απαντήθηκε σε άλλη συσκευή</translation>
-    </message>
-    <message>
-        <source>declined on another device</source>
-        <translation>απορρίφθηκε σε άλλη συσκευή</translation>
     </message>
     <message>
         <source>connected — not end-to-end encrypted</source>
@@ -606,16 +562,68 @@
         <translation>Δεν ήταν δυνατή η σύνδεση της κλήσης</translation>
     </message>
     <message>
-        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
-        <translation>η άλλη πλευρά ίσως δέχεται κλήσεις μόνο μέσω διακομιστή κλήσεων, που ο διακομιστής σου δεν προσφέρει</translation>
-    </message>
-    <message>
         <source>no camera</source>
         <translation>δεν υπάρχει κάμερα</translation>
     </message>
     <message>
         <source>tap the camera to make it a video call</source>
         <translation>πάτησε την κάμερα για να γίνει βιντεοκλήση</translation>
+    </message>
+    <message>
+        <source>Calls are possible in direct chats only.</source>
+        <translation>Οι κλήσεις είναι δυνατές μόνο σε απευθείας συνομιλίες.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked for its call server. Try again later.</source>
+        <translation>Δεν ήταν δυνατό να ερωτηθεί ο οικιακός σου διακομιστής για τον διακομιστή κλήσεών του. Δοκίμασε ξανά αργότερα.</translation>
+    </message>
+    <message>
+        <source>This device has no WebRTC support.</source>
+        <translation>Αυτή η συσκευή δεν υποστηρίζει WebRTC.</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>έτοιμο</translation>
+    </message>
+    <message>
+        <source>pipeline failed: %1</source>
+        <translation>το pipeline απέτυχε: %1</translation>
+    </message>
+    <message>
+        <source>webrtcbin is missing</source>
+        <translation>λείπει το webrtcbin</translation>
+    </message>
+    <message>
+        <source>the microphone could not be opened</source>
+        <translation>δεν ήταν δυνατό το άνοιγμα του μικροφώνου</translation>
+    </message>
+    <message>
+        <source>declined on another device</source>
+        <translation>απορρίφθηκε σε άλλη συσκευή</translation>
+    </message>
+    <message>
+        <source>the session description could not be read</source>
+        <translation>δεν ήταν δυνατή η ανάγνωση της περιγραφής συνεδρίας</translation>
+    </message>
+    <message>
+        <source>the other side sent an unreadable session description</source>
+        <translation>η άλλη πλευρά έστειλε μη αναγνώσιμη περιγραφή συνεδρίας</translation>
+    </message>
+    <message>
+        <source>the connection was lost</source>
+        <translation>η σύνδεση χάθηκε</translation>
+    </message>
+    <message>
+        <source>the call could not be carried on</source>
+        <translation>η κλήση δεν μπόρεσε να συνεχιστεί</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>η άλλη πλευρά ίσως δέχεται κλήσεις μόνο μέσω διακομιστή κλήσεων, που ο διακομιστής σου δεν προσφέρει</translation>
+    </message>
+    <message>
+        <source>Calls need a call server at your homeserver, and it offers none. Classic calls, under Privacy, call without one.</source>
+        <translation>Οι κλήσεις χρειάζονται διακομιστή κλήσεων στον οικιακό σου διακομιστή, και αυτός δεν προσφέρει κανέναν. Οι κλασικές κλήσεις, στο «Απόρρητο», λειτουργούν χωρίς αυτόν.</translation>
     </message>
 </context>
 <context>
@@ -989,6 +997,10 @@
     <message>
         <source>Pull down to ask the server again.</source>
         <translation>Τράβηξε προς τα κάτω για να ρωτήσεις ξανά τον διακομιστή.</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Σύνδεση νέας συσκευής</translation>
     </message>
 </context>
 <context>
@@ -1673,6 +1685,10 @@
     <message>
         <source>Sign in via browser</source>
         <translation>Σύνδεση μέσω περιηγητή</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Σύνδεση με συσκευή στην οποία έχει γίνει σύνδεση</translation>
     </message>
 </context>
 <context>
@@ -2886,6 +2902,14 @@
         <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
         <translation>Ενεργό: το πάτημα σε μια αντίδραση που είναι εικόνα φορτώνει μόνο αυτήν την εικόνα. Ανενεργό: παραμένει σύμβολο και δεν φορτώνεται τίποτα. Κάθε εικόνα είναι ένα αίτημα προς τον διακομιστή από τον οποίο προέρχεται.</translation>
     </message>
+    <message>
+        <source>Classic calls</source>
+        <translation>Κλασικές κλήσεις</translation>
+    </message>
+    <message>
+        <source>For apps that do not speak MatrixRTC, and for homeservers without a call server. Off, xmatic calls and answers only natively; a classic call does not ring here.</source>
+        <translation>Για εφαρμογές που δεν υποστηρίζουν MatrixRTC και για οικιακούς διακομιστές χωρίς διακομιστή κλήσεων. Όταν είναι απενεργοποιημένο, το xmatic πραγματοποιεί και απαντά κλήσεις μόνο εγγενώς· μια κλασική κλήση δεν χτυπά εδώ.</translation>
+    </message>
 </context>
 <context>
     <name>PushPage</name>
@@ -3050,6 +3074,116 @@
     <message>
         <source>no session description</source>
         <translation>καμία περιγραφή συνεδρίας</translation>
+    </message>
+</context>
+<context>
+    <name>QrLinkPage</name>
+    <message>
+        <source>Scan a code instead</source>
+        <translation>Σάρωσε κωδικό αντί γι’ αυτό</translation>
+    </message>
+    <message>
+        <source>Show a code instead</source>
+        <translation>Εμφάνισε κωδικό αντί γι’ αυτό</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Ακύρωση</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Σύνδεση με συσκευή στην οποία έχει γίνει σύνδεση</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Σύνδεση νέας συσκευής</translation>
+    </message>
+    <message>
+        <source>On the signed-in device, choose to link a new device and show its code, then point the camera at it.</source>
+        <translation>Στη συνδεδεμένη συσκευή, επίλεξε σύνδεση νέας συσκευής και εμφάνιση του κωδικού της, μετά στρέψε την κάμερα προς αυτόν.</translation>
+    </message>
+    <message>
+        <source>On a device that is already signed in, choose to link a new device and scan this code.</source>
+        <translation>Σε μια συσκευή που είναι ήδη συνδεδεμένη, επίλεξε σύνδεση νέας συσκευής και σάρωσε αυτόν τον κωδικό.</translation>
+    </message>
+    <message>
+        <source>Enter the two digits the other device shows:</source>
+        <translation>Πληκτρολόγησε τα δύο ψηφία που δείχνει η άλλη συσκευή:</translation>
+    </message>
+    <message>
+        <source>Check code</source>
+        <translation>Κωδικός επαλήθευσης</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Επιβεβαίωση</translation>
+    </message>
+    <message>
+        <source>Enter these two digits on the other device:</source>
+        <translation>Πληκτρολόγησε αυτά τα δύο ψηφία στην άλλη συσκευή:</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device. If it asks for a code, it is %1.</source>
+        <translation>Επιβεβαίωσε τη σύνδεση στην άλλη συσκευή. Αν ζητήσει κωδικό, είναι %1.</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device.</source>
+        <translation>Επιβεβαίωσε τη σύνδεση στην άλλη συσκευή.</translation>
+    </message>
+    <message>
+        <source>Open the page</source>
+        <translation>Άνοιξε τη σελίδα</translation>
+    </message>
+    <message>
+        <source>Confirmed, go on</source>
+        <translation>Επιβεβαιώθηκε, συνέχισε</translation>
+    </message>
+    <message>
+        <source>Bringing over the keys…</source>
+        <translation>Μεταφορά των κλειδιών…</translation>
+    </message>
+    <message>
+        <source>The new device is signed in and verified.</source>
+        <translation>Η νέα συσκευή έχει συνδεθεί και έχει επαληθευτεί.</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Τέλος</translation>
+    </message>
+    <message>
+        <source>Start again</source>
+        <translation>Ξεκίνα ξανά</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1), then point the camera at its code.</source>
+        <translation>Στη νέα συσκευή, επίλεξε σύνδεση με κωδικό QR (στο xmatic: %1) και μετά στρέψε την κάμερα στον κωδικό της.</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1) and scan this code.</source>
+        <translation>Στη νέα συσκευή, επίλεξε σύνδεση με κωδικό QR (στο xmatic: %1) και σάρωσε αυτόν τον κωδικό.</translation>
+    </message>
+    <message>
+        <source>Only scan a code shown by a device in your own hands. The device you link gets your account and your keys.</source>
+        <translation>Σάρωσε μόνο κωδικό που δείχνει μια συσκευή στα δικά σου χέρια. Η συσκευή που συνδέεις παίρνει τον λογαριασμό και τα κλειδιά σου.</translation>
+    </message>
+    <message>
+        <source>The code could not be drawn. Scan the other device&apos;s code instead.</source>
+        <translation>Ο κωδικός δεν μπόρεσε να σχεδιαστεί. Σάρωσε αντί γι&apos; αυτό τον κωδικό της άλλης συσκευής.</translation>
+    </message>
+    <message>
+        <source>Your account server %1 asks on its own page whether the new device may sign in. Confirm it there, then come back.</source>
+        <translation>Ο διακομιστής του λογαριασμού σου %1 ρωτά στη δική του σελίδα αν η νέα συσκευή μπορεί να συνδεθεί. Επιβεβαίωσέ το εκεί και μετά γύρνα πίσω.</translation>
+    </message>
+    <message>
+        <source>Show the address</source>
+        <translation>Εμφάνιση της διεύθυνσης</translation>
+    </message>
+</context>
+<context>
+    <name>QrScanner</name>
+    <message>
+        <source>The camera is not available.</source>
+        <translation>Η κάμερα δεν είναι διαθέσιμη.</translation>
     </message>
 </context>
 <context>
@@ -4187,6 +4321,10 @@
     <message>
         <source>Report and decline</source>
         <translation>Αναφορά και απόρριψη</translation>
+    </message>
+    <message>
+        <source>Classic call</source>
+        <translation>Κλασική κλήση</translation>
     </message>
 </context>
 <context>

@@ -1,0 +1,16 @@
+libvpx 572f663c893499db9e7f69bb2fec821eae6b1c40
+vp8: clear decoded_key_frame for resolution change
+Why: CVE-2026-17759 (VP8 decoder)
+
+diff --git a/vp8/vp8_dx_iface.c b/vp8/vp8_dx_iface.c
+index 7baf5c9..e6f9a36 100644
+--- a/vp8/vp8_dx_iface.c
++++ b/vp8/vp8_dx_iface.c
+@@ -430,6 +430,7 @@
+         }
+ #endif
+ 
++        pbi->decoded_key_frame = 0;
+         if (vp8_alloc_frame_buffers(pc, pc->Width, pc->Height)) {
+           vpx_internal_error(&pc->error, VPX_CODEC_MEM_ERROR,
+                              "Failed to allocate frame buffers");

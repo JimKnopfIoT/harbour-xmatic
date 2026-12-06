@@ -527,64 +527,20 @@
         <translation>kamera se nespustila — pokračuji bez videa</translation>
     </message>
     <message>
-        <source>GStreamer could not be started: %1</source>
-        <translation>GStreamer se nepodařilo spustit: %1</translation>
-    </message>
-    <message>
-        <source>This device has no WebRTC support.</source>
-        <translation>Toto zařízení nepodporuje WebRTC.</translation>
-    </message>
-    <message>
-        <source>ready</source>
-        <translation>připraveno</translation>
-    </message>
-    <message>
-        <source>pipeline failed: %1</source>
-        <translation>selhala roura: %1</translation>
-    </message>
-    <message>
-        <source>webrtcbin is missing</source>
-        <translation>chybí webrtcbin</translation>
-    </message>
-    <message>
         <source>no camera — placing a voice call</source>
         <translation>žádná kamera — volám hlasově</translation>
-    </message>
-    <message>
-        <source>the microphone could not be opened</source>
-        <translation>mikrofon se nepodařilo otevřít</translation>
-    </message>
-    <message>
-        <source>the session description could not be read</source>
-        <translation>popis relace se nepodařilo přečíst</translation>
-    </message>
-    <message>
-        <source>the other side sent an unreadable session description</source>
-        <translation>druhá strana poslala nečitelný popis relace</translation>
     </message>
     <message>
         <source>the other side hung up</source>
         <translation>druhá strana zavěsila</translation>
     </message>
     <message>
-        <source>the connection was lost</source>
-        <translation>spojení se ztratilo</translation>
-    </message>
-    <message>
         <source>connected</source>
         <translation>spojeno</translation>
     </message>
     <message>
-        <source>the call could not be carried on</source>
-        <translation>hovor nemohl pokračovat</translation>
-    </message>
-    <message>
         <source>answered on another device</source>
         <translation>přijato na jiném zařízení</translation>
-    </message>
-    <message>
-        <source>declined on another device</source>
-        <translation>odmítnuto na jiném zařízení</translation>
     </message>
     <message>
         <source>connected — not end-to-end encrypted</source>
@@ -607,16 +563,68 @@
         <translation>Hovor se nepodařilo spojit</translation>
     </message>
     <message>
-        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
-        <translation>druhá strana možná přijímá hovory jen přes server pro hovory, který tvůj server nenabízí</translation>
-    </message>
-    <message>
         <source>no camera</source>
         <translation>žádná kamera</translation>
     </message>
     <message>
         <source>tap the camera to make it a video call</source>
         <translation>klepnutím na kameru z hovoru uděláš videohovor</translation>
+    </message>
+    <message>
+        <source>Calls are possible in direct chats only.</source>
+        <translation>Hovory jsou možné pouze v přímých chatech.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked for its call server. Try again later.</source>
+        <translation>Nebylo možné zjistit, jaký je tvůj hovorový server. Zkus to později znovu.</translation>
+    </message>
+    <message>
+        <source>This device has no WebRTC support.</source>
+        <translation>Toto zařízení nepodporuje WebRTC.</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>připraveno</translation>
+    </message>
+    <message>
+        <source>pipeline failed: %1</source>
+        <translation>selhala roura: %1</translation>
+    </message>
+    <message>
+        <source>webrtcbin is missing</source>
+        <translation>chybí webrtcbin</translation>
+    </message>
+    <message>
+        <source>the microphone could not be opened</source>
+        <translation>mikrofon se nepodařilo otevřít</translation>
+    </message>
+    <message>
+        <source>declined on another device</source>
+        <translation>odmítnuto na jiném zařízení</translation>
+    </message>
+    <message>
+        <source>the session description could not be read</source>
+        <translation>popis relace se nepodařilo přečíst</translation>
+    </message>
+    <message>
+        <source>the other side sent an unreadable session description</source>
+        <translation>druhá strana poslala nečitelný popis relace</translation>
+    </message>
+    <message>
+        <source>the connection was lost</source>
+        <translation>spojení se ztratilo</translation>
+    </message>
+    <message>
+        <source>the call could not be carried on</source>
+        <translation>hovor nemohl pokračovat</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>druhá strana možná přijímá hovory jen přes server pro hovory, který tvůj server nenabízí</translation>
+    </message>
+    <message>
+        <source>Calls need a call server at your homeserver, and it offers none. Classic calls, under Privacy, call without one.</source>
+        <translation>Hovory potřebují hovorový server u tvého domovského serveru a ten žádný nenabízí. Klasické hovory v sekci Soukromí fungují i bez něj.</translation>
     </message>
 </context>
 <context>
@@ -990,6 +998,10 @@
     <message>
         <source>Pull down to ask the server again.</source>
         <translation>Stáhni dolů a zeptej se serveru znovu.</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Propojit nové zařízení</translation>
     </message>
 </context>
 <context>
@@ -1675,6 +1687,10 @@
     <message>
         <source>Sign in via browser</source>
         <translation>Přihlásit se přes prohlížeč</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Propojení s přihlášeným zařízením</translation>
     </message>
 </context>
 <context>
@@ -2892,6 +2908,14 @@
         <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
         <translation>Zapnuto: klepnutím na reakci, která je obrázkem, se načte právě tento obrázek. Vypnuto: zůstane symbolem a nic se nenačte. Každý obrázek je požadavek na server, ze kterého pochází.</translation>
     </message>
+    <message>
+        <source>Classic calls</source>
+        <translation>Klasické hovory</translation>
+    </message>
+    <message>
+        <source>For apps that do not speak MatrixRTC, and for homeservers without a call server. Off, xmatic calls and answers only natively; a classic call does not ring here.</source>
+        <translation>Pro aplikace, které nepodporují MatrixRTC, a pro domácí servery bez volacího serveru. Vypnuto, xmatic volá a přijímá hovory pouze nativně; klasický hovor zde nezazvoní.</translation>
+    </message>
 </context>
 <context>
     <name>PushPage</name>
@@ -3056,6 +3080,116 @@
     <message>
         <source>no session description</source>
         <translation>žádný popis relace</translation>
+    </message>
+</context>
+<context>
+    <name>QrLinkPage</name>
+    <message>
+        <source>Scan a code instead</source>
+        <translation>Naskenovat kód místo toho</translation>
+    </message>
+    <message>
+        <source>Show a code instead</source>
+        <translation>Zobrazit kód místo toho</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Zrušit</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Propojení s přihlášeným zařízením</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Propojit nové zařízení</translation>
+    </message>
+    <message>
+        <source>On the signed-in device, choose to link a new device and show its code, then point the camera at it.</source>
+        <translation>Na zařízení, na kterém jsi přihlášený, zvol propojení nového zařízení a zobraz jeho kód, pak na něj namiř fotoaparát.</translation>
+    </message>
+    <message>
+        <source>On a device that is already signed in, choose to link a new device and scan this code.</source>
+        <translation>Na zařízení, na kterém už jsi přihlášený, zvol propojení nového zařízení a naskenuj tento kód.</translation>
+    </message>
+    <message>
+        <source>Enter the two digits the other device shows:</source>
+        <translation>Zadej dvě číslice, které ukazuje druhé zařízení:</translation>
+    </message>
+    <message>
+        <source>Check code</source>
+        <translation>Ověřovací kód</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Potvrdit</translation>
+    </message>
+    <message>
+        <source>Enter these two digits on the other device:</source>
+        <translation>Zadej tyto dvě číslice na druhém zařízení:</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device. If it asks for a code, it is %1.</source>
+        <translation>Potvrď přihlášení na druhém zařízení. Pokud se zeptá na kód, je to %1.</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device.</source>
+        <translation>Potvrď přihlášení na druhém zařízení.</translation>
+    </message>
+    <message>
+        <source>Open the page</source>
+        <translation>Otevřít stránku</translation>
+    </message>
+    <message>
+        <source>Confirmed, go on</source>
+        <translation>Potvrzeno, pokračovat</translation>
+    </message>
+    <message>
+        <source>Bringing over the keys…</source>
+        <translation>Přenos klíčů…</translation>
+    </message>
+    <message>
+        <source>The new device is signed in and verified.</source>
+        <translation>Nové zařízení je přihlášeno a ověřeno.</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Hotovo</translation>
+    </message>
+    <message>
+        <source>Start again</source>
+        <translation>Začít znovu</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1), then point the camera at its code.</source>
+        <translation>Na novém zařízení zvol přihlášení QR kódem (v xmatic: %1) a pak namiř fotoaparát na jeho kód.</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1) and scan this code.</source>
+        <translation>Na novém zařízení zvol přihlášení QR kódem (v xmatic: %1) a naskenuj tento kód.</translation>
+    </message>
+    <message>
+        <source>Only scan a code shown by a device in your own hands. The device you link gets your account and your keys.</source>
+        <translation>Skenuj jen kód, který ukazuje zařízení ve tvých vlastních rukou. Propojené zařízení získá tvůj účet a tvoje klíče.</translation>
+    </message>
+    <message>
+        <source>The code could not be drawn. Scan the other device&apos;s code instead.</source>
+        <translation>Kód se nepodařilo vykreslit. Naskenuj místo toho kód druhého zařízení.</translation>
+    </message>
+    <message>
+        <source>Your account server %1 asks on its own page whether the new device may sign in. Confirm it there, then come back.</source>
+        <translation>Tvůj účetní server %1 se na vlastní stránce ptá, zda se nové zařízení smí přihlásit. Potvrď to tam a pak se vrať.</translation>
+    </message>
+    <message>
+        <source>Show the address</source>
+        <translation>Zobrazit adresu</translation>
+    </message>
+</context>
+<context>
+    <name>QrScanner</name>
+    <message>
+        <source>The camera is not available.</source>
+        <translation>Fotoaparát není k dispozici.</translation>
     </message>
 </context>
 <context>
@@ -4199,6 +4333,10 @@
     <message>
         <source>Report and decline</source>
         <translation>Nahlásit a odmítnout</translation>
+    </message>
+    <message>
+        <source>Classic call</source>
+        <translation>Klasický hovor</translation>
     </message>
 </context>
 <context>

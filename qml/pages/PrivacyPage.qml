@@ -95,6 +95,14 @@ Page {
                 onClicked: settings.videoCalls = !settings.videoCalls
             }
 
+            TextSwitch {
+                text: qsTr("Classic calls")
+                description: qsTr("For apps that do not speak MatrixRTC, and for homeservers without a call server. Off, xmatic calls and answers only natively; a classic call does not ring here.")
+                checked: settings.classicCalls
+                automaticCheck: false
+                onClicked: settings.classicCalls = !settings.classicCalls
+            }
+
             SectionHeader {
                 text: qsTr("What others learn")
             }

@@ -526,64 +526,20 @@
         <translation>myndavélin fór ekki í gang — held áfram án myndar</translation>
     </message>
     <message>
-        <source>GStreamer could not be started: %1</source>
-        <translation>Ekki tókst að ræsa GStreamer: %1</translation>
-    </message>
-    <message>
-        <source>This device has no WebRTC support.</source>
-        <translation>Þetta tæki styður ekki WebRTC.</translation>
-    </message>
-    <message>
-        <source>ready</source>
-        <translation>tilbúið</translation>
-    </message>
-    <message>
-        <source>pipeline failed: %1</source>
-        <translation>pipeline brást: %1</translation>
-    </message>
-    <message>
-        <source>webrtcbin is missing</source>
-        <translation>webrtcbin vantar</translation>
-    </message>
-    <message>
         <source>no camera — placing a voice call</source>
         <translation>engin myndavél — hringi raddsímtal</translation>
-    </message>
-    <message>
-        <source>the microphone could not be opened</source>
-        <translation>ekki tókst að opna hljóðnemann</translation>
-    </message>
-    <message>
-        <source>the session description could not be read</source>
-        <translation>ekki tókst að lesa lotulýsinguna</translation>
-    </message>
-    <message>
-        <source>the other side sent an unreadable session description</source>
-        <translation>hinn aðilinn sendi ólæsilega lotulýsingu</translation>
     </message>
     <message>
         <source>the other side hung up</source>
         <translation>hinn aðilinn lagði á</translation>
     </message>
     <message>
-        <source>the connection was lost</source>
-        <translation>tengingin rofnaði</translation>
-    </message>
-    <message>
         <source>connected</source>
         <translation>tengt</translation>
     </message>
     <message>
-        <source>the call could not be carried on</source>
-        <translation>ekki var hægt að halda símtalinu áfram</translation>
-    </message>
-    <message>
         <source>answered on another device</source>
         <translation>svarað í öðru tæki</translation>
-    </message>
-    <message>
-        <source>declined on another device</source>
-        <translation>hafnað í öðru tæki</translation>
     </message>
     <message>
         <source>connected — not end-to-end encrypted</source>
@@ -606,16 +562,68 @@
         <translation>Ekki tókst að tengja símtalið</translation>
     </message>
     <message>
-        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
-        <translation>hinn aðilinn tekur hugsanlega aðeins við símtölum í gegnum símtalaþjón, sem þjónninn þinn býður ekki upp á</translation>
-    </message>
-    <message>
         <source>no camera</source>
         <translation>engin myndavél</translation>
     </message>
     <message>
         <source>tap the camera to make it a video call</source>
         <translation>Pikkaðu á myndavélina til að gera símtalið að myndsímtali</translation>
+    </message>
+    <message>
+        <source>Calls are possible in direct chats only.</source>
+        <translation>Símtöl eru möguleg í beinum spjallum eingöngu.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked for its call server. Try again later.</source>
+        <translation>Ekki tókst að spyrja heimaþjóninn þinn um símtalaþjón hans. Reyndu aftur síðar.</translation>
+    </message>
+    <message>
+        <source>This device has no WebRTC support.</source>
+        <translation>Þetta tæki styður ekki WebRTC.</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>tilbúið</translation>
+    </message>
+    <message>
+        <source>pipeline failed: %1</source>
+        <translation>pipeline brást: %1</translation>
+    </message>
+    <message>
+        <source>webrtcbin is missing</source>
+        <translation>webrtcbin vantar</translation>
+    </message>
+    <message>
+        <source>the microphone could not be opened</source>
+        <translation>ekki tókst að opna hljóðnemann</translation>
+    </message>
+    <message>
+        <source>declined on another device</source>
+        <translation>hafnað í öðru tæki</translation>
+    </message>
+    <message>
+        <source>the session description could not be read</source>
+        <translation>ekki tókst að lesa lotulýsinguna</translation>
+    </message>
+    <message>
+        <source>the other side sent an unreadable session description</source>
+        <translation>hinn aðilinn sendi ólæsilega lotulýsingu</translation>
+    </message>
+    <message>
+        <source>the connection was lost</source>
+        <translation>tengingin rofnaði</translation>
+    </message>
+    <message>
+        <source>the call could not be carried on</source>
+        <translation>ekki var hægt að halda símtalinu áfram</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>hinn aðilinn tekur hugsanlega aðeins við símtölum í gegnum símtalaþjón, sem þjónninn þinn býður ekki upp á</translation>
+    </message>
+    <message>
+        <source>Calls need a call server at your homeserver, and it offers none. Classic calls, under Privacy, call without one.</source>
+        <translation>Símtöl þurfa símtalsþjón á heimaservinum þínum, en hann býður engan slíkan. Classic-símtöl, undir &apos;Privacy&apos;, hringja án slíks.</translation>
     </message>
 </context>
 <context>
@@ -989,6 +997,10 @@
     <message>
         <source>Pull down to ask the server again.</source>
         <translation>Dragðu niður til að spyrja þjóninn aftur.</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Tengja nýjan búnað</translation>
     </message>
 </context>
 <context>
@@ -1673,6 +1685,10 @@
     <message>
         <source>Sign in via browser</source>
         <translation>Skrá inn um vafra</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Tengja með innskráðri græju</translation>
     </message>
 </context>
 <context>
@@ -2886,6 +2902,14 @@
         <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
         <translation>Kveikt: ef þú ýtir á viðbragð sem er mynd er nákvæmlega sú mynd sótt. Slökkt: það er áfram tákn og ekkert er sótt. Hver mynd er beiðni til þjónsins sem hún kemur frá.</translation>
     </message>
+    <message>
+        <source>Classic calls</source>
+        <translation>Classic símtöl</translation>
+    </message>
+    <message>
+        <source>For apps that do not speak MatrixRTC, and for homeservers without a call server. Off, xmatic calls and answers only natively; a classic call does not ring here.</source>
+        <translation>Fyrir forrit sem styðja ekki MatrixRTC og fyrir heimþjóna án hringitjónustuvefþjóns. Slökkt: xmatic hringir og svarar eingöngu innfædda; klassískur símtali hringir ekki hér.</translation>
+    </message>
 </context>
 <context>
     <name>PushPage</name>
@@ -3050,6 +3074,116 @@
     <message>
         <source>no session description</source>
         <translation>engin lotulýsing</translation>
+    </message>
+</context>
+<context>
+    <name>QrLinkPage</name>
+    <message>
+        <source>Scan a code instead</source>
+        <translation>Skoða kóða í staðinn</translation>
+    </message>
+    <message>
+        <source>Show a code instead</source>
+        <translation>Sýna kóða í staðinn</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hætta</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Tengja með innskráðri græju</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Tengja nýjan búnað</translation>
+    </message>
+    <message>
+        <source>On the signed-in device, choose to link a new device and show its code, then point the camera at it.</source>
+        <translation>Á innskráða tækinu velurðu að tengja nýtt tæki og birta kóðann þess, og beinir síðan myndavélinni að kóðanum.</translation>
+    </message>
+    <message>
+        <source>On a device that is already signed in, choose to link a new device and scan this code.</source>
+        <translation>Á tæki sem þegar er innskráð, velurðu að tengja nýtt tæki og skanna þennan kóða.</translation>
+    </message>
+    <message>
+        <source>Enter the two digits the other device shows:</source>
+        <translation>Sláið inn tölustafana tvo sem hitt tækið sýnir:</translation>
+    </message>
+    <message>
+        <source>Check code</source>
+        <translation>Staðfestingarkóði</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Staðfesta</translation>
+    </message>
+    <message>
+        <source>Enter these two digits on the other device:</source>
+        <translation>Sláið inn þessi tvö tölustafi á hinum búnaðinum:</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device. If it asks for a code, it is %1.</source>
+        <translation>Staðfestu innskráninguna á hinum tækinu. Ef það biður um kóða, er hann %1.</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device.</source>
+        <translation>Staðfestu innskráninguna á hinum tækinum.</translation>
+    </message>
+    <message>
+        <source>Open the page</source>
+        <translation>Opnaðu síðuna</translation>
+    </message>
+    <message>
+        <source>Confirmed, go on</source>
+        <translation>Staðfest, haltu áfram</translation>
+    </message>
+    <message>
+        <source>Bringing over the keys…</source>
+        <translation>Að flytja inn lykla…</translation>
+    </message>
+    <message>
+        <source>The new device is signed in and verified.</source>
+        <translation>Nýja tækið er skráð inn og staðfest.</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Klárt</translation>
+    </message>
+    <message>
+        <source>Start again</source>
+        <translation>Byrja aftur</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1), then point the camera at its code.</source>
+        <translation>Á nýja tækinu velur þú að skrá þig inn með QR-kóða (í xmatic: %1), og beinir síðan myndavélinni að kóðanum.</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1) and scan this code.</source>
+        <translation>Á nýja tækinu skaltu velja að skrá þig inn með QR-kóða (í xmatic: %1) og skanna þennan kóða.</translation>
+    </message>
+    <message>
+        <source>Only scan a code shown by a device in your own hands. The device you link gets your account and your keys.</source>
+        <translation>Skannaðu aðeins kóða sem tækið sem þú heldur í höndunum sýnir. Tækið sem þú tengir fær aðganginn þinn og lykla þína.</translation>
+    </message>
+    <message>
+        <source>The code could not be drawn. Scan the other device&apos;s code instead.</source>
+        <translation>Ekki var hægt að teikna kóðann. Skannaðu kóðann á hinni græjunni í staðinn.</translation>
+    </message>
+    <message>
+        <source>Your account server %1 asks on its own page whether the new device may sign in. Confirm it there, then come back.</source>
+        <translation>%1-reikningsþjónninn þinn spyr á eigin síðu hvort nýja tækið megi skrá sig inn. Staðfestu það þar og komdu svo aftur.</translation>
+    </message>
+    <message>
+        <source>Show the address</source>
+        <translation>Sýna heimilisfangið</translation>
+    </message>
+</context>
+<context>
+    <name>QrScanner</name>
+    <message>
+        <source>The camera is not available.</source>
+        <translation>Myndavélin er ekki tiltæk.</translation>
     </message>
 </context>
 <context>
@@ -4187,6 +4321,10 @@
     <message>
         <source>Report and decline</source>
         <translation>Tilkynna og hafna</translation>
+    </message>
+    <message>
+        <source>Classic call</source>
+        <translation>Sígildur símtal</translation>
     </message>
 </context>
 <context>

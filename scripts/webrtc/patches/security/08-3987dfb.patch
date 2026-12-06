@@ -1,0 +1,73 @@
+WebRTC 3987dfb7b952b5c86cb7d93370d48416a81d6397
+[M156] Reland "Reject corrupted frames in the VP8 video decoder."
+Why: no CVE: corrupted VP8 frames
+Tests are not built; test changes some patches carry stay unused.
+
+diff --git a/modules/video_coding/codecs/vp8/libvpx_vp8_decoder.cc b/modules/video_coding/codecs/vp8/libvpx_vp8_decoder.cc
+index ee52e72..f9d0cb0 100644
+--- a/modules/video_coding/codecs/vp8/libvpx_vp8_decoder.cc
++++ b/modules/video_coding/codecs/vp8/libvpx_vp8_decoder.cc
+@@ -31,6 +31,7 @@
+ #include "modules/video_coding/codecs/vp8/include/vp8.h"
+ #include "modules/video_coding/include/video_error_codes.h"
+ #include "rtc_base/checks.h"
++#include "rtc_base/logging.h"
+ #include "rtc_base/numerics/exp_filter.h"
+ #include "system_wrappers/include/metrics.h"
+ #include "third_party/libvpx/source/libvpx/vpx/vp8.h"
+@@ -254,6 +255,14 @@ int LibvpxVp8Decoder::Decode(const EncodedImage& input_image,
+     return WEBRTC_VIDEO_CODEC_ERROR;
+   }
+ 
++  int corrupted = 0;
++  if (vpx_codec_control(decoder_, VP8D_GET_FRAME_CORRUPTED, &corrupted) !=
++          VPX_CODEC_OK ||
++      corrupted != 0) {
++    RTC_LOG(LS_WARNING) << "Rejecting corrupted VP8 frame.";
++    return WEBRTC_VIDEO_CODEC_ERROR;
++  }
++
+   vpx_codec_iter_t iter = nullptr;
+   vpx_image_t* img = vpx_codec_get_frame(decoder_, &iter);
+   int qp;
+diff --git a/modules/video_coding/codecs/vp8/test/vp8_impl_unittest.cc b/modules/video_coding/codecs/vp8/test/vp8_impl_unittest.cc
+index b9b16a3..11aff9a 100644
+--- a/modules/video_coding/codecs/vp8/test/vp8_impl_unittest.cc
++++ b/modules/video_coding/codecs/vp8/test/vp8_impl_unittest.cc
+@@ -371,6 +371,36 @@ TEST_F(TestVp8Impl, DecodedQpEqualsEncodedQp) {
+   EXPECT_EQ(encoded_frame.qp_, *decoded_qp);
+ }
+ 
++TEST_F(TestVp8Impl, RejectsCorruptedDeltaFrame) {
++  VideoFrame input_frame = NextInputFrame();
++  EncodedImage key_frame;
++  CodecSpecificInfo codec_specific_info;
++  EncodeAndWaitForFrame(input_frame, &key_frame, &codec_specific_info,
++                        /*keyframe=*/true);
++  EXPECT_EQ(WEBRTC_VIDEO_CODEC_OK, decoder_->Decode(key_frame, -1));
++  std::unique_ptr<VideoFrame> decoded_frame;
++  std::optional<uint8_t> decoded_qp;
++  ASSERT_TRUE(WaitForDecodedFrame(&decoded_frame, &decoded_qp));
++
++  EncodedImage delta_frame;
++  EncodeAndWaitForFrame(NextInputFrame(), &delta_frame, &codec_specific_info,
++                        /*keyframe=*/false);
++
++  // Truncate the delta frame to corrupt the token partition while leaving
++  // the frame header and first partition intact. Libvpx will decode the frame
++  // with error and flag it as corrupted.
++  delta_frame.set_size(delta_frame.size() / 2);
++  EXPECT_EQ(WEBRTC_VIDEO_CODEC_ERROR, decoder_->Decode(delta_frame, -1));
++
++  // Verify that a subsequent key frame can still be decoded successfully.
++  EncodedImage new_key_frame;
++  EncodeAndWaitForFrame(NextInputFrame(), &new_key_frame, &codec_specific_info,
++                        /*keyframe=*/true);
++  EXPECT_EQ(WEBRTC_VIDEO_CODEC_OK, decoder_->Decode(new_key_frame, -1));
++  ASSERT_TRUE(WaitForDecodedFrame(&decoded_frame, &decoded_qp));
++  ASSERT_TRUE(decoded_frame);
++}
++
+ TEST_F(TestVp8Impl, ChecksSimulcastSettings) {
+   codec_settings_.numberOfSimulcastStreams = 2;
+   // Resolutions are not in ascending order, temporal layers do not match.

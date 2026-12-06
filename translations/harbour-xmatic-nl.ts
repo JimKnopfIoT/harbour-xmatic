@@ -526,64 +526,20 @@
         <translation>de camera startte niet — verder zonder video</translation>
     </message>
     <message>
-        <source>GStreamer could not be started: %1</source>
-        <translation>GStreamer kon niet worden gestart: %1</translation>
-    </message>
-    <message>
-        <source>This device has no WebRTC support.</source>
-        <translation>Dit apparaat ondersteunt geen WebRTC.</translation>
-    </message>
-    <message>
-        <source>ready</source>
-        <translation>gereed</translation>
-    </message>
-    <message>
-        <source>pipeline failed: %1</source>
-        <translation>pipeline mislukt: %1</translation>
-    </message>
-    <message>
-        <source>webrtcbin is missing</source>
-        <translation>webrtcbin ontbreekt</translation>
-    </message>
-    <message>
         <source>no camera — placing a voice call</source>
         <translation>geen camera — spraakoproep</translation>
-    </message>
-    <message>
-        <source>the microphone could not be opened</source>
-        <translation>de microfoon kon niet worden geopend</translation>
-    </message>
-    <message>
-        <source>the session description could not be read</source>
-        <translation>de sessiebeschrijving kon niet worden gelezen</translation>
-    </message>
-    <message>
-        <source>the other side sent an unreadable session description</source>
-        <translation>de andere kant stuurde een onleesbare sessiebeschrijving</translation>
     </message>
     <message>
         <source>the other side hung up</source>
         <translation>de andere kant heeft opgehangen</translation>
     </message>
     <message>
-        <source>the connection was lost</source>
-        <translation>de verbinding is verbroken</translation>
-    </message>
-    <message>
         <source>connected</source>
         <translation>verbonden</translation>
     </message>
     <message>
-        <source>the call could not be carried on</source>
-        <translation>het gesprek kon niet worden voortgezet</translation>
-    </message>
-    <message>
         <source>answered on another device</source>
         <translation>op een ander apparaat beantwoord</translation>
-    </message>
-    <message>
-        <source>declined on another device</source>
-        <translation>geweigerd op een ander apparaat</translation>
     </message>
     <message>
         <source>connected — not end-to-end encrypted</source>
@@ -606,16 +562,68 @@
         <translation>Het gesprek kon niet tot stand worden gebracht</translation>
     </message>
     <message>
-        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
-        <translation>de andere kant neemt mogelijk alleen gesprekken aan via een gespreksserver, en je server biedt die niet aan</translation>
-    </message>
-    <message>
         <source>no camera</source>
         <translation>geen camera</translation>
     </message>
     <message>
         <source>tap the camera to make it a video call</source>
         <translation>tik op de camera om er een videogesprek van te maken</translation>
+    </message>
+    <message>
+        <source>Calls are possible in direct chats only.</source>
+        <translation>Je kunt alleen bellen in directe chats.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked for its call server. Try again later.</source>
+        <translation>Je homeserver kon niet worden gevraagd naar zijn belserver. Probeer het later nog eens.</translation>
+    </message>
+    <message>
+        <source>This device has no WebRTC support.</source>
+        <translation>Dit apparaat ondersteunt geen WebRTC.</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>gereed</translation>
+    </message>
+    <message>
+        <source>pipeline failed: %1</source>
+        <translation>pipeline mislukt: %1</translation>
+    </message>
+    <message>
+        <source>webrtcbin is missing</source>
+        <translation>webrtcbin ontbreekt</translation>
+    </message>
+    <message>
+        <source>the microphone could not be opened</source>
+        <translation>de microfoon kon niet worden geopend</translation>
+    </message>
+    <message>
+        <source>declined on another device</source>
+        <translation>geweigerd op een ander apparaat</translation>
+    </message>
+    <message>
+        <source>the session description could not be read</source>
+        <translation>de sessiebeschrijving kon niet worden gelezen</translation>
+    </message>
+    <message>
+        <source>the other side sent an unreadable session description</source>
+        <translation>de andere kant stuurde een onleesbare sessiebeschrijving</translation>
+    </message>
+    <message>
+        <source>the connection was lost</source>
+        <translation>de verbinding is verbroken</translation>
+    </message>
+    <message>
+        <source>the call could not be carried on</source>
+        <translation>het gesprek kon niet worden voortgezet</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>de andere kant neemt mogelijk alleen gesprekken aan via een belserver, en je homeserver biedt die niet aan</translation>
+    </message>
+    <message>
+        <source>Calls need a call server at your homeserver, and it offers none. Classic calls, under Privacy, call without one.</source>
+        <translation>Voor gesprekken is een belserver bij je homeserver nodig, en die biedt er geen. Klassieke gesprekken, onder Privacy, bellen zonder belserver.</translation>
     </message>
 </context>
 <context>
@@ -989,6 +997,10 @@
     <message>
         <source>Pull down to ask the server again.</source>
         <translation>Trek omlaag om de server opnieuw te vragen.</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Een nieuw apparaat koppelen</translation>
     </message>
 </context>
 <context>
@@ -1673,6 +1685,10 @@
     <message>
         <source>Sign in via browser</source>
         <translation>Aanmelden via browser</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Koppelen met een apparaat waarop je bent ingelogd</translation>
     </message>
 </context>
 <context>
@@ -2886,6 +2902,14 @@
         <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
         <translation>Aan: tik je op een reactie die een afbeelding is, dan wordt precies die afbeelding geladen. Uit: ze blijft een symbool en er wordt niets geladen. Elke afbeelding is een verzoek aan de server waar ze vandaan komt.</translation>
     </message>
+    <message>
+        <source>Classic calls</source>
+        <translation>Klassieke gesprekken</translation>
+    </message>
+    <message>
+        <source>For apps that do not speak MatrixRTC, and for homeservers without a call server. Off, xmatic calls and answers only natively; a classic call does not ring here.</source>
+        <translation>Voor apps die geen MatrixRTC ondersteunen, en voor homeservers zonder belserver. Uitgeschakeld: xmatic belt en beantwoordt alleen native, via MatrixRTC; een klassiek gesprek gaat hier niet over.</translation>
+    </message>
 </context>
 <context>
     <name>PushPage</name>
@@ -3050,6 +3074,116 @@
     <message>
         <source>no session description</source>
         <translation>geen sessiebeschrijving</translation>
+    </message>
+</context>
+<context>
+    <name>QrLinkPage</name>
+    <message>
+        <source>Scan a code instead</source>
+        <translation>Scan in plaats daarvan een code</translation>
+    </message>
+    <message>
+        <source>Show a code instead</source>
+        <translation>Laat in plaats daarvan een code zien</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuleren</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Koppelen met een apparaat waarop je bent ingelogd</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Een nieuw apparaat koppelen</translation>
+    </message>
+    <message>
+        <source>On the signed-in device, choose to link a new device and show its code, then point the camera at it.</source>
+        <translation>Kies op het apparaat waarop je bent ingelogd de optie om een nieuw apparaat te koppelen en de code ervan weer te geven, en richt vervolgens de camera erop.</translation>
+    </message>
+    <message>
+        <source>On a device that is already signed in, choose to link a new device and scan this code.</source>
+        <translation>Kies op een apparaat waarop je al bent ingelogd voor ‘Een nieuw apparaat koppelen’ en scan deze code.</translation>
+    </message>
+    <message>
+        <source>Enter the two digits the other device shows:</source>
+        <translation>Voer de twee cijfers in die het andere apparaat laat zien:</translation>
+    </message>
+    <message>
+        <source>Check code</source>
+        <translation>Controlecode</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Bevestigen</translation>
+    </message>
+    <message>
+        <source>Enter these two digits on the other device:</source>
+        <translation>Voer deze twee cijfers in op het andere apparaat:</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device. If it asks for a code, it is %1.</source>
+        <translation>Bevestig de aanmelding op het andere apparaat. Als er om een code wordt gevraagd, is het %1.</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device.</source>
+        <translation>Bevestig de aanmelding op het andere apparaat.</translation>
+    </message>
+    <message>
+        <source>Open the page</source>
+        <translation>Open de pagina</translation>
+    </message>
+    <message>
+        <source>Confirmed, go on</source>
+        <translation>Bevestigd, ga je gang</translation>
+    </message>
+    <message>
+        <source>Bringing over the keys…</source>
+        <translation>De sleutels overzetten…</translation>
+    </message>
+    <message>
+        <source>The new device is signed in and verified.</source>
+        <translation>Het nieuwe apparaat is aangemeld en geverifieerd.</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Klaar</translation>
+    </message>
+    <message>
+        <source>Start again</source>
+        <translation>Opnieuw beginnen</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1), then point the camera at its code.</source>
+        <translation>Kies op het nieuwe apparaat voor inloggen met een QR-code (in xmatic: %1) en richt vervolgens de camera op de code.</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1) and scan this code.</source>
+        <translation>Kies op het nieuwe apparaat voor inloggen met een QR-code (in xmatic: %1) en scan deze code.</translation>
+    </message>
+    <message>
+        <source>Only scan a code shown by a device in your own hands. The device you link gets your account and your keys.</source>
+        <translation>Scan alleen een code die wordt weergegeven door een apparaat dat je zelf in handen hebt. Het apparaat dat je koppelt, krijgt je account en je sleutels.</translation>
+    </message>
+    <message>
+        <source>The code could not be drawn. Scan the other device&apos;s code instead.</source>
+        <translation>De code kon niet worden weergegeven. Scan in plaats daarvan de code van het andere apparaat.</translation>
+    </message>
+    <message>
+        <source>Your account server %1 asks on its own page whether the new device may sign in. Confirm it there, then come back.</source>
+        <translation>Je accountserver %1 vraagt op zijn eigen pagina of het nieuwe apparaat mag inloggen. Bevestig dat daar, en kom dan terug.</translation>
+    </message>
+    <message>
+        <source>Show the address</source>
+        <translation>Toon het adres</translation>
+    </message>
+</context>
+<context>
+    <name>QrScanner</name>
+    <message>
+        <source>The camera is not available.</source>
+        <translation>De camera is niet beschikbaar.</translation>
     </message>
 </context>
 <context>
@@ -4187,6 +4321,10 @@
     <message>
         <source>Report and decline</source>
         <translation>Melden en weigeren</translation>
+    </message>
+    <message>
+        <source>Classic call</source>
+        <translation>Klassiek gesprek</translation>
     </message>
 </context>
 <context>

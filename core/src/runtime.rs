@@ -78,7 +78,7 @@ use lists::*;
 use lifecycle::{
     cross_signing_setup,
     abort_login, logout, password_login, rebuild_store, registration_url, restore_session,
-    start_device_login, start_login,
+    start_device_login, start_login, start_qr_login,
 };
 
 /// Signature of the function the front end registers to receive messages.
@@ -639,6 +639,17 @@ async fn handle(state: Arc<State>, command: Command) {
         Command::LoginDeviceCode { homeserver, .. } => {
             start_device_login(&state, id, homeserver).await
         }
+        Command::LoginQr { homeserver, scanned, .. } => {
+            start_qr_login(&state, id, homeserver, scanned).await
+        }
+        // Routed, not handled: core/src/qrlogin.rs. A grant needs the client.
+        Command::QrGrant { .. } => {
+            let client = state.client().await;
+            crate::qrlogin::handle(command, client, &state.sink).await
+        }
+        Command::QrCheckCode { .. } | Command::QrDecode { .. } | Command::QrContinue { .. } | Command::QrCancel { .. } => {
+            crate::qrlogin::handle(command, None, &state.sink).await
+        }
         Command::LoginRegistrationUrl { homeserver, .. } => {
             registration_url(&state, id, homeserver).await
         }
@@ -758,6 +769,7 @@ async fn handle(state: Arc<State>, command: Command) {
             video,
             flood,
             allowed,
+            classic,
             ..
         } => {
             call::set_policy(call::CallPolicy {
@@ -766,6 +778,7 @@ async fn handle(state: Arc<State>, command: Command) {
                 video,
                 flood,
                 allowed,
+                classic,
             });
             state.sink.emit(reply_ok(id, json!({ "set": true })));
         }

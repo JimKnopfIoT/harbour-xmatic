@@ -24,6 +24,7 @@
 #include "callengine.h"
 #include "linkpreviews.h"
 #include "pollactions.h"
+#include "qrlink.h"
 #include "reportactions.h"
 #include "inviteblock.h"
 #include "serverblock.h"
@@ -130,6 +131,8 @@ class MatrixBridge : public QObject
     Q_PROPERTY(QObject *recorder READ recorder CONSTANT)
     Q_PROPERTY(QObject *calls READ calls CONSTANT)
     Q_PROPERTY(QObject *polls READ polls CONSTANT)
+    /// Linking devices by QR code; see src/qrlink.h.
+    Q_PROPERTY(QObject *qrLink READ qrLink CONSTANT)
     Q_PROPERTY(QObject *sendQueue READ sendQueue CONSTANT)
     /// Empty for live, "pinned", or the event id of a slice.
     Q_PROPERTY(QString timelineFocus READ timelineFocus NOTIFY timelineFocusChanged)
@@ -192,6 +195,8 @@ class MatrixBridge : public QObject
     /// The other person in the open room where it is an encrypted two-party chat.
     /// The one place where a person to verify is already on screen.
     Q_PROPERTY(QString roomDirectPeer READ roomDirectPeer NOTIFY roomPermissionsChanged)
+    /// A direct chat by the rule a native call is placed by, encrypted or not.
+    Q_PROPERTY(bool roomDirect READ roomDirect NOTIFY roomPermissionsChanged)
     Q_PROPERTY(QString profileName READ profileName NOTIFY profileChanged)
     Q_PROPERTY(QString profileAvatar READ profileAvatar NOTIFY profileChanged)
     Q_PROPERTY(QObject *directory READ directory CONSTANT)
@@ -273,6 +278,7 @@ public:
     QObject *recorder() { return m_recorder; }
     QObject *calls() { return m_calls; }
     QObject *polls() { return m_polls; }
+    QObject *qrLink() { return m_qrLink; }
     QObject *sendQueue() { return m_sendQueue; }
     QString timelineFocus() const { return m_timelineFocus; }
     QObject *locations() { return m_locations; }
@@ -334,6 +340,7 @@ public:
     QVariantMap storageStatus() const { return m_storageStatus; }
     QVariantMap roomPermissions() const { return m_roomPermissions; }
     QString roomDirectPeer() const { return m_roomDirectPeer; }
+    bool roomDirect() const { return m_roomDirect; }
 
     QString profileName() const { return m_profileName; }
     QString profileAvatar() const { return m_profileAvatar; }
@@ -378,6 +385,10 @@ public:
     /// Begins the device-code login: deviceCodeReady() carries URL and code, and
     /// the sign-in happens in a browser on another device.
     Q_INVOKABLE void startDeviceCodeLogin(const QString &homeserver);
+
+    /// Signs this device in from one already signed in (MSC4108): shows a QR code,
+    /// or uses `scanned` (from qrLink.scanned); progress on qrLink.progress.
+    Q_INVOKABLE void startQrLogin(const QString &homeserver, const QString &scanned = QString());
 
     /// Asks where an account can be created on `homeserver`; the answer
     /// arrives as registrationUrlReady().
@@ -1106,6 +1117,7 @@ private:
     VoiceRecorder *m_recorder = nullptr;
     CallEngine *m_calls = nullptr;
     PollActions *m_polls = nullptr;
+    QrLink *m_qrLink = nullptr;
     PushActions *m_push = nullptr;
     SendQueueActions *m_sendQueue = nullptr;
     LocationActions *m_locations = nullptr;
@@ -1191,6 +1203,7 @@ private:
     QVariantMap m_storageStatus;
     QVariantMap m_roomPermissions;
     QString m_roomDirectPeer;
+    bool m_roomDirect = false;
 
     /// Downloaded attachments by request key, and the requests in flight.
     QHash<QString, QString> m_media;

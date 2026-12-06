@@ -528,64 +528,20 @@
         <translation>il-kamera ma bdietx — inkomplu mingħajr video</translation>
     </message>
     <message>
-        <source>GStreamer could not be started: %1</source>
-        <translation>GStreamer ma setax jibda: %1</translation>
-    </message>
-    <message>
-        <source>This device has no WebRTC support.</source>
-        <translation>Dan l-apparat m&apos;għandux appoġġ għal WebRTC.</translation>
-    </message>
-    <message>
-        <source>ready</source>
-        <translation>lest</translation>
-    </message>
-    <message>
-        <source>pipeline failed: %1</source>
-        <translation>il-pipeline falliet: %1</translation>
-    </message>
-    <message>
-        <source>webrtcbin is missing</source>
-        <translation>webrtcbin nieqes</translation>
-    </message>
-    <message>
         <source>no camera — placing a voice call</source>
         <translation>ebda kamera — qed issir sejħa bil-vuċi</translation>
-    </message>
-    <message>
-        <source>the microphone could not be opened</source>
-        <translation>il-mikrofonu ma setax jinfetaħ</translation>
-    </message>
-    <message>
-        <source>the session description could not be read</source>
-        <translation>id-deskrizzjoni tas-sessjoni ma setgħetx tinqara</translation>
-    </message>
-    <message>
-        <source>the other side sent an unreadable session description</source>
-        <translation>in-naħa l-oħra bagħtet deskrizzjoni tas-sessjoni li ma tinqarax</translation>
     </message>
     <message>
         <source>the other side hung up</source>
         <translation>in-naħa l-oħra qatgħet</translation>
     </message>
     <message>
-        <source>the connection was lost</source>
-        <translation>il-konnessjoni ntilfet</translation>
-    </message>
-    <message>
         <source>connected</source>
         <translation>konness</translation>
     </message>
     <message>
-        <source>the call could not be carried on</source>
-        <translation>is-sejħa ma setgħetx titkompla</translation>
-    </message>
-    <message>
         <source>answered on another device</source>
         <translation>imwieġba fuq apparat ieħor</translation>
-    </message>
-    <message>
-        <source>declined on another device</source>
-        <translation>miċħud fuq apparat ieħor</translation>
     </message>
     <message>
         <source>connected — not end-to-end encrypted</source>
@@ -608,16 +564,68 @@
         <translation>il-sejħa ma setgħetx tgħaqqad</translation>
     </message>
     <message>
-        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
-        <translation>il-parti l-oħra forsi taċċetta sejħiet biss permezz ta&apos; server tas-sejħiet, li s-server tiegħek ma joffrix</translation>
-    </message>
-    <message>
         <source>no camera</source>
         <translation>ebda kamera</translation>
     </message>
     <message>
         <source>tap the camera to make it a video call</source>
         <translation>Agħfas il-kamera biex tagħmel sejħa bil-vidjo</translation>
+    </message>
+    <message>
+        <source>Calls are possible in direct chats only.</source>
+        <translation>Is-sejħiet huma possibbli biss fiċ-chatijiet diretti.</translation>
+    </message>
+    <message>
+        <source>Your homeserver could not be asked for its call server. Try again later.</source>
+        <translation>Ma setax jintalab lis-server tat-telefonati tal-homeserver tiegħek. Ippruvax mill-ġdid aktar tard.</translation>
+    </message>
+    <message>
+        <source>This device has no WebRTC support.</source>
+        <translation>Dan l-apparat m&apos;għandux appoġġ għal WebRTC.</translation>
+    </message>
+    <message>
+        <source>ready</source>
+        <translation>lest</translation>
+    </message>
+    <message>
+        <source>pipeline failed: %1</source>
+        <translation>il-pipeline falliet: %1</translation>
+    </message>
+    <message>
+        <source>webrtcbin is missing</source>
+        <translation>webrtcbin nieqes</translation>
+    </message>
+    <message>
+        <source>the microphone could not be opened</source>
+        <translation>il-mikrofonu ma setax jinfetaħ</translation>
+    </message>
+    <message>
+        <source>declined on another device</source>
+        <translation>miċħud fuq apparat ieħor</translation>
+    </message>
+    <message>
+        <source>the session description could not be read</source>
+        <translation>id-deskrizzjoni tas-sessjoni ma setgħetx tinqara</translation>
+    </message>
+    <message>
+        <source>the other side sent an unreadable session description</source>
+        <translation>in-naħa l-oħra bagħtet deskrizzjoni tas-sessjoni li ma tinqarax</translation>
+    </message>
+    <message>
+        <source>the connection was lost</source>
+        <translation>il-konnessjoni ntilfet</translation>
+    </message>
+    <message>
+        <source>the call could not be carried on</source>
+        <translation>is-sejħa ma setgħetx titkompla</translation>
+    </message>
+    <message>
+        <source>the other side may only take calls through a call server, which your homeserver does not offer</source>
+        <translation>il-parti l-oħra forsi taċċetta sejħiet biss permezz ta&apos; server tas-sejħiet, li s-server tiegħek ma joffrix</translation>
+    </message>
+    <message>
+        <source>Calls need a call server at your homeserver, and it offers none. Classic calls, under Privacy, call without one.</source>
+        <translation>Is-sejħiet jeħtieġu server tas-sejħiet fuq is-server tad-dar tiegħek, u dan ma joffrix wieħed. Is-sejħiet klassiċi, taħt il-Privatezza, isejħu mingħajr wieħed.</translation>
     </message>
 </context>
 <context>
@@ -991,6 +999,10 @@
     <message>
         <source>Pull down to ask the server again.</source>
         <translation>Iġbed &apos;l isfel biex terġa&apos; tistaqsi lis-server.</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Ibbindja apparat ġdid</translation>
     </message>
 </context>
 <context>
@@ -1677,6 +1689,10 @@
     <message>
         <source>Sign in via browser</source>
         <translation>Idħol permezz tal-brawżer</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Rabta ma&apos; apparat li diġà huwa ffirmat</translation>
     </message>
 </context>
 <context>
@@ -2898,6 +2914,14 @@
         <source>On, tapping a reaction that is a picture loads that one picture. Off, it stays a symbol and nothing is loaded. Each picture is a request to the server it came from.</source>
         <translation>Mixgħul: meta tmiss reazzjoni li hija stampa, titgħabba dik l-istampa biss. Mitfi: tibqa&apos; simbolu u xejn ma jitgħabba. Kull stampa hija talba lis-server li ġiet minnu.</translation>
     </message>
+    <message>
+        <source>Classic calls</source>
+        <translation>Sejħiet klassiċi</translation>
+    </message>
+    <message>
+        <source>For apps that do not speak MatrixRTC, and for homeservers without a call server. Off, xmatic calls and answers only natively; a classic call does not ring here.</source>
+        <translation>Għall-apps li ma jappoġġjawx MatrixRTC, u għal servers domestiċi mingħajr server ta&apos; sejħiet. Meta jkun mitfi, xmatic jagħmel u jwieġeb sejħiet biss b&apos;mod nattiv; sejħa klassika ma tinqaxxarx hawn.</translation>
+    </message>
 </context>
 <context>
     <name>PushPage</name>
@@ -3062,6 +3086,116 @@
     <message>
         <source>no session description</source>
         <translation>ebda deskrizzjoni tas-sessjoni</translation>
+    </message>
+</context>
+<context>
+    <name>QrLinkPage</name>
+    <message>
+        <source>Scan a code instead</source>
+        <translation>Iskanja kodiċi minflok</translation>
+    </message>
+    <message>
+        <source>Show a code instead</source>
+        <translation>Uri kodiċi minflok</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Ħassar</translation>
+    </message>
+    <message>
+        <source>Link with a signed-in device</source>
+        <translation>Rabta ma&apos; apparat li diġà huwa ffirmat</translation>
+    </message>
+    <message>
+        <source>Link a new device</source>
+        <translation>Ibbindja apparat ġdid</translation>
+    </message>
+    <message>
+        <source>On the signed-in device, choose to link a new device and show its code, then point the camera at it.</source>
+        <translation>Fuq l-apparat li jkun iffirmat, agħżel li tgħaqqad apparat ġdid u turi l-kodiċi tiegħu, imbagħad immira l-kamera lejh.</translation>
+    </message>
+    <message>
+        <source>On a device that is already signed in, choose to link a new device and scan this code.</source>
+        <translation>Fuq apparat li diġà huwa mdaħħal, agħżel li tgħaqqad apparat ġdid u skannja dan il-kodiċi.</translation>
+    </message>
+    <message>
+        <source>Enter the two digits the other device shows:</source>
+        <translation>Daħħal iż-żewġ ċifri li juri l-apparat l-ieħor:</translation>
+    </message>
+    <message>
+        <source>Check code</source>
+        <translation>Kodiċi ta&apos; verifika</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Ikkonferma</translation>
+    </message>
+    <message>
+        <source>Enter these two digits on the other device:</source>
+        <translation>Daħħal dawn iż-żewġ ċifri fuq l-apparat l-ieħor:</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device. If it asks for a code, it is %1.</source>
+        <translation>Ikkonferma l-login fuq l-apparat l-ieħor. Jekk jitolbok kodiċi, huwa %1.</translation>
+    </message>
+    <message>
+        <source>Confirm the sign-in on the other device.</source>
+        <translation>Ikkonferma l-login fuq l-apparat l-ieħor.</translation>
+    </message>
+    <message>
+        <source>Open the page</source>
+        <translation>Ftaħ il-paġna</translation>
+    </message>
+    <message>
+        <source>Confirmed, go on</source>
+        <translation>Kkonfermat, kompli</translation>
+    </message>
+    <message>
+        <source>Bringing over the keys…</source>
+        <translation>Qed ġġib il-muftieħ…</translation>
+    </message>
+    <message>
+        <source>The new device is signed in and verified.</source>
+        <translation>It-tagħmir il-ġdid huwa mdaħħal u vverifikat.</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Sajr</translation>
+    </message>
+    <message>
+        <source>Start again</source>
+        <translation>Ibda mill-ġdid</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1), then point the camera at its code.</source>
+        <translation>Fuq l-apparat il-ġdid, agħżel li tidħol bil-kodiċi QR (f&apos;xmatic: %1), imbagħad iffoka l-kamera fuq il-kodiċi tiegħu.</translation>
+    </message>
+    <message>
+        <source>On the new device, choose to sign in with a QR code (in xmatic: %1) and scan this code.</source>
+        <translation>Fuq l-apparat il-ġdid, agħżel li tidħol bil-kodiċi QR (f&apos;xmatic: %1) u skannja dan il-kodiċi.</translation>
+    </message>
+    <message>
+        <source>Only scan a code shown by a device in your own hands. The device you link gets your account and your keys.</source>
+        <translation>Iskennja biss kodiċi li jidher fuq apparat li jkun f&apos;idejk. L-apparat li tgħaqqad jieħu l-kont tiegħek u l-muftieħijiet tiegħek.</translation>
+    </message>
+    <message>
+        <source>The code could not be drawn. Scan the other device&apos;s code instead.</source>
+        <translation>Il-kodiċi ma setax jiġi skannjat. Skannja minflok il-kodiċi tal-apparat l-ieħor.</translation>
+    </message>
+    <message>
+        <source>Your account server %1 asks on its own page whether the new device may sign in. Confirm it there, then come back.</source>
+        <translation>Is-server tal-kont tiegħek %1 jistaqsi fuq il-paġna tiegħu stess jekk id-dispożittiv il-ġdid jista&apos; jidħol. Ikkonferma dan hemmhekk, imbagħad erġa&apos; lura.</translation>
+    </message>
+    <message>
+        <source>Show the address</source>
+        <translation>Uri l-indirizz</translation>
+    </message>
+</context>
+<context>
+    <name>QrScanner</name>
+    <message>
+        <source>The camera is not available.</source>
+        <translation>Il-kamera mhix disponibbli.</translation>
     </message>
 </context>
 <context>
@@ -4211,6 +4345,10 @@
     <message>
         <source>Report and decline</source>
         <translation>Irrapporta u rrifjuta</translation>
+    </message>
+    <message>
+        <source>Classic call</source>
+        <translation>Sejħa klassika</translation>
     </message>
 </context>
 <context>

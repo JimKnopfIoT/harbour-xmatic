@@ -92,6 +92,11 @@ Page {
             busy: matrix.devices.loading || matrix.devices.removing.length > 0
 
             MenuItem {
+                text: qsTr("Link a new device")
+                onClicked: pageStack.push(Qt.resolvedUrl("QrLinkPage.qml"),
+                                          { role: "grant", mode: "scan" })
+            }
+            MenuItem {
                 text: qsTr("Refresh")
                 enabled: !matrix.devices.loading
                 onClicked: matrix.devices.refresh()

@@ -25,6 +25,7 @@ mod mention;
 mod netwatch;
 mod profile;
 mod push;
+mod qrlogin;
 mod pushrules;
 mod poll;
 mod roomsettings;

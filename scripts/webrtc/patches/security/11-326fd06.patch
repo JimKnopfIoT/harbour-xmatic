@@ -1,0 +1,21 @@
+WebRTC 326fd06bb4d93900ed6947205b94cefd2413afca
+Keep SRTP sessions when activating RTCP mux
+Why: CVE-2026-130921
+Tests are not built; test changes some patches carry stay unused.
+
+diff --git a/pc/jsep_transport.cc b/pc/jsep_transport.cc
+index 7605a70..86ca0a2 100644
+--- a/pc/jsep_transport.cc
++++ b/pc/jsep_transport.cc
+@@ -399,7 +399,10 @@ bool JsepTransport::SetRtcpMux(bool enable,
+ void JsepTransport::ActivateRtcpMux() {
+   RTC_DCHECK_RUN_ON(&transport_sequence_);
+   // If the transport is a DtlsSrtpTransport, it needs to know that RTCP mux
+-  // is active to clear its RTCP transport.
++  // is active to clear its RTCP transport. This must happen before the RTCP
++  // transport is cleared, otherwise the active SRTP sessions would be reset
++  // and set up again with the same keys.
++  rtp_transport_->SetRtcpMuxEnabled(true);
+   if (auto* dtls_srtp_transport = rtp_transport_->AsDtlsSrtpTransport()) {
+     dtls_srtp_transport->SetDtlsTransports(rtp_dtls_transport(),
+                                            /*rtcp_dtls_transport=*/nullptr);

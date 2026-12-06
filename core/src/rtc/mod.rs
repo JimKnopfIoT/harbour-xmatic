@@ -1,13 +1,13 @@
 //! MatrixRTC calls (MSC4143) in direct chats, beside the classic `m.call`.
 //! The library keeps membership, keys and ring; this module routes.
 
-#[cfg(target_arch = "aarch64")]
+#[cfg(any(target_arch = "aarch64", target_arch = "arm"))]
 pub mod audio;
-#[cfg(target_arch = "aarch64")]
+#[cfg(any(target_arch = "aarch64", target_arch = "arm"))]
 pub mod backend;
-#[cfg(target_arch = "aarch64")]
+#[cfg(any(target_arch = "aarch64", target_arch = "arm"))]
 mod call;
-#[cfg(target_arch = "aarch64")]
+#[cfg(any(target_arch = "aarch64", target_arch = "arm"))]
 mod video;
 pub mod ring;
 
@@ -20,7 +20,7 @@ use crate::protocol::{event, reply_error, reply_ok, Command};
 use crate::runtime::Sink;
 
 /// Exact codes: the bridge maps them to translated messages.
-#[cfg_attr(not(target_arch = "aarch64"), allow(dead_code))]
+#[cfg_attr(not(any(target_arch = "aarch64", target_arch = "arm")), allow(dead_code))]
 pub mod code {
     pub const NOT_SIGNED_IN: &str = "not-signed-in";
     pub const BAD_ROOM: &str = "bad-room";
@@ -48,7 +48,7 @@ pub async fn handle(command: Command, client: Option<Client>, sink: &Arc<Sink>) 
     let id = command.id();
     // Hanging up needs no session: it is also how a call ends at sign-out.
     if let Command::RtcHangup { call, .. } = command {
-        #[cfg(target_arch = "aarch64")]
+        #[cfg(any(target_arch = "aarch64", target_arch = "arm"))]
         call::hangup(call).await;
         let _ = call;
         sink.emit(reply_ok(id, json!({})));
@@ -58,23 +58,23 @@ pub async fn handle(command: Command, client: Option<Client>, sink: &Arc<Sink>) 
         sink.emit(reply_error(id, code::NOT_SIGNED_IN));
         return false;
     };
-    #[cfg_attr(not(target_arch = "aarch64"), allow(unused_mut))]
+    #[cfg_attr(not(any(target_arch = "aarch64", target_arch = "arm")), allow(unused_mut))]
     let mut started = false;
     let outcome = match command {
         Command::RtcPick { room_id, .. } => pick(&client, sink, &room_id).await,
         Command::RtcDecline { room_id, event_id, .. } => {
             ring::decline(&client, &room_id, &event_id).await.map(|_| json!({}))
         }
-        #[cfg(target_arch = "aarch64")]
+        #[cfg(any(target_arch = "aarch64", target_arch = "arm"))]
         Command::RtcStart { id, room_id, answer, video, muted } => {
             call::start(client, sink.clone(), &room_id, id, answer, video, muted).await.map(|ran| {
                 started = ran;
                 json!({ "call": id, "started": ran })
             })
         }
-        #[cfg(target_arch = "aarch64")]
+        #[cfg(any(target_arch = "aarch64", target_arch = "arm"))]
         Command::RtcMute { muted, .. } => call::mute(muted).await.map(|_| json!({})),
-        #[cfg(target_arch = "aarch64")]
+        #[cfg(any(target_arch = "aarch64", target_arch = "arm"))]
         Command::RtcVideo { on, .. } => call::video(on).await.map(|_| json!({})),
         _ => Err(code::UNSUPPORTED),
     };
@@ -87,15 +87,15 @@ pub async fn handle(command: Command, client: Option<Client>, sink: &Arc<Sink>) 
 
 /// Ends a native call whatever state the session is in; for the teardown.
 pub async fn shutdown() {
-    #[cfg(target_arch = "aarch64")]
+    #[cfg(any(target_arch = "aarch64", target_arch = "arm"))]
     call::shutdown().await;
 }
 
 /// Whether "Call" places a MatrixRTC call here. Never by device name: that is
-/// the other side's own word. No SFU on our server means classic.
+/// the other side's own word. No SFU on our server means no native call.
 async fn pick(client: &Client, sink: &Sink, room_id: &str) -> Result<serde_json::Value, &'static str> {
     let room = ring::room_of(client, room_id).ok_or(code::BAD_ROOM)?;
-    if !cfg!(target_arch = "aarch64") {
+    if !cfg!(any(target_arch = "aarch64", target_arch = "arm")) {
         return Ok(json!({ "roomId": room_id, "native": false, "join": false, "why": "unsupported" }));
     }
     let direct = room.is_direct().await.unwrap_or(false) && room.active_members_count() <= 2;
@@ -111,12 +111,12 @@ async fn pick(client: &Client, sink: &Sink, room_id: &str) -> Result<serde_json:
         Ok(found) => found.unwrap_or_default(),
         Err(_) => {
             // Unknown is not "none"; a native call would need that server now as well.
-            note(sink, "could not ask the homeserver for a call server, classic call");
+            note(sink, "could not ask the homeserver for a call server, no native call");
             return Ok(json!({ "roomId": room_id, "native": false, "join": false, "why": "unknown", "peerRtc": peer_rtc }));
         }
     };
     if transports.is_empty() {
-        note(sink, &format!("no call server advertised, classic call (peer used MatrixRTC here: {peer_rtc})"));
+        note(sink, &format!("no call server advertised, no native call (peer used MatrixRTC here: {peer_rtc})"));
         return Ok(json!({ "roomId": room_id, "native": false, "join": false, "why": "no_transport", "peerRtc": peer_rtc }));
     }
     let why = if peer_rtc { "member" } else { "default" };
@@ -126,7 +126,7 @@ async fn pick(client: &Client, sink: &Sink, room_id: &str) -> Result<serde_json:
 }
 
 /// https to a public host: what a focus named by a room member must be.
-#[cfg_attr(not(target_arch = "aarch64"), allow(dead_code))]
+#[cfg_attr(not(any(target_arch = "aarch64", target_arch = "arm")), allow(dead_code))]
 pub(crate) fn public_https(url: &str) -> bool {
     let Ok(url) = url::Url::parse(url) else { return false };
     if url.scheme() != "https" || !url.username().is_empty() || url.password().is_some() {
@@ -187,13 +187,13 @@ mod tests {
 
 /// Media work on a thread of its own: the core's two workers also carry sync
 /// and timelines, and a voice read there arrives in clumps. Stops when dropped.
-#[cfg(target_arch = "aarch64")]
+#[cfg(any(target_arch = "aarch64", target_arch = "arm"))]
 pub(crate) struct Dedicated {
     stop: Option<tokio::sync::oneshot::Sender<()>>,
     done: Arc<std::sync::atomic::AtomicBool>,
 }
 
-#[cfg(target_arch = "aarch64")]
+#[cfg(any(target_arch = "aarch64", target_arch = "arm"))]
 impl Dedicated {
     pub(crate) fn spawn<F>(name: &str, work: F) -> Option<Self>
     where
@@ -221,7 +221,7 @@ impl Dedicated {
     }
 }
 
-#[cfg(target_arch = "aarch64")]
+#[cfg(any(target_arch = "aarch64", target_arch = "arm"))]
 impl Drop for Dedicated {
     fn drop(&mut self) {
         if let Some(stop) = self.stop.take() {
