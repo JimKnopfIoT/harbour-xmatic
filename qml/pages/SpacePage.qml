@@ -202,7 +202,7 @@ Page {
                                     if (page.status !== PageStatus.Active || !Qt.application.active) {
                                         return
                                     }
-                                    matrix.joinRoomByAlias(roomId)
+                                    matrix.joins.byAddress(roomId)
                                     refreshTimer.restart()
                                 })
                             }

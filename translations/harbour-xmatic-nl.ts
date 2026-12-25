@@ -1471,6 +1471,37 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>Dit is geen geldig kameradres. Het ziet eruit als #kamer:server.</translation>
+    </message>
+    <message>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>De kamer is niet gevonden. Controleer het adres; misschien is de server ervan ook onbereikbaar.</translation>
+    </message>
+    <message>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>Je kunt niet aan deze kamer deelnemen. Er is een uitnodiging nodig, of je bent er verbannen.</translation>
+    </message>
+    <message>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>Deelnemen is niet gelukt: een server is onbereikbaar of overbelast. Probeer het later opnieuw.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>Je homeserver is onbereikbaar. Controleer je verbinding.</translation>
+    </message>
+    <message>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>De server heeft nog niet geantwoord. Als deelnemen alsnog lukt, verschijnt de kamer later in de lijst.</translation>
+    </message>
+    <message>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>Kon niet aan de kamer deelnemen. De details staan in het foutenlogboek onder Account.</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <source>Join</source>

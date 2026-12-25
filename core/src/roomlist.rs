@@ -749,6 +749,8 @@ pub async fn start(
         let mut pages = Pages::new();
         let mut pattern = String::new();
         let mut reported: Option<bool> = None;
+        let mut replaced = crate::replaced::subscribe();
+        let mut hidden = crate::replaced::among(&list_client);
 
         // Nothing is emitted until a filter is set. Spaces are excluded: they have no
         // timeline and live on their own level.
@@ -791,6 +793,16 @@ pub async fn start(
                 // A blocked invitation hidden or shown again: no diff says so.
                 _ = crate::serverblock::REFILTER.notified() => {
                     controller.set_filter(main_list_filter(&pattern));
+                }
+                // An upgrade was followed: the old room gets no diff of its own.
+                changed = replaced.changed() => {
+                    if changed.is_err() { break }
+                    let now = replaced.borrow_and_update().clone();
+                    if now != hidden {
+                        hidden = now;
+                        controller.set_filter(main_list_filter(&pattern));
+                        sink.emit(event("spaces.children", space_children_map(&list_client).await));
+                    }
                 }
                 request = more_requests.recv() => {
                     let Some(()) = request else { break };
@@ -1077,6 +1089,7 @@ fn main_list_filter(pattern: &str) -> BoxedFilterFn {
         Box::new(|room: &RoomListItem| {
             room.state() != RoomState::Invited || !crate::serverblock::hidden(room.room_id())
         }),
+        Box::new(|room: &RoomListItem| crate::replaced::replacement(room).is_none()),
     ];
     if !pattern.is_empty() {
         filters.push(Box::new(new_filter_fuzzy_match_room_name(pattern)));
@@ -1100,6 +1113,8 @@ fn spawn_filtered(
         let mut max = maximum_rooms(&loading.get());
         let mut rooms = crate::roomcount::subscribe();
         let mut pages = Pages::new();
+        let mut replaced = crate::replaced::subscribe();
+        let mut hidden = crate::replaced::among(&client);
         controller.set_filter(make_filter());
         futures_util::pin_mut!(stream);
 
@@ -1116,6 +1131,14 @@ fn spawn_filtered(
                     let ops: Vec<Value> = diffs.iter().map(|diff| encode(diff, &sink)).collect();
                     sink.emit(event(event_name, json!({ "ops": ops })));
                     settle = false;
+                }
+                changed = replaced.changed() => {
+                    if changed.is_err() { break }
+                    let now = replaced.borrow_and_update().clone();
+                    if now != hidden {
+                        hidden = now;
+                        controller.set_filter(make_filter());
+                    }
                 }
                 changed = rooms.changed() => {
                     if changed.is_err() { break }
@@ -1172,13 +1195,21 @@ pub async fn spawn_space_children(
         .map_err(|error| format!("room list unavailable: {error}"))?;
 
     let filter = move || -> BoxedFilterFn {
+        let listed = children.clone();
         Box::new(new_filter_all(vec![
             Box::new(new_filter_non_left()),
             Box::new(new_filter_identifiers(children.clone())),
+            Box::new(move |room: &RoomListItem| !replaced_within(room, &listed)),
         ]))
     };
 
     Ok(spawn_filtered(room_list, client.clone(), filter, "space.diff", sink))
+}
+
+/// Replaced by a room the space lists too. Where it lists only the old one, that
+/// stays: hidden, the space would seem to have lost the conversation.
+fn replaced_within(room: &matrix_sdk::Room, children: &[OwnedRoomId]) -> bool {
+    crate::replaced::replacement(room).is_some_and(|next| children.contains(&next))
 }
 
 /// Creates an empty space - a room with `room_type` `m.space` - and returns its
@@ -1390,9 +1421,12 @@ pub async fn space_children_map(client: &Client) -> Value {
 
         let mut rooms: Vec<String> = Vec::new();
         let mut subspaces: u64 = 0;
-        for child_id in read_child_ids(&room).await {
-            match client.get_room(&child_id) {
+        let children = read_child_ids(&room).await;
+        for child_id in &children {
+            match client.get_room(child_id) {
                 Some(child) if child.is_space() => subspaces += 1,
+                // Not shown in the space, so not in its badge either.
+                Some(child) if replaced_within(&child, &children) => {}
                 Some(child) => rooms.push(child.room_id().as_str().to_owned()),
                 // A child the client does not know as a room cannot contribute
                 // an unread count, so it is left out of the total.

@@ -1847,6 +1847,44 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <location filename="../src/joinactions.cpp" line="90"/>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>यह मान्य कक्ष पता नहीं है। यह ऐसा दिखता है: #room:server।</translation>
+    </message>
+    <message>
+        <location filename="../src/joinactions.cpp" line="93"/>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>कक्ष नहीं मिला। पता जाँचो; हो सकता है उसका सर्वर भी पहुँच से बाहर हो।</translation>
+    </message>
+    <message>
+        <location filename="../src/joinactions.cpp" line="96"/>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>तुम इस कक्ष में शामिल नहीं हो सकते। इसके लिए निमंत्रण चाहिए, या तुम पर यहाँ प्रतिबंध है।</translation>
+    </message>
+    <message>
+        <location filename="../src/joinactions.cpp" line="99"/>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>शामिल होना सफल नहीं हुआ: कोई सर्वर पहुँच से बाहर है या उस पर बहुत भार है। बाद में फिर कोशिश करो।</translation>
+    </message>
+    <message>
+        <location filename="../src/joinactions.cpp" line="102"/>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>तुम्हारा होमसर्वर पहुँच से बाहर है। अपना कनेक्शन जाँचो।</translation>
+    </message>
+    <message>
+        <location filename="../src/joinactions.cpp" line="105"/>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>सर्वर ने अभी तक जवाब नहीं दिया है। अगर शामिल होना फिर भी सफल हुआ, तो कक्ष बाद में सूची में दिखेगा।</translation>
+    </message>
+    <message>
+        <location filename="../src/joinactions.cpp" line="107"/>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>कक्ष में शामिल नहीं हो सके। विवरण खाता के अंतर्गत त्रुटि लॉग में है।</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <location filename="../qml/pages/JoinRoomDialog.qml" line="33"/>
@@ -2157,34 +2195,34 @@
         <translation>प्रोटोकॉल कोर शुरू नहीं हो सका।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="357"/>
+        <location filename="../src/matrixbridge.cpp" line="363"/>
         <source>Another app has set up cross-signing for this account meanwhile. Verify this device from there.</source>
         <translation>इस बीच किसी दूसरे ऐप ने इस खाते के लिए क्रॉस-साइनिंग सेट कर दी है। इस डिवाइस को वहीं से सत्यापित करो।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="660"/>
-        <location filename="../src/matrixbridge.cpp" line="691"/>
+        <location filename="../src/matrixbridge.cpp" line="666"/>
+        <location filename="../src/matrixbridge.cpp" line="697"/>
         <source>The protocol core is not available.</source>
         <translation>प्रोटोकॉल कोर उपलब्ध नहीं है।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="975"/>
-        <location filename="../src/matrixbridge.cpp" line="1014"/>
-        <location filename="../src/matrixbridge.cpp" line="1030"/>
-        <location filename="../src/matrixbridge.cpp" line="1047"/>
+        <location filename="../src/matrixbridge.cpp" line="988"/>
+        <location filename="../src/matrixbridge.cpp" line="1027"/>
+        <location filename="../src/matrixbridge.cpp" line="1043"/>
+        <location filename="../src/matrixbridge.cpp" line="1060"/>
         <source>Enter a homeserver first.</source>
         <translation>पहले कोई होमसर्वर दर्ज करो।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="996"/>
+        <location filename="../src/matrixbridge.cpp" line="1009"/>
         <source>Enter username and password first.</source>
         <translation>पहले उपयोगकर्ता नाम और पासवर्ड दर्ज करो।</translation>
     </message>
     <message>
         <location filename="../qml/pages/SpaceColourPage.qml" line="57"/>
         <location filename="../src/matrixbridge.cpp" line="268"/>
-        <location filename="../src/matrixbridge.cpp" line="2098"/>
-        <location filename="../src/matrixbridge.cpp" line="2113"/>
+        <location filename="../src/matrixbridge.cpp" line="2104"/>
+        <location filename="../src/matrixbridge.cpp" line="2119"/>
         <source>The stored lists cannot be read right now.</source>
         <translation>सहेजी सूचियाँ अभी पढ़ी नहीं जा सकतीं।</translation>
     </message>
@@ -2194,83 +2232,83 @@
         <translation>गेटवे एक https URL होना चाहिए।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2370"/>
+        <location filename="../src/matrixbridge.cpp" line="2358"/>
         <source>Enter your recovery key first.</source>
         <translation>पहले अपनी रिकवरी कुंजी दर्ज करो।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2607"/>
+        <location filename="../src/matrixbridge.cpp" line="2595"/>
         <source>This picture could not be made smaller, and it carries metadata such as where it was taken, so it was not sent. Send it at original resolution to send it as it is.</source>
         <translation>यह तस्वीर छोटी नहीं की जा सकी और इसमें मेटाडेटा है, जैसे यह कहाँ ली गई, इसलिए इसे नहीं भेजा गया। इसे जैसी है वैसी भेजने के लिए मूल रिज़ॉल्यूशन में भेजो।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2760"/>
-        <location filename="../src/matrixbridge.cpp" line="2788"/>
+        <location filename="../src/matrixbridge.cpp" line="2748"/>
+        <location filename="../src/matrixbridge.cpp" line="2776"/>
         <source>The file could not be saved.</source>
         <translation>फ़ाइल सहेजी नहीं जा सकी।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="3236"/>
+        <location filename="../src/matrixbridge.cpp" line="3231"/>
         <source>The homeserver did not return a login page.</source>
         <translation>होमसर्वर ने कोई लॉगिन पृष्ठ नहीं लौटाया।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="3269"/>
+        <location filename="../src/matrixbridge.cpp" line="3264"/>
         <source>The homeserver did not return a sign-in code.</source>
         <translation>होमसर्वर ने कोई साइन-इन कोड नहीं लौटाया।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4316"/>
+        <location filename="../src/matrixbridge.cpp" line="4309"/>
         <source>Your session has ended. Please sign in again.</source>
         <translation>आपका सत्र समाप्त हो गया। फिर से साइन इन करें।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4481"/>
+        <location filename="../src/matrixbridge.cpp" line="4475"/>
         <source>The push registration could not be removed from the homeserver. It is removed the next time this account signs in here.</source>
         <translation>पुश पंजीकरण होमसर्वर से हटाया नहीं जा सका। अगली बार जब यह खाता यहाँ साइन इन करेगा, तब इसे हटा दिया जाएगा।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4762"/>
+        <location filename="../src/matrixbridge.cpp" line="4756"/>
         <source>Picture</source>
         <translation>चित्र</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4765"/>
+        <location filename="../src/matrixbridge.cpp" line="4759"/>
         <source>Video</source>
         <translation>वीडियो</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4768"/>
+        <location filename="../src/matrixbridge.cpp" line="4762"/>
         <source>Voice message</source>
         <translation>वॉइस संदेश</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4771"/>
+        <location filename="../src/matrixbridge.cpp" line="4765"/>
         <source>File</source>
         <translation>फ़ाइल</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4774"/>
+        <location filename="../src/matrixbridge.cpp" line="4768"/>
         <source>Location</source>
         <translation>स्थान</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4777"/>
+        <location filename="../src/matrixbridge.cpp" line="4771"/>
         <source>Poll</source>
         <translation>मतदान</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4777"/>
+        <location filename="../src/matrixbridge.cpp" line="4771"/>
         <source>Poll: %1</source>
         <translation>मतदान: %1</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4780"/>
+        <location filename="../src/matrixbridge.cpp" line="4774"/>
         <source>Encrypted message</source>
         <translation>एन्क्रिप्टेड संदेश</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4783"/>
+        <location filename="../src/matrixbridge.cpp" line="4777"/>
         <source>Invitation</source>
         <translation>निमंत्रण</translation>
     </message>
@@ -5085,42 +5123,42 @@
 <context>
     <name>RoomPage</name>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="635"/>
+        <location filename="../qml/pages/RoomPage.qml" line="637"/>
         <source>Really decline this invitation?</source>
         <translation>सचमुच यह निमंत्रण अस्वीकार करना है?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="636"/>
+        <location filename="../qml/pages/RoomPage.qml" line="638"/>
         <source>Really leave this room?</source>
         <translation>सचमुच यह कक्ष छोड़ना है?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="639"/>
+        <location filename="../qml/pages/RoomPage.qml" line="641"/>
         <source>The invitation is gone afterwards. You can only get back in if somebody invites you again.</source>
         <translation>उसके बाद निमंत्रण नहीं रहेगा। तुम तभी लौट सकते हो जब कोई फिर से बुलाए।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="640"/>
+        <location filename="../qml/pages/RoomPage.qml" line="642"/>
         <source>The room is left and forgotten. It disappears from the chat list, and getting back in needs a new invitation or a public address.</source>
         <translation>कक्ष छोड़ा और भुला दिया जाता है। वह चैट सूची से गायब हो जाता है, और वापस आने के लिए नया निमंत्रण या सार्वजनिक पता चाहिए।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="641"/>
+        <location filename="../qml/pages/RoomPage.qml" line="643"/>
         <source>Decline</source>
         <translation>अस्वीकारें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="641"/>
+        <location filename="../qml/pages/RoomPage.qml" line="643"/>
         <source>Leave</source>
         <translation>छोड़ें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="656"/>
+        <location filename="../qml/pages/RoomPage.qml" line="658"/>
         <source>Declining</source>
         <translation>अस्वीकार किया जा रहा है</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="656"/>
+        <location filename="../qml/pages/RoomPage.qml" line="658"/>
         <source>Leaving room</source>
         <translation>कक्ष छोड़ा जा रहा है</translation>
     </message>
@@ -5170,112 +5208,112 @@
         <translation>डिक्रिप्ट नहीं हो सका — इस उपकरण के पास कुंजी नहीं है</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1091"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1104"/>
         <source>Decline invitation</source>
         <translation>निमंत्रण अस्वीकारें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1091"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1104"/>
         <source>Leave room</source>
         <translation>कक्ष छोड़ें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1102"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1115"/>
         <source>Call</source>
         <translation>कॉल</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1130"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1143"/>
         <source>Back to the call</source>
         <translation>कॉल पर लौटें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1138"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1151"/>
         <source>Go to the new room</source>
         <translation>नए कक्ष में जाएँ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1139"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1152"/>
         <source>Join the new room</source>
         <translation>नए कक्ष में जुड़ें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1219"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1232"/>
         <source>Load older messages</source>
         <translation>पुराने संदेश लाएँ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1197"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1210"/>
         <source>Room info</source>
         <translation>कक्ष की जानकारी</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="742"/>
+        <location filename="../qml/pages/RoomPage.qml" line="744"/>
         <source>Discarding</source>
         <translation>छोड़ा जा रहा है</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="742"/>
+        <location filename="../qml/pages/RoomPage.qml" line="744"/>
         <source>Deleting</source>
         <translation>मिटाया जा रहा है</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1096"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1109"/>
         <source>Report and decline</source>
         <translation>रिपोर्ट करें और अस्वीकारें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1114"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1127"/>
         <source>Classic call</source>
         <translation>क्लासिक कॉल</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1150"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1163"/>
         <source>Copy room link</source>
         <translation>रूम लिंक कॉपी करें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1158"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1171"/>
         <source>Verify contact</source>
         <translation>संपर्क सत्यापित करें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1208"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1221"/>
         <source>Search messages</source>
         <translation>संदेश खोजो</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1320"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1333"/>
         <source>Offline — waiting for the network</source>
         <translation>ऑफ़लाइन — नेटवर्क की प्रतीक्षा</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1321"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1334"/>
         <source>Invitation</source>
         <translation>निमंत्रण</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1367"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1380"/>
         <source>This room has been replaced</source>
         <translation>यह कक्ष बदला जा चुका है</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1381"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1394"/>
         <source>Switching to the new room…</source>
         <translation>नए कक्ष में जाया जा रहा है…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1383"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1396"/>
         <source>Tap to open the new room</source>
         <translation>नया कक्ष खोलने के लिए टैप करो</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1384"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1397"/>
         <source>Tap to join the new room</source>
         <translation>नए कक्ष में जुड़ने के लिए टैप करो</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/RoomPage.qml" line="1440"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1453"/>
         <source>%n pinned message(s)</source>
         <translation>
             <numerusform>%n पिन किया संदेश</numerusform>
@@ -5283,18 +5321,18 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1496"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1509"/>
         <location filename="../qml/pages/ThreadPage.qml" line="434"/>
         <source>Beginning of the conversation</source>
         <translation>बातचीत की शुरुआत</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1169"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1182"/>
         <source>New poll</source>
         <translation>नया मतदान</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1181"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1194"/>
         <source>Share location</source>
         <translation>लोकेशन शेयर करो</translation>
     </message>
@@ -5309,67 +5347,67 @@
         <translation>चित्र</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1628"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1641"/>
         <source>The conversation could not be loaded</source>
         <translation>बातचीत लोड नहीं की जा सकी</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1629"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1642"/>
         <source>No messages</source>
         <translation>कोई संदेश नहीं</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1656"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1669"/>
         <source>Room link copied</source>
         <translation>रूम लिंक कॉपी हो गया</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1728"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1741"/>
         <source>Accept invitation</source>
         <translation>निमंत्रण स्वीकारें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1750"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1764"/>
         <source>Back to the latest messages</source>
         <translation>नवीनतम संदेशों पर वापस जाओ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1785"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1799"/>
         <source>Recording… %1 s. Tap the microphone to send.</source>
         <translation>रिकॉर्ड हो रहा है… %1 से। भेजने के लिए माइक्रोफ़ोन पर टैप करो।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1787"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1801"/>
         <source>Recording… %1 s</source>
         <translation>रिकॉर्ड हो रहा है… %1 से</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1816"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1830"/>
         <source>Reply to %1</source>
         <translation>%1 को उत्तर</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1839"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1853"/>
         <source>Editing message</source>
         <translation>संदेश संपादित हो रहा है</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1866"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1880"/>
         <source>New text</source>
         <translation>नया पाठ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1866"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1880"/>
         <source>Message</source>
         <translation>संदेश</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="1914"/>
+        <location filename="../qml/pages/RoomPage.qml" line="1928"/>
         <source>Select files</source>
         <translation>फ़ाइलें चुनें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2076"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2090"/>
         <source>The text could not be written as a file</source>
         <translation>टेक्स्ट को फ़ाइल के रूप में नहीं लिखा जा सका</translation>
     </message>
@@ -5384,48 +5422,48 @@
         <translation>खोलें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2255"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2269"/>
         <source>Nothing was said, so nothing was sent.</source>
         <translation>कुछ नहीं कहा गया, इसलिए कुछ नहीं भेजा गया।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2272"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2286"/>
         <source>Voting failed</source>
         <translation>मतदान विफल</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2274"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2288"/>
         <source>The poll could not be ended</source>
         <translation>मतदान समाप्त नहीं किया जा सका</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2276"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2290"/>
         <source>The poll could not be sent</source>
         <translation>मतदान भेजा नहीं जा सका</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2279"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2293"/>
         <source>Your vote was not sent</source>
         <translation>तुम्हारा मत भेजा नहीं गया</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2286"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2300"/>
         <source>It is no longer waiting to be sent.</source>
         <translation>यह अब भेजे जाने की प्रतीक्षा में नहीं है।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2287"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2301"/>
         <source>That did not work. Try again in a moment.</source>
         <translation>यह नहीं हुआ। थोड़ी देर बाद फिर कोशिश करो।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="2295"/>
+        <location filename="../qml/pages/RoomPage.qml" line="2309"/>
         <source>Live location could not be started</source>
         <translation>लाइव लोकेशन शुरू नहीं हो सका</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RoomPage.qml" line="862"/>
-        <location filename="../qml/pages/RoomPage.qml" line="914"/>
+        <location filename="../qml/pages/RoomPage.qml" line="864"/>
+        <location filename="../qml/pages/RoomPage.qml" line="916"/>
         <source>That message is not in the loaded history</source>
         <translation>वह संदेश लाए गए इतिहास में नहीं है</translation>
     </message>
@@ -7029,23 +7067,23 @@
 <context>
     <name>harbour-xmatic</name>
     <message>
-        <location filename="../qml/harbour-xmatic.qml" line="526"/>
+        <location filename="../qml/harbour-xmatic.qml" line="539"/>
         <source>Incoming video call</source>
         <translation>आने वाला वीडियो कॉल</translation>
     </message>
     <message>
-        <location filename="../qml/harbour-xmatic.qml" line="523"/>
-        <location filename="../qml/harbour-xmatic.qml" line="527"/>
+        <location filename="../qml/harbour-xmatic.qml" line="536"/>
+        <location filename="../qml/harbour-xmatic.qml" line="540"/>
         <source>Incoming call</source>
         <translation>आती हुई कॉल</translation>
     </message>
     <message>
-        <location filename="../qml/harbour-xmatic.qml" line="587"/>
+        <location filename="../qml/harbour-xmatic.qml" line="600"/>
         <source>New message</source>
         <translation>नया संदेश</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/harbour-xmatic.qml" line="593"/>
+        <location filename="../qml/harbour-xmatic.qml" line="606"/>
         <source>%n mention(s)</source>
         <translation>
             <numerusform>%n उल्लेख</numerusform>
@@ -7053,7 +7091,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/harbour-xmatic.qml" line="594"/>
+        <location filename="../qml/harbour-xmatic.qml" line="607"/>
         <source>%n new message(s)</source>
         <translation>
             <numerusform>%n नया संदेश</numerusform>

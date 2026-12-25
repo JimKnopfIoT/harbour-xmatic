@@ -27,6 +27,7 @@ use matrix_sdk::{
     event_handler::RawEvent,
     Client, HttpError, Room, RoomMemberships,
 };
+use matrix_sdk::deserialized_responses::EncryptionInfo;
 use serde_json::{json, Value};
 
 use crate::protocol::event;
@@ -289,6 +290,13 @@ fn no_relay_configured(error: &HttpError) -> bool {
     error.as_client_api_error().map(|api| api.status_code.as_u16()) == Some(404)
 }
 
+/// A call event sent in the clear into a room that encrypts is refused: its SDP
+/// would pick the DTLS keys, so a homeserver could put itself into the call.
+/// An unknown room state counts as encrypted, the side that changes nothing.
+fn plain_in_encrypted(room: &Room, encryption: &Option<EncryptionInfo>) -> bool {
+    encryption.is_none() && !matches!(room.encryption_state(), matrix_sdk::EncryptionState::NotEncrypted)
+}
+
 /// Who may make this phone ring, enforced here before anything is emitted -
 /// and answered in no way: a hangup would confirm the account is online.
 #[derive(Clone)]
@@ -484,10 +492,13 @@ async fn answer_may_come_from(room: &Room, sender: &UserId) -> bool {
 pub fn install(client: &Client, sink: Arc<Sink>) {
     client.add_event_handler({
         let sink = sink.clone();
-        move |ev: SyncCallInviteEvent, room: Room, client: Client, raw: RawEvent| {
+        move |ev: SyncCallInviteEvent, room: Room, client: Client, raw: RawEvent, encryption: Option<EncryptionInfo>| {
             let sink = sink.clone();
             async move {
                 let Some(ev) = ev.as_original() else { return };
+                if plain_in_encrypted(&room, &encryption) {
+                    return;
+                }
                 // Our own events echo back through sync; acting on them would
                 // make the caller answer, then hang up, its own call.
                 if Some(&*ev.sender) == client.user_id() {
@@ -606,10 +617,13 @@ pub fn install(client: &Client, sink: Arc<Sink>) {
 
     client.add_event_handler({
         let sink = sink.clone();
-        move |ev: SyncCallAnswerEvent, room: Room, client: Client| {
+        move |ev: SyncCallAnswerEvent, room: Room, client: Client, encryption: Option<EncryptionInfo>| {
             let sink = sink.clone();
             async move {
                 let Some(ev) = ev.as_original() else { return };
+                if plain_in_encrypted(&room, &encryption) {
+                    return;
+                }
                 // An answer from this account is another of its devices picking
                 // the call up - the party id says which one. Dropped outright,
                 // the phones that did not answer keep ringing, because nothing
@@ -649,10 +663,13 @@ pub fn install(client: &Client, sink: Arc<Sink>) {
 
     client.add_event_handler({
         let sink = sink.clone();
-        move |ev: SyncCallCandidatesEvent, room: Room, client: Client| {
+        move |ev: SyncCallCandidatesEvent, room: Room, client: Client, encryption: Option<EncryptionInfo>| {
             let sink = sink.clone();
             async move {
                 let Some(ev) = ev.as_original() else { return };
+                if plain_in_encrypted(&room, &encryption) {
+                    return;
+                }
                 if Some(&*ev.sender) == client.user_id() {
                     return;
                 }
@@ -684,10 +701,13 @@ pub fn install(client: &Client, sink: Arc<Sink>) {
 
     client.add_event_handler({
         let sink = sink.clone();
-        move |ev: SyncCallHangupEvent, room: Room, client: Client| {
+        move |ev: SyncCallHangupEvent, room: Room, client: Client, encryption: Option<EncryptionInfo>| {
             let sink = sink.clone();
             async move {
                 let Some(ev) = ev.as_original() else { return };
+                if plain_in_encrypted(&room, &encryption) {
+                    return;
+                }
                 if Some(&*ev.sender) == client.user_id() {
                     return;
                 }
@@ -708,10 +728,13 @@ pub fn install(client: &Client, sink: Arc<Sink>) {
     // devices it ends the ringing here.
     client.add_event_handler({
         let sink = sink.clone();
-        move |ev: SyncCallRejectEvent, room: Room, client: Client| {
+        move |ev: SyncCallRejectEvent, room: Room, client: Client, encryption: Option<EncryptionInfo>| {
             let sink = sink.clone();
             async move {
                 let Some(ev) = ev.as_original() else { return };
+                if plain_in_encrypted(&room, &encryption) {
+                    return;
+                }
                 let own = Some(&*ev.sender) == client.user_id();
                 sink.emit(event(
                     if own { "call.answeredElsewhere" } else { "call.hangup" },
@@ -730,10 +753,13 @@ pub fn install(client: &Client, sink: Arc<Sink>) {
     // The caller's choice among several answering devices.
     client.add_event_handler({
         let sink = sink.clone();
-        move |ev: SyncCallSelectAnswerEvent, room: Room, client: Client| {
+        move |ev: SyncCallSelectAnswerEvent, room: Room, client: Client, encryption: Option<EncryptionInfo>| {
             let sink = sink.clone();
             async move {
                 let Some(ev) = ev.as_original() else { return };
+                if plain_in_encrypted(&room, &encryption) {
+                    return;
+                }
                 if Some(&*ev.sender) == client.user_id() {
                     return;
                 }

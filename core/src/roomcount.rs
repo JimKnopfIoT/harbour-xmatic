@@ -2,7 +2,7 @@
 //! server's sliding-sync list holds, what was left, what is joined.
 
 use std::collections::hash_map::DefaultHasher;
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 use std::hash::{Hash, Hasher};
 use std::sync::{Arc, LazyLock, Mutex};
 use std::time::Duration;
@@ -60,6 +60,7 @@ const SETTLE: Duration = Duration::from_millis(200);
 pub(crate) fn forget() {
     let _ = CHANGED.notified().now_or_never();
     GENERATION.send_replace(0);
+    crate::replaced::publish(BTreeSet::new());
 }
 
 pub(crate) fn subscribe() -> watch::Receiver<u64> {
@@ -150,6 +151,7 @@ fn drain_updates(
 async fn take_census(client: &Client, cache: &mut HashMap<OwnedRoomId, Option<bool>>) -> (Census, u64) {
     let mut census = Census::default();
     let mut shape = 0u64;
+    let mut replaced = BTreeSet::new();
     for room in client.rooms() {
         let state = room.state();
         let forgotten = crate::leftrooms::was_forgotten(room.room_id());
@@ -174,8 +176,12 @@ async fn take_census(client: &Client, cache: &mut HashMap<OwnedRoomId, Option<bo
         if state == RoomState::Joined {
             census.joined += 1;
         }
+        if crate::replaced::replacement(&room).is_some() {
+            replaced.insert(room.room_id().to_owned());
+        }
         shape ^= room_shape(&room, forgotten);
     }
+    crate::replaced::publish(replaced);
     (census, shape)
 }
 
@@ -222,6 +228,8 @@ pub(crate) fn spawn_census(client: Client, sink: Arc<Sink>) -> JoinHandle<()> {
                             break;
                         }
                         Ok(update) if update.reasons.intersects(RELEVANT) => break,
+                        // A tombstone or the new room's create event came late.
+                        Ok(update) if crate::replaced::moved(&client, &update.room_id) => break,
                         Ok(_) => continue,
                         Err(RecvError::Lagged(_)) => {
                             cache.clear();

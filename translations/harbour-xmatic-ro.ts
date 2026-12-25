@@ -1473,6 +1473,37 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>Aceasta nu este o adresă de cameră validă. Arată așa: #cameră:server.</translation>
+    </message>
+    <message>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>Camera nu a fost găsită. Verifică adresa; poate că nici serverul ei nu este accesibil.</translation>
+    </message>
+    <message>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>Nu poți intra în această cameră. Este nevoie de o invitație sau ai interdicție acolo.</translation>
+    </message>
+    <message>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>Intrarea nu a reușit: un server nu poate fi contactat sau este supraîncărcat. Încearcă mai târziu.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>Serverul tău nu poate fi contactat. Verifică-ți conexiunea.</translation>
+    </message>
+    <message>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>Serverul nu a răspuns încă. Dacă intrarea reușește totuși, camera va apărea mai târziu în listă.</translation>
+    </message>
+    <message>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>Nu s-a putut intra în cameră. Detaliile sunt în jurnalul de erori, la Cont.</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <source>Join</source>

@@ -1471,6 +1471,37 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>Αυτή δεν είναι έγκυρη διεύθυνση δωματίου. Μοιάζει με #δωμάτιο:διακομιστής.</translation>
+    </message>
+    <message>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>Το δωμάτιο δεν βρέθηκε. Έλεγξε τη διεύθυνση· ίσως και ο διακομιστής του να μην είναι προσβάσιμος.</translation>
+    </message>
+    <message>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>Δεν μπορείς να μπεις σε αυτό το δωμάτιο. Χρειάζεται πρόσκληση ή έχεις αποκλειστεί από αυτό.</translation>
+    </message>
+    <message>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>Η είσοδος δεν πέτυχε: ένας διακομιστής δεν είναι προσβάσιμος ή είναι υπερφορτωμένος. Δοκίμασε ξανά αργότερα.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>Ο οικείος διακομιστής σου δεν είναι προσβάσιμος. Έλεγξε τη σύνδεσή σου.</translation>
+    </message>
+    <message>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>Ο διακομιστής δεν έχει απαντήσει ακόμη. Αν η είσοδος τελικά πετύχει, το δωμάτιο θα εμφανιστεί αργότερα στη λίστα.</translation>
+    </message>
+    <message>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>Δεν ήταν δυνατή η είσοδος στο δωμάτιο. Οι λεπτομέρειες βρίσκονται στο αρχείο σφαλμάτων, στην ενότητα Λογαριασμός.</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <source>Join</source>

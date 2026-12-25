@@ -1473,6 +1473,37 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>Это неверный адрес комнаты. Он выглядит так: #комната:сервер.</translation>
+    </message>
+    <message>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>Комната не найдена. Проверь адрес; возможно, её сервер тоже недоступен.</translation>
+    </message>
+    <message>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>Ты не можешь войти в эту комнату. Нужно приглашение, или доступ тебе запрещён.</translation>
+    </message>
+    <message>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>Войти не удалось: сервер недоступен или перегружен. Попробуй позже.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>Твой домашний сервер недоступен. Проверь соединение.</translation>
+    </message>
+    <message>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>Сервер ещё не ответил. Если вход всё же состоится, комната появится в списке позже.</translation>
+    </message>
+    <message>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>Не удалось войти в комнату. Подробности — в журнале ошибок в разделе «Учётная запись».</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <source>Join</source>

@@ -1471,6 +1471,37 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>See ei ole kehtiv toa aadress. See näeb välja selline: #tuba:server.</translation>
+    </message>
+    <message>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>Tuba ei leitud. Kontrolli aadressi; ka selle server võib olla kättesaamatu.</translation>
+    </message>
+    <message>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>Sa ei saa selle toaga liituda. Vaja on kutset või on sul sinna suhtluskeeld.</translation>
+    </message>
+    <message>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>Liitumine ei õnnestunud: server pole kättesaadav või on üle koormatud. Proovi hiljem uuesti.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>Sinu koduserver pole kättesaadav. Kontrolli ühendust.</translation>
+    </message>
+    <message>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>Server pole veel vastanud. Kui liitumine siiski õnnestub, ilmub tuba loendisse hiljem.</translation>
+    </message>
+    <message>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>Toaga liitumine ebaõnnestus. Üksikasjad on vigade logis jaotises Konto.</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <source>Join</source>

@@ -25,7 +25,7 @@ use matrix_sdk::{
             room::member::MembershipState,
             InitialStateEvent, StateEventContentChange,
         },
-        EventId, OwnedEventId, OwnedServerName, OwnedUserId, RoomId, RoomOrAliasId, ServerName,
+        EventId, OwnedEventId, OwnedUserId, RoomId,
         UserId,
     },
     Client,
@@ -2177,38 +2177,6 @@ pub async fn invite_user(client: &Client, room_id: &str, user_id: &str) -> Resul
         .map_err(|error| format!("could not invite: {error}"))
 }
 
-/// Joins by address or id. The alias' server travels as a routing hint, which
-/// is what lets a join succeed for a room this homeserver never saw.
-pub async fn join_by_alias(client: &Client, alias: &str) -> Result<String, String> {
-    let trimmed = alias.trim();
-    let parsed = RoomOrAliasId::parse(trimmed)
-        .map_err(|_| "not a room address — expected #room:server".to_owned())?;
-
-    let servers: Vec<OwnedServerName> = match trimmed.rsplit_once(':') {
-        Some((_, server)) => ServerName::parse(server).map(|s| vec![s]).unwrap_or_default(),
-        None => Vec::new(),
-    };
-
-    let room = client
-        .join_room_by_id_or_alias(&parsed, &servers)
-        .await
-        .map_err(|error| format!("could not join: {error}"))?;
-
-    Ok(room.room_id().as_str().to_owned())
-}
-
-/// Accepts an invitation, or joins a room that is already known.
-pub async fn join(client: &Client, room_id: &str) -> Result<(), String> {
-    let parsed = RoomId::parse(room_id).map_err(|_| "not a room identifier".to_owned())?;
-    let room = client
-        .get_room(&parsed)
-        .ok_or_else(|| "room is not known yet".to_owned())?;
-
-    room.join()
-        .await
-        .map_err(|error| format!("could not join: {error}"))
-}
-
 /// Everything the room-info page shows, all from local state - no request, so
 /// the page fills at once. Counts are the sync summary, not a member list.
 pub async fn room_info(client: &Client, room_id: &str) -> Result<Value, String> {
@@ -2286,65 +2254,6 @@ fn client_room_state(
     room_id: &matrix_sdk::ruma::RoomId,
 ) -> Option<matrix_sdk::RoomState> {
     client.get_room(room_id).map(|room| room.state())
-}
-
-/// Joins the room that replaced `room_id`. Routing hints come from the
-/// tombstone's sender: from room version 12 a room id carries no server part.
-pub async fn follow_successor(client: &Client, room_id: &str) -> Result<String, String> {
-    use matrix_sdk::ruma::events::room::tombstone::RoomTombstoneEventContent;
-    use matrix_sdk::ruma::OwnedUserId;
-
-    let parsed = RoomId::parse(room_id).map_err(|_| "not a room identifier".to_owned())?;
-    let room = client
-        .get_room(&parsed)
-        .ok_or_else(|| "room is not known".to_owned())?;
-    let replacement = room
-        .successor_room()
-        .ok_or_else(|| "this room has no successor".to_owned())?
-        .room_id;
-
-    // Already a member — the upgrade was followed before, or on another
-    // device. Nothing to join, only somewhere to go.
-    if matches!(
-        client_room_state(client.clone(), &replacement),
-        Some(matrix_sdk::RoomState::Joined)
-    ) {
-        return Ok(replacement.as_str().to_owned());
-    }
-
-    let mut servers: Vec<OwnedServerName> = Vec::new();
-    let mut add = |server: Option<OwnedServerName>| {
-        if let Some(server) = server {
-            if !servers.contains(&server) {
-                servers.push(server);
-            }
-        }
-    };
-    add(replacement.server_name().map(|name| name.to_owned()));
-    let sender = room
-        .get_state_event_static::<RoomTombstoneEventContent>()
-        .await
-        .ok()
-        .flatten()
-        .and_then(|raw| match raw {
-            matrix_sdk::deserialized_responses::RawSyncOrStrippedState::Sync(raw) => {
-                raw.get_field::<OwnedUserId>("sender").ok().flatten()
-            }
-            matrix_sdk::deserialized_responses::RawSyncOrStrippedState::Stripped(raw) => {
-                raw.get_field::<OwnedUserId>("sender").ok().flatten()
-            }
-        });
-    add(sender.map(|user| user.server_name().to_owned()));
-    add(parsed.server_name().map(|name| name.to_owned()));
-
-    let target = RoomOrAliasId::parse(replacement.as_str())
-        .map_err(|_| "the successor is not a room identifier".to_owned())?;
-    let joined = client
-        .join_room_by_id_or_alias(&target, &servers)
-        .await
-        .map_err(|error| format!("could not join the new room: {error}"))?;
-
-    Ok(joined.room_id().as_str().to_owned())
 }
 
 /// What an edited message was, as far as the edit has to keep it.

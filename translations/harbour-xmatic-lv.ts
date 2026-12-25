@@ -1473,6 +1473,37 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>Šī nav derīga istabas adrese. Tā izskatās šādi: #istaba:serveris.</translation>
+    </message>
+    <message>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>Istaba nav atrasta. Pārbaudi adresi; iespējams, arī tās serveris nav sasniedzams.</translation>
+    </message>
+    <message>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>Tu nevari pievienoties šai istabai. Vajadzīgs uzaicinājums, vai arī tev tur ir liegta pieeja.</translation>
+    </message>
+    <message>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>Pievienoties neizdevās: serveris nav sasniedzams vai ir pārslogots. Mēģini vēlāk vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>Tavs mājas serveris nav sasniedzams. Pārbaudi savienojumu.</translation>
+    </message>
+    <message>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>Serveris vēl nav atbildējis. Ja pievienošanās tomēr izdosies, istaba sarakstā parādīsies vēlāk.</translation>
+    </message>
+    <message>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>Neizdevās pievienoties istabai. Sīkāka informācija ir kļūdu žurnālā sadaļā Konts.</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <source>Join</source>

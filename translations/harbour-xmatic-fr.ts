@@ -1471,6 +1471,37 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>Ce n&apos;est pas une adresse de salon valide. Elle ressemble à #salon:serveur.</translation>
+    </message>
+    <message>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>Salon introuvable. Vérifie l&apos;adresse ; son serveur est peut-être aussi injoignable.</translation>
+    </message>
+    <message>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>Tu ne peux pas rejoindre ce salon. Il faut une invitation, ou tu en es banni.</translation>
+    </message>
+    <message>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>Impossible de rejoindre le salon : un serveur est injoignable ou surchargé. Réessaie plus tard.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>Ton serveur d&apos;accueil est injoignable. Vérifie ta connexion.</translation>
+    </message>
+    <message>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>Le serveur n&apos;a pas encore répondu. Si l&apos;entrée aboutit quand même, le salon apparaîtra plus tard dans la liste.</translation>
+    </message>
+    <message>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>Impossible de rejoindre le salon. Les détails sont dans le journal des erreurs, sous Compte.</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <source>Join</source>

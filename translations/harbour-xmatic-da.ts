@@ -1471,6 +1471,37 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>Det er ikke en gyldig rumadresse. Den ser sådan ud: #rum:server.</translation>
+    </message>
+    <message>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>Rummet blev ikke fundet. Tjek adressen; dets server kan også være utilgængelig.</translation>
+    </message>
+    <message>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>Du kan ikke deltage i dette rum. Det kræver en invitation, eller du er udelukket fra det.</translation>
+    </message>
+    <message>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>Det lykkedes ikke at deltage: en server kan ikke nås eller er overbelastet. Prøv igen senere.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>Din hjemmeserver kan ikke nås. Tjek din forbindelse.</translation>
+    </message>
+    <message>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>Serveren har ikke svaret endnu. Hvis det alligevel lykkes, vises rummet senere på listen.</translation>
+    </message>
+    <message>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>Kunne ikke deltage i rummet. Detaljerne står i fejlloggen under Konto.</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <source>Join</source>

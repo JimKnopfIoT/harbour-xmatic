@@ -1475,6 +1475,37 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>Dan mhux indirizz validu ta&apos; kamra. Jidher hekk: #kamra:server.</translation>
+    </message>
+    <message>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>Il-kamra ma nstabitx. Iċċekkja l-indirizz; jista&apos; jkun li lanqas is-server tagħha ma jista&apos; jintlaħaq.</translation>
+    </message>
+    <message>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>Ma tistax tidħol f&apos;din il-kamra. Teħtieġ stedina, jew inti mwaqqaf milli tidħol fiha.</translation>
+    </message>
+    <message>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>Id-dħul ma rnexxiex: server ma jistax jintlaħaq jew huwa mgħobbi żżejjed. Erġa&apos; pprova aktar tard.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>Is-server tad-dar tiegħek ma jistax jintlaħaq. Iċċekkja l-konnessjoni tiegħek.</translation>
+    </message>
+    <message>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>Is-server għadu ma weġibx. Jekk id-dħul jirnexxi xorta waħda, il-kamra tidher aktar tard fil-lista.</translation>
+    </message>
+    <message>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>Ma stajtx tidħol fil-kamra. Id-dettalji qegħdin fir-reġistru tal-iżbalji taħt Kont.</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <source>Join</source>

@@ -1471,6 +1471,37 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>Þetta er ekki gilt vistfang herbergis. Það lítur svona út: #herbergi:þjónn.</translation>
+    </message>
+    <message>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>Herbergið fannst ekki. Athugaðu vistfangið; einnig getur verið að ekki náist í þjón þess.</translation>
+    </message>
+    <message>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>Þú getur ekki gengið inn í þetta herbergi. Það þarf boð, eða þú ert í banni þar.</translation>
+    </message>
+    <message>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>Ekki tókst að ganga inn: ekki næst í þjón eða hann er undir of miklu álagi. Reyndu aftur síðar.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>Ekki næst í heimaþjóninn þinn. Athugaðu tenginguna.</translation>
+    </message>
+    <message>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>Þjónninn hefur ekki svarað enn. Ef þetta tekst samt birtist herbergið síðar í listanum.</translation>
+    </message>
+    <message>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>Ekki tókst að ganga inn í herbergið. Nánari upplýsingar eru í villuannálnum undir Reikningur.</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <source>Join</source>

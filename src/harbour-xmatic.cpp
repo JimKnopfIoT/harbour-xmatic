@@ -25,6 +25,7 @@
 #include "behavioursettings.h"
 #include "roomsortmodel.h"
 #include "callengine.h"
+#include "qmlnonetwork.h"
 #include "emojiimageprovider.h"
 #include "emojiset.h"
 #include "emojistore.h"
@@ -231,7 +232,11 @@ int main(int argc, char *argv[])
     // the way the same feature does in other clients.
     ReadingPositions positions;
 
+    // Declared before the view, so it outlives the engine that uses it.
+    QmlNoNetwork noNetwork;
     QScopedPointer<QQuickView> view(SailfishApp::createView());
+    // Before anything loads: the engine asks the factory for its first request.
+    view->engine()->setNetworkAccessManagerFactory(&noNetwork);
     // After createView(): it installs libsailfishapp's device-locale translator,
     // and the one installed last is asked first.
     LanguageSettings::applyTo(app.data());

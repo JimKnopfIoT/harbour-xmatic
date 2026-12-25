@@ -988,9 +988,10 @@ async fn handle(state: Arc<State>, command: Command) {
             thumbnail,
             ..
         } => forward(&state, id, room_id, body, path, mime_type, width, height, thumbnail).await,
-        Command::RoomJoin { room_id, .. } => join_room(&state, id, room_id).await,
-        Command::RoomFollowSuccessor { room_id, .. } => {
-            follow_successor(&state, id, room_id).await
+        Command::RoomJoin { .. }
+        | Command::RoomJoinByAlias { .. }
+        | Command::RoomFollowSuccessor { .. } => {
+            crate::join::handle(command, state.client().await, &state.sink).await
         }
         Command::RoomInfo { room_id, .. } => room_info(&state, id, room_id).await,
         Command::RoomCreate {
@@ -1028,7 +1029,6 @@ async fn handle(state: Arc<State>, command: Command) {
         Command::RoomInvite {
             room_id, user_id, ..
         } => invite_to_room(&state, id, room_id, user_id).await,
-        Command::RoomJoinByAlias { alias, .. } => join_by_alias(&state, id, alias).await,
         Command::RoomDirectChat { user_id, .. } => direct_chat(&state, id, user_id).await,
         Command::CallInvite {
             room_id,

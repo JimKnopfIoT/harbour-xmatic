@@ -1479,6 +1479,37 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>هذا ليس عنوان غرفة صالحًا. يكون شكله هكذا: #room:server.</translation>
+    </message>
+    <message>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>لم يُعثر على الغرفة. تحقق من العنوان؛ وقد يكون خادمها أيضًا غير متاح.</translation>
+    </message>
+    <message>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>لا يمكنك الانضمام إلى هذه الغرفة. فهي تتطلب دعوة، أو أنك محظور منها.</translation>
+    </message>
+    <message>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>لم ينجح الانضمام: تعذّر الوصول إلى أحد الخوادم أو أنه مثقل بالطلبات. حاول مرة أخرى لاحقًا.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>تعذّر الوصول إلى خادمك المنزلي. تحقق من اتصالك.</translation>
+    </message>
+    <message>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>لم يرد الخادم بعد. إذا تم الانضمام رغم ذلك، فستظهر الغرفة في القائمة لاحقًا.</translation>
+    </message>
+    <message>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>تعذّر الانضمام إلى الغرفة. التفاصيل في سجل الأخطاء ضمن الحساب.</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <source>Join</source>

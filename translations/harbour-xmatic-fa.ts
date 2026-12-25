@@ -1469,6 +1469,37 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>این نشانی اتاق معتبر نیست. نشانی چنین شکلی دارد: #room:server.</translation>
+    </message>
+    <message>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>اتاق پیدا نشد. نشانی را بررسی کن؛ شاید کارساز آن هم در دسترس نباشد.</translation>
+    </message>
+    <message>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>نمی‌توانی به این اتاق بپیوندی. دعوت لازم دارد، یا از آن محروم شده‌ای.</translation>
+    </message>
+    <message>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>پیوستن انجام نشد: کارسازی در دسترس نیست یا بار آن زیاد است. بعداً دوباره تلاش کن.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>کارساز خانگی‌ات در دسترس نیست. اتصالت را بررسی کن.</translation>
+    </message>
+    <message>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>کارساز هنوز پاسخ نداده است. اگر پیوستن همچنان انجام شود، اتاق بعداً در فهرست پدیدار می‌شود.</translation>
+    </message>
+    <message>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>پیوستن به اتاق ممکن نشد. جزئیات در گزارش خطا در بخش حساب است.</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <source>Join</source>

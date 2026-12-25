@@ -1473,6 +1473,37 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>Tai nėra tinkamas kambario adresas. Jis atrodo taip: #kambarys:serveris.</translation>
+    </message>
+    <message>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>Kambarys nerastas. Patikrink adresą; gali būti, kad ir jo serveris nepasiekiamas.</translation>
+    </message>
+    <message>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>Negali prisijungti prie šio kambario. Reikia pakvietimo arba tau ten uždrausta.</translation>
+    </message>
+    <message>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>Prisijungti nepavyko: serveris nepasiekiamas arba perkrautas. Bandyk vėliau.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>Tavo namų serveris nepasiekiamas. Patikrink ryšį.</translation>
+    </message>
+    <message>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>Serveris dar neatsakė. Jei prisijungti vis dėlto pavyks, kambarys sąraše atsiras vėliau.</translation>
+    </message>
+    <message>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>Nepavyko prisijungti prie kambario. Išsamiau – klaidų žurnale, skiltyje Paskyra.</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <source>Join</source>

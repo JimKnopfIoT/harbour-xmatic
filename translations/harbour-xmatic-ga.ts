@@ -1473,6 +1473,37 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>Ní seoladh bailí seomra é seo. Bíonn cuma mar seo air: #seomra:freastalaí.</translation>
+    </message>
+    <message>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>Níor aimsíodh an seomra. Seiceáil an seoladh; b&apos;fhéidir nach bhfuil teacht ar a fhreastalaí ach oiread.</translation>
+    </message>
+    <message>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>Ní féidir leat dul isteach sa seomra seo. Tá cuireadh de dhíth, nó tá cosc ort ann.</translation>
+    </message>
+    <message>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>Níor éirigh leis an dul isteach: níl teacht ar fhreastalaí nó tá sé ró-ualaithe. Bain triail eile as ar ball.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>Níl teacht ar do fhreastalaí baile. Seiceáil do cheangal.</translation>
+    </message>
+    <message>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>Níor fhreagair an freastalaí fós. Má éiríonn leis an dul isteach ina dhiaidh sin, taispeánfar an seomra ar an liosta níos déanaí.</translation>
+    </message>
+    <message>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>Níorbh fhéidir dul isteach sa seomra. Tá na sonraí sa loga earráidí faoi Cuntas.</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <source>Join</source>

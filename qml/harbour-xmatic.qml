@@ -168,6 +168,19 @@ ApplicationWindow {
         pageStack.push(Qt.resolvedUrl("pages/SecurityStatusPage.qml"))
     }
 
+    // Joins fail long after their dialog closed. A followed upgrade opens here: the
+    // old room may have been reached from the chat list, a space or a search.
+    Connections {
+        target: matrix.joins
+        onFailed: Notices.show(message, Notice.Long, Notice.Bottom)
+        onSuccessorReady: {
+            if (roomId.length > 0) {
+                pageStack.push(Qt.resolvedUrl("pages/RoomPage.qml"),
+                               { roomId: roomId, roomName: "" })
+            }
+        }
+    }
+
     // A report outlives the page it was made on: a declined invitation pops it.
     Connections {
         target: matrix.reports
@@ -599,15 +612,6 @@ ApplicationWindow {
         // A direct chat is requested from several places, so the navigation lives
         // here - on the room list page it was dead when the user came via spaces.
         onDirectChatReady: {
-            if (roomId.length > 0) {
-                pageStack.push(Qt.resolvedUrl("pages/RoomPage.qml"),
-                               { roomId: roomId, roomName: "" })
-            }
-        }
-
-        // A followed upgrade for the same reason: the old room may have been reached
-        // from the chat list, a space or a search.
-        onSuccessorReady: {
             if (roomId.length > 0) {
                 pageStack.push(Qt.resolvedUrl("pages/RoomPage.qml"),
                                { roomId: roomId, roomName: "" })

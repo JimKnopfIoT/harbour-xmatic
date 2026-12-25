@@ -1471,6 +1471,37 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>Esta no es una dirección de sala válida. Tiene la forma #sala:servidor.</translation>
+    </message>
+    <message>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>No se encontró la sala. Comprueba la dirección; también es posible que su servidor no esté accesible.</translation>
+    </message>
+    <message>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>No puedes unirte a esta sala. Hace falta una invitación, o tienes el acceso vetado.</translation>
+    </message>
+    <message>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>No se pudo entrar: un servidor no está accesible o está sobrecargado. Inténtalo más tarde.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>No se puede acceder a tu servidor. Comprueba tu conexión.</translation>
+    </message>
+    <message>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>El servidor aún no ha respondido. Si la entrada llega a completarse, la sala aparecerá más tarde en la lista.</translation>
+    </message>
+    <message>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>No se pudo entrar en la sala. Los detalles están en el registro de errores, en Cuenta.</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <source>Join</source>

@@ -1471,6 +1471,37 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>Questo non è un indirizzo di stanza valido. Ha la forma #stanza:server.</translation>
+    </message>
+    <message>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>Stanza non trovata. Controlla l&apos;indirizzo; anche il suo server potrebbe non essere raggiungibile.</translation>
+    </message>
+    <message>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>Non puoi entrare in questa stanza. Serve un invito, oppure ne sei stato bandito.</translation>
+    </message>
+    <message>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>Ingresso non riuscito: un server non è raggiungibile o è sovraccarico. Riprova più tardi.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>Il tuo homeserver non è raggiungibile. Controlla la connessione.</translation>
+    </message>
+    <message>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>Il server non ha ancora risposto. Se l&apos;ingresso va comunque a buon fine, la stanza comparirà più tardi nell&apos;elenco.</translation>
+    </message>
+    <message>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>Impossibile entrare nella stanza. I dettagli sono nel registro errori, in Account.</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <source>Join</source>

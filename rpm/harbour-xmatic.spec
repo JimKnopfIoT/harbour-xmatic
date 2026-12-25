@@ -4,7 +4,7 @@
 Name:       harbour-xmatic
 Summary:    Matrix client for Sailfish OS
 # The release this tree is heading for; mb2 appends +main.<date> to dev builds.
-Version:    0.50.0
+Version:    0.50.1
 Release:    1
 License:    AGPLv3 and LGPLv2+ and ASL 2.0 and MIT and MPLv2.0 and BSD and ISC and zlib and Unicode and Boost and CC0 and CDLA-Permissive and Unlicense
 URL:        https://github.com/JimKnopfIoT/harbour-xmatic
@@ -153,6 +153,17 @@ P=$(pidof pulseaudio 2>/dev/null) && kill $P >/dev/null 2>&1 || :
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Fri Dec 25 2026 harbour-xmatic contributors 0.50.1-1
+- A join that fails says so, with the reason, wherever it was started. It no
+  longer takes up to a quarter of an hour to give up, and a server that has not
+  answered yet is told apart from a refusal. An invitation that could not be
+  accepted can be accepted again.
+- A room replaced by an upgrade leaves the chat list once you are in the new
+  one, and a space's list where the space holds the new room too. You stay a
+  member; the new room's info leads to the old conversation.
+- Classic call events sent in the clear into an encrypted room are ignored, and
+  the interface itself has no network access any more.
+
 * Sun Dec 06 2026 harbour-xmatic contributors 0.50.0-1
 - Native MatrixRTC calls on every phone, armv7hl (Sailfish OS 4.6) included,
   with a WebRTC library built for this app: no screen capture in it, and a

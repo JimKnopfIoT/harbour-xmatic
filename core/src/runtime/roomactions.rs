@@ -99,30 +99,6 @@ pub(super) async fn direct_chat(state: &Arc<State>, id: u64, user_id: String) {
         Err(message) => state.sink.emit(reply_error(id, message)),
     }
 }
-pub(super) async fn join_by_alias(state: &Arc<State>, id: u64, alias: String) {
-    let Some(client) = state.client().await else {
-        state.sink.emit(reply_error(id, "not signed in"));
-        return;
-    };
-
-    match timeline::join_by_alias(&client, &alias).await {
-        Ok(room_id) => state
-            .sink
-            .emit(reply_ok(id, json!({ "joined": true, "roomId": room_id }))),
-        Err(message) => state.sink.emit(reply_error(id, message)),
-    }
-}
-pub(super) async fn join_room(state: &Arc<State>, id: u64, room_id: String) {
-    let Some(client) = state.client().await else {
-        state.sink.emit(reply_error(id, "not signed in"));
-        return;
-    };
-
-    match timeline::join(&client, &room_id).await {
-        Ok(()) => state.sink.emit(reply_ok(id, json!({ "joined": true }))),
-        Err(message) => state.sink.emit(reply_error(id, message)),
-    }
-}
 /// Answers with everything the room-info page shows.
 pub(super) async fn room_info(state: &Arc<State>, id: u64, room_id: String) {
     let Some(client) = state.client().await else {
@@ -132,21 +108,6 @@ pub(super) async fn room_info(state: &Arc<State>, id: u64, room_id: String) {
 
     match timeline::room_info(&client, &room_id).await {
         Ok(info) => state.sink.emit(reply_ok(id, info)),
-        Err(message) => state.sink.emit(reply_error(id, message)),
-    }
-}
-/// Joins the room a tombstoned one points at, and answers with its id so the
-/// front end can open it.
-pub(super) async fn follow_successor(state: &Arc<State>, id: u64, room_id: String) {
-    let Some(client) = state.client().await else {
-        state.sink.emit(reply_error(id, "not signed in"));
-        return;
-    };
-
-    match timeline::follow_successor(&client, &room_id).await {
-        Ok(new_room_id) => state
-            .sink
-            .emit(reply_ok(id, json!({ "roomId": new_room_id }))),
         Err(message) => state.sink.emit(reply_error(id, message)),
     }
 }

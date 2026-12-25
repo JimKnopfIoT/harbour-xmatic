@@ -1473,6 +1473,37 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>Toto nie je platná adresa miestnosti. Vyzerá takto: #miestnosť:server.</translation>
+    </message>
+    <message>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>Miestnosť sa nenašla. Skontroluj adresu; možno je nedostupný aj jej server.</translation>
+    </message>
+    <message>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>Do tejto miestnosti nemôžeš vstúpiť. Je potrebná pozvánka, alebo tam máš zákaz vstupu.</translation>
+    </message>
+    <message>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>Vstup sa nepodaril: server je nedostupný alebo preťažený. Skús to neskôr.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>Tvoj domovský server je nedostupný. Skontroluj pripojenie.</translation>
+    </message>
+    <message>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>Server zatiaľ neodpovedal. Ak sa vstup predsa podarí, miestnosť sa v zozname objaví neskôr.</translation>
+    </message>
+    <message>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>Do miestnosti sa nepodarilo vstúpiť. Podrobnosti sú v protokole chýb v časti Účet.</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <source>Join</source>

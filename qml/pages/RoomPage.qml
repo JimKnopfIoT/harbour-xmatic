@@ -108,6 +108,8 @@ Page {
     // Set while the join into the room that replaced this one is in flight.
     // Its own flag, not `busy`: that one is true for any command at all.
     property bool followingSuccessor: false
+    // The invitation was accepted on this page: a failed join takes that back.
+    property bool acceptedHere: false
 
     // What the actions page chose, applied once this page is on top again: focus
     // set while the stack animates does not stick, and a push during a pop is lost.
@@ -1029,9 +1031,20 @@ Page {
     // The switch into the replacement room is over. A failed join has to clear the
     // wait too, or the banner keeps announcing a move that is not happening.
     Connections {
-        target: matrix
+        target: matrix.joins
         onSuccessorReady: page.followingSuccessor = false
-        onLastErrorChanged: page.followingSuccessor = false
+        onFailed: {
+            page.followingSuccessor = false
+            // The accept button comes back. Closed first, so that accepting again
+            // opens the room anew.
+            if (page.acceptedHere && roomId === page.roomId) {
+                page.acceptedHere = false
+                if (matrix.openRoomId === page.roomId) {
+                    matrix.closeRoom()
+                }
+                page.invited = true
+            }
+        }
     }
 
     // Unlocking the backup makes keys available that this room was missing.
@@ -1140,7 +1153,7 @@ Page {
                 visible: !page.invited && matrix.roomReplaced
                 onClicked: {
                     page.followingSuccessor = true
-                    matrix.followSuccessor(page.roomId)
+                    matrix.joins.followSuccessor(page.roomId)
                 }
             }
 
@@ -1338,7 +1351,7 @@ Page {
             clip: true
             onClicked: {
                 page.followingSuccessor = true
-                matrix.followSuccessor(page.roomId)
+                matrix.joins.followSuccessor(page.roomId)
             }
 
             Rectangle {
@@ -1727,11 +1740,12 @@ Page {
                 anchors.centerIn: parent
                 text: qsTr("Accept invitation")
                 onClicked: {
-                    matrix.joinRoom(page.roomId)
+                    matrix.joins.accept(page.roomId)
                     // Open first: it empties the model, so the list never binds to
                     // the previous room's rows.
                     matrix.openRoom(page.roomId)
                     page.invited = false
+                    page.acceptedHere = true
                     // The invitation's encryption answer came off stripped state: back
                     // to the default, which counts as encrypted where that is safer.
                     page.encrypted = true

@@ -13,7 +13,7 @@ Dialog {
 
     canAccept: aliasField.text.trim().length > 2
 
-    onAccepted: matrix.joinRoomByAlias(aliasField.text)
+    onAccepted: matrix.joins.byAddress(aliasField.text)
 
     // In landscape the dialog is barely taller than its header, so the field has
     // to be reachable by scrolling.

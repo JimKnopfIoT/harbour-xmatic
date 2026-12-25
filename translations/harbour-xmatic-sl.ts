@@ -1475,6 +1475,37 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>To ni veljaven naslov sobe. Videti je takole: #soba:strežnik.</translation>
+    </message>
+    <message>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>Sobe ni bilo mogoče najti. Preveri naslov; morda je nedosegljiv tudi njen strežnik.</translation>
+    </message>
+    <message>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>V to sobo ne moreš vstopiti. Potrebno je povabilo ali pa imaš tam prepoved.</translation>
+    </message>
+    <message>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>Vstop ni uspel: strežnik ni dosegljiv ali je preobremenjen. Poskusi pozneje.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>Tvoj domači strežnik ni dosegljiv. Preveri povezavo.</translation>
+    </message>
+    <message>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>Strežnik še ni odgovoril. Če vstop vseeno uspe, se bo soba na seznamu pojavila pozneje.</translation>
+    </message>
+    <message>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>V sobo ni bilo mogoče vstopiti. Podrobnosti so v dnevniku napak pod Račun.</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <source>Join</source>

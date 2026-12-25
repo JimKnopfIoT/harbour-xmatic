@@ -185,7 +185,7 @@ Page {
                 width: parent.width
                 height: visible ? Theme.itemSizeSmall : 0
                 visible: page.info.successor !== undefined && page.info.successor !== null
-                onClicked: matrix.followSuccessor(page.roomId)
+                onClicked: matrix.joins.followSuccessor(page.roomId)
 
                 Label {
                     x: Theme.horizontalPageMargin

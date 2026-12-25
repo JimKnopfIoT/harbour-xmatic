@@ -26,6 +26,7 @@
 #include "pollactions.h"
 #include "qrlink.h"
 #include "reportactions.h"
+#include "joinactions.h"
 #include "inviteblock.h"
 #include "serverblock.h"
 #include "pushactions.h"
@@ -149,6 +150,7 @@ class MatrixBridge : public QObject
     Q_PROPERTY(QObject *drafts READ drafts CONSTANT)
     Q_PROPERTY(QObject *roomAdmin READ roomAdmin CONSTANT)
     Q_PROPERTY(QObject *reports READ reports CONSTANT)
+    Q_PROPERTY(QObject *joins READ joins CONSTANT)
     Q_PROPERTY(QObject *inviteBlock READ inviteBlock CONSTANT)
     Q_PROPERTY(QObject *blockedServers READ blockedServers CONSTANT)
     Q_PROPERTY(QObject *identityReset READ identityReset CONSTANT)
@@ -294,6 +296,7 @@ public:
     QObject *drafts() { return m_drafts; }
     QObject *roomAdmin() { return m_roomAdmin; }
     QObject *reports() { return m_reports; }
+    QObject *joins() { return m_joins; }
     QObject *inviteBlock() { return m_inviteBlock; }
     QObject *blockedServers() { return m_blockedServers; }
     QObject *identityReset() { return m_identityReset; }
@@ -462,10 +465,6 @@ public:
 
     /// Pins a message of the open room, or unpins it.
     Q_INVOKABLE void pinMessage(const QString &eventId, bool pin);
-
-    /// Follows a room upgrade: joins the room that replaced this one, if
-    /// needed, and answers with `successorReady` so the UI can open it.
-    Q_INVOKABLE void followSuccessor(const QString &roomId);
 
     /// Asks for everything the room-info page shows; the answer arrives as
     /// `roomInfoReady`. Read from local state, so it comes back at once.
@@ -654,12 +653,6 @@ public:
     /// a count only, so the people are fetched on a long press.
     Q_INVOKABLE void loadReactors(const QString &eventId, const QString &key,
                                   const QString &threadRoot = QString());
-
-    /// Accepts an invitation or joins a known room.
-    Q_INVOKABLE void joinRoom(const QString &roomId);
-
-    /// Joins a room by its address, for example "#room:server".
-    Q_INVOKABLE void joinRoomByAlias(const QString &alias);
 
     /// Creates a room from the options the page collected. A map because
     /// everything the server accepts only at creation belongs in it.
@@ -885,9 +878,6 @@ signals:
 
     /// A direct chat is ready to be opened.
     void directChatReady(const QString &roomId);
-
-    /// The room that replaced an upgraded one is joined and can be opened.
-    void successorReady(const QString &roomId);
 
     /// A room's details for the info page: name, topic, alias, member counts,
     /// encryption, version, tags, predecessor and successor.
@@ -1134,6 +1124,7 @@ private:
     DraftStore *m_drafts = nullptr;
     RoomAdminActions *m_roomAdmin = nullptr;
     ReportActions *m_reports = nullptr;
+    JoinActions *m_joins = nullptr;
     InviteBlock *m_inviteBlock = nullptr;
     ServerBlock *m_blockedServers = nullptr;
     IdentityResetActions *m_identityReset = nullptr;

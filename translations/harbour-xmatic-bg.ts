@@ -1471,6 +1471,37 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>Това не е валиден адрес на стая. Изглежда така: #стая:сървър.</translation>
+    </message>
+    <message>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>Стаята не е намерена. Провери адреса; възможно е и сървърът ѝ да е недостъпен.</translation>
+    </message>
+    <message>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>Не можеш да влезеш в тази стая. Нужна е покана или достъпът ти е забранен.</translation>
+    </message>
+    <message>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>Влизането не успя: сървър е недостъпен или претоварен. Опитай по-късно.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>Домашният ти сървър е недостъпен. Провери връзката си.</translation>
+    </message>
+    <message>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>Сървърът още не е отговорил. Ако влизането все пак успее, стаята ще се появи в списъка по-късно.</translation>
+    </message>
+    <message>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>Влизането в стаята не успя. Подробностите са в дневника на грешките в Профил.</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <source>Join</source>

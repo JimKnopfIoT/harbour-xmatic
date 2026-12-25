@@ -1469,6 +1469,37 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>Ez nem érvényes szobacím. Így néz ki: #szoba:kiszolgáló.</translation>
+    </message>
+    <message>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>A szoba nem található. Ellenőrizd a címet; lehet, hogy a kiszolgálója sem érhető el.</translation>
+    </message>
+    <message>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>Nem léphetsz be ebbe a szobába. Meghívó kell hozzá, vagy ki vagy tiltva onnan.</translation>
+    </message>
+    <message>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>A belépés nem sikerült: egy kiszolgáló nem érhető el vagy túlterhelt. Próbáld újra később.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>Az otthoni kiszolgálód nem érhető el. Ellenőrizd a kapcsolatot.</translation>
+    </message>
+    <message>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>A kiszolgáló még nem válaszolt. Ha a belépés mégis sikerül, a szoba később megjelenik a listában.</translation>
+    </message>
+    <message>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>Nem sikerült belépni a szobába. A részletek a hibanaplóban vannak, a Fiók alatt.</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <source>Join</source>

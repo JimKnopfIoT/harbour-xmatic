@@ -1469,6 +1469,37 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>有効なルームアドレスではありません。#room:server のような形式です。</translation>
+    </message>
+    <message>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>ルームが見つかりません。アドレスを確認してください。ルームのサーバーに接続できない可能性もあります。</translation>
+    </message>
+    <message>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>このルームには参加できません。招待が必要か、参加を禁止されています。</translation>
+    </message>
+    <message>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>参加できませんでした。サーバーに接続できないか、混雑しています。後でもう一度お試しください。</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>ホームサーバーに接続できません。接続を確認してください。</translation>
+    </message>
+    <message>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>サーバーからまだ応答がありません。参加が完了すれば、後でルームが一覧に表示されます。</translation>
+    </message>
+    <message>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>ルームに参加できませんでした。詳細は「アカウント」のエラーログにあります。</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <source>Join</source>

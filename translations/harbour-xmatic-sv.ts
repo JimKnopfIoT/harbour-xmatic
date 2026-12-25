@@ -1471,6 +1471,37 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>Det här är ingen giltig rumsadress. Den ser ut så här: #rum:server.</translation>
+    </message>
+    <message>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>Rummet hittades inte. Kontrollera adressen; dess server kan också vara onåbar.</translation>
+    </message>
+    <message>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>Du kan inte gå med i det här rummet. Det krävs en inbjudan, eller så är du bannlyst från det.</translation>
+    </message>
+    <message>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>Det gick inte att gå med: en server kan inte nås eller är överbelastad. Försök igen senare.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>Din hemserver kan inte nås. Kontrollera din anslutning.</translation>
+    </message>
+    <message>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>Servern har inte svarat ännu. Om det ändå lyckas visas rummet i listan senare.</translation>
+    </message>
+    <message>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>Kunde inte gå med i rummet. Detaljerna finns i felloggen under Konto.</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <source>Join</source>

@@ -1473,6 +1473,37 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>Ovo nije valjana adresa sobe. Izgleda ovako: #soba:poslužitelj.</translation>
+    </message>
+    <message>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>Soba nije pronađena. Provjeri adresu; možda je i njezin poslužitelj nedostupan.</translation>
+    </message>
+    <message>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>Ne možeš ući u ovu sobu. Potrebna je pozivnica ili ti je ulaz zabranjen.</translation>
+    </message>
+    <message>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>Ulazak nije uspio: poslužitelj je nedostupan ili preopterećen. Pokušaj kasnije.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>Tvoj matični poslužitelj nije dostupan. Provjeri vezu.</translation>
+    </message>
+    <message>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>Poslužitelj još nije odgovorio. Ako ulazak ipak uspije, soba će se kasnije pojaviti na popisu.</translation>
+    </message>
+    <message>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>Ulazak u sobu nije uspio. Pojedinosti su u zapisniku grešaka pod Račun.</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <source>Join</source>

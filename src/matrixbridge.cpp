@@ -315,6 +315,12 @@ MatrixBridge::MatrixBridge(const QString &dataDirectory,
                 }
                 send(command, arguments);
             });
+    // src/joinactions.cpp: by command id, because a failure names no room.
+    m_joins = new JoinActions(this);
+    connect(m_joins, &JoinActions::commandReady, this,
+            [this](const QString &command, const QJsonObject &arguments) {
+                m_joins->sent(send(command, arguments), command, arguments);
+            });
     // src/inviteblock.cpp: the homeserver refuses every invitation.
     m_inviteBlock = new InviteBlock(this);
     connect(m_inviteBlock, &InviteBlock::commandReady, this,
@@ -748,6 +754,7 @@ void MatrixBridge::checkStalledCommands()
     QStringList lostMedia;
     QList<quint64> lostLocations;
     QList<quint64> lostPushes;
+    QList<quint64> lostJoins;
     bool lostQueue = false;
     for (auto it = m_pending.begin(); it != m_pending.end();) {
         if (now - it->sentAt < giveUp) {
@@ -800,6 +807,9 @@ void MatrixBridge::checkStalledCommands()
         if (it->command.startsWith(QLatin1String("push."))) {
             lostPushes.append(it.key());
         }
+        if (JoinActions::handles(it->command)) {
+            lostJoins.append(it.key());
+        }
         if (it->command.startsWith(QLatin1String("report."))) {
             m_reports->abandon(it->command);
         }
@@ -828,6 +838,9 @@ void MatrixBridge::checkStalledCommands()
     }
     for (quint64 id : lostPushes) {
         m_push->abandon(id);
+    }
+    for (quint64 id : lostJoins) {
+        m_joins->abandon(id);
     }
     // Lifts the banner's buttons.
     if (lostQueue) {
@@ -1509,13 +1522,6 @@ void MatrixBridge::pinMessage(const QString &eventId, bool pin)
     arguments.insert(QStringLiteral("eventId"), eventId);
     arguments.insert(QStringLiteral("pin"), pin);
     send(QStringLiteral("timeline.pin"), arguments);
-}
-
-void MatrixBridge::followSuccessor(const QString &roomId)
-{
-    QJsonObject arguments;
-    arguments.insert(QStringLiteral("roomId"), roomId);
-    send(QStringLiteral("room.followSuccessor"), arguments);
 }
 
 void MatrixBridge::loadRoomInfo(const QString &roomId)
@@ -2209,30 +2215,12 @@ void MatrixBridge::loadReactors(const QString &eventId, const QString &key,
     m_reactorRequests.insert(send(QStringLiteral("timeline.reactors"), arguments));
 }
 
-void MatrixBridge::joinRoom(const QString &roomId)
-{
-    QJsonObject arguments;
-    arguments.insert(QStringLiteral("roomId"), roomId);
-    send(QStringLiteral("room.join"), arguments);
-}
-
 void MatrixBridge::requestVerification(const QString &userId)
 {
     setLastError(QString());
     QJsonObject arguments;
     arguments.insert(QStringLiteral("userId"), userId.trimmed());
     send(QStringLiteral("verification.request"), arguments);
-}
-
-void MatrixBridge::joinRoomByAlias(const QString &alias)
-{
-    if (alias.trimmed().isEmpty()) {
-        return;
-    }
-    setLastError(QString());
-    QJsonObject arguments;
-    arguments.insert(QStringLiteral("alias"), alias.trimmed());
-    send(QStringLiteral("room.joinByAlias"), arguments);
 }
 
 void MatrixBridge::createRoom(const QVariantMap &options)
@@ -3026,6 +3014,13 @@ void MatrixBridge::handleReply(const QJsonObject &message)
         if (command.startsWith(QLatin1String("qr."))) {
             m_qrLink->reportFailure(command, error);
         }
+        if (m_joins->deliverError(id, command, error)) {
+            // The notice says it in a sentence; the server's own words go here.
+            if (error != QLatin1String("signed out")) {
+                noteError(command, error.section(QLatin1Char('\n'), -1));
+            }
+            return;
+        }
         if (m_roomKeys->deliverError(command, error) || m_devices->deliverError(command, error)
                 || m_drafts->deliverError(command, error)
                 || m_roomAdmin->deliverError(command, error)
@@ -3343,6 +3338,9 @@ bool MatrixBridge::replyAccount(const QString &command, const QJsonObject &data)
 /// Replies about rooms and spaces.
 bool MatrixBridge::replyRoom(quint64 id, const QString &command, const QJsonObject &data)
 {
+    if (m_joins->deliver(id, command, data)) {
+        return true;
+    }
     if (m_roomSettings->deliver(id, data) || m_leftRooms->deliver(id, data)
             || m_pushRules->deliver(id, data)) {
         return true;
@@ -3404,11 +3402,6 @@ bool MatrixBridge::replyRoom(quint64 id, const QString &command, const QJsonObje
 
     if (command == QLatin1String("room.directChat")) {
         emit directChatReady(data.value(QStringLiteral("roomId")).toString());
-        return true;
-    }
-
-    if (command == QLatin1String("room.followSuccessor")) {
-        emit successorReady(data.value(QStringLiteral("roomId")).toString());
         return true;
     }
 
@@ -4428,6 +4421,7 @@ bool MatrixBridge::eventSession(const QString &name, const QJsonObject &data)
             m_devices->clear();
             m_roomAdmin->clear();
             m_reports->clear();
+            m_joins->clear();
             m_inviteBlock->clear();
             m_blockedServers->clear();
             m_identityReset->reset();

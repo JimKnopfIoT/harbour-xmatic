@@ -72,6 +72,7 @@ SOURCES += \
     src/draftstore.cpp \
     src/roomadminactions.cpp \
     src/reportactions.cpp \
+    src/joinactions.cpp \
     src/inviteblock.cpp \
     src/serverblock.cpp \
     src/identityresetactions.cpp \
@@ -126,6 +127,7 @@ HEADERS += \
     src/draftstore.h \
     src/roomadminactions.h \
     src/reportactions.h \
+    src/joinactions.h \
     src/inviteblock.h \
     src/serverblock.h \
     src/identityresetactions.h \
@@ -147,6 +149,7 @@ HEADERS += \
     src/timelinemodel.h \
     src/callengine.h \
     src/qrlink.h \
+    src/qmlnonetwork.h \
     src/camerasource.h \
     src/callaudiorouter.h \
     src/echocanceller.h \

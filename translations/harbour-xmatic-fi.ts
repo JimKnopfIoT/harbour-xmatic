@@ -1471,6 +1471,37 @@
     </message>
 </context>
 <context>
+    <name>JoinActions</name>
+    <message>
+        <source>This is not a valid room address. It looks like #room:server.</source>
+        <translation>Tämä ei ole kelvollinen huoneen osoite. Se on muotoa #huone:palvelin.</translation>
+    </message>
+    <message>
+        <source>The room was not found. Check the address; its server may also be unreachable.</source>
+        <translation>Huonetta ei löytynyt. Tarkista osoite; myös sen palvelin voi olla tavoittamattomissa.</translation>
+    </message>
+    <message>
+        <source>You cannot join this room. It needs an invitation, or you are banned from it.</source>
+        <translation>Et voi liittyä tähän huoneeseen. Siihen tarvitaan kutsu, tai sinulla on sinne porttikielto.</translation>
+    </message>
+    <message>
+        <source>Joining did not work: a server could not be reached or is overloaded. Try again later.</source>
+        <translation>Liittyminen ei onnistunut: palvelinta ei tavoiteta tai se on ylikuormittunut. Yritä myöhemmin uudelleen.</translation>
+    </message>
+    <message>
+        <source>Your homeserver cannot be reached. Check your connection.</source>
+        <translation>Kotipalvelintasi ei tavoiteta. Tarkista yhteytesi.</translation>
+    </message>
+    <message>
+        <source>The server has not answered yet. If the join still goes through, the room appears in the list later.</source>
+        <translation>Palvelin ei ole vielä vastannut. Jos liittyminen vielä onnistuu, huone ilmestyy luetteloon myöhemmin.</translation>
+    </message>
+    <message>
+        <source>Could not join the room. The error log under Account has the details.</source>
+        <translation>Huoneeseen liittyminen epäonnistui. Lisätiedot ovat virhelokissa kohdassa Tili.</translation>
+    </message>
+</context>
+<context>
     <name>JoinRoomDialog</name>
     <message>
         <source>Join</source>
