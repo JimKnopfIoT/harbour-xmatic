@@ -174,6 +174,21 @@
     </message>
 </context>
 <context>
+    <name>AddressDialog</name>
+    <message>
+        <source>Is this the right address?</source>
+        <translation>Je to správna adresa?</translation>
+    </message>
+    <message>
+        <source>There is no account %1, but one that is spelled differently. Nothing has been sent yet.</source>
+        <translation>Účet %1 neexistuje, ale existuje účet s iným zápisom. Zatiaľ sa nič neodoslalo.</translation>
+    </message>
+    <message>
+        <source>These accounts exist</source>
+        <translation>Tieto účty existujú</translation>
+    </message>
+</context>
+<context>
     <name>AppearancePage</name>
     <message>
         <source>Reset to defaults</source>
@@ -1447,6 +1462,60 @@
     </message>
 </context>
 <context>
+    <name>InvitationBlock</name>
+    <message>
+        <source>Invited by</source>
+        <translation>Pozval</translation>
+    </message>
+    <message>
+        <source>Address copied</source>
+        <translation>Adresa skopírovaná</translation>
+    </message>
+    <message>
+        <source>Anyone can choose any display name. Only the address shows who it is.</source>
+        <translation>Zobrazované meno si môže každý zvoliť ľubovoľne. Kto to je, ukazuje iba adresa.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Správa k pozvaniu</translation>
+    </message>
+    <message>
+        <source>Shared rooms</source>
+        <translation>Spoločné miestnosti</translation>
+    </message>
+    <message>
+        <source>No rooms in common</source>
+        <translation>Žiadne spoločné miestnosti</translation>
+    </message>
+    <message>
+        <source>No rooms in common are known</source>
+        <translation>Žiadne spoločné miestnosti nie sú známe</translation>
+    </message>
+</context>
+<context>
+    <name>Invitations</name>
+    <message>
+        <source>This is not a valid address. It looks like @name:server.</source>
+        <translation>Toto nie je platná adresa. Vyzerá takto: @name:server.</translation>
+    </message>
+    <message>
+        <source>The server refused the invitation. You may not be allowed to invite here, or the person is already in the room or banned from it.</source>
+        <translation>Server pozvanie odmietol. Možno tu nesmieš pozývať, alebo už táto osoba v miestnosti je, prípadne má do nej zákaz.</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Správa k pozvaniu je príliš dlhá.</translation>
+    </message>
+    <message>
+        <source>The invitation could not be sent. Try again later.</source>
+        <translation>Pozvanie sa nepodarilo odoslať. Skús to neskôr.</translation>
+    </message>
+    <message>
+        <source>The server did not answer. Check whether the invitation arrived before you try again.</source>
+        <translation>Server neodpovedal. Skôr než to skúsiš znova, over, či pozvánka prišla.</translation>
+    </message>
+</context>
+<context>
     <name>InviteBlock</name>
     <message>
         <source>Your homeserver does not support blocking invitations.</source>
@@ -1455,6 +1524,17 @@
     <message>
         <source>The setting could not be changed.</source>
         <translation>Nastavenie sa nepodarilo zmeniť.</translation>
+    </message>
+</context>
+<context>
+    <name>InvitePersonDialog</name>
+    <message>
+        <source>Invite</source>
+        <translation>Pozvať</translation>
+    </message>
+    <message>
+        <source>Start a new chat instead</source>
+        <translation>Radšej začať nový chat</translation>
     </message>
 </context>
 <context>
@@ -2392,6 +2472,22 @@
     <message>
         <source>The other side receives an invitation and the chat appears in your list right away. Messages are encrypted from the start.</source>
         <translation>Druhá strana dostane pozvanie a rozhovor sa hneď objaví v tvojom zozname. Správy sú šifrované od začiatku.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Správa k pozvaniu</translation>
+    </message>
+    <message>
+        <source>Message with the invitation (optional)</source>
+        <translation>Správa k pozvánke (nepovinné)</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Správa k pozvaniu je príliš dlhá.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Správa k pozvaniu nie je šifrovaná. Zúčastnené servery si ju môžu prečítať.</translation>
     </message>
 </context>
 <context>
@@ -3617,6 +3713,10 @@
     <message>
         <source>Not sent - open the room to decide</source>
         <translation>Neodoslané – otvor miestnosť a rozhodni</translation>
+    </message>
+    <message>
+        <source>Invitation from %1</source>
+        <translation>Pozvanie od %1</translation>
     </message>
 </context>
 <context>
@@ -5120,6 +5220,64 @@
     </message>
 </context>
 <context>
+    <name>SlashCommands</name>
+    <message>
+        <source>Still waiting for the last command</source>
+        <translation>Posledný príkaz ešte beží</translation>
+    </message>
+    <message>
+        <source>Write what you are doing after /me</source>
+        <translation>Za /me napíš, čo práve robíš</translation>
+    </message>
+    <message>
+        <source>It goes like this: %1</source>
+        <translation>Píše sa to takto: %1</translation>
+    </message>
+    <message>
+        <source>Send this as a message?</source>
+        <translation>Odoslať to ako správu?</translation>
+    </message>
+    <message>
+        <source>xmatic does not know the command %1. Everyone in the room would read this text.</source>
+        <translation>xmatic príkaz %1 nepozná. Tento text by si prečítali všetci v miestnosti.</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Odoslať</translation>
+    </message>
+    <message>
+        <source>This is a direct chat. The person joins your conversation.</source>
+        <translation>Toto je priamy čet. Osoba sa pripojí k vašej konverzácii.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Správa k pozvaniu nie je šifrovaná. Zúčastnené servery si ju môžu prečítať.</translation>
+    </message>
+    <message>
+        <source>Opening the room…</source>
+        <translation>Miestnosť sa otvára…</translation>
+    </message>
+    <message>
+        <source>You are in this room already</source>
+        <translation>V tejto miestnosti už si</translation>
+    </message>
+    <message>
+        <source>Invitation sent to %1</source>
+        <translation>Pozvanie odoslané: %1</translation>
+    </message>
+</context>
+<context>
+    <name>SlashPicker</name>
+    <message>
+        <source>what you are doing</source>
+        <translation>čo práve robíš</translation>
+    </message>
+    <message>
+        <source>@name:server and a message</source>
+        <translation>@name:server a správa</translation>
+    </message>
+</context>
+<context>
     <name>SpaceColourPage</name>
     <message>
         <source>Colour</source>
@@ -5682,6 +5840,18 @@
     <message>
         <source>New message</source>
         <translation>Nová správa</translation>
+    </message>
+    <message>
+        <source>You already have a chat with this person. Your message is in the input line.</source>
+        <translation>S touto osobou už chat máš. Tvoja správa je vo vstupnom poli.</translation>
+    </message>
+    <message>
+        <source>The server did not take the message with the invitation. It is in the input line.</source>
+        <translation>Server neprijal správu k pozvánke. Je vo vstupnom poli.</translation>
+    </message>
+    <message>
+        <source>The server has not confirmed the invitation yet.</source>
+        <translation>Server pozvánku zatiaľ nepotvrdil.</translation>
     </message>
 </context>
 </TS>

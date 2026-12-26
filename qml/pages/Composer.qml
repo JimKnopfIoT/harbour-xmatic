@@ -1,5 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import "Slash.js" as Slash
 
 // The line a message is written on, shared by the room and the thread. Both had
 // their own copy of it, and the four functions that keep the keyboard alive had
@@ -129,6 +130,14 @@ Column {
         composer.focusField()
     }
 
+    /// Replaces the half-typed command. Through the editor, as in `clearField`.
+    function startCommand(name) {
+        composer.holdKeyboard()
+        Qt.inputMethod.commit()
+        composer.clearField()
+        composer.insertAtCursor("/" + name + " ")
+    }
+
     // --- Mentions -----------------------------------------------------------
 
     /// The member page's way in: a member by name.
@@ -153,6 +162,14 @@ Column {
 
         field: messageField
         roomId: composer.roomId
+        muted: Slash.invites(messageField.text)
+        onKeepKeyboardRequested: composer.holdKeyboard()
+    }
+
+    SlashPicker {
+        text: messageField.text
+        active: !composer.editing
+        onPicked: composer.startCommand(name)
         onKeepKeyboardRequested: composer.holdKeyboard()
     }
 

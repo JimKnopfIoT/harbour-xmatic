@@ -2078,16 +2078,8 @@ pub async fn direct_chat(client: &Client, user_id: &str) -> Result<String, Strin
         return Ok(room_id);
     }
 
-    let mut request = create_room::v3::Request::new();
-    request.is_direct = true;
+    let mut request = direct_chat_request();
     request.invite = vec![user.clone()];
-    request.preset = Some(create_room::v3::RoomPreset::TrustedPrivateChat);
-    // Encrypted from the first message: no preset does it, and enabling it later
-    // cannot protect what was already sent.
-    request.initial_state = vec![InitialStateEvent::with_empty_state_key(
-        RoomEncryptionEventContent::with_recommended_defaults(),
-    )
-    .to_raw_any()];
 
     let room = client
         .create_room(request)
@@ -2097,9 +2089,23 @@ pub async fn direct_chat(client: &Client, user_id: &str) -> Result<String, Strin
     Ok(room.room_id().as_str().to_owned())
 }
 
+/// What every new direct chat is created with; whom it invites is the caller's.
+pub fn direct_chat_request() -> create_room::v3::Request {
+    let mut request = create_room::v3::Request::new();
+    request.is_direct = true;
+    request.preset = Some(create_room::v3::RoomPreset::TrustedPrivateChat);
+    // Encrypted from the first message: no preset does it, and enabling it later
+    // cannot protect what was already sent.
+    request.initial_state = vec![InitialStateEvent::with_empty_state_key(
+        RoomEncryptionEventContent::with_recommended_defaults(),
+    )
+    .to_raw_any()];
+    request
+}
+
 /// A joined direct room with `user`, looked up in the server's `m.direct`:
 /// the store's copy lags a sync behind a room created seconds ago.
-async fn existing_direct_room(client: &Client, user: &UserId) -> Result<Option<String>, String> {
+pub async fn existing_direct_room(client: &Client, user: &UserId) -> Result<Option<String>, String> {
     if let Some(room) = client.get_dm_room(user) {
         return Ok(Some(room.room_id().as_str().to_owned()));
     }
@@ -2209,6 +2215,8 @@ pub async fn room_info(client: &Client, room_id: &str) -> Result<Value, String> 
         "joinedMembers": room.joined_members_count(),
         "invitedMembers": room.invited_members_count(),
         "encrypted": room.encryption_state().is_encrypted(),
+        // Just joined and not synced: neither yes nor no.
+        "encryptionKnown": !room.encryption_state().is_unknown(),
         // `None` means the join rule says nothing; the UI then keeps quiet. Not named
         // "public": that is reserved in QML and the page would not parse.
         "isPublic": room.is_public(),

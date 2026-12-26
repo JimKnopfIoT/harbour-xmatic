@@ -175,6 +175,21 @@
     </message>
 </context>
 <context>
+    <name>AddressDialog</name>
+    <message>
+        <source>Is this the right address?</source>
+        <translation>Dan hu l-indirizz it-tajjeb?</translation>
+    </message>
+    <message>
+        <source>There is no account %1, but one that is spelled differently. Nothing has been sent yet.</source>
+        <translation>Il-kont %1 ma jeżistix, iżda hemm wieħed miktub b’mod differenti. Għadu ma ntbagħat xejn.</translation>
+    </message>
+    <message>
+        <source>These accounts exist</source>
+        <translation>Dawn il-kontijiet jeżistu</translation>
+    </message>
+</context>
+<context>
     <name>AppearancePage</name>
     <message>
         <source>Reset to defaults</source>
@@ -1449,6 +1464,60 @@
     </message>
 </context>
 <context>
+    <name>InvitationBlock</name>
+    <message>
+        <source>Invited by</source>
+        <translation>Mistieden minn</translation>
+    </message>
+    <message>
+        <source>Address copied</source>
+        <translation>L-indirizz ġie kkupjat</translation>
+    </message>
+    <message>
+        <source>Anyone can choose any display name. Only the address shows who it is.</source>
+        <translation>Kulħadd jista’ jagħżel kwalunkwe isem li jintwera. L-indirizz biss juri min hu.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Messaġġ mal-istedina</translation>
+    </message>
+    <message>
+        <source>Shared rooms</source>
+        <translation>Kmamar komuni</translation>
+    </message>
+    <message>
+        <source>No rooms in common</source>
+        <translation>L-ebda kamra komuni</translation>
+    </message>
+    <message>
+        <source>No rooms in common are known</source>
+        <translation>L-ebda kamra komuni magħrufa</translation>
+    </message>
+</context>
+<context>
+    <name>Invitations</name>
+    <message>
+        <source>This is not a valid address. It looks like @name:server.</source>
+        <translation>Dan mhux indirizz validu. Jidher hekk: @name:server.</translation>
+    </message>
+    <message>
+        <source>The server refused the invitation. You may not be allowed to invite here, or the person is already in the room or banned from it.</source>
+        <translation>Is-server irrifjuta l-istedina. Forsi ma tistax tistieden hawn, jew il-persuna diġà qiegħda fil-kamra jew hija mblukkata minnha.</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Il-messaġġ mal-istedina twil wisq.</translation>
+    </message>
+    <message>
+        <source>The invitation could not be sent. Try again later.</source>
+        <translation>L-istedina ma setgħetx tintbagħat. Erġa’ pprova aktar tard.</translation>
+    </message>
+    <message>
+        <source>The server did not answer. Check whether the invitation arrived before you try again.</source>
+        <translation>Is-server ma weġibx. Iċċekkja jekk l-istedina waslitx qabel ma terġa’ tipprova.</translation>
+    </message>
+</context>
+<context>
     <name>InviteBlock</name>
     <message>
         <source>Your homeserver does not support blocking invitations.</source>
@@ -1457,6 +1526,17 @@
     <message>
         <source>The setting could not be changed.</source>
         <translation>L-issettjar ma setax jinbidel.</translation>
+    </message>
+</context>
+<context>
+    <name>InvitePersonDialog</name>
+    <message>
+        <source>Invite</source>
+        <translation>Stieden</translation>
+    </message>
+    <message>
+        <source>Start a new chat instead</source>
+        <translation>Minflok ibda chat ġdida</translation>
     </message>
 </context>
 <context>
@@ -2397,6 +2477,22 @@
     <message>
         <source>The other side receives an invitation and the chat appears in your list right away. Messages are encrypted from the start.</source>
         <translation>In-naħa l-oħra tirċievi stedina u l-konversazzjoni tidher mill-ewwel fil-lista tiegħek. Il-messaġġi huma ċċifrati mill-bidu.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Messaġġ mal-istedina</translation>
+    </message>
+    <message>
+        <source>Message with the invitation (optional)</source>
+        <translation>Messaġġ mal-istedina (mhux obbligatorju)</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Il-messaġġ mal-istedina twil wisq.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Il-messaġġ ma’ stedina mhuwiex kriptat. Is-servers involuti jistgħu jaqrawh.</translation>
     </message>
 </context>
 <context>
@@ -3623,6 +3719,10 @@
     <message>
         <source>Not sent - open the room to decide</source>
         <translation>Mhux mibgħut – iftaħ il-kamra biex tiddeċiedi</translation>
+    </message>
+    <message>
+        <source>Invitation from %1</source>
+        <translation>Stedina minn %1</translation>
     </message>
 </context>
 <context>
@@ -5132,6 +5232,64 @@
     </message>
 </context>
 <context>
+    <name>SlashCommands</name>
+    <message>
+        <source>Still waiting for the last command</source>
+        <translation>L-aħħar kmand għadu għaddej</translation>
+    </message>
+    <message>
+        <source>Write what you are doing after /me</source>
+        <translation>Ikteb wara /me x’qed tagħmel</translation>
+    </message>
+    <message>
+        <source>It goes like this: %1</source>
+        <translation>Tinkiteb hekk: %1</translation>
+    </message>
+    <message>
+        <source>Send this as a message?</source>
+        <translation>Tibgħat dan bħala messaġġ?</translation>
+    </message>
+    <message>
+        <source>xmatic does not know the command %1. Everyone in the room would read this text.</source>
+        <translation>xmatic ma jafx il-kmand %1. Kulħadd fil-kamra jaqra dan it-test.</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Ibgħat</translation>
+    </message>
+    <message>
+        <source>This is a direct chat. The person joins your conversation.</source>
+        <translation>Din hija chat diretta. Il-persuna tidħol fil-konversazzjoni tagħkom.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Il-messaġġ ma’ stedina mhuwiex kriptat. Is-servers involuti jistgħu jaqrawh.</translation>
+    </message>
+    <message>
+        <source>Opening the room…</source>
+        <translation>Qed tinfetaħ il-kamra…</translation>
+    </message>
+    <message>
+        <source>You are in this room already</source>
+        <translation>Diġà qiegħed f’din il-kamra</translation>
+    </message>
+    <message>
+        <source>Invitation sent to %1</source>
+        <translation>L-istedina ntbagħtet lil %1</translation>
+    </message>
+</context>
+<context>
+    <name>SlashPicker</name>
+    <message>
+        <source>what you are doing</source>
+        <translation>x’qed tagħmel</translation>
+    </message>
+    <message>
+        <source>@name:server and a message</source>
+        <translation>@name:server u messaġġ</translation>
+    </message>
+</context>
+<context>
     <name>SpaceColourPage</name>
     <message>
         <source>Colour</source>
@@ -5698,6 +5856,18 @@
     <message>
         <source>New message</source>
         <translation>Messaġġ ġdid</translation>
+    </message>
+    <message>
+        <source>You already have a chat with this person. Your message is in the input line.</source>
+        <translation>Diġà għandek chat ma’ din il-persuna. Il-messaġġ tiegħek qiegħed fil-kaxxa tal-kitba.</translation>
+    </message>
+    <message>
+        <source>The server did not take the message with the invitation. It is in the input line.</source>
+        <translation>Is-server ma aċċettax il-messaġġ mal-istedina. Qiegħed fil-kaxxa tal-kitba.</translation>
+    </message>
+    <message>
+        <source>The server has not confirmed the invitation yet.</source>
+        <translation>Is-server għadu ma kkonfermax l-istedina.</translation>
     </message>
 </context>
 </TS>

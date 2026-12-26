@@ -26,6 +26,7 @@
 #include "pollactions.h"
 #include "qrlink.h"
 #include "reportactions.h"
+#include "invitations.h"
 #include "joinactions.h"
 #include "inviteblock.h"
 #include "serverblock.h"
@@ -151,6 +152,7 @@ class MatrixBridge : public QObject
     Q_PROPERTY(QObject *roomAdmin READ roomAdmin CONSTANT)
     Q_PROPERTY(QObject *reports READ reports CONSTANT)
     Q_PROPERTY(QObject *joins READ joins CONSTANT)
+    Q_PROPERTY(QObject *invitations READ invitations CONSTANT)
     Q_PROPERTY(QObject *inviteBlock READ inviteBlock CONSTANT)
     Q_PROPERTY(QObject *blockedServers READ blockedServers CONSTANT)
     Q_PROPERTY(QObject *identityReset READ identityReset CONSTANT)
@@ -297,6 +299,7 @@ public:
     QObject *roomAdmin() { return m_roomAdmin; }
     QObject *reports() { return m_reports; }
     QObject *joins() { return m_joins; }
+    QObject *invitations() { return m_invitations; }
     QObject *inviteBlock() { return m_inviteBlock; }
     QObject *blockedServers() { return m_blockedServers; }
     QObject *identityReset() { return m_identityReset; }
@@ -597,14 +600,17 @@ public:
 
     /// Sends a text message into this thread. False: not sent, nothing went out.
     Q_INVOKABLE bool sendThreadMessage(const QString &rootEventId, const QString &body,
-                                       const QStringList &mentions = QStringList());
+                                       const QStringList &mentions = QStringList(),
+                                       bool emote = false);
 
     /// Loads older events of this thread.
     Q_INVOKABLE void threadLoadOlder(const QString &rootEventId);
 
     /// Sends a plain text message to the open room.
+    /// `emote` sends an action ("/me") instead of a text; so for the two others.
     Q_INVOKABLE void sendMessage(const QString &body,
-                                 const QStringList &mentions = QStringList());
+                                 const QStringList &mentions = QStringList(),
+                                 bool emote = false);
 
     /// Sends a read receipt for the open room.
     Q_INVOKABLE void markRead();
@@ -665,7 +671,8 @@ public:
     Q_INVOKABLE void inviteToRoom(const QString &roomId, const QString &userId);
 
     /// Opens, or creates, a direct chat with a user.
-    Q_INVOKABLE void startDirectChat(const QString &userId);
+    /// `message` travels beside the invitation and is not encrypted.
+    Q_INVOKABLE void startDirectChat(const QString &userId, const QString &message = QString());
 
     /// Asks a user to verify. An empty id means one's own other devices.
     Q_INVOKABLE void requestVerification(const QString &userId);
@@ -705,7 +712,8 @@ public:
     /// `threadRoot`, on this and the row actions below: the open thread's view.
     Q_INVOKABLE void replyToMessage(const QString &eventId, const QString &body,
                                     const QStringList &mentions = QStringList(),
-                                    const QString &threadRoot = QString());
+                                    const QString &threadRoot = QString(),
+                                    bool emote = false);
 
     /// Replaces the body of a message that was already sent. `mentions` are the
     /// ones picked while editing; the core keeps the original's that are still named.
@@ -877,7 +885,15 @@ signals:
     void mediaReady(const QString &key, const QString &path);
 
     /// A direct chat is ready to be opened.
-    void directChatReady(const QString &roomId);
+    /// `note` is empty or existing, noMessage, unconfirmed; `message` what was
+    /// meant to travel along.
+    void directChatReady(const QString &roomId, const QString &note, const QString &message);
+    /// Not invited yet: `typed` is nobody's address, the suggestions are
+    /// accounts that exist. Without a room it was to be a new chat, `message` going along.
+    void addressDoubted(const QString &roomId, const QString &typed,
+                        const QVariantList &suggestions, const QString &message);
+    /// Only where a message was to travel along; the reason in a sentence.
+    void directChatFailed(const QString &userId, const QString &message, const QString &error);
 
     /// A room's details for the info page: name, topic, alias, member counts,
     /// encryption, version, tags, predecessor and successor.
@@ -1125,6 +1141,7 @@ private:
     RoomAdminActions *m_roomAdmin = nullptr;
     ReportActions *m_reports = nullptr;
     JoinActions *m_joins = nullptr;
+    Invitations *m_invitations = nullptr;
     InviteBlock *m_inviteBlock = nullptr;
     ServerBlock *m_blockedServers = nullptr;
     IdentityResetActions *m_identityReset = nullptr;
@@ -1309,6 +1326,8 @@ private:
     quint64 m_paginateId = 0;
     /// Id of the `room.directChat` in flight, 0 when there is none.
     quint64 m_directChatId = 0;
+    QString m_directChatUser;
+    QString m_directChatMessage;
     /// Runs only while something is pending; see checkStalledCommands.
     QTimer *m_stallWatch = nullptr;
     QElapsedTimer m_uptime;

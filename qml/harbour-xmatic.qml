@@ -308,6 +308,9 @@ ApplicationWindow {
         matrix.resolveRoom(target.id, true)
     }
 
+    /// What a failed "New chat" was to say: the dialog offers it again.
+    property var unsentInvitation: null
+
     /// The address a link from outside asked about, until the core has answered.
     property string pendingLinkAddress: ""
 
@@ -612,10 +615,46 @@ ApplicationWindow {
         // A direct chat is requested from several places, so the navigation lives
         // here - on the room list page it was dead when the user came via spaces.
         onDirectChatReady: {
-            if (roomId.length > 0) {
-                pageStack.push(Qt.resolvedUrl("pages/RoomPage.qml"),
-                               { roomId: roomId, roomName: "" })
+            app.unsentInvitation = null
+            if (note === "existing") {
+                Notices.show(qsTr("You already have a chat with this person. Your message is in the input line."),
+                             Notice.Long, Notice.Bottom)
+            } else if (note === "noMessage") {
+                Notices.show(qsTr("The server did not take the message with the invitation. It is in the input line."),
+                             Notice.Long, Notice.Bottom)
+            } else if (note === "unconfirmed") {
+                Notices.show(qsTr("The server has not confirmed the invitation yet."),
+                             Notice.Long, Notice.Bottom)
             }
+            if (roomId.length > 0) {
+                pageStack.push(Qt.resolvedUrl("pages/RoomPage.qml"), {
+                    roomId: roomId,
+                    roomName: "",
+                    offeredText: note === "existing" || note === "noMessage" ? message : ""
+                })
+            }
+        }
+
+        onAddressDoubted: app.pushWhenSettled("pages/AddressDialog.qml", {
+            typed: typed,
+            suggestions: suggestions,
+            invite: function(address) {
+                if (roomId.length > 0) {
+                    matrix.inviteToRoom(roomId, address)
+                } else {
+                    matrix.startDirectChat(address, message)
+                }
+            },
+            dropped: function() {
+                if (message.length > 0) {
+                    app.unsentInvitation = { "userId": typed, "message": message }
+                }
+            }
+        })
+
+        onDirectChatFailed: {
+            app.unsentInvitation = { "userId": userId, "message": message }
+            Notices.show(error, Notice.Long, Notice.Bottom)
         }
 
         // A freshly created room opens right away. Its name comes back with the reply,

@@ -51,9 +51,11 @@ pub(super) async fn mention_content(
     room_id: &str,
     body: String,
     mentions: &[String],
+    emote: bool,
 ) -> matrix_sdk::ruma::events::room::message::RoomMessageEventContent {
     let client = state.client().await;
-    mention::text_content(client.as_ref(), room_id, body, mentions).await
+    let content = mention::text_content(client.as_ref(), room_id, body, mentions).await;
+    if emote { mention::as_emote(content) } else { content }
 }
 pub(super) async fn mention_candidates(state: &Arc<State>, id: u64, room_id: String, query: String) {
     let Some(client) = state.client().await else {

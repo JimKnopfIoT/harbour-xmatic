@@ -173,6 +173,21 @@
     </message>
 </context>
 <context>
+    <name>AddressDialog</name>
+    <message>
+        <source>Is this the right address?</source>
+        <translation>Това ли е правилният адрес?</translation>
+    </message>
+    <message>
+        <source>There is no account %1, but one that is spelled differently. Nothing has been sent yet.</source>
+        <translation>Няма акаунт %1, но има такъв с различно изписване. Още нищо не е изпратено.</translation>
+    </message>
+    <message>
+        <source>These accounts exist</source>
+        <translation>Тези акаунти съществуват</translation>
+    </message>
+</context>
+<context>
     <name>AppearancePage</name>
     <message>
         <source>Reset to defaults</source>
@@ -1445,6 +1460,60 @@
     </message>
 </context>
 <context>
+    <name>InvitationBlock</name>
+    <message>
+        <source>Invited by</source>
+        <translation>Поканен от</translation>
+    </message>
+    <message>
+        <source>Address copied</source>
+        <translation>Адресът е копиран</translation>
+    </message>
+    <message>
+        <source>Anyone can choose any display name. Only the address shows who it is.</source>
+        <translation>Всеки може да си избере произволно показвано име. Само адресът показва кой е.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Съобщение към поканата</translation>
+    </message>
+    <message>
+        <source>Shared rooms</source>
+        <translation>Общи стаи</translation>
+    </message>
+    <message>
+        <source>No rooms in common</source>
+        <translation>Няма общи стаи</translation>
+    </message>
+    <message>
+        <source>No rooms in common are known</source>
+        <translation>Не са известни общи стаи</translation>
+    </message>
+</context>
+<context>
+    <name>Invitations</name>
+    <message>
+        <source>This is not a valid address. It looks like @name:server.</source>
+        <translation>Това не е валиден адрес. Изглежда така: @name:server.</translation>
+    </message>
+    <message>
+        <source>The server refused the invitation. You may not be allowed to invite here, or the person is already in the room or banned from it.</source>
+        <translation>Сървърът отказа поканата. Може би нямаш право да каниш тук или човекът вече е в стаята, или е блокиран в нея.</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Съобщението към поканата е твърде дълго.</translation>
+    </message>
+    <message>
+        <source>The invitation could not be sent. Try again later.</source>
+        <translation>Поканата не можа да бъде изпратена. Опитай отново по-късно.</translation>
+    </message>
+    <message>
+        <source>The server did not answer. Check whether the invitation arrived before you try again.</source>
+        <translation>Сървърът не отговори. Провери дали поканата е пристигнала, преди да опиташ отново.</translation>
+    </message>
+</context>
+<context>
     <name>InviteBlock</name>
     <message>
         <source>Your homeserver does not support blocking invitations.</source>
@@ -1453,6 +1522,17 @@
     <message>
         <source>The setting could not be changed.</source>
         <translation>Настройката не можа да бъде променена.</translation>
+    </message>
+</context>
+<context>
+    <name>InvitePersonDialog</name>
+    <message>
+        <source>Invite</source>
+        <translation>Покани</translation>
+    </message>
+    <message>
+        <source>Start a new chat instead</source>
+        <translation>Вместо това започни нов чат</translation>
     </message>
 </context>
 <context>
@@ -2387,6 +2467,22 @@
     <message>
         <source>The other side receives an invitation and the chat appears in your list right away. Messages are encrypted from the start.</source>
         <translation>Другата страна получава покана, а разговорът се появява веднага в списъка ти. Съобщенията са шифровани от самото начало.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Съобщение към поканата</translation>
+    </message>
+    <message>
+        <source>Message with the invitation (optional)</source>
+        <translation>Съобщение към поканата (по избор)</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Съобщението към поканата е твърде дълго.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Съобщението към поканата не е шифровано. Участващите сървъри могат да го прочетат.</translation>
     </message>
 </context>
 <context>
@@ -3611,6 +3707,10 @@
     <message>
         <source>Not sent - open the room to decide</source>
         <translation>Неизпратено – отвори стаята, за да решиш</translation>
+    </message>
+    <message>
+        <source>Invitation from %1</source>
+        <translation>Покана от %1</translation>
     </message>
 </context>
 <context>
@@ -5108,6 +5208,64 @@
     </message>
 </context>
 <context>
+    <name>SlashCommands</name>
+    <message>
+        <source>Still waiting for the last command</source>
+        <translation>Последната команда още се изпълнява</translation>
+    </message>
+    <message>
+        <source>Write what you are doing after /me</source>
+        <translation>Напиши след /me какво правиш</translation>
+    </message>
+    <message>
+        <source>It goes like this: %1</source>
+        <translation>Пише се така: %1</translation>
+    </message>
+    <message>
+        <source>Send this as a message?</source>
+        <translation>Да се изпрати ли като съобщение?</translation>
+    </message>
+    <message>
+        <source>xmatic does not know the command %1. Everyone in the room would read this text.</source>
+        <translation>xmatic не познава командата %1. Всички в стаята ще прочетат този текст.</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Изпрати</translation>
+    </message>
+    <message>
+        <source>This is a direct chat. The person joins your conversation.</source>
+        <translation>Това е личен чат. Човекът ще се присъедини към разговора ви.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Съобщението към поканата не е шифровано. Участващите сървъри могат да го прочетат.</translation>
+    </message>
+    <message>
+        <source>Opening the room…</source>
+        <translation>Стаята се отваря…</translation>
+    </message>
+    <message>
+        <source>You are in this room already</source>
+        <translation>Вече си в тази стая</translation>
+    </message>
+    <message>
+        <source>Invitation sent to %1</source>
+        <translation>Поканата е изпратена до %1</translation>
+    </message>
+</context>
+<context>
+    <name>SlashPicker</name>
+    <message>
+        <source>what you are doing</source>
+        <translation>какво правиш</translation>
+    </message>
+    <message>
+        <source>@name:server and a message</source>
+        <translation>@name:server и съобщение</translation>
+    </message>
+</context>
+<context>
     <name>SpaceColourPage</name>
     <message>
         <source>Colour</source>
@@ -5666,6 +5824,18 @@
     <message>
         <source>New message</source>
         <translation>Ново съобщение</translation>
+    </message>
+    <message>
+        <source>You already have a chat with this person. Your message is in the input line.</source>
+        <translation>Вече имаш чат с този човек. Съобщението ти е в полето за писане.</translation>
+    </message>
+    <message>
+        <source>The server did not take the message with the invitation. It is in the input line.</source>
+        <translation>Сървърът не прие съобщението към поканата. То е в полето за писане.</translation>
+    </message>
+    <message>
+        <source>The server has not confirmed the invitation yet.</source>
+        <translation>Сървърът още не е потвърдил поканата.</translation>
     </message>
 </context>
 </TS>

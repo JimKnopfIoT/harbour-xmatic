@@ -85,13 +85,24 @@ pub(super) async fn room_reset_keys(state: &Arc<State>, id: u64, room_id: String
         Err(message) => state.sink.emit(reply_error(id, message)),
     }
 }
-pub(super) async fn direct_chat(state: &Arc<State>, id: u64, user_id: String) {
+pub(super) async fn direct_chat(state: &Arc<State>, id: u64, user_id: String, reason: String) {
     let Some(client) = state.client().await else {
         state.sink.emit(reply_error(id, "not signed in"));
         return;
     };
 
     let _serial = state.opening_direct.lock().await;
+    if let Some(doubt) = invitation::doubt(&client, &user_id).await {
+        state.sink.emit(reply_ok(id, json!({ "doubt": doubt })));
+        return;
+    }
+    if !reason.trim().is_empty() {
+        match invitation::direct_chat(&client, &user_id, &reason).await {
+            Ok(data) => state.sink.emit(reply_ok(id, data)),
+            Err(code) => state.sink.emit(reply_error(id, code)),
+        }
+        return;
+    }
     match timeline::direct_chat(&client, &user_id).await {
         Ok(room_id) => state
             .sink
@@ -156,6 +167,10 @@ pub(super) async fn invite_to_room(state: &Arc<State>, id: u64, room_id: String,
         return;
     };
 
+    if let Some(doubt) = invitation::doubt(&client, &user_id).await {
+        state.sink.emit(reply_ok(id, json!({ "doubt": doubt, "roomId": room_id })));
+        return;
+    }
     match timeline::invite_user(&client, &room_id, &user_id).await {
         Ok(()) => state.sink.emit(reply_ok(id, json!({ "invited": true }))),
         Err(message) => state.sink.emit(reply_error(id, message)),

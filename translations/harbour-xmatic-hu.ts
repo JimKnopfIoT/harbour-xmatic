@@ -172,6 +172,21 @@
     </message>
 </context>
 <context>
+    <name>AddressDialog</name>
+    <message>
+        <source>Is this the right address?</source>
+        <translation>Ez a helyes cím?</translation>
+    </message>
+    <message>
+        <source>There is no account %1, but one that is spelled differently. Nothing has been sent yet.</source>
+        <translation>Nincs %1 nevű fiók, de van egy eltérő írásmódú. Még semmi nem lett elküldve.</translation>
+    </message>
+    <message>
+        <source>These accounts exist</source>
+        <translation>Ezek a fiókok léteznek</translation>
+    </message>
+</context>
+<context>
     <name>AppearancePage</name>
     <message>
         <source>Reset to defaults</source>
@@ -1443,6 +1458,60 @@
     </message>
 </context>
 <context>
+    <name>InvitationBlock</name>
+    <message>
+        <source>Invited by</source>
+        <translation>Meghívta</translation>
+    </message>
+    <message>
+        <source>Address copied</source>
+        <translation>Cím másolva</translation>
+    </message>
+    <message>
+        <source>Anyone can choose any display name. Only the address shows who it is.</source>
+        <translation>Bárki bármilyen megjelenített nevet választhat. Csak a cím mutatja meg, ki az.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Üzenet a meghívóhoz</translation>
+    </message>
+    <message>
+        <source>Shared rooms</source>
+        <translation>Közös szobák</translation>
+    </message>
+    <message>
+        <source>No rooms in common</source>
+        <translation>Nincsenek közös szobák</translation>
+    </message>
+    <message>
+        <source>No rooms in common are known</source>
+        <translation>Nem ismert közös szoba</translation>
+    </message>
+</context>
+<context>
+    <name>Invitations</name>
+    <message>
+        <source>This is not a valid address. It looks like @name:server.</source>
+        <translation>Ez nem érvényes cím. Így néz ki: @name:server.</translation>
+    </message>
+    <message>
+        <source>The server refused the invitation. You may not be allowed to invite here, or the person is already in the room or banned from it.</source>
+        <translation>A kiszolgáló elutasította a meghívót. Lehet, hogy itt nem hívhatsz meg senkit, vagy az illető már a szobában van, vagy ki van tiltva onnan.</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>A meghívóhoz írt üzenet túl hosszú.</translation>
+    </message>
+    <message>
+        <source>The invitation could not be sent. Try again later.</source>
+        <translation>A meghívót nem sikerült elküldeni. Próbáld újra később.</translation>
+    </message>
+    <message>
+        <source>The server did not answer. Check whether the invitation arrived before you try again.</source>
+        <translation>A szerver nem válaszolt. Mielőtt újra próbálod, nézd meg, megérkezett-e a meghívó.</translation>
+    </message>
+</context>
+<context>
     <name>InviteBlock</name>
     <message>
         <source>Your homeserver does not support blocking invitations.</source>
@@ -1451,6 +1520,17 @@
     <message>
         <source>The setting could not be changed.</source>
         <translation>A beállítást nem sikerült módosítani.</translation>
+    </message>
+</context>
+<context>
+    <name>InvitePersonDialog</name>
+    <message>
+        <source>Invite</source>
+        <translation>Meghívás</translation>
+    </message>
+    <message>
+        <source>Start a new chat instead</source>
+        <translation>Inkább új csevegés indítása</translation>
     </message>
 </context>
 <context>
@@ -2382,6 +2462,22 @@
     <message>
         <source>The other side receives an invitation and the chat appears in your list right away. Messages are encrypted from the start.</source>
         <translation>A másik fél meghívót kap, és a beszélgetés azonnal megjelenik a listádban. Az üzenetek kezdettől titkosítottak.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Üzenet a meghívóhoz</translation>
+    </message>
+    <message>
+        <source>Message with the invitation (optional)</source>
+        <translation>Üzenet a meghívóhoz (nem kötelező)</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>A meghívóhoz írt üzenet túl hosszú.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>A meghívóhoz írt üzenet nincs titkosítva. Az érintett kiszolgálók elolvashatják.</translation>
     </message>
 </context>
 <context>
@@ -3605,6 +3701,10 @@
     <message>
         <source>Not sent - open the room to decide</source>
         <translation>Nincs elküldve – nyisd meg a szobát a döntéshez</translation>
+    </message>
+    <message>
+        <source>Invitation from %1</source>
+        <translation>Meghívó tőle: %1</translation>
     </message>
 </context>
 <context>
@@ -5096,6 +5196,64 @@
     </message>
 </context>
 <context>
+    <name>SlashCommands</name>
+    <message>
+        <source>Still waiting for the last command</source>
+        <translation>Az előző parancs még fut</translation>
+    </message>
+    <message>
+        <source>Write what you are doing after /me</source>
+        <translation>Írd a /me után, hogy mit csinálsz</translation>
+    </message>
+    <message>
+        <source>It goes like this: %1</source>
+        <translation>Így kell írni: %1</translation>
+    </message>
+    <message>
+        <source>Send this as a message?</source>
+        <translation>Elküldöd ezt üzenetként?</translation>
+    </message>
+    <message>
+        <source>xmatic does not know the command %1. Everyone in the room would read this text.</source>
+        <translation>Az xmatic nem ismeri a(z) %1 parancsot. A szobában mindenki elolvasná ezt a szöveget.</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Küldés</translation>
+    </message>
+    <message>
+        <source>This is a direct chat. The person joins your conversation.</source>
+        <translation>Ez egy közvetlen csevegés. Az illető csatlakozik a beszélgetésetekhez.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>A meghívóhoz írt üzenet nincs titkosítva. Az érintett kiszolgálók elolvashatják.</translation>
+    </message>
+    <message>
+        <source>Opening the room…</source>
+        <translation>Szoba megnyitása…</translation>
+    </message>
+    <message>
+        <source>You are in this room already</source>
+        <translation>Már ebben a szobában vagy</translation>
+    </message>
+    <message>
+        <source>Invitation sent to %1</source>
+        <translation>Meghívó elküldve neki: %1</translation>
+    </message>
+</context>
+<context>
+    <name>SlashPicker</name>
+    <message>
+        <source>what you are doing</source>
+        <translation>mit csinálsz</translation>
+    </message>
+    <message>
+        <source>@name:server and a message</source>
+        <translation>@name:server és egy üzenet</translation>
+    </message>
+</context>
+<context>
     <name>SpaceColourPage</name>
     <message>
         <source>Colour</source>
@@ -5650,6 +5808,18 @@
     <message>
         <source>New message</source>
         <translation>Új üzenet</translation>
+    </message>
+    <message>
+        <source>You already have a chat with this person. Your message is in the input line.</source>
+        <translation>Ezzel a személlyel már van csevegésed. Az üzeneted a beviteli mezőben van.</translation>
+    </message>
+    <message>
+        <source>The server did not take the message with the invitation. It is in the input line.</source>
+        <translation>A szerver nem fogadta el a meghívóhoz írt üzenetet. A beviteli mezőben találod.</translation>
+    </message>
+    <message>
+        <source>The server has not confirmed the invitation yet.</source>
+        <translation>A szerver még nem erősítette meg a meghívót.</translation>
     </message>
 </context>
 </TS>

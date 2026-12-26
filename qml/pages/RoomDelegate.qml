@@ -191,7 +191,8 @@ ListItem {
             // What the row is, before what was said in it: an invitation has no
             // conversation yet, and an upgraded room takes no new messages.
             text: model.membership === "invited"
-                  ? qsTr("Invitation")
+                  ? (model.inviter ? qsTr("Invitation from %1").arg(model.inviter)
+                                   : qsTr("Invitation"))
                   : (model.tombstoned === true
                      ? qsTr("Replaced by a new room")
                      : (model.space

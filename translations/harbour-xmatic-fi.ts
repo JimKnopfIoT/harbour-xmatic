@@ -173,6 +173,21 @@
     </message>
 </context>
 <context>
+    <name>AddressDialog</name>
+    <message>
+        <source>Is this the right address?</source>
+        <translation>Onko tämä oikea osoite?</translation>
+    </message>
+    <message>
+        <source>There is no account %1, but one that is spelled differently. Nothing has been sent yet.</source>
+        <translation>Tiliä %1 ei ole, mutta toisin kirjoitettu tili on. Mitään ei ole vielä lähetetty.</translation>
+    </message>
+    <message>
+        <source>These accounts exist</source>
+        <translation>Nämä tilit ovat olemassa</translation>
+    </message>
+</context>
+<context>
     <name>AppearancePage</name>
     <message>
         <source>Reset to defaults</source>
@@ -1445,6 +1460,60 @@
     </message>
 </context>
 <context>
+    <name>InvitationBlock</name>
+    <message>
+        <source>Invited by</source>
+        <translation>Kutsuja</translation>
+    </message>
+    <message>
+        <source>Address copied</source>
+        <translation>Osoite kopioitu</translation>
+    </message>
+    <message>
+        <source>Anyone can choose any display name. Only the address shows who it is.</source>
+        <translation>Kuka tahansa voi valita minkä tahansa näyttönimen. Vain osoite kertoo, kuka hän on.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Kutsun mukana tullut viesti</translation>
+    </message>
+    <message>
+        <source>Shared rooms</source>
+        <translation>Yhteiset huoneet</translation>
+    </message>
+    <message>
+        <source>No rooms in common</source>
+        <translation>Ei yhteisiä huoneita</translation>
+    </message>
+    <message>
+        <source>No rooms in common are known</source>
+        <translation>Yhteisiä huoneita ei ole tiedossa</translation>
+    </message>
+</context>
+<context>
+    <name>Invitations</name>
+    <message>
+        <source>This is not a valid address. It looks like @name:server.</source>
+        <translation>Tämä ei ole kelvollinen osoite. Se näyttää tältä: @name:server.</translation>
+    </message>
+    <message>
+        <source>The server refused the invitation. You may not be allowed to invite here, or the person is already in the room or banned from it.</source>
+        <translation>Palvelin hylkäsi kutsun. Ehkä et saa kutsua tänne, tai henkilö on jo huoneessa tai hänellä on porttikielto.</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Kutsun mukana lähetettävä viesti on liian pitkä.</translation>
+    </message>
+    <message>
+        <source>The invitation could not be sent. Try again later.</source>
+        <translation>Kutsua ei voitu lähettää. Yritä myöhemmin uudelleen.</translation>
+    </message>
+    <message>
+        <source>The server did not answer. Check whether the invitation arrived before you try again.</source>
+        <translation>Palvelin ei vastannut. Tarkista, menikö kutsu perille, ennen kuin yrität uudelleen.</translation>
+    </message>
+</context>
+<context>
     <name>InviteBlock</name>
     <message>
         <source>Your homeserver does not support blocking invitations.</source>
@@ -1453,6 +1522,17 @@
     <message>
         <source>The setting could not be changed.</source>
         <translation>Asetusta ei voitu muuttaa.</translation>
+    </message>
+</context>
+<context>
+    <name>InvitePersonDialog</name>
+    <message>
+        <source>Invite</source>
+        <translation>Kutsu</translation>
+    </message>
+    <message>
+        <source>Start a new chat instead</source>
+        <translation>Aloita sen sijaan uusi keskustelu</translation>
     </message>
 </context>
 <context>
@@ -2387,6 +2467,22 @@
     <message>
         <source>The other side receives an invitation and the chat appears in your list right away. Messages are encrypted from the start.</source>
         <translation>Toinen osapuoli saa kutsun ja keskustelu ilmestyy heti luetteloosi. Viestit on salattu alusta alkaen.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Kutsun mukana tullut viesti</translation>
+    </message>
+    <message>
+        <source>Message with the invitation (optional)</source>
+        <translation>Kutsun mukana lähetettävä viesti (valinnainen)</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Kutsun mukana lähetettävä viesti on liian pitkä.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Kutsun mukana lähetettävää viestiä ei salata. Osalliset palvelimet voivat lukea sen.</translation>
     </message>
 </context>
 <context>
@@ -3611,6 +3707,10 @@
     <message>
         <source>Not sent - open the room to decide</source>
         <translation>Ei lähetetty – avaa huone päättääksesi</translation>
+    </message>
+    <message>
+        <source>Invitation from %1</source>
+        <translation>Kutsu käyttäjältä %1</translation>
     </message>
 </context>
 <context>
@@ -5108,6 +5208,64 @@
     </message>
 </context>
 <context>
+    <name>SlashCommands</name>
+    <message>
+        <source>Still waiting for the last command</source>
+        <translation>Edellinen komento on vielä kesken</translation>
+    </message>
+    <message>
+        <source>Write what you are doing after /me</source>
+        <translation>Kirjoita /me-komennon perään, mitä teet</translation>
+    </message>
+    <message>
+        <source>It goes like this: %1</source>
+        <translation>Se kirjoitetaan näin: %1</translation>
+    </message>
+    <message>
+        <source>Send this as a message?</source>
+        <translation>Lähetetäänkö tämä viestinä?</translation>
+    </message>
+    <message>
+        <source>xmatic does not know the command %1. Everyone in the room would read this text.</source>
+        <translation>xmatic ei tunne komentoa %1. Kaikki huoneessa olevat lukisivat tämän tekstin.</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Lähetä</translation>
+    </message>
+    <message>
+        <source>This is a direct chat. The person joins your conversation.</source>
+        <translation>Tämä on suora keskustelu. Henkilö liittyy keskusteluunne.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Kutsun mukana lähetettävää viestiä ei salata. Osalliset palvelimet voivat lukea sen.</translation>
+    </message>
+    <message>
+        <source>Opening the room…</source>
+        <translation>Avataan huonetta…</translation>
+    </message>
+    <message>
+        <source>You are in this room already</source>
+        <translation>Olet jo tässä huoneessa</translation>
+    </message>
+    <message>
+        <source>Invitation sent to %1</source>
+        <translation>Kutsu lähetetty: %1</translation>
+    </message>
+</context>
+<context>
+    <name>SlashPicker</name>
+    <message>
+        <source>what you are doing</source>
+        <translation>mitä olet tekemässä</translation>
+    </message>
+    <message>
+        <source>@name:server and a message</source>
+        <translation>@name:server ja viesti</translation>
+    </message>
+</context>
+<context>
     <name>SpaceColourPage</name>
     <message>
         <source>Colour</source>
@@ -5666,6 +5824,18 @@
     <message>
         <source>New message</source>
         <translation>Uusi viesti</translation>
+    </message>
+    <message>
+        <source>You already have a chat with this person. Your message is in the input line.</source>
+        <translation>Sinulla on jo keskustelu tämän henkilön kanssa. Viestisi on syöttökentässä.</translation>
+    </message>
+    <message>
+        <source>The server did not take the message with the invitation. It is in the input line.</source>
+        <translation>Palvelin ei hyväksynyt kutsun mukana lähetettyä viestiä. Se on syöttökentässä.</translation>
+    </message>
+    <message>
+        <source>The server has not confirmed the invitation yet.</source>
+        <translation>Palvelin ei ole vielä vahvistanut kutsua.</translation>
     </message>
 </context>
 </TS>

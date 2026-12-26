@@ -63,6 +63,9 @@ class AppSettings : public QObject
     /// Off by default: it needs a program this app does not bring.
     Q_PROPERTY(bool voiceTranscripts READ voiceTranscripts WRITE setVoiceTranscripts
                NOTIFY voiceTranscriptsChanged)
+    /// The notice that an invitation's message is not encrypted was read.
+    Q_PROPERTY(bool inviteTextNoted READ inviteTextNoted WRITE setInviteTextNoted
+               NOTIFY inviteTextNotedChanged)
     Q_PROPERTY(bool hideKeyboardOnSend READ hideKeyboardOnSend WRITE setHideKeyboardOnSend
                NOTIFY hideKeyboardOnSendChanged)
     Q_PROPERTY(bool sendByEnter READ sendByEnter WRITE setSendByEnter
@@ -196,6 +199,8 @@ public:
 
     /// Whether the keyboard goes away once a message is sent. On: the conversation
     /// is what one wants to see afterwards.
+    bool inviteTextNoted() const;
+    void setInviteTextNoted(bool noted);
     bool hideKeyboardOnSend() const;
     void setHideKeyboardOnSend(bool enabled);
 
@@ -247,6 +252,7 @@ signals:
     void voiceMessagesChanged();
     void voiceTranscriptsChanged();
     void hideKeyboardOnSendChanged();
+    void inviteTextNotedChanged();
     void sendByEnterChanged();
     void emojiImagesChanged();
     void directoryServerChanged();

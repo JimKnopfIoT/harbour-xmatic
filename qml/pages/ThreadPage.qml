@@ -261,12 +261,23 @@ Page {
         }
     }
 
+    SlashCommands {
+        id: slashCommands
+
+        page: page
+        composer: composer
+        roomId: page.roomId
+    }
+
     /// Recipients the user has not chosen to trust yet. Empty means nothing
     /// stands in the way of sending.
     function submit() {
         // The uncommitted word, same as in RoomPage.submit() - the reason is
         // written out there.
         Qt.inputMethod.commit()
+        if (page.editingEventId.length === 0 && slashCommands.take()) {
+            return
+        }
         var pending = Composing.pendingUnverified(page.unverifiedUsers, matrix)
         if (pending.length > 0) {
             var dialog = pageStack.push(Qt.resolvedUrl("UnverifiedRecipientsDialog.qml"),
@@ -316,10 +327,13 @@ Page {
             page.cancelEdit()
             return
         }
+        var out = slashCommands.outgoing()
         if (page.replyingEventId.length > 0) {
-            matrix.replyToMessage(page.replyingEventId, composer.text, mentions, page.rootEventId)
+            matrix.replyToMessage(page.replyingEventId, out.body, mentions, page.rootEventId,
+                                  out.emote)
             page.clearReplyState()
-        } else if (!matrix.sendThreadMessage(page.rootEventId, composer.text, mentions)) {
+        } else if (!matrix.sendThreadMessage(page.rootEventId, out.body, mentions,
+                                                   out.emote)) {
             return
         }
         composer.clearField()

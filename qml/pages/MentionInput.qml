@@ -19,6 +19,8 @@ Item {
     /// Whether a mention is being typed. The picker's own condition; see there
     /// why the field's focus cannot be it.
     property bool armed: false
+    /// Keeps the list shut where the room's members are no help.
+    property bool muted: false
 
     /// A press outside the field is coming; the owner holds the keyboard.
     signal keepKeyboardRequested()
@@ -64,7 +66,7 @@ Item {
             return
         }
         var word = mentions.wordBounds().word
-        if (mentions.isMentionWord(word)) {
+        if (!mentions.muted && mentions.isMentionWord(word)) {
             mentions.armed = true
             // The sigil travels: the core tells members from rooms by it.
             matrix.mentions.search(mentions.roomId, word)

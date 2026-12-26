@@ -173,6 +173,21 @@
     </message>
 </context>
 <context>
+    <name>AddressDialog</name>
+    <message>
+        <source>Is this the right address?</source>
+        <translation>Is dit het juiste adres?</translation>
+    </message>
+    <message>
+        <source>There is no account %1, but one that is spelled differently. Nothing has been sent yet.</source>
+        <translation>Het account %1 bestaat niet, maar er is er een met een andere schrijfwijze. Er is nog niets verstuurd.</translation>
+    </message>
+    <message>
+        <source>These accounts exist</source>
+        <translation>Deze accounts bestaan</translation>
+    </message>
+</context>
+<context>
     <name>AppearancePage</name>
     <message>
         <source>Reset to defaults</source>
@@ -1445,6 +1460,60 @@
     </message>
 </context>
 <context>
+    <name>InvitationBlock</name>
+    <message>
+        <source>Invited by</source>
+        <translation>Uitgenodigd door</translation>
+    </message>
+    <message>
+        <source>Address copied</source>
+        <translation>Adres gekopieerd</translation>
+    </message>
+    <message>
+        <source>Anyone can choose any display name. Only the address shows who it is.</source>
+        <translation>Iedereen kan elke weergavenaam kiezen. Alleen het adres laat zien wie het is.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Bericht bij de uitnodiging</translation>
+    </message>
+    <message>
+        <source>Shared rooms</source>
+        <translation>Gedeelde kamers</translation>
+    </message>
+    <message>
+        <source>No rooms in common</source>
+        <translation>Geen gedeelde kamers</translation>
+    </message>
+    <message>
+        <source>No rooms in common are known</source>
+        <translation>Geen gedeelde kamers bekend</translation>
+    </message>
+</context>
+<context>
+    <name>Invitations</name>
+    <message>
+        <source>This is not a valid address. It looks like @name:server.</source>
+        <translation>Dit is geen geldig adres. Het ziet er zo uit: @name:server.</translation>
+    </message>
+    <message>
+        <source>The server refused the invitation. You may not be allowed to invite here, or the person is already in the room or banned from it.</source>
+        <translation>De server heeft de uitnodiging geweigerd. Misschien mag je hier niet uitnodigen, of de persoon is al in de kamer of eruit verbannen.</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Het bericht bij de uitnodiging is te lang.</translation>
+    </message>
+    <message>
+        <source>The invitation could not be sent. Try again later.</source>
+        <translation>De uitnodiging kon niet worden verstuurd. Probeer het later opnieuw.</translation>
+    </message>
+    <message>
+        <source>The server did not answer. Check whether the invitation arrived before you try again.</source>
+        <translation>De server heeft niet geantwoord. Kijk of de uitnodiging is aangekomen voordat je het opnieuw probeert.</translation>
+    </message>
+</context>
+<context>
     <name>InviteBlock</name>
     <message>
         <source>Your homeserver does not support blocking invitations.</source>
@@ -1453,6 +1522,17 @@
     <message>
         <source>The setting could not be changed.</source>
         <translation>De instelling kon niet worden gewijzigd.</translation>
+    </message>
+</context>
+<context>
+    <name>InvitePersonDialog</name>
+    <message>
+        <source>Invite</source>
+        <translation>Uitnodigen</translation>
+    </message>
+    <message>
+        <source>Start a new chat instead</source>
+        <translation>In plaats daarvan een nieuwe chat beginnen</translation>
     </message>
 </context>
 <context>
@@ -2387,6 +2467,22 @@
     <message>
         <source>The other side receives an invitation and the chat appears in your list right away. Messages are encrypted from the start.</source>
         <translation>De andere kant krijgt een uitnodiging en het gesprek verschijnt meteen in je lijst. Berichten zijn vanaf het begin versleuteld.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Bericht bij de uitnodiging</translation>
+    </message>
+    <message>
+        <source>Message with the invitation (optional)</source>
+        <translation>Bericht bij de uitnodiging (optioneel)</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Het bericht bij de uitnodiging is te lang.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Het bericht bij een uitnodiging is niet versleuteld. De betrokken servers kunnen het lezen.</translation>
     </message>
 </context>
 <context>
@@ -3611,6 +3707,10 @@
     <message>
         <source>Not sent - open the room to decide</source>
         <translation>Niet verzonden – open de ruimte om te beslissen</translation>
+    </message>
+    <message>
+        <source>Invitation from %1</source>
+        <translation>Uitnodiging van %1</translation>
     </message>
 </context>
 <context>
@@ -5108,6 +5208,64 @@
     </message>
 </context>
 <context>
+    <name>SlashCommands</name>
+    <message>
+        <source>Still waiting for the last command</source>
+        <translation>De vorige opdracht loopt nog</translation>
+    </message>
+    <message>
+        <source>Write what you are doing after /me</source>
+        <translation>Schrijf achter /me wat je aan het doen bent</translation>
+    </message>
+    <message>
+        <source>It goes like this: %1</source>
+        <translation>Je schrijft het zo: %1</translation>
+    </message>
+    <message>
+        <source>Send this as a message?</source>
+        <translation>Dit als bericht versturen?</translation>
+    </message>
+    <message>
+        <source>xmatic does not know the command %1. Everyone in the room would read this text.</source>
+        <translation>xmatic kent de opdracht %1 niet. Iedereen in de kamer zou deze tekst lezen.</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Verzenden</translation>
+    </message>
+    <message>
+        <source>This is a direct chat. The person joins your conversation.</source>
+        <translation>Dit is een direct gesprek. De persoon komt bij jullie gesprek.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Het bericht bij een uitnodiging is niet versleuteld. De betrokken servers kunnen het lezen.</translation>
+    </message>
+    <message>
+        <source>Opening the room…</source>
+        <translation>Kamer openen…</translation>
+    </message>
+    <message>
+        <source>You are in this room already</source>
+        <translation>Je bent al in deze kamer</translation>
+    </message>
+    <message>
+        <source>Invitation sent to %1</source>
+        <translation>Uitnodiging verstuurd naar %1</translation>
+    </message>
+</context>
+<context>
+    <name>SlashPicker</name>
+    <message>
+        <source>what you are doing</source>
+        <translation>wat je aan het doen bent</translation>
+    </message>
+    <message>
+        <source>@name:server and a message</source>
+        <translation>@name:server en een bericht</translation>
+    </message>
+</context>
+<context>
     <name>SpaceColourPage</name>
     <message>
         <source>Colour</source>
@@ -5666,6 +5824,18 @@
     <message>
         <source>New message</source>
         <translation>Nieuw bericht</translation>
+    </message>
+    <message>
+        <source>You already have a chat with this person. Your message is in the input line.</source>
+        <translation>Je hebt al een chat met deze persoon. Je bericht staat in het invoerveld.</translation>
+    </message>
+    <message>
+        <source>The server did not take the message with the invitation. It is in the input line.</source>
+        <translation>De server heeft het bericht bij de uitnodiging niet geaccepteerd. Het staat in het invoerveld.</translation>
+    </message>
+    <message>
+        <source>The server has not confirmed the invitation yet.</source>
+        <translation>De server heeft de uitnodiging nog niet bevestigd.</translation>
     </message>
 </context>
 </TS>

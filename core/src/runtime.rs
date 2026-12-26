@@ -41,6 +41,7 @@ use crate::devices;
 use crate::drafts;
 use crate::roomadmin;
 use crate::report;
+use crate::invitation;
 use crate::inviteblock;
 use crate::serverblock;
 use crate::identityreset;
@@ -708,8 +709,8 @@ async fn handle(state: Arc<State>, command: Command) {
         Command::TimelineResync { room_id, token, thread, .. } => {
             resync_timeline(&state, id, room_id, token, thread).await
         }
-        Command::TimelineSend { body, mentions, .. } => {
-            send_message(&state, id, body, mentions).await
+        Command::TimelineSend { body, mentions, emote, .. } => {
+            send_message(&state, id, body, mentions, emote).await
         }
         Command::TimelineMarkRead { receipt, .. } => mark_read(&state, id, receipt).await,
         Command::PrivateGet { .. } => {
@@ -822,8 +823,8 @@ async fn handle(state: Arc<State>, command: Command) {
                 Err(message) => state.sink.emit(reply_error(id, message)),
             }
         }
-        Command::TimelineReply { event_id, body, mentions, thread_root, .. } => {
-            reply_message(&state, id, event_id, body, mentions, thread_root).await
+        Command::TimelineReply { event_id, body, mentions, thread_root, emote, .. } => {
+            reply_message(&state, id, event_id, body, mentions, thread_root, emote).await
         }
         Command::TimelineEdit { event_id, body, mentions, thread_root, .. } => {
             edit_message(&state, id, event_id, body, mentions, thread_root).await
@@ -890,6 +891,12 @@ async fn handle(state: Arc<State>, command: Command) {
         // core/src/serverblock.rs.
         Command::ServersBlockedGet { .. } | Command::ServersBlockedSet { .. } => {
             serverblock::handle(command, state.client().await, &state.sink).await
+        }
+        // core/src/invitation.rs.
+        Command::InvitationDetails { .. }
+        | Command::InvitationSharedRooms { .. }
+        | Command::InvitationSend { .. } => {
+            invitation::handle(command, state.client().await, &state.sink).await
         }
         // core/src/inviteblock.rs.
         Command::InvitesBlockGet { .. } | Command::InvitesBlockSet { .. } => {
@@ -990,6 +997,7 @@ async fn handle(state: Arc<State>, command: Command) {
         } => forward(&state, id, room_id, body, path, mime_type, width, height, thumbnail).await,
         Command::RoomJoin { .. }
         | Command::RoomJoinByAlias { .. }
+        | Command::RoomOpen { .. }
         | Command::RoomFollowSuccessor { .. } => {
             crate::join::handle(command, state.client().await, &state.sink).await
         }
@@ -1029,7 +1037,7 @@ async fn handle(state: Arc<State>, command: Command) {
         Command::RoomInvite {
             room_id, user_id, ..
         } => invite_to_room(&state, id, room_id, user_id).await,
-        Command::RoomDirectChat { user_id, .. } => direct_chat(&state, id, user_id).await,
+        Command::RoomDirectChat { user_id, reason, .. } => direct_chat(&state, id, user_id, reason).await,
         Command::CallInvite {
             room_id,
             call_id,
@@ -1235,8 +1243,9 @@ async fn handle(state: Arc<State>, command: Command) {
             body,
             mentions,
             thread_root,
+            emote,
             ..
-        } => send_thread_message(&state, id, body, mentions, thread_root).await,
+        } => send_thread_message(&state, id, body, mentions, thread_root, emote).await,
         Command::ThreadPaginate { thread_root, .. } => {
             paginate_thread(&state, id, thread_root).await
         }

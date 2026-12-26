@@ -252,7 +252,7 @@ function undecryptableText(cause) {
 
 /// The text line of a message row, for the room and the thread alike. `row`:
 /// kind, utdCause, body, caption, media and image (bools), drawn (the row shows
-/// the picture or player itself), rich (rich() of the caption or body, or "").
+/// the picture or player itself), actor (an action's sender, else ""), rich (rich() of the caption or body, or "").
 function rowText(row) {
     if (row.kind === "undecryptable") {
         return undecryptableText(row.utdCause)
@@ -272,6 +272,10 @@ function rowText(row) {
         }
         return row.rich.length > 0 ? escapeText(label) + "<br>" + row.rich
                                    : label + "\n" + row.caption
+    }
+    if (row.actor) {
+        return row.rich.length > 0 ? "* " + escapeText(row.actor) + " " + row.rich
+                                   : "* " + row.actor + " " + row.body
     }
     return row.rich.length > 0 ? row.rich : (row.body || "")
 }

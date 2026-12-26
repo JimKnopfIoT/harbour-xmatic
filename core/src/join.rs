@@ -47,9 +47,9 @@ impl Failure {
         Self { code, detail: scrub_ids(detail) }
     }
 
-    /// The code is the first line.
+    /// The code is the first word: the scrubber leaves no line break standing.
     fn wire(&self) -> String {
-        format!("{}\n{}", self.code, self.detail)
+        format!("{} {}", self.code, self.detail)
     }
 }
 
@@ -62,6 +62,7 @@ pub async fn handle(command: Command, client: Option<Client>, sink: &Arc<Sink>) 
     let outcome = match command {
         Command::RoomJoin { room_id, .. } => accept(&client, &room_id).await,
         Command::RoomJoinByAlias { alias, .. } => by_address(&client, &alias).await,
+        Command::RoomOpen { address, .. } => open(&client, &address).await,
         Command::RoomFollowSuccessor { room_id, .. } => follow_successor(&client, &room_id).await,
         _ => Err(Failure::new(code::FAILED, "not a join command")),
     };
@@ -107,6 +108,19 @@ async fn by_address(client: &Client, address: &str) -> Result<OwnedRoomId, Failu
     // A few are enough, and they end up in the request's address.
     via.extend(found.servers.into_iter().filter(|server| server != alias.server_name()).take(4));
     join(client, found.room_id, via).await
+}
+
+/// A joined room by one of its addresses needs no request; anything else joins.
+async fn open(client: &Client, address: &str) -> Result<OwnedRoomId, Failure> {
+    let address = address.trim();
+    let held = client.joined_rooms().into_iter().find(|room| {
+        room.canonical_alias().is_some_and(|alias| alias.as_str() == address)
+            || room.alt_aliases().iter().any(|alias| alias.as_str() == address)
+    });
+    match held {
+        Some(room) => Ok(room.room_id().to_owned()),
+        None => by_address(client, address).await,
+    }
 }
 
 /// Joins the room that replaced `room_id`. Routing hints come from the
@@ -227,9 +241,11 @@ mod tests {
     }
 
     #[test]
-    fn the_code_is_the_first_line() {
-        let wire = Failure::new(code::REFUSED, "could not join: no").wire();
-        assert_eq!(wire.split('\n').next(), Some(code::REFUSED));
-        assert!(wire.ends_with("no"));
+    fn the_code_reaches_the_bridge_as_the_first_word() {
+        let wire = Failure::new(code::REFUSED, "could not join:\nno").wire();
+        let reply = reply_error(1, wire);
+        let error = reply["error"].as_str().unwrap();
+        assert_eq!(error.split(' ').next(), Some(code::REFUSED));
+        assert!(error.ends_with("no"));
     }
 }

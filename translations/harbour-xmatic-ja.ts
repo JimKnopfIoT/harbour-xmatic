@@ -172,6 +172,21 @@
     </message>
 </context>
 <context>
+    <name>AddressDialog</name>
+    <message>
+        <source>Is this the right address?</source>
+        <translation>このアドレスで合ってる？</translation>
+    </message>
+    <message>
+        <source>There is no account %1, but one that is spelled differently. Nothing has been sent yet.</source>
+        <translation>アカウント %1 は存在しませんが、表記の異なるアカウントがあります。まだ何も送信していません。</translation>
+    </message>
+    <message>
+        <source>These accounts exist</source>
+        <translation>存在するアカウント</translation>
+    </message>
+</context>
+<context>
     <name>AppearancePage</name>
     <message>
         <source>Reset to defaults</source>
@@ -1443,6 +1458,60 @@
     </message>
 </context>
 <context>
+    <name>InvitationBlock</name>
+    <message>
+        <source>Invited by</source>
+        <translation>招待者</translation>
+    </message>
+    <message>
+        <source>Address copied</source>
+        <translation>アドレスをコピーしました</translation>
+    </message>
+    <message>
+        <source>Anyone can choose any display name. Only the address shows who it is.</source>
+        <translation>表示名は誰でも自由に選べます。相手が誰かを示すのはアドレスだけです。</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>招待に添えられたメッセージ</translation>
+    </message>
+    <message>
+        <source>Shared rooms</source>
+        <translation>共通のルーム</translation>
+    </message>
+    <message>
+        <source>No rooms in common</source>
+        <translation>共通のルームはありません</translation>
+    </message>
+    <message>
+        <source>No rooms in common are known</source>
+        <translation>把握している共通のルームはありません</translation>
+    </message>
+</context>
+<context>
+    <name>Invitations</name>
+    <message>
+        <source>This is not a valid address. It looks like @name:server.</source>
+        <translation>有効なアドレスではありません。@name:server の形です。</translation>
+    </message>
+    <message>
+        <source>The server refused the invitation. You may not be allowed to invite here, or the person is already in the room or banned from it.</source>
+        <translation>サーバーが招待を拒否しました。ここで招待する権限がないか、相手がすでにルームにいるか、参加を禁止されている可能性があります。</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>招待に添えるメッセージが長すぎます。</translation>
+    </message>
+    <message>
+        <source>The invitation could not be sent. Try again later.</source>
+        <translation>招待を送信できませんでした。後でもう一度試してください。</translation>
+    </message>
+    <message>
+        <source>The server did not answer. Check whether the invitation arrived before you try again.</source>
+        <translation>サーバーから応答がありません。もう一度試す前に、招待が届いているか確認してね。</translation>
+    </message>
+</context>
+<context>
     <name>InviteBlock</name>
     <message>
         <source>Your homeserver does not support blocking invitations.</source>
@@ -1451,6 +1520,17 @@
     <message>
         <source>The setting could not be changed.</source>
         <translation>設定を変更できませんでした。</translation>
+    </message>
+</context>
+<context>
+    <name>InvitePersonDialog</name>
+    <message>
+        <source>Invite</source>
+        <translation>招待</translation>
+    </message>
+    <message>
+        <source>Start a new chat instead</source>
+        <translation>代わりに新しいチャットを始める</translation>
     </message>
 </context>
 <context>
@@ -2382,6 +2462,22 @@
     <message>
         <source>The other side receives an invitation and the chat appears in your list right away. Messages are encrypted from the start.</source>
         <translation>相手には招待が届き、チャットはすぐにあなたの一覧に現れます。メッセージは最初から暗号化されます。</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>招待に添えられたメッセージ</translation>
+    </message>
+    <message>
+        <source>Message with the invitation (optional)</source>
+        <translation>招待に添えるメッセージ（任意）</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>招待に添えるメッセージが長すぎます。</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>招待に添えるメッセージは暗号化されません。関係するサーバーは読むことができます。</translation>
     </message>
 </context>
 <context>
@@ -3605,6 +3701,10 @@
     <message>
         <source>Not sent - open the room to decide</source>
         <translation>未送信 - ルームを開いて決めてください</translation>
+    </message>
+    <message>
+        <source>Invitation from %1</source>
+        <translation>%1 からの招待</translation>
     </message>
 </context>
 <context>
@@ -5096,6 +5196,64 @@
     </message>
 </context>
 <context>
+    <name>SlashCommands</name>
+    <message>
+        <source>Still waiting for the last command</source>
+        <translation>前のコマンドがまだ実行中です</translation>
+    </message>
+    <message>
+        <source>Write what you are doing after /me</source>
+        <translation>/me の後に、していることを書いてください</translation>
+    </message>
+    <message>
+        <source>It goes like this: %1</source>
+        <translation>書き方: %1</translation>
+    </message>
+    <message>
+        <source>Send this as a message?</source>
+        <translation>これをメッセージとして送信しますか？</translation>
+    </message>
+    <message>
+        <source>xmatic does not know the command %1. Everyone in the room would read this text.</source>
+        <translation>xmatic はコマンド %1 を知りません。このテキストはルームの全員に読まれます。</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>送信</translation>
+    </message>
+    <message>
+        <source>This is a direct chat. The person joins your conversation.</source>
+        <translation>これはダイレクトチャットです。相手はこの会話に加わります。</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>招待に添えるメッセージは暗号化されません。関係するサーバーは読むことができます。</translation>
+    </message>
+    <message>
+        <source>Opening the room…</source>
+        <translation>ルームを開いています…</translation>
+    </message>
+    <message>
+        <source>You are in this room already</source>
+        <translation>すでにこのルームに参加しています</translation>
+    </message>
+    <message>
+        <source>Invitation sent to %1</source>
+        <translation>%1 に招待を送信しました</translation>
+    </message>
+</context>
+<context>
+    <name>SlashPicker</name>
+    <message>
+        <source>what you are doing</source>
+        <translation>今していること</translation>
+    </message>
+    <message>
+        <source>@name:server and a message</source>
+        <translation>@name:server とメッセージ</translation>
+    </message>
+</context>
+<context>
     <name>SpaceColourPage</name>
     <message>
         <source>Colour</source>
@@ -5650,6 +5808,18 @@
         <translation>
             <numerusform>新着メッセージ %n 件</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>You already have a chat with this person. Your message is in the input line.</source>
+        <translation>この人とのチャットはすでにあります。メッセージは入力欄に入っています。</translation>
+    </message>
+    <message>
+        <source>The server did not take the message with the invitation. It is in the input line.</source>
+        <translation>サーバーが招待に添えたメッセージを受け付けませんでした。メッセージは入力欄に入っています。</translation>
+    </message>
+    <message>
+        <source>The server has not confirmed the invitation yet.</source>
+        <translation>サーバーはまだ招待を確認していません。</translation>
     </message>
 </context>
 </TS>

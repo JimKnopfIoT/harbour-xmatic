@@ -173,6 +173,21 @@
     </message>
 </context>
 <context>
+    <name>AddressDialog</name>
+    <message>
+        <source>Is this the right address?</source>
+        <translation>Ist das die richtige Adresse?</translation>
+    </message>
+    <message>
+        <source>There is no account %1, but one that is spelled differently. Nothing has been sent yet.</source>
+        <translation>Das Konto %1 gibt es nicht, aber eines mit anderer Schreibweise. Es wurde noch nichts gesendet.</translation>
+    </message>
+    <message>
+        <source>These accounts exist</source>
+        <translation>Diese Konten gibt es</translation>
+    </message>
+</context>
+<context>
     <name>AppearancePage</name>
     <message>
         <source>Appearance</source>
@@ -1445,6 +1460,60 @@
     </message>
 </context>
 <context>
+    <name>InvitationBlock</name>
+    <message>
+        <source>Invited by</source>
+        <translation>Eingeladen von</translation>
+    </message>
+    <message>
+        <source>Address copied</source>
+        <translation>Adresse kopiert</translation>
+    </message>
+    <message>
+        <source>Anyone can choose any display name. Only the address shows who it is.</source>
+        <translation>Den Anzeigenamen kann jeder frei wählen. Nur die Adresse zeigt, wer es ist.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Nachricht zur Einladung</translation>
+    </message>
+    <message>
+        <source>Shared rooms</source>
+        <translation>Gemeinsame Räume</translation>
+    </message>
+    <message>
+        <source>No rooms in common</source>
+        <translation>Keine gemeinsamen Räume</translation>
+    </message>
+    <message>
+        <source>No rooms in common are known</source>
+        <translation>Keine gemeinsamen Räume bekannt</translation>
+    </message>
+</context>
+<context>
+    <name>Invitations</name>
+    <message>
+        <source>This is not a valid address. It looks like @name:server.</source>
+        <translation>Das ist keine gültige Adresse. Sie sieht so aus: @name:server.</translation>
+    </message>
+    <message>
+        <source>The server refused the invitation. You may not be allowed to invite here, or the person is already in the room or banned from it.</source>
+        <translation>Der Server hat die Einladung abgelehnt. Vielleicht darfst du hier nicht einladen, oder die Person ist schon im Raum oder daraus verbannt.</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Die Nachricht zur Einladung ist zu lang.</translation>
+    </message>
+    <message>
+        <source>The invitation could not be sent. Try again later.</source>
+        <translation>Die Einladung konnte nicht gesendet werden. Versuch es später noch einmal.</translation>
+    </message>
+    <message>
+        <source>The server did not answer. Check whether the invitation arrived before you try again.</source>
+        <translation>Der Server hat nicht geantwortet. Prüf, ob die Einladung angekommen ist, bevor du es noch einmal versuchst.</translation>
+    </message>
+</context>
+<context>
     <name>InviteBlock</name>
     <message>
         <source>Your homeserver does not support blocking invitations.</source>
@@ -1453,6 +1522,17 @@
     <message>
         <source>The setting could not be changed.</source>
         <translation>Die Einstellung konnte nicht geändert werden.</translation>
+    </message>
+</context>
+<context>
+    <name>InvitePersonDialog</name>
+    <message>
+        <source>Invite</source>
+        <translation>Einladen</translation>
+    </message>
+    <message>
+        <source>Start a new chat instead</source>
+        <translation>Stattdessen neuen Chat beginnen</translation>
     </message>
 </context>
 <context>
@@ -2387,6 +2467,22 @@
     <message>
         <source>The other side receives an invitation and the chat appears in your list right away. Messages are encrypted from the start.</source>
         <translation>Die Gegenseite erhält eine Einladung, und der Chat erscheint sofort in deiner Liste. Nachrichten sind von Anfang an verschlüsselt.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Nachricht zur Einladung</translation>
+    </message>
+    <message>
+        <source>Message with the invitation (optional)</source>
+        <translation>Nachricht zur Einladung (optional)</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Die Nachricht zur Einladung ist zu lang.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Die Nachricht zur Einladung ist nicht verschlüsselt. Die beteiligten Server können sie lesen.</translation>
     </message>
 </context>
 <context>
@@ -3611,6 +3707,10 @@
     <message>
         <source>Not sent - open the room to decide</source>
         <translation>Nicht gesendet – öffne den Raum, um zu entscheiden</translation>
+    </message>
+    <message>
+        <source>Invitation from %1</source>
+        <translation>Einladung von %1</translation>
     </message>
 </context>
 <context>
@@ -5108,6 +5208,64 @@
     </message>
 </context>
 <context>
+    <name>SlashCommands</name>
+    <message>
+        <source>Still waiting for the last command</source>
+        <translation>Der letzte Befehl läuft noch</translation>
+    </message>
+    <message>
+        <source>Write what you are doing after /me</source>
+        <translation>Schreib hinter /me, was du gerade tust</translation>
+    </message>
+    <message>
+        <source>It goes like this: %1</source>
+        <translation>So geht es: %1</translation>
+    </message>
+    <message>
+        <source>Send this as a message?</source>
+        <translation>Als Nachricht senden?</translation>
+    </message>
+    <message>
+        <source>xmatic does not know the command %1. Everyone in the room would read this text.</source>
+        <translation>xmatic kennt den Befehl %1 nicht. Alle im Raum würden diesen Text lesen.</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Senden</translation>
+    </message>
+    <message>
+        <source>This is a direct chat. The person joins your conversation.</source>
+        <translation>Das ist ein Direktchat. Die Person kommt in eure Unterhaltung dazu.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Die Nachricht zur Einladung ist nicht verschlüsselt. Die beteiligten Server können sie lesen.</translation>
+    </message>
+    <message>
+        <source>Opening the room…</source>
+        <translation>Raum wird geöffnet …</translation>
+    </message>
+    <message>
+        <source>You are in this room already</source>
+        <translation>Du bist schon in diesem Raum</translation>
+    </message>
+    <message>
+        <source>Invitation sent to %1</source>
+        <translation>Einladung an %1 gesendet</translation>
+    </message>
+</context>
+<context>
+    <name>SlashPicker</name>
+    <message>
+        <source>what you are doing</source>
+        <translation>was du gerade tust</translation>
+    </message>
+    <message>
+        <source>@name:server and a message</source>
+        <translation>@name:server und eine Nachricht</translation>
+    </message>
+</context>
+<context>
     <name>SpaceColourPage</name>
     <message>
         <source>Colour</source>
@@ -5666,6 +5824,18 @@
     <message>
         <source>New message</source>
         <translation>Neue Nachricht</translation>
+    </message>
+    <message>
+        <source>You already have a chat with this person. Your message is in the input line.</source>
+        <translation>Du hast schon einen Chat mit dieser Person. Deine Nachricht steht im Eingabefeld.</translation>
+    </message>
+    <message>
+        <source>The server did not take the message with the invitation. It is in the input line.</source>
+        <translation>Der Server hat die Nachricht zur Einladung nicht angenommen. Sie steht im Eingabefeld.</translation>
+    </message>
+    <message>
+        <source>The server has not confirmed the invitation yet.</source>
+        <translation>Der Server hat die Einladung noch nicht bestätigt.</translation>
     </message>
 </context>
 </TS>

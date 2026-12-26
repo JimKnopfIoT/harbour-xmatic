@@ -174,6 +174,21 @@
     </message>
 </context>
 <context>
+    <name>AddressDialog</name>
+    <message>
+        <source>Is this the right address?</source>
+        <translation>An é seo an seoladh ceart?</translation>
+    </message>
+    <message>
+        <source>There is no account %1, but one that is spelled differently. Nothing has been sent yet.</source>
+        <translation>Níl aon chuntas %1 ann, ach tá ceann ann a litrítear ar bhealach eile. Níor seoladh aon rud fós.</translation>
+    </message>
+    <message>
+        <source>These accounts exist</source>
+        <translation>Tá na cuntais seo ann</translation>
+    </message>
+</context>
+<context>
     <name>AppearancePage</name>
     <message>
         <source>Reset to defaults</source>
@@ -1447,6 +1462,60 @@
     </message>
 </context>
 <context>
+    <name>InvitationBlock</name>
+    <message>
+        <source>Invited by</source>
+        <translation>Cuireadh ó</translation>
+    </message>
+    <message>
+        <source>Address copied</source>
+        <translation>Cóipeáladh an seoladh</translation>
+    </message>
+    <message>
+        <source>Anyone can choose any display name. Only the address shows who it is.</source>
+        <translation>Is féidir le duine ar bith ainm taispeána ar bith a roghnú. Ní léiríonn ach an seoladh cé atá ann.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Teachtaireacht leis an gcuireadh</translation>
+    </message>
+    <message>
+        <source>Shared rooms</source>
+        <translation>Seomraí comhroinnte</translation>
+    </message>
+    <message>
+        <source>No rooms in common</source>
+        <translation>Níl aon seomra comhroinnte ann</translation>
+    </message>
+    <message>
+        <source>No rooms in common are known</source>
+        <translation>Níl aon seomra comhroinnte ar eolas</translation>
+    </message>
+</context>
+<context>
+    <name>Invitations</name>
+    <message>
+        <source>This is not a valid address. It looks like @name:server.</source>
+        <translation>Ní seoladh bailí é seo. Bíonn cuma @name:server air.</translation>
+    </message>
+    <message>
+        <source>The server refused the invitation. You may not be allowed to invite here, or the person is already in the room or banned from it.</source>
+        <translation>Dhiúltaigh an freastalaí don chuireadh. B’fhéidir nach bhfuil cead agat cuireadh a thabhairt anseo, nó go bhfuil an duine sa seomra cheana nó go bhfuil cosc air.</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Tá an teachtaireacht leis an gcuireadh rófhada.</translation>
+    </message>
+    <message>
+        <source>The invitation could not be sent. Try again later.</source>
+        <translation>Níorbh fhéidir an cuireadh a sheoladh. Bain triail eile as ar ball.</translation>
+    </message>
+    <message>
+        <source>The server did not answer. Check whether the invitation arrived before you try again.</source>
+        <translation>Níor fhreagair an freastalaí. Seiceáil ar tháinig an cuireadh sula mbainfidh tú triail eile as.</translation>
+    </message>
+</context>
+<context>
     <name>InviteBlock</name>
     <message>
         <source>Your homeserver does not support blocking invitations.</source>
@@ -1455,6 +1524,17 @@
     <message>
         <source>The setting could not be changed.</source>
         <translation>Níorbh fhéidir an socrú a athrú.</translation>
+    </message>
+</context>
+<context>
+    <name>InvitePersonDialog</name>
+    <message>
+        <source>Invite</source>
+        <translation>Tabhair cuireadh</translation>
+    </message>
+    <message>
+        <source>Start a new chat instead</source>
+        <translation>Tosaigh comhrá nua ina ionad</translation>
     </message>
 </context>
 <context>
@@ -2392,6 +2472,22 @@
     <message>
         <source>The other side receives an invitation and the chat appears in your list right away. Messages are encrypted from the start.</source>
         <translation>Faigheann an taobh eile cuireadh agus tagann an comhrá chun cinn i do liosta láithreach. Tá na teachtaireachtaí criptithe ón tús.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Teachtaireacht leis an gcuireadh</translation>
+    </message>
+    <message>
+        <source>Message with the invitation (optional)</source>
+        <translation>Teachtaireacht leis an gcuireadh (roghnach)</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Tá an teachtaireacht leis an gcuireadh rófhada.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Níl an teachtaireacht le cuireadh criptithe. Is féidir leis na freastalaithe lena mbaineann í a léamh.</translation>
     </message>
 </context>
 <context>
@@ -3617,6 +3713,10 @@
     <message>
         <source>Not sent - open the room to decide</source>
         <translation>Gan seoladh – oscail an seomra chun cinneadh a dhéanamh</translation>
+    </message>
+    <message>
+        <source>Invitation from %1</source>
+        <translation>Cuireadh ó %1</translation>
     </message>
 </context>
 <context>
@@ -5120,6 +5220,64 @@
     </message>
 </context>
 <context>
+    <name>SlashCommands</name>
+    <message>
+        <source>Still waiting for the last command</source>
+        <translation>Tá an t-ordú deireanach fós ar siúl</translation>
+    </message>
+    <message>
+        <source>Write what you are doing after /me</source>
+        <translation>Scríobh i ndiaidh /me cad atá á dhéanamh agat</translation>
+    </message>
+    <message>
+        <source>It goes like this: %1</source>
+        <translation>Seo mar a scríobhtar é: %1</translation>
+    </message>
+    <message>
+        <source>Send this as a message?</source>
+        <translation>An seolfar é seo mar theachtaireacht?</translation>
+    </message>
+    <message>
+        <source>xmatic does not know the command %1. Everyone in the room would read this text.</source>
+        <translation>Níl an t-ordú %1 ar eolas ag xmatic. Léifeadh gach duine sa seomra an téacs seo.</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Seol</translation>
+    </message>
+    <message>
+        <source>This is a direct chat. The person joins your conversation.</source>
+        <translation>Comhrá díreach é seo. Tiocfaidh an duine isteach i bhur gcomhrá.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Níl an teachtaireacht le cuireadh criptithe. Is féidir leis na freastalaithe lena mbaineann í a léamh.</translation>
+    </message>
+    <message>
+        <source>Opening the room…</source>
+        <translation>Seomra á oscailt…</translation>
+    </message>
+    <message>
+        <source>You are in this room already</source>
+        <translation>Tá tú sa seomra seo cheana</translation>
+    </message>
+    <message>
+        <source>Invitation sent to %1</source>
+        <translation>Seoladh cuireadh chuig %1</translation>
+    </message>
+</context>
+<context>
+    <name>SlashPicker</name>
+    <message>
+        <source>what you are doing</source>
+        <translation>cad atá á dhéanamh agat</translation>
+    </message>
+    <message>
+        <source>@name:server and a message</source>
+        <translation>@name:server agus teachtaireacht</translation>
+    </message>
+</context>
+<context>
     <name>SpaceColourPage</name>
     <message>
         <source>Colour</source>
@@ -5682,6 +5840,18 @@
     <message>
         <source>New message</source>
         <translation>Teachtaireacht nua</translation>
+    </message>
+    <message>
+        <source>You already have a chat with this person. Your message is in the input line.</source>
+        <translation>Tá comhrá agat leis an duine seo cheana. Tá do theachtaireacht sa réimse ionchuir.</translation>
+    </message>
+    <message>
+        <source>The server did not take the message with the invitation. It is in the input line.</source>
+        <translation>Níor ghlac an freastalaí leis an teachtaireacht a bhí leis an gcuireadh. Tá sí sa réimse ionchuir.</translation>
+    </message>
+    <message>
+        <source>The server has not confirmed the invitation yet.</source>
+        <translation>Níor dheimhnigh an freastalaí an cuireadh fós.</translation>
     </message>
 </context>
 </TS>

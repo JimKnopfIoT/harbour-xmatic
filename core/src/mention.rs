@@ -5,7 +5,9 @@
 
 use crate::compose::{escape_text, to_formatted_body};
 use crate::text::{scrub_ids, strip_bidi};
-use matrix_sdk::ruma::events::room::message::{RoomMessageEventContent, TextMessageEventContent};
+use matrix_sdk::ruma::events::room::message::{
+    EmoteMessageEventContent, MessageType, RoomMessageEventContent, TextMessageEventContent,
+};
 use matrix_sdk::ruma::events::Mentions;
 use matrix_sdk::ruma::{OwnedUserId, RoomId, UserId};
 use matrix_sdk::Room;
@@ -315,6 +317,18 @@ pub async fn text_content(
     }
 }
 
+/// The same message as an action, formatting and mentions kept.
+pub fn as_emote(mut content: RoomMessageEventContent) -> RoomMessageEventContent {
+    if let MessageType::Text(text) = &content.msgtype {
+        let body = text.body.clone();
+        content.msgtype = MessageType::Emote(match &text.formatted {
+            Some(formatted) => EmoteMessageEventContent::html(body, formatted.body.clone()),
+            None => EmoteMessageEventContent::plain(body),
+        });
+    }
+    content
+}
+
 /// An edit's formatted copy and full `m.mentions`. Picked ids count as on a
 /// send; the original's only where the new text still names them.
 pub async fn edit_parts(
@@ -369,6 +383,16 @@ pub async fn caption_content(
 #[cfg(test)]
 mod tests {
     use super::{insert_pills, matches, still_named};
+
+    #[test]
+    fn an_action_keeps_its_formatting_and_mentions() {
+        use super::{as_emote, Mentions, MessageType, RoomMessageEventContent};
+        let content = RoomMessageEventContent::text_html("waves", "<em>waves</em>")
+            .add_mentions(Mentions::with_room_mention());
+        let action = as_emote(content);
+        assert!(matches!(&action.msgtype, MessageType::Emote(emote) if emote.formatted.is_some()));
+        assert!(action.mentions.is_some_and(|mentions| mentions.room));
+    }
 
     #[test]
     fn an_edit_keeps_a_mention_only_while_its_name_is_there() {

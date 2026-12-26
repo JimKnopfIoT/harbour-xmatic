@@ -49,6 +49,8 @@ ListItem {
     readonly property bool isImage: model.kind === "message"
                                     && model.msgtype === "m.image"
                                     && !!model.media
+    /// An action ("/me"): drawn as one sentence with the name in it.
+    readonly property bool isEmote: model.kind === "message" && model.msgtype === "m.emote"
     readonly property bool isAudio: model.kind === "message"
                                     && model.msgtype === "m.audio"
                                     && !!model.media
@@ -646,7 +648,7 @@ ListItem {
                                 bubbleColumn.maxTextWidth - bubbleColumn.senderInset)
                 height: host.flatLayout ? host.avatarSize : implicitHeight
                 verticalAlignment: Text.AlignVCenter
-                visible: (!row.isOwn || host.flatLayout) && !row.continues
+                visible: (host.flatLayout || (!row.isOwn && !row.isEmote)) && !row.continues
                 font.pixelSize: Theme.fontSizeExtraSmall
                 color: appearance.nameColor.length > 0
                        ? appearance.nameColor : Theme.highlightColor
@@ -1225,6 +1227,7 @@ ListItem {
                     wrapMode: Text.Wrap
                     textFormat: bodyLabel.textFormat
                     font.pixelSize: bodyLabel.font.pixelSize
+                    font.italic: bodyLabel.font.italic
                     text: bodyLabel.text.length > 40 ? bodyLabel.text : ""
                 }
                 maximumLineCount: row.longBody && !row.expanded ? 3 : 1000000
@@ -1236,7 +1239,7 @@ ListItem {
                 linkColor: Theme.highlightColor
                 wrapMode: Text.Wrap
                 font.pixelSize: Theme.fontSizeSmall
-                font.italic: model.kind !== "message"
+                font.italic: model.kind !== "message" || row.isEmote
                 color: {
                     if (model.kind !== "message") {
                         return Theme.secondaryColor
@@ -1266,6 +1269,7 @@ ListItem {
                     "kind": model.kind,
                     "utdCause": model.utdCause || "",
                     "body": model.body || "",
+                    "actor": row.isEmote ? (model.senderName || model.sender || "") : "",
                     "caption": row.captionText,
                     "media": model.kind === "message" && !!model.media,
                     "image": row.isImage,

@@ -2,9 +2,13 @@
 //! the rules an address passes before a ban goes out. The runtime routes.
 
 use std::sync::Arc;
+use std::time::Duration;
 
+use matrix_sdk::config::RequestConfig;
+use matrix_sdk::ruma::api::client::membership::get_member_events;
+use matrix_sdk::ruma::events::room::member::MembershipState;
 use matrix_sdk::ruma::{OwnedUserId, RoomId, UserId};
-use matrix_sdk::{Client, Room, RoomMemberships};
+use matrix_sdk::{Client, Room};
 use serde_json::{json, Value};
 
 use crate::protocol::{reply_error, reply_ok, Command};
@@ -22,6 +26,7 @@ const REASON_CHARS: usize = 500;
 const SHOWN_REASON_CHARS: usize = 300;
 /// The spec's bound on any identifier.
 const ID_MAX_BYTES: usize = 255;
+const LIST_TIMEOUT: Duration = Duration::from_secs(30);
 
 pub async fn handle(command: Command, client: Option<Client>, sink: &Arc<Sink>) {
     let id = command.id();
@@ -116,46 +121,45 @@ fn shown(text: &str, limit: usize) -> String {
     strip_bidi(&cut)
 }
 
-/// The room's banned, by name, plus whether this account may ban at all.
-/// `members()` fetches the whole list once; sync keeps it current after that.
+/// The room's banned, by name, plus whether this account may ban at all. Asked of
+/// the server every time: the store may never hear of a ban made after it was filled.
 async fn list(client: &Client, room_id: &str) -> Result<Value, String> {
     let room = known_room(client, room_id)?;
-    let banned = room
-        .members(RoomMemberships::BAN)
+    let mut request = get_member_events::v3::Request::new(room.room_id().to_owned());
+    request.membership = Some(MembershipState::Ban);
+    let config = RequestConfig::new().retry_limit(1).timeout(LIST_TIMEOUT);
+    let events = client
+        .send(request)
+        .with_request_config(config)
         .await
-        .map_err(|error| format!("bans unavailable: {}", scrub_ids(&error.to_string())))?;
+        .map_err(|error| format!("bans unavailable: {}", scrub_ids(&error.to_string())))?
+        .chunk;
 
     let own = client.user_id().map(|own| own.to_owned());
     let levels = room.power_levels_or_default().await;
     let can_ban = own.as_deref().is_some_and(|own| levels.user_can_ban(own));
 
-    let mut rows: Vec<(String, Value)> = Vec::with_capacity(banned.len());
-    for member in &banned {
-        let event = member.event();
-        let reason = event
-            .reason()
-            .map(|reason| shown(reason, SHOWN_REASON_CHARS))
-            .unwrap_or_default();
-        let by = event.sender().to_owned();
-        let by_name = match room.get_member_no_sync(&by).await {
-            Ok(Some(sender)) => strip_bidi(sender.display_name().unwrap_or_default()),
-            _ => String::new(),
+    let mut rows: Vec<(String, Value)> = Vec::with_capacity(events.len());
+    for event in &events {
+        let Some(ban) = Ban::read(event.json().get()) else { continue };
+        let name = match stored_name(&room, &ban.user).await {
+            name if name.is_empty() => ban.name,
+            name => name,
         };
-        let since_ms: u64 = event.origin_server_ts().map(|ts| ts.0.into()).unwrap_or(0);
+        let by_name = stored_name(&room, &ban.by).await;
         let can_unban = own
             .as_deref()
-            .is_some_and(|own| own != member.user_id() && levels.user_can_unban_user(own, member.user_id()));
-        let name = strip_bidi(member.display_name().unwrap_or_default());
-        let key = if name.is_empty() { member.user_id().as_str() } else { name.as_str() }.to_lowercase();
+            .is_some_and(|own| own != ban.user && levels.user_can_unban_user(own, &ban.user));
+        let key = if name.is_empty() { ban.user.as_str() } else { name.as_str() }.to_lowercase();
         rows.push((
             key,
             json!({
-                "userId": member.user_id().as_str(),
+                "userId": ban.user.as_str(),
                 "displayName": name,
-                "reason": reason,
-                "bannedBy": by.as_str(),
+                "reason": ban.reason,
+                "bannedBy": ban.by.as_str(),
                 "bannedByName": by_name,
-                "sinceMs": since_ms,
+                "sinceMs": ban.since_ms,
                 "canUnban": can_unban,
             }),
         ));
@@ -169,6 +173,41 @@ async fn list(client: &Client, room_id: &str) -> Result<Value, String> {
     }))
 }
 
+async fn stored_name(room: &Room, user: &UserId) -> String {
+    match room.get_member_no_sync(user).await {
+        Ok(Some(member)) => strip_bidi(member.display_name().unwrap_or_default()),
+        _ => String::new(),
+    }
+}
+
+/// One ban as the server lists it.
+#[derive(Debug, PartialEq)]
+struct Ban {
+    user: OwnedUserId,
+    by: OwnedUserId,
+    name: String,
+    reason: String,
+    since_ms: u64,
+}
+
+impl Ban {
+    /// `None` for anything else, should the server ignore the filter.
+    fn read(json: &str) -> Option<Self> {
+        let event: Value = serde_json::from_str(json).ok()?;
+        let content = &event["content"];
+        if content["membership"] != "ban" {
+            return None;
+        }
+        Some(Self {
+            user: UserId::parse(event["state_key"].as_str()?).ok()?,
+            by: UserId::parse(event["sender"].as_str()?).ok()?,
+            name: strip_bidi(content["displayname"].as_str().unwrap_or_default()),
+            reason: shown(content["reason"].as_str().unwrap_or_default(), SHOWN_REASON_CHARS),
+            since_ms: event["origin_server_ts"].as_u64().unwrap_or(0),
+        })
+    }
+}
+
 /// Bans by address, member or not. Answers the row the list shows: no diff
 /// brings it, and the store learns of it only on a later sync.
 async fn ban(client: &Client, room_id: &str, user_id: &str, reason: &str) -> Result<Value, String> {
@@ -180,6 +219,7 @@ async fn ban(client: &Client, room_id: &str, user_id: &str, reason: &str) -> Res
     room.ban_user(&user, reason.as_deref())
         .await
         .map_err(|error| format!("could not ban: {}", scrub_ids(&error.to_string())))?;
+    room.mark_members_missing();
 
     // The store's last name for them, if they were ever here; the address otherwise.
     let name = match room.get_member_no_sync(&user).await {
@@ -214,12 +254,29 @@ async fn lift(client: &Client, room_id: &str, user_id: &str) -> Result<Value, St
     room.unban_user(&user, None)
         .await
         .map_err(|error| format!("could not lift the ban: {}", scrub_ids(&error.to_string())))?;
+    room.mark_members_missing();
     Ok(json!({ "roomId": room_id, "userId": user.as_str() }))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_ban_is_read_and_anything_else_is_not() {
+        let event = |membership: &str| {
+            json!({
+                "type": "m.room.member", "state_key": "@b:example.org", "sender": "@a:example.org",
+                "origin_server_ts": 5, "content": { "membership": membership, "reason": "spam" },
+            })
+            .to_string()
+        };
+        let ban = Ban::read(&event("ban")).unwrap();
+        assert_eq!((ban.user.as_str(), ban.by.as_str()), ("@b:example.org", "@a:example.org"));
+        assert_eq!((ban.reason.as_str(), ban.since_ms, ban.name.as_str()), ("spam", 5, ""));
+        assert_eq!(Ban::read(&event("join")), None);
+        assert_eq!(Ban::read("{}"), None);
+    }
 
     #[test]
     fn plain_address_parses() {

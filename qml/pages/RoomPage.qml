@@ -21,6 +21,8 @@ Page {
     property string roomId
     property string roomName
     property bool invited: false
+    /// Put into the message line on opening, behind a draft already there.
+    property string offeredText: ""
     // Defaults to true so push sites that do not know the state never offer
     // enabling encryption where it may already be on.
     property bool encrypted: true
@@ -127,6 +129,11 @@ Page {
         }
     }
 
+    function withOffered(draft) {
+        return draft.length > 0 && page.offeredText.length > 0
+                ? draft + "\n" + page.offeredText : draft + page.offeredText
+    }
+
     /// src/draftstore.cpp: memory now, the encrypted store a moment later.
     function noteDraft() {
         if (!invited && page.editingEventId.length === 0) {
@@ -138,8 +145,9 @@ Page {
         target: matrix.drafts
         onLoaded: {
             if (roomId === page.roomId && threadRoot.length === 0 && !page.invited
-                    && page.editingEventId.length === 0 && messageComposer.text.length === 0) {
-                messageComposer.text = text
+                    && page.editingEventId.length === 0
+                    && messageComposer.text === page.offeredText) {
+                messageComposer.text = page.withOffered(text)
             }
         }
     }
@@ -163,8 +171,9 @@ Page {
         if (!invited) {
             // What was typed here last time. Going back destroys this page, so the field
             // is filled from somewhere that outlives it; after a restart, from the store.
-            messageComposer.text = matrix.drafts.text(roomId)
-            if (messageComposer.text.length === 0) {
+            var draft = matrix.drafts.text(roomId)
+            messageComposer.text = page.withOffered(draft)
+            if (draft.length === 0) {
                 matrix.drafts.load(roomId)
             }
             matrix.openRoom(roomId)
@@ -240,7 +249,8 @@ Page {
             }
             // An invitation is stripped state: "not encrypted" read off it would open
             // the padlock and take the recipient warning with it. The name is safe.
-            if (!page.invited) {
+            // Nor does a room that was joined and not synced yet.
+            if (!page.invited && info.encryptionKnown !== false) {
                 page.encrypted = info.encrypted === true
                 page.encryptionKnown = true
             }
@@ -1508,6 +1518,15 @@ Page {
                     visible: matrix.timelineAtStart && timelineView.count > 0
                     text: qsTr("Beginning of the conversation")
                 }
+
+                // In the header, so the list scrolls it and the pull-down stays reachable.
+                Loader {
+                    width: parent.width
+                    active: page.invited
+                    sourceComponent: InvitationBlock {
+                        roomId: page.roomId
+                    }
+                }
             }
 
             delegate: MessageRow {
@@ -1518,6 +1537,11 @@ Page {
 
             onCountChanged: {
                 page.fillScreen()
+                // Just joined: the first rows come with the room's real state, and
+                // nothing else asks for the lock.
+                if (!page.invited && !page.encryptionKnown && count > 0) {
+                    matrix.loadRoomInfo(page.roomId)
+                }
                 if (page.jumpTargetId.length > 0) {
                     page.tryJump()
                 } else if (page.followTail) {
@@ -2014,10 +2038,21 @@ Page {
         }
     }
 
+    SlashCommands {
+        id: slashCommands
+
+        page: page
+        composer: messageComposer
+        roomId: page.roomId
+    }
+
     function submit() {
         // The word being typed is in the input method's preedit, not in `text`: whoever
         // reaches straight for send sent everything but the last word.
         Qt.inputMethod.commit()
+        if (page.editingEventId.length === 0 && slashCommands.take()) {
+            return
+        }
         // In an encrypted room, warn once before a message reaches a recipient with
         // unverified devices. The dialog handles "send anyway" and calls back.
         var pending = Composing.pendingUnverified(page.unverifiedUsers, matrix)
@@ -2055,14 +2090,15 @@ Page {
             return
         }
         var mentions = messageComposer.mentionIds()
+        var out = slashCommands.outgoing()
         if (page.replyingEventId.length > 0) {
-            matrix.replyToMessage(page.replyingEventId, messageComposer.text, mentions)
+            matrix.replyToMessage(page.replyingEventId, out.body, mentions, "", out.emote)
             messageComposer.clearMentions()
             page.cancelReply()
             page.afterSend()
             return
         }
-        matrix.sendMessage(messageComposer.text, mentions)
+        matrix.sendMessage(out.body, mentions, out.emote)
         messageComposer.clearField()
         messageComposer.clearMentions()
         page.afterSend()

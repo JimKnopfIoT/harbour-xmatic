@@ -2,6 +2,7 @@
 
 static const QString Accept = QStringLiteral("room.join");
 static const QString ByAddress = QStringLiteral("room.joinByAlias");
+static const QString Open = QStringLiteral("room.open");
 static const QString Follow = QStringLiteral("room.followSuccessor");
 
 JoinActions::JoinActions(QObject *parent)
@@ -26,6 +27,13 @@ void JoinActions::byAddress(const QString &address)
     emit commandReady(ByAddress, arguments);
 }
 
+void JoinActions::open(const QString &address)
+{
+    QJsonObject arguments;
+    arguments.insert(QStringLiteral("address"), address);
+    emit commandReady(Open, arguments);
+}
+
 void JoinActions::followSuccessor(const QString &roomId)
 {
     QJsonObject arguments;
@@ -35,13 +43,17 @@ void JoinActions::followSuccessor(const QString &roomId)
 
 bool JoinActions::handles(const QString &command)
 {
-    return command == Accept || command == ByAddress || command == Follow;
+    return command == Accept || command == ByAddress || command == Follow
+            || command == Open;
 }
 
 void JoinActions::sent(quint64 id, const QString &command, const QJsonObject &arguments)
 {
     m_pending.insert(id, command == Accept ? arguments.value(QStringLiteral("roomId")).toString()
                                            : QString());
+    if (command == Open) {
+        m_opening.insert(id, arguments.value(QStringLiteral("address")).toString());
+    }
 }
 
 bool JoinActions::deliver(quint64 id, const QString &command, const QJsonObject &data)
@@ -50,8 +62,14 @@ bool JoinActions::deliver(quint64 id, const QString &command, const QJsonObject 
         return false;
     }
     // Unknown: an answer for the account that signed out.
-    if (m_pending.remove(id) > 0 && command == Follow) {
-        emit successorReady(data.value(QStringLiteral("roomId")).toString());
+    if (m_pending.remove(id) == 0) {
+        return true;
+    }
+    const QString roomId = data.value(QStringLiteral("roomId")).toString();
+    if (command == Follow) {
+        emit successorReady(roomId);
+    } else if (command == Open) {
+        emit opened(m_opening.take(id), roomId);
     }
     return true;
 }
@@ -64,24 +82,36 @@ bool JoinActions::deliverError(quint64 id, const QString &command, const QString
     if (!m_pending.contains(id)) {
         return true;
     }
-    const QString roomId = m_pending.take(id);
     // Cut off by a sign-out, which says so itself.
-    if (error != QLatin1String("signed out")) {
-        emit failed(roomId, describe(error.section(QLatin1Char('\n'), 0, 0)));
+    if (error == QLatin1String("signed out")) {
+        m_pending.remove(id);
+        m_opening.remove(id);
+        return true;
     }
+    fail(id, error.section(QLatin1Char(' '), 0, 0));
     return true;
+}
+
+void JoinActions::fail(quint64 id, const QString &code)
+{
+    const QString roomId = m_pending.take(id);
+    if (m_opening.contains(id)) {
+        emit openFailed(m_opening.take(id));
+    }
+    emit failed(roomId, describe(code));
 }
 
 void JoinActions::abandon(quint64 id)
 {
     if (m_pending.contains(id)) {
-        emit failed(m_pending.take(id), describe(QStringLiteral("no-answer")));
+        fail(id, QStringLiteral("no-answer"));
     }
 }
 
 void JoinActions::clear()
 {
     m_pending.clear();
+    m_opening.clear();
 }
 
 QString JoinActions::describe(const QString &code)

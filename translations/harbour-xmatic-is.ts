@@ -173,6 +173,21 @@
     </message>
 </context>
 <context>
+    <name>AddressDialog</name>
+    <message>
+        <source>Is this the right address?</source>
+        <translation>Er þetta rétta vistfangið?</translation>
+    </message>
+    <message>
+        <source>There is no account %1, but one that is spelled differently. Nothing has been sent yet.</source>
+        <translation>Aðgangurinn %1 er ekki til, en annar með öðrum rithætti er til. Ekkert hefur verið sent enn.</translation>
+    </message>
+    <message>
+        <source>These accounts exist</source>
+        <translation>Þessir aðgangar eru til</translation>
+    </message>
+</context>
+<context>
     <name>AppearancePage</name>
     <message>
         <source>Reset to defaults</source>
@@ -1445,6 +1460,60 @@
     </message>
 </context>
 <context>
+    <name>InvitationBlock</name>
+    <message>
+        <source>Invited by</source>
+        <translation>Boðinn af</translation>
+    </message>
+    <message>
+        <source>Address copied</source>
+        <translation>Vistfang afritað</translation>
+    </message>
+    <message>
+        <source>Anyone can choose any display name. Only the address shows who it is.</source>
+        <translation>Hver sem er getur valið hvaða birtingarnafn sem er. Aðeins vistfangið sýnir hver þetta er.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Skilaboð með boðinu</translation>
+    </message>
+    <message>
+        <source>Shared rooms</source>
+        <translation>Sameiginleg herbergi</translation>
+    </message>
+    <message>
+        <source>No rooms in common</source>
+        <translation>Engin sameiginleg herbergi</translation>
+    </message>
+    <message>
+        <source>No rooms in common are known</source>
+        <translation>Engin sameiginleg herbergi þekkt</translation>
+    </message>
+</context>
+<context>
+    <name>Invitations</name>
+    <message>
+        <source>This is not a valid address. It looks like @name:server.</source>
+        <translation>Þetta er ekki gilt vistfang. Það lítur svona út: @name:server.</translation>
+    </message>
+    <message>
+        <source>The server refused the invitation. You may not be allowed to invite here, or the person is already in the room or banned from it.</source>
+        <translation>Þjónninn hafnaði boðinu. Kannski máttu ekki bjóða hingað, eða manneskjan er þegar í herberginu eða í banni þar.</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Skilaboðin með boðinu eru of löng.</translation>
+    </message>
+    <message>
+        <source>The invitation could not be sent. Try again later.</source>
+        <translation>Ekki tókst að senda boðið. Reyndu aftur síðar.</translation>
+    </message>
+    <message>
+        <source>The server did not answer. Check whether the invitation arrived before you try again.</source>
+        <translation>Þjónninn svaraði ekki. Athugaðu hvort boðið barst áður en þú reynir aftur.</translation>
+    </message>
+</context>
+<context>
     <name>InviteBlock</name>
     <message>
         <source>Your homeserver does not support blocking invitations.</source>
@@ -1453,6 +1522,17 @@
     <message>
         <source>The setting could not be changed.</source>
         <translation>Ekki tókst að breyta stillingunni.</translation>
+    </message>
+</context>
+<context>
+    <name>InvitePersonDialog</name>
+    <message>
+        <source>Invite</source>
+        <translation>Bjóða</translation>
+    </message>
+    <message>
+        <source>Start a new chat instead</source>
+        <translation>Hefja nýtt spjall í staðinn</translation>
     </message>
 </context>
 <context>
@@ -2387,6 +2467,22 @@
     <message>
         <source>The other side receives an invitation and the chat appears in your list right away. Messages are encrypted from the start.</source>
         <translation>Hinn aðilinn fær boð og samtalið birtist strax í listanum þínum. Skilaboð eru dulkóðuð frá byrjun.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Skilaboð með boðinu</translation>
+    </message>
+    <message>
+        <source>Message with the invitation (optional)</source>
+        <translation>Skilaboð með boðinu (valfrjálst)</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Skilaboðin með boðinu eru of löng.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Skilaboð með boði eru ekki dulrituð. Þjónarnir sem koma við sögu geta lesið þau.</translation>
     </message>
 </context>
 <context>
@@ -3611,6 +3707,10 @@
     <message>
         <source>Not sent - open the room to decide</source>
         <translation>Ekki sent – opnaðu spjallrásina til að ákveða</translation>
+    </message>
+    <message>
+        <source>Invitation from %1</source>
+        <translation>Boð frá %1</translation>
     </message>
 </context>
 <context>
@@ -5108,6 +5208,64 @@
     </message>
 </context>
 <context>
+    <name>SlashCommands</name>
+    <message>
+        <source>Still waiting for the last command</source>
+        <translation>Síðasta skipun er enn í gangi</translation>
+    </message>
+    <message>
+        <source>Write what you are doing after /me</source>
+        <translation>Skrifaðu á eftir /me hvað þú ert að gera</translation>
+    </message>
+    <message>
+        <source>It goes like this: %1</source>
+        <translation>Þetta er skrifað svona: %1</translation>
+    </message>
+    <message>
+        <source>Send this as a message?</source>
+        <translation>Senda þetta sem skilaboð?</translation>
+    </message>
+    <message>
+        <source>xmatic does not know the command %1. Everyone in the room would read this text.</source>
+        <translation>xmatic þekkir ekki skipunina %1. Allir í herberginu myndu lesa þennan texta.</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Senda</translation>
+    </message>
+    <message>
+        <source>This is a direct chat. The person joins your conversation.</source>
+        <translation>Þetta er beint spjall. Manneskjan bætist við samtalið ykkar.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Skilaboð með boði eru ekki dulrituð. Þjónarnir sem koma við sögu geta lesið þau.</translation>
+    </message>
+    <message>
+        <source>Opening the room…</source>
+        <translation>Opna herbergið…</translation>
+    </message>
+    <message>
+        <source>You are in this room already</source>
+        <translation>Þú ert nú þegar í þessu herbergi</translation>
+    </message>
+    <message>
+        <source>Invitation sent to %1</source>
+        <translation>Boð sent til %1</translation>
+    </message>
+</context>
+<context>
+    <name>SlashPicker</name>
+    <message>
+        <source>what you are doing</source>
+        <translation>hvað þú ert að gera</translation>
+    </message>
+    <message>
+        <source>@name:server and a message</source>
+        <translation>@name:server og skilaboð</translation>
+    </message>
+</context>
+<context>
     <name>SpaceColourPage</name>
     <message>
         <source>Colour</source>
@@ -5666,6 +5824,18 @@
     <message>
         <source>New message</source>
         <translation>Ný skilaboð</translation>
+    </message>
+    <message>
+        <source>You already have a chat with this person. Your message is in the input line.</source>
+        <translation>Þú ert nú þegar með spjall við þessa manneskju. Skilaboðin þín eru í innsláttarreitnum.</translation>
+    </message>
+    <message>
+        <source>The server did not take the message with the invitation. It is in the input line.</source>
+        <translation>Þjónninn tók ekki við skilaboðunum með boðinu. Þau eru í innsláttarreitnum.</translation>
+    </message>
+    <message>
+        <source>The server has not confirmed the invitation yet.</source>
+        <translation>Þjónninn hefur ekki enn staðfest boðið.</translation>
     </message>
 </context>
 </TS>

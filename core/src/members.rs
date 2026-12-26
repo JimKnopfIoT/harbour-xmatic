@@ -10,6 +10,11 @@ use matrix_sdk::ruma::{Int, RoomId, UserId};
 use matrix_sdk::{Client, Room, RoomMemberships};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
+use std::time::Duration;
+
+/// Up to here the whole list costs no more than a page of messages.
+const SMALL_ROOM: u64 = 500;
+const REFRESH_LIMIT: Duration = Duration::from_secs(15);
 
 /// The room, or the reason there is none.
 fn known_room(client: &Client, room_id: &str) -> Result<Room, String> {
@@ -40,13 +45,36 @@ fn power(level: UserPowerLevel) -> i64 {
     }
 }
 
+/// Members the store has not heard of, or still holds. Asked anew each time in a
+/// small room, in a large one where the count disagrees; without an answer the
+/// stored list stands.
+async fn refresh(room: &Room) {
+    let counted = room.joined_members_count() + room.invited_members_count();
+    let stored = room
+        .members_no_sync(RoomMemberships::ACTIVE)
+        .await
+        .map_or(0, |members| members.len() as u64);
+    if counted <= SMALL_ROOM || counted != stored {
+        room.mark_members_missing();
+    }
+    // Its own task: a late answer still reaches the store.
+    let asked = room.clone();
+    let asking = tokio::spawn(async move { asked.sync_members().await });
+    match tokio::time::timeout(REFRESH_LIMIT, asking).await {
+        Ok(Ok(Ok(()))) => {}
+        Ok(Ok(Err(error))) => tracing::warn!("members: stored list shown: {}", scrub_ids(&error.to_string())),
+        _ => tracing::warn!("members: stored list shown, no answer in time"),
+    }
+}
+
 /// Fetches a room's active members (joined and invited), most powerful first
 /// and then by name, as rows shaped for the member model.
 pub async fn load(client: &Client, room_id: &str) -> Result<Vec<Value>, String> {
     let room = known_room(client, room_id)?;
 
+    refresh(&room).await;
     let members = room
-        .members(RoomMemberships::ACTIVE)
+        .members_no_sync(RoomMemberships::ACTIVE)
         .await
         .map_err(|error| format!("members unavailable: {}", scrub_ids(&error.to_string())))?;
 
@@ -235,7 +263,9 @@ pub async fn remove(client: &Client, room_id: &str, user_id: &str) -> Result<(),
     let user = UserId::parse(user_id).map_err(|_| "not a user identifier".to_owned())?;
     room.kick_user(&user, None)
         .await
-        .map_err(|error| format!("could not remove the member: {}", scrub_ids(&error.to_string())))
+        .map_err(|error| format!("could not remove the member: {}", scrub_ids(&error.to_string())))?;
+    room.mark_members_missing();
+    Ok(())
 }
 
 fn parsed_user(user_id: &str) -> Result<&UserId, String> {

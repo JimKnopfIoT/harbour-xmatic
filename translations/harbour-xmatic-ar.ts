@@ -177,6 +177,21 @@
     </message>
 </context>
 <context>
+    <name>AddressDialog</name>
+    <message>
+        <source>Is this the right address?</source>
+        <translation>هل هذا هو العنوان الصحيح؟</translation>
+    </message>
+    <message>
+        <source>There is no account %1, but one that is spelled differently. Nothing has been sent yet.</source>
+        <translation>لا يوجد حساب باسم %1، لكن يوجد حساب بكتابة مختلفة. لم يُرسل شيء بعد.</translation>
+    </message>
+    <message>
+        <source>These accounts exist</source>
+        <translation>هذه الحسابات موجودة</translation>
+    </message>
+</context>
+<context>
     <name>AppearancePage</name>
     <message>
         <source>Reset to defaults</source>
@@ -1453,6 +1468,60 @@
     </message>
 </context>
 <context>
+    <name>InvitationBlock</name>
+    <message>
+        <source>Invited by</source>
+        <translation>دعاه</translation>
+    </message>
+    <message>
+        <source>Address copied</source>
+        <translation>نُسخ العنوان</translation>
+    </message>
+    <message>
+        <source>Anyone can choose any display name. Only the address shows who it is.</source>
+        <translation>يمكن لأي شخص اختيار أي اسم معروض. العنوان وحده يبيّن من هو.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>الرسالة المرفقة بالدعوة</translation>
+    </message>
+    <message>
+        <source>Shared rooms</source>
+        <translation>الغرف المشتركة</translation>
+    </message>
+    <message>
+        <source>No rooms in common</source>
+        <translation>لا توجد غرف مشتركة</translation>
+    </message>
+    <message>
+        <source>No rooms in common are known</source>
+        <translation>لا توجد غرف مشتركة معروفة</translation>
+    </message>
+</context>
+<context>
+    <name>Invitations</name>
+    <message>
+        <source>This is not a valid address. It looks like @name:server.</source>
+        <translation>هذا العنوان غير صالح. يبدو هكذا: ‎@name:server.</translation>
+    </message>
+    <message>
+        <source>The server refused the invitation. You may not be allowed to invite here, or the person is already in the room or banned from it.</source>
+        <translation>رفض الخادم الدعوة. ربما لا يُسمح لك بالدعوة هنا، أو أن الشخص موجود في الغرفة أو محظور منها.</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>الرسالة المرفقة بالدعوة طويلة جدًا.</translation>
+    </message>
+    <message>
+        <source>The invitation could not be sent. Try again later.</source>
+        <translation>تعذّر إرسال الدعوة. حاول مرة أخرى لاحقًا.</translation>
+    </message>
+    <message>
+        <source>The server did not answer. Check whether the invitation arrived before you try again.</source>
+        <translation>لم يستجب الخادم. تحقق من وصول الدعوة قبل أن تحاول مرة أخرى.</translation>
+    </message>
+</context>
+<context>
     <name>InviteBlock</name>
     <message>
         <source>Your homeserver does not support blocking invitations.</source>
@@ -1461,6 +1530,17 @@
     <message>
         <source>The setting could not be changed.</source>
         <translation>تعذّر تغيير الإعداد.</translation>
+    </message>
+</context>
+<context>
+    <name>InvitePersonDialog</name>
+    <message>
+        <source>Invite</source>
+        <translation>دعوة</translation>
+    </message>
+    <message>
+        <source>Start a new chat instead</source>
+        <translation>بدء محادثة جديدة بدلًا من ذلك</translation>
     </message>
 </context>
 <context>
@@ -2407,6 +2487,22 @@
     <message>
         <source>The other side receives an invitation and the chat appears in your list right away. Messages are encrypted from the start.</source>
         <translation>يتلقى الطرف الآخر دعوة وتظهر المحادثة في قائمتك فورًا. الرسائل مُعمّاة منذ البداية.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>الرسالة المرفقة بالدعوة</translation>
+    </message>
+    <message>
+        <source>Message with the invitation (optional)</source>
+        <translation>رسالة مرفقة بالدعوة (اختياري)</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>الرسالة المرفقة بالدعوة طويلة جدًا.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>الرسالة المرفقة بالدعوة غير مشفّرة. يمكن للخوادم المعنية قراءتها.</translation>
     </message>
 </context>
 <context>
@@ -3635,6 +3731,10 @@
     <message>
         <source>Not sent - open the room to decide</source>
         <translation>لم يُرسل – افتح الغرفة لتقرّر</translation>
+    </message>
+    <message>
+        <source>Invitation from %1</source>
+        <translation>دعوة من %1</translation>
     </message>
 </context>
 <context>
@@ -5156,6 +5256,64 @@
     </message>
 </context>
 <context>
+    <name>SlashCommands</name>
+    <message>
+        <source>Still waiting for the last command</source>
+        <translation>ما زال الأمر الأخير قيد التنفيذ</translation>
+    </message>
+    <message>
+        <source>Write what you are doing after /me</source>
+        <translation>اكتب ما تفعله بعد ‎/me</translation>
+    </message>
+    <message>
+        <source>It goes like this: %1</source>
+        <translation>الصيغة هي: %1</translation>
+    </message>
+    <message>
+        <source>Send this as a message?</source>
+        <translation>هل تريد إرسال هذا كرسالة؟</translation>
+    </message>
+    <message>
+        <source>xmatic does not know the command %1. Everyone in the room would read this text.</source>
+        <translation>لا يعرف xmatic الأمر %1. سيقرأ كل من في الغرفة هذا النص.</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>إرسال</translation>
+    </message>
+    <message>
+        <source>This is a direct chat. The person joins your conversation.</source>
+        <translation>هذه محادثة مباشرة. سينضم الشخص إلى محادثتكما.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>الرسالة المرفقة بالدعوة غير مشفّرة. يمكن للخوادم المعنية قراءتها.</translation>
+    </message>
+    <message>
+        <source>Opening the room…</source>
+        <translation>جارٍ فتح الغرفة…</translation>
+    </message>
+    <message>
+        <source>You are in this room already</source>
+        <translation>أنت في هذه الغرفة بالفعل</translation>
+    </message>
+    <message>
+        <source>Invitation sent to %1</source>
+        <translation>أُرسلت الدعوة إلى %1</translation>
+    </message>
+</context>
+<context>
+    <name>SlashPicker</name>
+    <message>
+        <source>what you are doing</source>
+        <translation>ما الذي تفعله</translation>
+    </message>
+    <message>
+        <source>@name:server and a message</source>
+        <translation>‎@name:server ورسالة</translation>
+    </message>
+</context>
+<context>
     <name>SpaceColourPage</name>
     <message>
         <source>Colour</source>
@@ -5730,6 +5888,18 @@
             <numerusform>%n رسالة جديدة</numerusform>
             <numerusform>%n رسالة جديدة</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>You already have a chat with this person. Your message is in the input line.</source>
+        <translation>لديك محادثة مع هذا الشخص بالفعل. رسالتك موجودة في حقل الكتابة.</translation>
+    </message>
+    <message>
+        <source>The server did not take the message with the invitation. It is in the input line.</source>
+        <translation>لم يقبل الخادم الرسالة المرفقة بالدعوة. تجدها في حقل الكتابة.</translation>
+    </message>
+    <message>
+        <source>The server has not confirmed the invitation yet.</source>
+        <translation>لم يؤكد الخادم الدعوة بعد.</translation>
     </message>
 </context>
 </TS>

@@ -174,6 +174,21 @@
     </message>
 </context>
 <context>
+    <name>AddressDialog</name>
+    <message>
+        <source>Is this the right address?</source>
+        <translation>Este aceasta adresa corectă?</translation>
+    </message>
+    <message>
+        <source>There is no account %1, but one that is spelled differently. Nothing has been sent yet.</source>
+        <translation>Contul %1 nu există, dar există unul scris altfel. Încă nu s-a trimis nimic.</translation>
+    </message>
+    <message>
+        <source>These accounts exist</source>
+        <translation>Aceste conturi există</translation>
+    </message>
+</context>
+<context>
     <name>AppearancePage</name>
     <message>
         <source>Reset to defaults</source>
@@ -1447,6 +1462,60 @@
     </message>
 </context>
 <context>
+    <name>InvitationBlock</name>
+    <message>
+        <source>Invited by</source>
+        <translation>Invitat de</translation>
+    </message>
+    <message>
+        <source>Address copied</source>
+        <translation>Adresă copiată</translation>
+    </message>
+    <message>
+        <source>Anyone can choose any display name. Only the address shows who it is.</source>
+        <translation>Oricine poate alege orice nume afișat. Doar adresa arată cine este.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Mesajul invitației</translation>
+    </message>
+    <message>
+        <source>Shared rooms</source>
+        <translation>Camere comune</translation>
+    </message>
+    <message>
+        <source>No rooms in common</source>
+        <translation>Nicio cameră comună</translation>
+    </message>
+    <message>
+        <source>No rooms in common are known</source>
+        <translation>Nicio cameră comună cunoscută</translation>
+    </message>
+</context>
+<context>
+    <name>Invitations</name>
+    <message>
+        <source>This is not a valid address. It looks like @name:server.</source>
+        <translation>Aceasta nu este o adresă validă. Arată așa: @name:server.</translation>
+    </message>
+    <message>
+        <source>The server refused the invitation. You may not be allowed to invite here, or the person is already in the room or banned from it.</source>
+        <translation>Serverul a refuzat invitația. Poate nu ai voie să inviți aici sau persoana este deja în cameră ori are interdicție.</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Mesajul invitației este prea lung.</translation>
+    </message>
+    <message>
+        <source>The invitation could not be sent. Try again later.</source>
+        <translation>Invitația nu a putut fi trimisă. Încearcă din nou mai târziu.</translation>
+    </message>
+    <message>
+        <source>The server did not answer. Check whether the invitation arrived before you try again.</source>
+        <translation>Serverul nu a răspuns. Verifică dacă invitația a ajuns înainte să încerci din nou.</translation>
+    </message>
+</context>
+<context>
     <name>InviteBlock</name>
     <message>
         <source>Your homeserver does not support blocking invitations.</source>
@@ -1455,6 +1524,17 @@
     <message>
         <source>The setting could not be changed.</source>
         <translation>Setarea nu a putut fi schimbată.</translation>
+    </message>
+</context>
+<context>
+    <name>InvitePersonDialog</name>
+    <message>
+        <source>Invite</source>
+        <translation>Invită</translation>
+    </message>
+    <message>
+        <source>Start a new chat instead</source>
+        <translation>Începe în schimb o conversație nouă</translation>
     </message>
 </context>
 <context>
@@ -2392,6 +2472,22 @@
     <message>
         <source>The other side receives an invitation and the chat appears in your list right away. Messages are encrypted from the start.</source>
         <translation>Cealaltă parte primește o invitație, iar conversația apare imediat în lista ta. Mesajele sunt criptate de la început.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Mesajul invitației</translation>
+    </message>
+    <message>
+        <source>Message with the invitation (optional)</source>
+        <translation>Mesaj cu invitația (opțional)</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Mesajul invitației este prea lung.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Mesajul unei invitații nu este criptat. Serverele implicate îl pot citi.</translation>
     </message>
 </context>
 <context>
@@ -3617,6 +3713,10 @@
     <message>
         <source>Not sent - open the room to decide</source>
         <translation>Netrimis – deschide camera ca să decizi</translation>
+    </message>
+    <message>
+        <source>Invitation from %1</source>
+        <translation>Invitație de la %1</translation>
     </message>
 </context>
 <context>
@@ -5120,6 +5220,64 @@
     </message>
 </context>
 <context>
+    <name>SlashCommands</name>
+    <message>
+        <source>Still waiting for the last command</source>
+        <translation>Ultima comandă este încă în curs</translation>
+    </message>
+    <message>
+        <source>Write what you are doing after /me</source>
+        <translation>Scrie după /me ce faci</translation>
+    </message>
+    <message>
+        <source>It goes like this: %1</source>
+        <translation>Se scrie așa: %1</translation>
+    </message>
+    <message>
+        <source>Send this as a message?</source>
+        <translation>Trimiți asta ca mesaj?</translation>
+    </message>
+    <message>
+        <source>xmatic does not know the command %1. Everyone in the room would read this text.</source>
+        <translation>xmatic nu cunoaște comanda %1. Toți cei din cameră ar citi acest text.</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Trimite</translation>
+    </message>
+    <message>
+        <source>This is a direct chat. The person joins your conversation.</source>
+        <translation>Aceasta este o conversație directă. Persoana intră în conversația voastră.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Mesajul unei invitații nu este criptat. Serverele implicate îl pot citi.</translation>
+    </message>
+    <message>
+        <source>Opening the room…</source>
+        <translation>Se deschide camera…</translation>
+    </message>
+    <message>
+        <source>You are in this room already</source>
+        <translation>Ești deja în această cameră</translation>
+    </message>
+    <message>
+        <source>Invitation sent to %1</source>
+        <translation>Invitație trimisă către %1</translation>
+    </message>
+</context>
+<context>
+    <name>SlashPicker</name>
+    <message>
+        <source>what you are doing</source>
+        <translation>ce faci</translation>
+    </message>
+    <message>
+        <source>@name:server and a message</source>
+        <translation>@name:server și un mesaj</translation>
+    </message>
+</context>
+<context>
     <name>SpaceColourPage</name>
     <message>
         <source>Colour</source>
@@ -5682,6 +5840,18 @@
     <message>
         <source>New message</source>
         <translation>Mesaj nou</translation>
+    </message>
+    <message>
+        <source>You already have a chat with this person. Your message is in the input line.</source>
+        <translation>Ai deja o conversație cu această persoană. Mesajul tău este în câmpul de scriere.</translation>
+    </message>
+    <message>
+        <source>The server did not take the message with the invitation. It is in the input line.</source>
+        <translation>Serverul nu a acceptat mesajul cu invitația. Este în câmpul de scriere.</translation>
+    </message>
+    <message>
+        <source>The server has not confirmed the invitation yet.</source>
+        <translation>Serverul nu a confirmat încă invitația.</translation>
     </message>
 </context>
 </TS>

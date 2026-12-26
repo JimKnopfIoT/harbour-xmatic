@@ -174,6 +174,21 @@
     </message>
 </context>
 <context>
+    <name>AddressDialog</name>
+    <message>
+        <source>Is this the right address?</source>
+        <translation>Je li ovo ispravna adresa?</translation>
+    </message>
+    <message>
+        <source>There is no account %1, but one that is spelled differently. Nothing has been sent yet.</source>
+        <translation>Račun %1 ne postoji, ali postoji jedan s drukčijim zapisom. Još ništa nije poslano.</translation>
+    </message>
+    <message>
+        <source>These accounts exist</source>
+        <translation>Ovi računi postoje</translation>
+    </message>
+</context>
+<context>
     <name>AppearancePage</name>
     <message>
         <source>Reset to defaults</source>
@@ -1447,6 +1462,60 @@
     </message>
 </context>
 <context>
+    <name>InvitationBlock</name>
+    <message>
+        <source>Invited by</source>
+        <translation>Pozvao</translation>
+    </message>
+    <message>
+        <source>Address copied</source>
+        <translation>Adresa kopirana</translation>
+    </message>
+    <message>
+        <source>Anyone can choose any display name. Only the address shows who it is.</source>
+        <translation>Svatko može odabrati bilo koje prikazano ime. Samo adresa pokazuje tko je to.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Poruka uz pozivnicu</translation>
+    </message>
+    <message>
+        <source>Shared rooms</source>
+        <translation>Zajedničke sobe</translation>
+    </message>
+    <message>
+        <source>No rooms in common</source>
+        <translation>Nema zajedničkih soba</translation>
+    </message>
+    <message>
+        <source>No rooms in common are known</source>
+        <translation>Nema poznatih zajedničkih soba</translation>
+    </message>
+</context>
+<context>
+    <name>Invitations</name>
+    <message>
+        <source>This is not a valid address. It looks like @name:server.</source>
+        <translation>Ovo nije valjana adresa. Izgleda ovako: @name:server.</translation>
+    </message>
+    <message>
+        <source>The server refused the invitation. You may not be allowed to invite here, or the person is already in the room or banned from it.</source>
+        <translation>Poslužitelj je odbio pozivnicu. Možda ovdje ne smiješ pozivati ili je osoba već u sobi ili joj je pristup zabranjen.</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Poruka uz pozivnicu je preduga.</translation>
+    </message>
+    <message>
+        <source>The invitation could not be sent. Try again later.</source>
+        <translation>Pozivnicu nije bilo moguće poslati. Pokušaj ponovno kasnije.</translation>
+    </message>
+    <message>
+        <source>The server did not answer. Check whether the invitation arrived before you try again.</source>
+        <translation>Poslužitelj nije odgovorio. Provjeri je li pozivnica stigla prije nego što pokušaš ponovno.</translation>
+    </message>
+</context>
+<context>
     <name>InviteBlock</name>
     <message>
         <source>Your homeserver does not support blocking invitations.</source>
@@ -1455,6 +1524,17 @@
     <message>
         <source>The setting could not be changed.</source>
         <translation>Postavku nije bilo moguće promijeniti.</translation>
+    </message>
+</context>
+<context>
+    <name>InvitePersonDialog</name>
+    <message>
+        <source>Invite</source>
+        <translation>Pozovi</translation>
+    </message>
+    <message>
+        <source>Start a new chat instead</source>
+        <translation>Umjesto toga započni novi razgovor</translation>
     </message>
 </context>
 <context>
@@ -2392,6 +2472,22 @@
     <message>
         <source>The other side receives an invitation and the chat appears in your list right away. Messages are encrypted from the start.</source>
         <translation>Druga strana dobiva pozivnicu, a razgovor se odmah pojavljuje na tvom popisu. Poruke su šifrirane od početka.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Poruka uz pozivnicu</translation>
+    </message>
+    <message>
+        <source>Message with the invitation (optional)</source>
+        <translation>Poruka uz pozivnicu (neobavezno)</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Poruka uz pozivnicu je preduga.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Poruka uz pozivnicu nije šifrirana. Uključeni poslužitelji mogu je pročitati.</translation>
     </message>
 </context>
 <context>
@@ -3617,6 +3713,10 @@
     <message>
         <source>Not sent - open the room to decide</source>
         <translation>Nije poslano – otvori sobu da odlučiš</translation>
+    </message>
+    <message>
+        <source>Invitation from %1</source>
+        <translation>Pozivnica od %1</translation>
     </message>
 </context>
 <context>
@@ -5120,6 +5220,64 @@
     </message>
 </context>
 <context>
+    <name>SlashCommands</name>
+    <message>
+        <source>Still waiting for the last command</source>
+        <translation>Zadnja naredba još traje</translation>
+    </message>
+    <message>
+        <source>Write what you are doing after /me</source>
+        <translation>Iza /me napiši što radiš</translation>
+    </message>
+    <message>
+        <source>It goes like this: %1</source>
+        <translation>Piše se ovako: %1</translation>
+    </message>
+    <message>
+        <source>Send this as a message?</source>
+        <translation>Poslati ovo kao poruku?</translation>
+    </message>
+    <message>
+        <source>xmatic does not know the command %1. Everyone in the room would read this text.</source>
+        <translation>xmatic ne poznaje naredbu %1. Svi u sobi pročitali bi ovaj tekst.</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Pošalji</translation>
+    </message>
+    <message>
+        <source>This is a direct chat. The person joins your conversation.</source>
+        <translation>Ovo je izravni razgovor. Osoba će se pridružiti vašem razgovoru.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Poruka uz pozivnicu nije šifrirana. Uključeni poslužitelji mogu je pročitati.</translation>
+    </message>
+    <message>
+        <source>Opening the room…</source>
+        <translation>Otvaranje sobe…</translation>
+    </message>
+    <message>
+        <source>You are in this room already</source>
+        <translation>Već si u ovoj sobi</translation>
+    </message>
+    <message>
+        <source>Invitation sent to %1</source>
+        <translation>Pozivnica poslana: %1</translation>
+    </message>
+</context>
+<context>
+    <name>SlashPicker</name>
+    <message>
+        <source>what you are doing</source>
+        <translation>što radiš</translation>
+    </message>
+    <message>
+        <source>@name:server and a message</source>
+        <translation>@name:server i poruka</translation>
+    </message>
+</context>
+<context>
     <name>SpaceColourPage</name>
     <message>
         <source>Colour</source>
@@ -5682,6 +5840,18 @@
     <message>
         <source>New message</source>
         <translation>Nova poruka</translation>
+    </message>
+    <message>
+        <source>You already have a chat with this person. Your message is in the input line.</source>
+        <translation>Već imaš razgovor s ovom osobom. Tvoja je poruka u polju za unos.</translation>
+    </message>
+    <message>
+        <source>The server did not take the message with the invitation. It is in the input line.</source>
+        <translation>Poslužitelj nije prihvatio poruku uz pozivnicu. Nalazi se u polju za unos.</translation>
+    </message>
+    <message>
+        <source>The server has not confirmed the invitation yet.</source>
+        <translation>Poslužitelj još nije potvrdio pozivnicu.</translation>
     </message>
 </context>
 </TS>

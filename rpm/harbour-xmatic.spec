@@ -4,8 +4,8 @@
 Name:       harbour-xmatic
 Summary:    Matrix client for Sailfish OS
 # The release this tree is heading for; mb2 appends +main.<date> to dev builds.
-Version:    0.50.1
-Release:    1
+Version:    0.51.0
+Release:    5
 License:    AGPLv3 and LGPLv2+ and ASL 2.0 and MIT and MPLv2.0 and BSD and ISC and zlib and Unicode and Boost and CC0 and CDLA-Permissive and Unlicense
 URL:        https://github.com/JimKnopfIoT/harbour-xmatic
 Source0:    %{name}-%{version}.tar.bz2
@@ -153,6 +153,23 @@ P=$(pidof pulseaudio 2>/dev/null) && kill $P >/dev/null 2>&1 || :
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Sat Dec 26 2026 harbour-xmatic contributors 0.51.0-5
+- The list of banned people is asked of the server each time it opens; the
+  member list no longer misses recent changes.
+- A failed join names its reason again instead of the general sentence.
+- An invitation to an address nobody has asks first and offers the spellings
+  that exist.
+- A new chat can carry a message with its invitation; it is not encrypted, and
+  the dialog says so.
+- Actions (/me) are drawn as such, "* Name text", instead of like any message.
+- Commands in the message line: /me for an action, /invite with an optional
+  message, /join to open a room or join it. Typing / offers them. Commands of
+  other clients are asked about before they are posted as text.
+- An invitation shows who sent it: the full address, the message that came with
+  it, and the rooms you share. The chat list names the address too.
+- The lock appears in the header as soon as an invitation is accepted, not only
+  when the room is opened again.
+
 * Fri Dec 25 2026 harbour-xmatic contributors 0.50.1-1
 - A join that fails says so, with the reason, wherever it was started. It no
   longer takes up to a quarter of an hour to give up, and a server that has not

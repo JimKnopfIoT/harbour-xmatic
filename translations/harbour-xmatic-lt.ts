@@ -174,6 +174,21 @@
     </message>
 </context>
 <context>
+    <name>AddressDialog</name>
+    <message>
+        <source>Is this the right address?</source>
+        <translation>Ar tai teisingas adresas?</translation>
+    </message>
+    <message>
+        <source>There is no account %1, but one that is spelled differently. Nothing has been sent yet.</source>
+        <translation>Paskyros %1 nėra, bet yra kitaip užrašyta paskyra. Dar niekas neišsiųsta.</translation>
+    </message>
+    <message>
+        <source>These accounts exist</source>
+        <translation>Šios paskyros yra</translation>
+    </message>
+</context>
+<context>
     <name>AppearancePage</name>
     <message>
         <source>Reset to defaults</source>
@@ -1447,6 +1462,60 @@
     </message>
 </context>
 <context>
+    <name>InvitationBlock</name>
+    <message>
+        <source>Invited by</source>
+        <translation>Pakvietė</translation>
+    </message>
+    <message>
+        <source>Address copied</source>
+        <translation>Adresas nukopijuotas</translation>
+    </message>
+    <message>
+        <source>Anyone can choose any display name. Only the address shows who it is.</source>
+        <translation>Kiekvienas gali pasirinkti bet kokį rodomą vardą. Tik adresas parodo, kas tai yra.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Žinutė su pakvietimu</translation>
+    </message>
+    <message>
+        <source>Shared rooms</source>
+        <translation>Bendri kambariai</translation>
+    </message>
+    <message>
+        <source>No rooms in common</source>
+        <translation>Bendrų kambarių nėra</translation>
+    </message>
+    <message>
+        <source>No rooms in common are known</source>
+        <translation>Bendrų kambarių nežinoma</translation>
+    </message>
+</context>
+<context>
+    <name>Invitations</name>
+    <message>
+        <source>This is not a valid address. It looks like @name:server.</source>
+        <translation>Tai nėra tinkamas adresas. Jis atrodo taip: @name:server.</translation>
+    </message>
+    <message>
+        <source>The server refused the invitation. You may not be allowed to invite here, or the person is already in the room or banned from it.</source>
+        <translation>Serveris atmetė pakvietimą. Galbūt čia negali kviesti, arba žmogus jau yra kambaryje ar jam uždrausta į jį patekti.</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Žinutė su pakvietimu per ilga.</translation>
+    </message>
+    <message>
+        <source>The invitation could not be sent. Try again later.</source>
+        <translation>Pakvietimo išsiųsti nepavyko. Bandyk vėliau dar kartą.</translation>
+    </message>
+    <message>
+        <source>The server did not answer. Check whether the invitation arrived before you try again.</source>
+        <translation>Serveris neatsakė. Prieš bandydamas dar kartą patikrink, ar kvietimas atėjo.</translation>
+    </message>
+</context>
+<context>
     <name>InviteBlock</name>
     <message>
         <source>Your homeserver does not support blocking invitations.</source>
@@ -1455,6 +1524,17 @@
     <message>
         <source>The setting could not be changed.</source>
         <translation>Nustatymo pakeisti nepavyko.</translation>
+    </message>
+</context>
+<context>
+    <name>InvitePersonDialog</name>
+    <message>
+        <source>Invite</source>
+        <translation>Pakviesti</translation>
+    </message>
+    <message>
+        <source>Start a new chat instead</source>
+        <translation>Verčiau pradėti naują pokalbį</translation>
     </message>
 </context>
 <context>
@@ -2392,6 +2472,22 @@
     <message>
         <source>The other side receives an invitation and the chat appears in your list right away. Messages are encrypted from the start.</source>
         <translation>Kita pusė gauna pakvietimą, o pokalbis iš karto atsiranda tavo sąraše. Žinutės šifruojamos nuo pat pradžios.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Žinutė su pakvietimu</translation>
+    </message>
+    <message>
+        <source>Message with the invitation (optional)</source>
+        <translation>Žinutė prie kvietimo (neprivaloma)</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Žinutė su pakvietimu per ilga.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Žinutė su pakvietimu nėra užšifruota. Susiję serveriai gali ją perskaityti.</translation>
     </message>
 </context>
 <context>
@@ -3617,6 +3713,10 @@
     <message>
         <source>Not sent - open the room to decide</source>
         <translation>Neišsiųsta – atidaryk kambarį ir nuspręsk</translation>
+    </message>
+    <message>
+        <source>Invitation from %1</source>
+        <translation>Pakvietimas nuo %1</translation>
     </message>
 </context>
 <context>
@@ -5120,6 +5220,64 @@
     </message>
 </context>
 <context>
+    <name>SlashCommands</name>
+    <message>
+        <source>Still waiting for the last command</source>
+        <translation>Paskutinė komanda dar vykdoma</translation>
+    </message>
+    <message>
+        <source>Write what you are doing after /me</source>
+        <translation>Po /me parašyk, ką darai</translation>
+    </message>
+    <message>
+        <source>It goes like this: %1</source>
+        <translation>Rašoma taip: %1</translation>
+    </message>
+    <message>
+        <source>Send this as a message?</source>
+        <translation>Siųsti tai kaip žinutę?</translation>
+    </message>
+    <message>
+        <source>xmatic does not know the command %1. Everyone in the room would read this text.</source>
+        <translation>xmatic nežino komandos %1. Šį tekstą perskaitytų visi kambaryje.</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Siųsti</translation>
+    </message>
+    <message>
+        <source>This is a direct chat. The person joins your conversation.</source>
+        <translation>Tai tiesioginis pokalbis. Žmogus prisijungs prie jūsų pokalbio.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Žinutė su pakvietimu nėra užšifruota. Susiję serveriai gali ją perskaityti.</translation>
+    </message>
+    <message>
+        <source>Opening the room…</source>
+        <translation>Atidaromas kambarys…</translation>
+    </message>
+    <message>
+        <source>You are in this room already</source>
+        <translation>Tu jau esi šiame kambaryje</translation>
+    </message>
+    <message>
+        <source>Invitation sent to %1</source>
+        <translation>Pakvietimas išsiųstas: %1</translation>
+    </message>
+</context>
+<context>
+    <name>SlashPicker</name>
+    <message>
+        <source>what you are doing</source>
+        <translation>ką darai</translation>
+    </message>
+    <message>
+        <source>@name:server and a message</source>
+        <translation>@name:server ir žinutė</translation>
+    </message>
+</context>
+<context>
     <name>SpaceColourPage</name>
     <message>
         <source>Colour</source>
@@ -5682,6 +5840,18 @@
     <message>
         <source>New message</source>
         <translation>Nauja žinutė</translation>
+    </message>
+    <message>
+        <source>You already have a chat with this person. Your message is in the input line.</source>
+        <translation>Su šiuo žmogumi jau turi pokalbį. Tavo žinutė yra įvesties lauke.</translation>
+    </message>
+    <message>
+        <source>The server did not take the message with the invitation. It is in the input line.</source>
+        <translation>Serveris nepriėmė žinutės prie kvietimo. Ji yra įvesties lauke.</translation>
+    </message>
+    <message>
+        <source>The server has not confirmed the invitation yet.</source>
+        <translation>Serveris dar nepatvirtino kvietimo.</translation>
     </message>
 </context>
 </TS>

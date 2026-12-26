@@ -173,6 +173,21 @@
     </message>
 </context>
 <context>
+    <name>AddressDialog</name>
+    <message>
+        <source>Is this the right address?</source>
+        <translation>Er dette riktig adresse?</translation>
+    </message>
+    <message>
+        <source>There is no account %1, but one that is spelled differently. Nothing has been sent yet.</source>
+        <translation>Kontoen %1 finnes ikke, men det finnes en med en annen skrivemåte. Ingenting er sendt ennå.</translation>
+    </message>
+    <message>
+        <source>These accounts exist</source>
+        <translation>Disse kontoene finnes</translation>
+    </message>
+</context>
+<context>
     <name>AppearancePage</name>
     <message>
         <source>Reset to defaults</source>
@@ -1445,6 +1460,60 @@
     </message>
 </context>
 <context>
+    <name>InvitationBlock</name>
+    <message>
+        <source>Invited by</source>
+        <translation>Invitert av</translation>
+    </message>
+    <message>
+        <source>Address copied</source>
+        <translation>Adressen er kopiert</translation>
+    </message>
+    <message>
+        <source>Anyone can choose any display name. Only the address shows who it is.</source>
+        <translation>Hvem som helst kan velge hvilket som helst visningsnavn. Bare adressen viser hvem det er.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Melding med invitasjonen</translation>
+    </message>
+    <message>
+        <source>Shared rooms</source>
+        <translation>Felles rom</translation>
+    </message>
+    <message>
+        <source>No rooms in common</source>
+        <translation>Ingen felles rom</translation>
+    </message>
+    <message>
+        <source>No rooms in common are known</source>
+        <translation>Ingen kjente felles rom</translation>
+    </message>
+</context>
+<context>
+    <name>Invitations</name>
+    <message>
+        <source>This is not a valid address. It looks like @name:server.</source>
+        <translation>Dette er ikke en gyldig adresse. Den ser slik ut: @name:server.</translation>
+    </message>
+    <message>
+        <source>The server refused the invitation. You may not be allowed to invite here, or the person is already in the room or banned from it.</source>
+        <translation>Serveren avviste invitasjonen. Kanskje du ikke kan invitere her, eller personen er allerede i rommet eller utestengt fra det.</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Meldingen med invitasjonen er for lang.</translation>
+    </message>
+    <message>
+        <source>The invitation could not be sent. Try again later.</source>
+        <translation>Invitasjonen kunne ikke sendes. Prøv igjen senere.</translation>
+    </message>
+    <message>
+        <source>The server did not answer. Check whether the invitation arrived before you try again.</source>
+        <translation>Serveren svarte ikke. Sjekk om invitasjonen har kommet fram før du prøver igjen.</translation>
+    </message>
+</context>
+<context>
     <name>InviteBlock</name>
     <message>
         <source>Your homeserver does not support blocking invitations.</source>
@@ -1453,6 +1522,17 @@
     <message>
         <source>The setting could not be changed.</source>
         <translation>Innstillingen kunne ikke endres.</translation>
+    </message>
+</context>
+<context>
+    <name>InvitePersonDialog</name>
+    <message>
+        <source>Invite</source>
+        <translation>Inviter</translation>
+    </message>
+    <message>
+        <source>Start a new chat instead</source>
+        <translation>Start en ny chat i stedet</translation>
     </message>
 </context>
 <context>
@@ -2387,6 +2467,22 @@
     <message>
         <source>The other side receives an invitation and the chat appears in your list right away. Messages are encrypted from the start.</source>
         <translation>Motparten mottar en invitasjon, og samtalen vises i listen din med en gang. Meldingene er kryptert fra starten.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Melding med invitasjonen</translation>
+    </message>
+    <message>
+        <source>Message with the invitation (optional)</source>
+        <translation>Melding med invitasjonen (valgfritt)</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Meldingen med invitasjonen er for lang.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Meldingen med en invitasjon er ikke kryptert. Serverne som er involvert, kan lese den.</translation>
     </message>
 </context>
 <context>
@@ -3611,6 +3707,10 @@
     <message>
         <source>Not sent - open the room to decide</source>
         <translation>Ikke sendt – åpne rommet for å bestemme</translation>
+    </message>
+    <message>
+        <source>Invitation from %1</source>
+        <translation>Invitasjon fra %1</translation>
     </message>
 </context>
 <context>
@@ -5108,6 +5208,64 @@
     </message>
 </context>
 <context>
+    <name>SlashCommands</name>
+    <message>
+        <source>Still waiting for the last command</source>
+        <translation>Den forrige kommandoen pågår fortsatt</translation>
+    </message>
+    <message>
+        <source>Write what you are doing after /me</source>
+        <translation>Skriv etter /me hva du gjør</translation>
+    </message>
+    <message>
+        <source>It goes like this: %1</source>
+        <translation>Det skrives slik: %1</translation>
+    </message>
+    <message>
+        <source>Send this as a message?</source>
+        <translation>Sende dette som en melding?</translation>
+    </message>
+    <message>
+        <source>xmatic does not know the command %1. Everyone in the room would read this text.</source>
+        <translation>xmatic kjenner ikke kommandoen %1. Alle i rommet ville lest denne teksten.</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Send</translation>
+    </message>
+    <message>
+        <source>This is a direct chat. The person joins your conversation.</source>
+        <translation>Dette er en direktechat. Personen blir med i samtalen deres.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Meldingen med en invitasjon er ikke kryptert. Serverne som er involvert, kan lese den.</translation>
+    </message>
+    <message>
+        <source>Opening the room…</source>
+        <translation>Åpner rommet …</translation>
+    </message>
+    <message>
+        <source>You are in this room already</source>
+        <translation>Du er allerede i dette rommet</translation>
+    </message>
+    <message>
+        <source>Invitation sent to %1</source>
+        <translation>Invitasjon sendt til %1</translation>
+    </message>
+</context>
+<context>
+    <name>SlashPicker</name>
+    <message>
+        <source>what you are doing</source>
+        <translation>hva du gjør</translation>
+    </message>
+    <message>
+        <source>@name:server and a message</source>
+        <translation>@name:server og en melding</translation>
+    </message>
+</context>
+<context>
     <name>SpaceColourPage</name>
     <message>
         <source>Colour</source>
@@ -5666,6 +5824,18 @@
     <message>
         <source>New message</source>
         <translation>Ny melding</translation>
+    </message>
+    <message>
+        <source>You already have a chat with this person. Your message is in the input line.</source>
+        <translation>Du har allerede en chat med denne personen. Meldingen din står i skrivefeltet.</translation>
+    </message>
+    <message>
+        <source>The server did not take the message with the invitation. It is in the input line.</source>
+        <translation>Serveren godtok ikke meldingen med invitasjonen. Den står i skrivefeltet.</translation>
+    </message>
+    <message>
+        <source>The server has not confirmed the invitation yet.</source>
+        <translation>Serveren har ikke bekreftet invitasjonen ennå.</translation>
     </message>
 </context>
 </TS>

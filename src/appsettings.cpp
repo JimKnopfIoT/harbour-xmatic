@@ -288,6 +288,22 @@ void AppSettings::setVoiceTranscripts(bool enabled)
     emit voiceTranscriptsChanged();
 }
 
+bool AppSettings::inviteTextNoted() const
+{
+    QSettings settings(appSettingsPath(), QSettings::IniFormat);
+    return settings.value(QStringLiteral("ui/inviteTextNoted"), false).toBool();
+}
+
+void AppSettings::setInviteTextNoted(bool noted)
+{
+    if (noted == inviteTextNoted()) {
+        return;
+    }
+    QSettings settings(writablePath(), QSettings::IniFormat);
+    store(settings, QStringLiteral("ui/inviteTextNoted"), noted, "the invitation notice");
+    emit inviteTextNotedChanged();
+}
+
 bool AppSettings::hideKeyboardOnSend() const
 {
     QSettings settings(appSettingsPath(), QSettings::IniFormat);

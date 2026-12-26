@@ -92,6 +92,8 @@ repository.
   moved by long-press, either list as the start page
 * Members: list per room, profile with the encryption identity, moderation
   where the power levels allow it, account-wide ignore list
+* Commands in the message line: `/me`, `/invite` with an optional message and
+  `/join`; an invitation shows the sender's address and the rooms you share
 * Threads: answer in one, or start one from any message; replies stay in the
   room's timeline as well
 * Pinned messages, own display name and avatar, profile pictures

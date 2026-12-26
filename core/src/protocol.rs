@@ -320,6 +320,9 @@ pub enum Command {
     TimelineSend {
         id: u64,
         body: String,
+        /// An action ("/me"); so for the reply and the thread.
+        #[serde(default)]
+        emote: bool,
         #[serde(default)]
         mentions: Vec<String>,
     },
@@ -343,6 +346,8 @@ pub enum Command {
     #[serde(rename = "timeline.reply")]
     TimelineReply {
         id: u64,
+        #[serde(default)]
+        emote: bool,
         #[serde(rename = "eventId")]
         event_id: String,
         body: String,
@@ -798,6 +803,34 @@ pub enum Command {
         reason: String,
     },
 
+    /// Who sent an invitation, from local state; see core/src/invitation.rs.
+    #[serde(rename = "invitation.details")]
+    InvitationDetails {
+        id: u64,
+        #[serde(rename = "roomId")]
+        room_id: String,
+    },
+
+    /// The rooms shared with whoever sent it, asked of the own homeserver.
+    #[serde(rename = "invitation.sharedRooms")]
+    InvitationSharedRooms {
+        id: u64,
+        #[serde(rename = "roomId")]
+        room_id: String,
+    },
+
+    /// Invites with a message; the reply error is an exact code.
+    #[serde(rename = "invitation.send")]
+    InvitationSend {
+        id: u64,
+        #[serde(rename = "roomId")]
+        room_id: String,
+        #[serde(rename = "userId")]
+        user_id: String,
+        #[serde(default)]
+        reason: String,
+    },
+
     /// Whether the server blocks all invitations; see core/src/inviteblock.rs.
     #[serde(rename = "invites.blockGet")]
     InvitesBlockGet { id: u64 },
@@ -990,11 +1023,18 @@ pub enum Command {
         id: u64,
         #[serde(rename = "userId")]
         user_id: String,
+        /// A message beside the invitation, in the clear; errors are codes then.
+        #[serde(default)]
+        reason: String,
     },
 
     /// Join a room by its address, for example `#room:server`.
     #[serde(rename = "room.joinByAlias")]
     RoomJoinByAlias { id: u64, alias: String },
+
+    /// The room at an address or link: joined first where it is not.
+    #[serde(rename = "room.open")]
+    RoomOpen { id: u64, address: String },
 
     /// Accept an invitation or join a known room.
     #[serde(rename = "room.join")]
@@ -1581,6 +1621,8 @@ pub enum Command {
     #[serde(rename = "thread.send")]
     ThreadSend {
         id: u64,
+        #[serde(default)]
+        emote: bool,
         body: String,
         #[serde(default)]
         mentions: Vec<String>,
@@ -1744,6 +1786,10 @@ impl Command {
             | Command::ReportInvite { id, .. }
             | Command::ReportEvent { id, .. }
             | Command::ReportUser { id, .. }
+            | Command::InvitationDetails { id, .. }
+            | Command::InvitationSharedRooms { id, .. }
+            | Command::InvitationSend { id, .. }
+            | Command::RoomOpen { id, .. }
             | Command::InvitesBlockGet { id }
             | Command::InvitesBlockSet { id, .. }
             | Command::ServersBlockedGet { id }

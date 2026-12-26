@@ -525,6 +525,15 @@ fn summarize(item: &RoomListItem, sink: &Arc<Sink>) -> Value {
             RoomState::Knocked => "knocked",
             RoomState::Banned => "banned",
         },
+        // Whoever sent the invitation: a display name proves nothing.
+        "inviter": match item.latest_event() {
+            LatestEventValue::RemoteInvite { inviter: Some(inviter), .. }
+                if item.state() == RoomState::Invited =>
+            {
+                Some(crate::text::strip_bidi(inviter.as_str()))
+            }
+            _ => None,
+        },
         "avatar": room_avatar(item),
         "timestamp": item
             .latest_event_timestamp()

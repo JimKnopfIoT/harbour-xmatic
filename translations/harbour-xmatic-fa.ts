@@ -172,6 +172,21 @@
     </message>
 </context>
 <context>
+    <name>AddressDialog</name>
+    <message>
+        <source>Is this the right address?</source>
+        <translation>آیا این نشانی درست است؟</translation>
+    </message>
+    <message>
+        <source>There is no account %1, but one that is spelled differently. Nothing has been sent yet.</source>
+        <translation>حساب %1 وجود ندارد، اما حسابی با نگارش دیگری هست. هنوز چیزی فرستاده نشده است.</translation>
+    </message>
+    <message>
+        <source>These accounts exist</source>
+        <translation>این حساب‌ها وجود دارند</translation>
+    </message>
+</context>
+<context>
     <name>AppearancePage</name>
     <message>
         <source>Reset to defaults</source>
@@ -1443,6 +1458,60 @@
     </message>
 </context>
 <context>
+    <name>InvitationBlock</name>
+    <message>
+        <source>Invited by</source>
+        <translation>دعوت‌کننده</translation>
+    </message>
+    <message>
+        <source>Address copied</source>
+        <translation>نشانی رونوشت شد</translation>
+    </message>
+    <message>
+        <source>Anyone can choose any display name. Only the address shows who it is.</source>
+        <translation>هر کسی می‌تواند هر نام نمایشی‌ای انتخاب کند. فقط نشانی نشان می‌دهد که او کیست.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>پیام همراه دعوت</translation>
+    </message>
+    <message>
+        <source>Shared rooms</source>
+        <translation>اتاق‌های مشترک</translation>
+    </message>
+    <message>
+        <source>No rooms in common</source>
+        <translation>هیچ اتاق مشترکی نیست</translation>
+    </message>
+    <message>
+        <source>No rooms in common are known</source>
+        <translation>هیچ اتاق مشترکی شناخته نشده است</translation>
+    </message>
+</context>
+<context>
+    <name>Invitations</name>
+    <message>
+        <source>This is not a valid address. It looks like @name:server.</source>
+        <translation>این نشانی معتبر نیست. شکل آن این است: ‎@name:server.</translation>
+    </message>
+    <message>
+        <source>The server refused the invitation. You may not be allowed to invite here, or the person is already in the room or banned from it.</source>
+        <translation>سرور دعوت را رد کرد. شاید اجازهٔ دعوت در اینجا را نداری، یا آن فرد از پیش در اتاق است یا از آن محروم شده است.</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>پیام همراه دعوت بیش از حد طولانی است.</translation>
+    </message>
+    <message>
+        <source>The invitation could not be sent. Try again later.</source>
+        <translation>دعوت فرستاده نشد. بعداً دوباره امتحان کن.</translation>
+    </message>
+    <message>
+        <source>The server did not answer. Check whether the invitation arrived before you try again.</source>
+        <translation>سرور پاسخ نداد. پیش از تلاش دوباره بررسی کن که دعوت رسیده است یا نه.</translation>
+    </message>
+</context>
+<context>
     <name>InviteBlock</name>
     <message>
         <source>Your homeserver does not support blocking invitations.</source>
@@ -1451,6 +1520,17 @@
     <message>
         <source>The setting could not be changed.</source>
         <translation>تغییر تنظیم ممکن نشد.</translation>
+    </message>
+</context>
+<context>
+    <name>InvitePersonDialog</name>
+    <message>
+        <source>Invite</source>
+        <translation>دعوت</translation>
+    </message>
+    <message>
+        <source>Start a new chat instead</source>
+        <translation>به‌جای آن گفتگوی تازه‌ای شروع کن</translation>
     </message>
 </context>
 <context>
@@ -2382,6 +2462,22 @@
     <message>
         <source>The other side receives an invitation and the chat appears in your list right away. Messages are encrypted from the start.</source>
         <translation>طرف مقابل دعوتی می‌گیرد و گفت‌وگو بی‌درنگ در فهرست تو پدیدار می‌شود. پیام‌ها از همان آغاز رمزگذاری‌شده‌اند.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>پیام همراه دعوت</translation>
+    </message>
+    <message>
+        <source>Message with the invitation (optional)</source>
+        <translation>پیام همراه دعوت (اختیاری)</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>پیام همراه دعوت بیش از حد طولانی است.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>پیام همراه دعوت رمزنگاری نشده است. سرورهای درگیر می‌توانند آن را بخوانند.</translation>
     </message>
 </context>
 <context>
@@ -3605,6 +3701,10 @@
     <message>
         <source>Not sent - open the room to decide</source>
         <translation>فرستاده نشد – اتاق را باز کن تا تصمیم بگیری</translation>
+    </message>
+    <message>
+        <source>Invitation from %1</source>
+        <translation>دعوت از طرف %1</translation>
     </message>
 </context>
 <context>
@@ -5096,6 +5196,64 @@
     </message>
 </context>
 <context>
+    <name>SlashCommands</name>
+    <message>
+        <source>Still waiting for the last command</source>
+        <translation>دستور قبلی هنوز در حال اجراست</translation>
+    </message>
+    <message>
+        <source>Write what you are doing after /me</source>
+        <translation>پس از ‎/me بنویس چه می‌کنی</translation>
+    </message>
+    <message>
+        <source>It goes like this: %1</source>
+        <translation>این‌طور نوشته می‌شود: %1</translation>
+    </message>
+    <message>
+        <source>Send this as a message?</source>
+        <translation>به‌عنوان پیام فرستاده شود؟</translation>
+    </message>
+    <message>
+        <source>xmatic does not know the command %1. Everyone in the room would read this text.</source>
+        <translation>‏xmatic دستور %1 را نمی‌شناسد. همهٔ افراد اتاق این متن را می‌خوانند.</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>ارسال</translation>
+    </message>
+    <message>
+        <source>This is a direct chat. The person joins your conversation.</source>
+        <translation>این یک گفتگوی مستقیم است. آن فرد به گفتگوی شما می‌پیوندد.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>پیام همراه دعوت رمزنگاری نشده است. سرورهای درگیر می‌توانند آن را بخوانند.</translation>
+    </message>
+    <message>
+        <source>Opening the room…</source>
+        <translation>در حال باز کردن اتاق…</translation>
+    </message>
+    <message>
+        <source>You are in this room already</source>
+        <translation>از پیش در این اتاق هستی</translation>
+    </message>
+    <message>
+        <source>Invitation sent to %1</source>
+        <translation>دعوت برای %1 فرستاده شد</translation>
+    </message>
+</context>
+<context>
+    <name>SlashPicker</name>
+    <message>
+        <source>what you are doing</source>
+        <translation>چه می‌کنی</translation>
+    </message>
+    <message>
+        <source>@name:server and a message</source>
+        <translation>‎@name:server و یک پیام</translation>
+    </message>
+</context>
+<context>
     <name>SpaceColourPage</name>
     <message>
         <source>Colour</source>
@@ -5650,6 +5808,18 @@
         <translation>
             <numerusform>%n پیام تازه</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>You already have a chat with this person. Your message is in the input line.</source>
+        <translation>از قبل با این شخص گفتگو داری. پیامت در کادر نوشتن است.</translation>
+    </message>
+    <message>
+        <source>The server did not take the message with the invitation. It is in the input line.</source>
+        <translation>سرور پیام همراه دعوت را نپذیرفت. پیام در کادر نوشتن است.</translation>
+    </message>
+    <message>
+        <source>The server has not confirmed the invitation yet.</source>
+        <translation>سرور هنوز دعوت را تأیید نکرده است.</translation>
     </message>
 </context>
 </TS>

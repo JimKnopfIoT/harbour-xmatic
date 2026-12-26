@@ -174,6 +174,21 @@
     </message>
 </context>
 <context>
+    <name>AddressDialog</name>
+    <message>
+        <source>Is this the right address?</source>
+        <translation>Vai šī ir pareizā adrese?</translation>
+    </message>
+    <message>
+        <source>There is no account %1, but one that is spelled differently. Nothing has been sent yet.</source>
+        <translation>Konta %1 nav, bet ir konts ar citādu rakstību. Vēl nekas nav nosūtīts.</translation>
+    </message>
+    <message>
+        <source>These accounts exist</source>
+        <translation>Šie konti pastāv</translation>
+    </message>
+</context>
+<context>
     <name>AppearancePage</name>
     <message>
         <source>Reset to defaults</source>
@@ -1447,6 +1462,60 @@
     </message>
 </context>
 <context>
+    <name>InvitationBlock</name>
+    <message>
+        <source>Invited by</source>
+        <translation>Ielūdza</translation>
+    </message>
+    <message>
+        <source>Address copied</source>
+        <translation>Adrese nokopēta</translation>
+    </message>
+    <message>
+        <source>Anyone can choose any display name. Only the address shows who it is.</source>
+        <translation>Ikviens var izvēlēties jebkādu parādāmo vārdu. Tikai adrese parāda, kas tas ir.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Ziņa ar ielūgumu</translation>
+    </message>
+    <message>
+        <source>Shared rooms</source>
+        <translation>Kopīgas istabas</translation>
+    </message>
+    <message>
+        <source>No rooms in common</source>
+        <translation>Nav kopīgu istabu</translation>
+    </message>
+    <message>
+        <source>No rooms in common are known</source>
+        <translation>Nav zināmu kopīgu istabu</translation>
+    </message>
+</context>
+<context>
+    <name>Invitations</name>
+    <message>
+        <source>This is not a valid address. It looks like @name:server.</source>
+        <translation>Šī nav derīga adrese. Tā izskatās šādi: @name:server.</translation>
+    </message>
+    <message>
+        <source>The server refused the invitation. You may not be allowed to invite here, or the person is already in the room or banned from it.</source>
+        <translation>Serveris noraidīja ielūgumu. Iespējams, tu šeit nedrīksti ielūgt, vai arī cilvēks jau ir istabā vai viņam tā ir liegta.</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Ziņa ar ielūgumu ir pārāk gara.</translation>
+    </message>
+    <message>
+        <source>The invitation could not be sent. Try again later.</source>
+        <translation>Ielūgumu neizdevās nosūtīt. Mēģini vēlāk vēlreiz.</translation>
+    </message>
+    <message>
+        <source>The server did not answer. Check whether the invitation arrived before you try again.</source>
+        <translation>Serveris neatbildēja. Pirms mēģini vēlreiz, pārbaudi, vai uzaicinājums ir pienācis.</translation>
+    </message>
+</context>
+<context>
     <name>InviteBlock</name>
     <message>
         <source>Your homeserver does not support blocking invitations.</source>
@@ -1455,6 +1524,17 @@
     <message>
         <source>The setting could not be changed.</source>
         <translation>Iestatījumu neizdevās mainīt.</translation>
+    </message>
+</context>
+<context>
+    <name>InvitePersonDialog</name>
+    <message>
+        <source>Invite</source>
+        <translation>Ielūgt</translation>
+    </message>
+    <message>
+        <source>Start a new chat instead</source>
+        <translation>Tā vietā sākt jaunu tērzēšanu</translation>
     </message>
 </context>
 <context>
@@ -2392,6 +2472,22 @@
     <message>
         <source>The other side receives an invitation and the chat appears in your list right away. Messages are encrypted from the start.</source>
         <translation>Otra puse saņem ielūgumu, un saruna uzreiz parādās tavā sarakstā. Ziņas ir šifrētas no paša sākuma.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Ziņa ar ielūgumu</translation>
+    </message>
+    <message>
+        <source>Message with the invitation (optional)</source>
+        <translation>Ziņa pie uzaicinājuma (neobligāti)</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Ziņa ar ielūgumu ir pārāk gara.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Ziņa ar ielūgumu nav šifrēta. Iesaistītie serveri to var izlasīt.</translation>
     </message>
 </context>
 <context>
@@ -3617,6 +3713,10 @@
     <message>
         <source>Not sent - open the room to decide</source>
         <translation>Nav nosūtīts – atver istabu, lai izlemtu</translation>
+    </message>
+    <message>
+        <source>Invitation from %1</source>
+        <translation>Ielūgums no %1</translation>
     </message>
 </context>
 <context>
@@ -5120,6 +5220,64 @@
     </message>
 </context>
 <context>
+    <name>SlashCommands</name>
+    <message>
+        <source>Still waiting for the last command</source>
+        <translation>Iepriekšējā komanda vēl tiek izpildīta</translation>
+    </message>
+    <message>
+        <source>Write what you are doing after /me</source>
+        <translation>Aiz /me uzraksti, ko tu dari</translation>
+    </message>
+    <message>
+        <source>It goes like this: %1</source>
+        <translation>To raksta šādi: %1</translation>
+    </message>
+    <message>
+        <source>Send this as a message?</source>
+        <translation>Vai nosūtīt to kā ziņu?</translation>
+    </message>
+    <message>
+        <source>xmatic does not know the command %1. Everyone in the room would read this text.</source>
+        <translation>xmatic nepazīst komandu %1. Šo tekstu izlasītu visi istabā.</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Sūtīt</translation>
+    </message>
+    <message>
+        <source>This is a direct chat. The person joins your conversation.</source>
+        <translation>Šī ir tiešā sarakste. Cilvēks pievienosies jūsu sarunai.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Ziņa ar ielūgumu nav šifrēta. Iesaistītie serveri to var izlasīt.</translation>
+    </message>
+    <message>
+        <source>Opening the room…</source>
+        <translation>Atver istabu…</translation>
+    </message>
+    <message>
+        <source>You are in this room already</source>
+        <translation>Tu jau esi šajā istabā</translation>
+    </message>
+    <message>
+        <source>Invitation sent to %1</source>
+        <translation>Ielūgums nosūtīts: %1</translation>
+    </message>
+</context>
+<context>
+    <name>SlashPicker</name>
+    <message>
+        <source>what you are doing</source>
+        <translation>ko tu dari</translation>
+    </message>
+    <message>
+        <source>@name:server and a message</source>
+        <translation>@name:server un ziņa</translation>
+    </message>
+</context>
+<context>
     <name>SpaceColourPage</name>
     <message>
         <source>Colour</source>
@@ -5682,6 +5840,18 @@
     <message>
         <source>New message</source>
         <translation>Jauna ziņa</translation>
+    </message>
+    <message>
+        <source>You already have a chat with this person. Your message is in the input line.</source>
+        <translation>Tev jau ir tērzēšana ar šo cilvēku. Tava ziņa ir ievades laukā.</translation>
+    </message>
+    <message>
+        <source>The server did not take the message with the invitation. It is in the input line.</source>
+        <translation>Serveris nepieņēma uzaicinājumam pievienoto ziņu. Tā ir ievades laukā.</translation>
+    </message>
+    <message>
+        <source>The server has not confirmed the invitation yet.</source>
+        <translation>Serveris vēl nav apstiprinājis uzaicinājumu.</translation>
     </message>
 </context>
 </TS>

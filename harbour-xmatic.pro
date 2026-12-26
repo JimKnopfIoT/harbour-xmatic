@@ -73,6 +73,7 @@ SOURCES += \
     src/roomadminactions.cpp \
     src/reportactions.cpp \
     src/joinactions.cpp \
+    src/invitations.cpp \
     src/inviteblock.cpp \
     src/serverblock.cpp \
     src/identityresetactions.cpp \
@@ -128,6 +129,7 @@ HEADERS += \
     src/roomadminactions.h \
     src/reportactions.h \
     src/joinactions.h \
+    src/invitations.h \
     src/inviteblock.h \
     src/serverblock.h \
     src/identityresetactions.h \

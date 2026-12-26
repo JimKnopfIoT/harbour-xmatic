@@ -425,6 +425,7 @@ pub(super) async fn send_thread_message(
     body: String,
     mentions: Vec<String>,
     thread_root: String,
+    emote: bool,
 ) {
     if body.trim().is_empty() {
         state.sink.emit(reply_error(id, "nothing to send"));
@@ -433,7 +434,7 @@ pub(super) async fn send_thread_message(
 
     let outcome = match state.named_thread(&thread_root).await {
         Ok(handle) => {
-            let content = mention_content(state, handle.room_id(), body, &mentions).await;
+            let content = mention_content(state, handle.room_id(), body, &mentions, emote).await;
             handle.send_content(content).await
         }
         Err(message) => Err(message),
@@ -514,7 +515,13 @@ pub(super) async fn resync_timeline(
     }
     state.sink.emit(reply_ok(id, json!({ "resync": meant })));
 }
-pub(super) async fn send_message(state: &Arc<State>, id: u64, body: String, mentions: Vec<String>) {
+pub(super) async fn send_message(
+    state: &Arc<State>,
+    id: u64,
+    body: String,
+    mentions: Vec<String>,
+    emote: bool,
+) {
     if body.trim().is_empty() {
         state.sink.emit(reply_error(id, "nothing to send"));
         return;
@@ -522,7 +529,7 @@ pub(super) async fn send_message(state: &Arc<State>, id: u64, body: String, ment
 
     let outcome = match state.sendable_timeline().await {
         Ok(handle) => {
-            let content = mention_content(state, handle.room_id(), body, &mentions).await;
+            let content = mention_content(state, handle.room_id(), body, &mentions, emote).await;
             handle.send_content(content).await
         }
         Err(message) => Err(message),
@@ -540,6 +547,7 @@ pub(super) async fn reply_message(
     body: String,
     mentions: Vec<String>,
     thread_root: String,
+    emote: bool,
 ) {
     if body.trim().is_empty() {
         state.sink.emit(reply_error(id, "a reply cannot be empty"));
@@ -554,7 +562,7 @@ pub(super) async fn reply_message(
     };
     let outcome = match handle {
         Ok(handle) => {
-            let content = mention_content(state, handle.room_id(), body, &mentions).await;
+            let content = mention_content(state, handle.room_id(), body, &mentions, emote).await;
             handle.reply_content(&event_id, content).await
         }
         Err(message) => Err(message),

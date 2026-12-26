@@ -117,6 +117,7 @@ QHash<int, QByteArray> RoomListModel::roleNames() const
     names.insert(MarkedUnreadRole, "markedUnread");
     // Unread, but nothing in it is counted: marked like a room marked by hand.
     names.insert(UncountedRole, "uncounted");
+    names.insert(InviterRole, "inviter");
     return names;
 }
 

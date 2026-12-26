@@ -173,6 +173,21 @@
     </message>
 </context>
 <context>
+    <name>AddressDialog</name>
+    <message>
+        <source>Is this the right address?</source>
+        <translation>Είναι αυτή η σωστή διεύθυνση;</translation>
+    </message>
+    <message>
+        <source>There is no account %1, but one that is spelled differently. Nothing has been sent yet.</source>
+        <translation>Δεν υπάρχει λογαριασμός %1, αλλά υπάρχει ένας με διαφορετική γραφή. Δεν έχει σταλεί τίποτα ακόμη.</translation>
+    </message>
+    <message>
+        <source>These accounts exist</source>
+        <translation>Αυτοί οι λογαριασμοί υπάρχουν</translation>
+    </message>
+</context>
+<context>
     <name>AppearancePage</name>
     <message>
         <source>Reset to defaults</source>
@@ -1445,6 +1460,60 @@
     </message>
 </context>
 <context>
+    <name>InvitationBlock</name>
+    <message>
+        <source>Invited by</source>
+        <translation>Προσκλήθηκε από</translation>
+    </message>
+    <message>
+        <source>Address copied</source>
+        <translation>Η διεύθυνση αντιγράφηκε</translation>
+    </message>
+    <message>
+        <source>Anyone can choose any display name. Only the address shows who it is.</source>
+        <translation>Ο καθένας μπορεί να επιλέξει όποιο εμφανιζόμενο όνομα θέλει. Μόνο η διεύθυνση δείχνει ποιος είναι.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Μήνυμα με την πρόσκληση</translation>
+    </message>
+    <message>
+        <source>Shared rooms</source>
+        <translation>Κοινά δωμάτια</translation>
+    </message>
+    <message>
+        <source>No rooms in common</source>
+        <translation>Κανένα κοινό δωμάτιο</translation>
+    </message>
+    <message>
+        <source>No rooms in common are known</source>
+        <translation>Δεν είναι γνωστό κανένα κοινό δωμάτιο</translation>
+    </message>
+</context>
+<context>
+    <name>Invitations</name>
+    <message>
+        <source>This is not a valid address. It looks like @name:server.</source>
+        <translation>Αυτή δεν είναι έγκυρη διεύθυνση. Μοιάζει με @name:server.</translation>
+    </message>
+    <message>
+        <source>The server refused the invitation. You may not be allowed to invite here, or the person is already in the room or banned from it.</source>
+        <translation>Ο διακομιστής απέρριψε την πρόσκληση. Ίσως δεν επιτρέπεται να προσκαλείς εδώ ή το άτομο είναι ήδη στο δωμάτιο ή αποκλεισμένο από αυτό.</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Το μήνυμα με την πρόσκληση είναι πολύ μεγάλο.</translation>
+    </message>
+    <message>
+        <source>The invitation could not be sent. Try again later.</source>
+        <translation>Δεν ήταν δυνατή η αποστολή της πρόσκλησης. Δοκίμασε ξανά αργότερα.</translation>
+    </message>
+    <message>
+        <source>The server did not answer. Check whether the invitation arrived before you try again.</source>
+        <translation>Ο διακομιστής δεν απάντησε. Έλεγξε αν έφτασε η πρόσκληση πριν προσπαθήσεις ξανά.</translation>
+    </message>
+</context>
+<context>
     <name>InviteBlock</name>
     <message>
         <source>Your homeserver does not support blocking invitations.</source>
@@ -1453,6 +1522,17 @@
     <message>
         <source>The setting could not be changed.</source>
         <translation>Δεν ήταν δυνατό να αλλάξει η ρύθμιση.</translation>
+    </message>
+</context>
+<context>
+    <name>InvitePersonDialog</name>
+    <message>
+        <source>Invite</source>
+        <translation>Πρόσκληση</translation>
+    </message>
+    <message>
+        <source>Start a new chat instead</source>
+        <translation>Έναρξη νέας συνομιλίας αντί γι&apos; αυτό</translation>
     </message>
 </context>
 <context>
@@ -2387,6 +2467,22 @@
     <message>
         <source>The other side receives an invitation and the chat appears in your list right away. Messages are encrypted from the start.</source>
         <translation>Η άλλη πλευρά λαμβάνει πρόσκληση και η συνομιλία εμφανίζεται αμέσως στη λίστα σου. Τα μηνύματα είναι κρυπτογραφημένα από την αρχή.</translation>
+    </message>
+    <message>
+        <source>Message with the invitation</source>
+        <translation>Μήνυμα με την πρόσκληση</translation>
+    </message>
+    <message>
+        <source>Message with the invitation (optional)</source>
+        <translation>Μήνυμα με την πρόσκληση (προαιρετικό)</translation>
+    </message>
+    <message>
+        <source>The message with the invitation is too long.</source>
+        <translation>Το μήνυμα με την πρόσκληση είναι πολύ μεγάλο.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Το μήνυμα με την πρόσκληση δεν είναι κρυπτογραφημένο. Οι εμπλεκόμενοι διακομιστές μπορούν να το διαβάσουν.</translation>
     </message>
 </context>
 <context>
@@ -3611,6 +3707,10 @@
     <message>
         <source>Not sent - open the room to decide</source>
         <translation>Δεν στάλθηκε – άνοιξε το δωμάτιο για να αποφασίσεις</translation>
+    </message>
+    <message>
+        <source>Invitation from %1</source>
+        <translation>Πρόσκληση από %1</translation>
     </message>
 </context>
 <context>
@@ -5108,6 +5208,64 @@
     </message>
 </context>
 <context>
+    <name>SlashCommands</name>
+    <message>
+        <source>Still waiting for the last command</source>
+        <translation>Η τελευταία εντολή εκτελείται ακόμη</translation>
+    </message>
+    <message>
+        <source>Write what you are doing after /me</source>
+        <translation>Γράψε μετά το /me τι κάνεις</translation>
+    </message>
+    <message>
+        <source>It goes like this: %1</source>
+        <translation>Γράφεται έτσι: %1</translation>
+    </message>
+    <message>
+        <source>Send this as a message?</source>
+        <translation>Να σταλεί ως μήνυμα;</translation>
+    </message>
+    <message>
+        <source>xmatic does not know the command %1. Everyone in the room would read this text.</source>
+        <translation>Το xmatic δεν γνωρίζει την εντολή %1. Όλοι στο δωμάτιο θα διάβαζαν αυτό το κείμενο.</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Αποστολή</translation>
+    </message>
+    <message>
+        <source>This is a direct chat. The person joins your conversation.</source>
+        <translation>Αυτή είναι άμεση συνομιλία. Το άτομο θα μπει στη συζήτησή σας.</translation>
+    </message>
+    <message>
+        <source>The message with an invitation is not encrypted. The servers involved can read it.</source>
+        <translation>Το μήνυμα με την πρόσκληση δεν είναι κρυπτογραφημένο. Οι εμπλεκόμενοι διακομιστές μπορούν να το διαβάσουν.</translation>
+    </message>
+    <message>
+        <source>Opening the room…</source>
+        <translation>Άνοιγμα του δωματίου…</translation>
+    </message>
+    <message>
+        <source>You are in this room already</source>
+        <translation>Είσαι ήδη σε αυτό το δωμάτιο</translation>
+    </message>
+    <message>
+        <source>Invitation sent to %1</source>
+        <translation>Η πρόσκληση στάλθηκε: %1</translation>
+    </message>
+</context>
+<context>
+    <name>SlashPicker</name>
+    <message>
+        <source>what you are doing</source>
+        <translation>τι κάνεις</translation>
+    </message>
+    <message>
+        <source>@name:server and a message</source>
+        <translation>@name:server και ένα μήνυμα</translation>
+    </message>
+</context>
+<context>
     <name>SpaceColourPage</name>
     <message>
         <source>Colour</source>
@@ -5666,6 +5824,18 @@
     <message>
         <source>New message</source>
         <translation>Νέο μήνυμα</translation>
+    </message>
+    <message>
+        <source>You already have a chat with this person. Your message is in the input line.</source>
+        <translation>Έχεις ήδη συνομιλία με αυτό το άτομο. Το μήνυμά σου βρίσκεται στο πεδίο εισαγωγής.</translation>
+    </message>
+    <message>
+        <source>The server did not take the message with the invitation. It is in the input line.</source>
+        <translation>Ο διακομιστής δεν δέχτηκε το μήνυμα με την πρόσκληση. Βρίσκεται στο πεδίο εισαγωγής.</translation>
+    </message>
+    <message>
+        <source>The server has not confirmed the invitation yet.</source>
+        <translation>Ο διακομιστής δεν έχει επιβεβαιώσει ακόμη την πρόσκληση.</translation>
     </message>
 </context>
 </TS>

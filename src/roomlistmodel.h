@@ -37,6 +37,7 @@ public:
         PreviewTextRole,
         MarkedUnreadRole,
         UncountedRole,
+        InviterRole,
     };
 
     explicit RoomListModel(QObject *parent = nullptr);

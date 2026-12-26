@@ -15,6 +15,7 @@ mod directory;
 mod gate;
 mod identityreset;
 mod inviteblock;
+mod invitation;
 mod leftrooms;
 mod join;
 mod linkpreview;
