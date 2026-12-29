@@ -181,6 +181,15 @@ ApplicationWindow {
         }
     }
 
+    // From the dialog and from `/invite`: the person is invited, something stayed behind.
+    Connections {
+        target: matrix.invitations
+        onIncomplete: Notices.show(note === "noMessage"
+                                   ? qsTr("Invited, but the server did not take the message.")
+                                   : qsTr("Invited, but the keys to the earlier messages could not be handed over."),
+                                   Notice.Long, Notice.Bottom)
+    }
+
     // A report outlives the page it was made on: a declined invitation pops it.
     Connections {
         target: matrix.reports
@@ -569,6 +578,9 @@ ApplicationWindow {
 
         onSessionChanged: {
             app.showPageFor(matrix.sessionState)
+            if (matrix.sessionState === "none") {
+                app.unsentInvitation = null
+            }
             if (matrix.sessionState === "signed-in") {
                 matrix.refreshEncryptionStatus()
                 matrix.refreshStorageStatus()

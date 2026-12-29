@@ -1258,18 +1258,6 @@
         <translation>Is-server tiegħek irid il-password tiegħek għal dan. S&apos;issa xejn ma nbidel.</translation>
     </message>
     <message>
-        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
-        <translation>Is-server ma aċċettax il-password. Il-backup qadim taċ-ċwievet jista&apos; jkun diġà tħassar; erġa&apos; ibda.</translation>
-    </message>
-    <message>
-        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
-        <translation>Ir-reset twaqqaf. Il-backup qadim taċ-ċwievet jista&apos; jkun diġà tħassar; erġa&apos; ibda biex tlestih.</translation>
-    </message>
-    <message>
-        <source>No approval arrived in time. Start again to finish the reset.</source>
-        <translation>L-ebda approvazzjoni ma waslet fil-ħin. Erġa&apos; ibda biex tlesti r-reset.</translation>
-    </message>
-    <message>
         <source>A reset is already running.</source>
         <translation>Reset diġà għaddej.</translation>
     </message>
@@ -1289,6 +1277,18 @@
         <source>The reset failed. Start again to finish it.</source>
         <translation>Ir-reset falla. Erġa&apos; ibda biex tlestih.</translation>
     </message>
+    <message>
+        <source>The server did not accept the password. Nothing has been changed.</source>
+        <translation>Is-server ma aċċettax il-password. Ma nbidel xejn.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. Nothing has been changed.</source>
+        <translation>Ir-reset twaqqaf. Ma nbidel xejn.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Nothing has been changed.</source>
+        <translation>L-ebda approvazzjoni ma waslet fil-ħin. Ma nbidel xejn.</translation>
+    </message>
 </context>
 <context>
     <name>IdentityResetPage</name>
@@ -1303,10 +1303,6 @@
     <message>
         <source>Encryption identity</source>
         <translation>Identità taċ-ċifrar</translation>
-    </message>
-    <message>
-        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
-        <translation>L-ewwel jitħassar il-backup taċ-ċwievet tiegħek. Il-messaġġi li ma tistax taqra issa jibqgħu ma jinqrawx għal dejjem, u kull persuna u kull apparat ikollhom jerġgħu jivverifikawk.</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -1351,6 +1347,14 @@
     <message>
         <source>Set up the key backup</source>
         <translation>Issettja l-backup taċ-ċwievet</translation>
+    </message>
+    <message>
+        <source>This device holds a new identity, but the old key backup could not be removed. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Dan l-apparat għandu identità ġdida, iżda l-backup il-qadim taċ-ċwievet ma setax jitneħħa. Issa ssettja backup ġdid taċ-ċwievet u erġa&apos; vverifika l-apparati l-oħra tiegħek.</translation>
+    </message>
+    <message>
+        <source>Your key backup on the server is deleted. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Il-backup taċ-ċwievet tiegħek fuq is-server jitħassar. Il-messaġġi li ma tistax taqra issa jibqgħu ma jinqrawx għal dejjem, u kull persuna u kull apparat ikollhom jerġgħu jivverifikawk.</translation>
     </message>
 </context>
 <context>
@@ -1552,6 +1556,10 @@
     <message>
         <source>They appear in the member list as invited until they accept.</source>
         <translation>Jidhru fil-lista tal-membri bħala mistiedna sakemm jaċċettaw.</translation>
+    </message>
+    <message>
+        <source>In an encrypted room the person also gets the keys to the earlier messages, unless the room hides its history from new members.</source>
+        <translation>F&apos;kamra kriptata l-persuna tirċievi wkoll iċ-ċwievet tal-messaġġi ta&apos; qabel, sakemm il-kamra ma taħbix l-istorja tagħha mill-membri l-ġodda.</translation>
     </message>
 </context>
 <context>
@@ -5868,6 +5876,14 @@
     <message>
         <source>The server has not confirmed the invitation yet.</source>
         <translation>Is-server għadu ma kkonfermax l-istedina.</translation>
+    </message>
+    <message>
+        <source>Invited, but the server did not take the message.</source>
+        <translation>L-istedina ntbagħtet, iżda s-server ma aċċettax il-messaġġ.</translation>
+    </message>
+    <message>
+        <source>Invited, but the keys to the earlier messages could not be handed over.</source>
+        <translation>L-istedina ntbagħtet, iżda ċ-ċwievet tal-messaġġi ta&apos; qabel ma setgħux jingħataw.</translation>
     </message>
 </context>
 </TS>

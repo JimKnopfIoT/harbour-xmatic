@@ -160,6 +160,8 @@ Item {
     // the row cannot tell "still loading" from "never coming".
     property var failedMedia: ({})
     // Delegates ask again for what they lack.
+    /// The ones asking again cannot help; a tap still may.
+    property var lostMedia: ({})
     signal mediaRetry()
 
     function forgetFailedMedia(key) {
@@ -194,12 +196,44 @@ Item {
             // Reassigned, not mutated in place: a JavaScript object changed
             // through its own reference tells no binding anything.
             actions.failedMedia = marked
+            actions.lostMedia[key] = permanent
+
+            // A tap that waited for this file: say so, and let the next tap ask anew.
+            var awaited = false
+            if (key === actions.pendingPlayKey) {
+                actions.pendingPlayKey = ""
+                actions.playingId = ""
+                awaited = true
+            }
+            if (key === actions.pendingSaveKey) {
+                actions.pendingSaveKey = ""
+                awaited = true
+            }
+            if (key === actions.pendingForwardKey) {
+                actions.pendingForwardKey = ""
+                awaited = true
+            }
+            if (awaited) {
+                actions.page.showNotice(qsTranslate("VideoPage", "This attachment could not be loaded"))
+            }
         }
 
-        // Back online: a failed picture gets a second attempt.
+        // Back online: a failed picture gets a second attempt, a refused one does not.
         onSyncStateChanged: {
-            if (matrix.syncState === "running" && Object.keys(actions.failedMedia).length > 0) {
-                actions.failedMedia = ({})
+            if (matrix.syncState !== "running") {
+                return
+            }
+            var kept = {}
+            var again = false
+            for (var key in actions.failedMedia) {
+                if (actions.lostMedia[key] === true) {
+                    kept[key] = true
+                } else {
+                    again = true
+                }
+            }
+            if (again) {
+                actions.failedMedia = kept
                 actions.mediaRetry()
             }
         }
@@ -212,7 +246,6 @@ Item {
                 actions.pendingPlayKey = ""
                 actions.player.source = "file://" + path
                 actions.play()
-                return
             }
             if (key === actions.pendingForwardKey) {
                 actions.pendingForwardKey = ""
@@ -220,7 +253,6 @@ Item {
                                    path: "file://" + path,
                                    mimeType: actions.pendingForwardMime
                                })
-                return
             }
             if (key !== actions.pendingSaveKey) {
                 return
@@ -232,6 +264,10 @@ Item {
 
     function toggleAudio(itemId, media) {
         if (actions.playingId === itemId) {
+            // Still on its way: the player holds the one before.
+            if (actions.pendingPlayKey === itemId + "/full") {
+                return
+            }
             if (actions.player.playbackState === Audio.PlayingState) {
                 actions.player.pause()
             } else {
@@ -244,10 +280,14 @@ Item {
         var known = matrix.mediaPath(key)
         actions.playingId = itemId
         if (known.length > 0) {
+            actions.pendingPlayKey = ""
             actions.player.source = "file://" + known
             actions.play()
             return
         }
+        // The one before stops, or its end would clear the row that waits.
+        actions.player.stop()
+        actions.player.source = ""
         actions.pendingPlayKey = key
         matrix.requestMedia(key, media.source, false, media.size || 0)
     }
@@ -255,14 +295,16 @@ Item {
     function openVideo(itemId, media) {
         var silent = actions.mutedVideos[itemId] === true
         var key = itemId + "/full"
-        var known = matrix.mediaPath(key)
+        // Asked first: it forgets a file the cache has dropped.
         matrix.requestMedia(key, media.source, false, media.size || 0)
+        var known = matrix.mediaPath(key)
         pageStack.push(Qt.resolvedUrl("VideoPage.qml"), {
                            mediaKey: key,
                            source: known.length > 0 ? "file://" + known : "",
                            fileName: media.filename || "",
                            mimeType: media.mimetype || "",
                            declaredSize: media.size || 0,
+                           request: { source: media.source, size: media.size || 0 },
                            startMuted: silent
                        })
     }
@@ -439,7 +481,8 @@ Item {
         pageStack.push(Qt.resolvedUrl("ImageViewPage.qml"), {
                            mediaKey: key,
                            fileName: media.filename || "",
-                           mimeType: media.mimetype || "image/jpeg"
+                           mimeType: media.mimetype || "image/jpeg",
+                           request: { source: media.source, size: media.size || 0 }
                        })
     }
 }

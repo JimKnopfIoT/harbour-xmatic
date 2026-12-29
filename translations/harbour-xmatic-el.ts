@@ -1254,18 +1254,6 @@
         <translation>Ο διακομιστής σου ζητά τον κωδικό σου για αυτό. Δεν έχει αλλάξει τίποτα ακόμη.</translation>
     </message>
     <message>
-        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
-        <translation>Ο διακομιστής δεν δέχτηκε τον κωδικό. Το παλιό αντίγραφο κλειδιών μπορεί να έχει ήδη διαγραφεί· ξεκίνα από την αρχή.</translation>
-    </message>
-    <message>
-        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
-        <translation>Η επαναφορά διακόπηκε. Το παλιό αντίγραφο κλειδιών μπορεί να έχει ήδη διαγραφεί· ξεκίνα ξανά για να την ολοκληρώσεις.</translation>
-    </message>
-    <message>
-        <source>No approval arrived in time. Start again to finish the reset.</source>
-        <translation>Δεν ήρθε έγκριση εγκαίρως. Ξεκίνα ξανά για να ολοκληρώσεις την επαναφορά.</translation>
-    </message>
-    <message>
         <source>A reset is already running.</source>
         <translation>Μια επαναφορά εκτελείται ήδη.</translation>
     </message>
@@ -1285,6 +1273,18 @@
         <source>The reset failed. Start again to finish it.</source>
         <translation>Η επαναφορά απέτυχε. Ξεκίνα ξανά για να την ολοκληρώσεις.</translation>
     </message>
+    <message>
+        <source>The server did not accept the password. Nothing has been changed.</source>
+        <translation>Ο διακομιστής δεν δέχτηκε τον κωδικό. Δεν έχει αλλάξει τίποτα.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. Nothing has been changed.</source>
+        <translation>Η επαναφορά διακόπηκε. Δεν έχει αλλάξει τίποτα.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Nothing has been changed.</source>
+        <translation>Δεν ήρθε έγκριση εγκαίρως. Δεν έχει αλλάξει τίποτα.</translation>
+    </message>
 </context>
 <context>
     <name>IdentityResetPage</name>
@@ -1299,10 +1299,6 @@
     <message>
         <source>Encryption identity</source>
         <translation>Ταυτότητα κρυπτογράφησης</translation>
-    </message>
-    <message>
-        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
-        <translation>Πρώτα διαγράφεται το αντίγραφο κλειδιών σου. Τα μηνύματα που δεν μπορείς να διαβάσεις τώρα μένουν μη αναγνώσιμα για πάντα, και κάθε άτομο και κάθε συσκευή πρέπει να σε επαληθεύσει ξανά.</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -1347,6 +1343,14 @@
     <message>
         <source>Set up the key backup</source>
         <translation>Ρύθμιση αντιγράφου κλειδιών</translation>
+    </message>
+    <message>
+        <source>This device holds a new identity, but the old key backup could not be removed. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Αυτή η συσκευή έχει νέα ταυτότητα, αλλά το παλιό αντίγραφο κλειδιών δεν μπόρεσε να αφαιρεθεί. Ρύθμισε τώρα νέο αντίγραφο κλειδιών και επαλήθευσε ξανά τις άλλες συσκευές σου.</translation>
+    </message>
+    <message>
+        <source>Your key backup on the server is deleted. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Το αντίγραφο κλειδιών σου στον διακομιστή διαγράφεται. Τα μηνύματα που δεν μπορείς να διαβάσεις τώρα μένουν μη αναγνώσιμα για πάντα, και κάθε άτομο και κάθε συσκευή πρέπει να σε επαληθεύσει ξανά.</translation>
     </message>
 </context>
 <context>
@@ -1548,6 +1552,10 @@
     <message>
         <source>They appear in the member list as invited until they accept.</source>
         <translation>Εμφανίζονται στη λίστα μελών ως προσκεκλημένοι μέχρι να αποδεχτούν.</translation>
+    </message>
+    <message>
+        <source>In an encrypted room the person also gets the keys to the earlier messages, unless the room hides its history from new members.</source>
+        <translation>Σε κρυπτογραφημένο δωμάτιο το άτομο παίρνει και τα κλειδιά για τα προηγούμενα μηνύματα, εκτός αν το δωμάτιο κρύβει το ιστορικό του από τα νέα μέλη.</translation>
     </message>
 </context>
 <context>
@@ -5836,6 +5844,14 @@
     <message>
         <source>The server has not confirmed the invitation yet.</source>
         <translation>Ο διακομιστής δεν έχει επιβεβαιώσει ακόμη την πρόσκληση.</translation>
+    </message>
+    <message>
+        <source>Invited, but the server did not take the message.</source>
+        <translation>Η πρόσκληση στάλθηκε, αλλά ο διακομιστής δεν δέχτηκε το μήνυμα.</translation>
+    </message>
+    <message>
+        <source>Invited, but the keys to the earlier messages could not be handed over.</source>
+        <translation>Η πρόσκληση στάλθηκε, αλλά τα κλειδιά για τα προηγούμενα μηνύματα δεν μπόρεσαν να παραδοθούν.</translation>
     </message>
 </context>
 </TS>

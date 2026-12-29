@@ -73,12 +73,21 @@ bool Invitations::deliver(quint64 id, const QString &command, const QJsonObject 
         const QJsonObject doubt = data.value(QStringLiteral("doubt")).toObject();
         if (doubt.isEmpty()) {
             emit invited(whom.first, whom.second);
+            noteOutcome(data);
         } else {
             emit doubted(whom.first, whom.second,
                          doubt.value(QStringLiteral("suggestions")).toArray().toVariantList());
         }
     }
     return true;
+}
+
+void Invitations::noteOutcome(const QJsonObject &data)
+{
+    const QString note = data.value(QStringLiteral("note")).toString();
+    if (!note.isEmpty()) {
+        emit incomplete(note);
+    }
 }
 
 bool Invitations::deliverError(quint64 id, const QString &command, const QString &error)

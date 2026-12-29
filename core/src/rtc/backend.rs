@@ -1,5 +1,5 @@
 //! The MatrixRTC library's view of the account: sends, room subjects and
-//! to-device messages over SDK 0.20. Sticky events do not exist here.
+//! to-device messages over SDK 0.21. Sticky events do not exist here.
 
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
@@ -558,7 +558,7 @@ impl MatrixBackend for XmBackend {
             .await
             .map_err(|e| backend_error(&e))?;
         Ok(OpenIdToken {
-            access_token: response.access_token,
+            access_token: response.access_token.into(),
             token_type: response.token_type.to_string(),
             matrix_server_name: response.matrix_server_name.to_string(),
             expires_in: response.expires_in.as_secs(),

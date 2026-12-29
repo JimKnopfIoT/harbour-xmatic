@@ -31,6 +31,18 @@ pub(super) async fn scrub_stores(
         .await
         .map_err(|error| format!("the repair did not run: {error}"))?
 }
+/// Before the client opens the store. Nothing here may stop a start.
+pub(super) async fn check_identities(state: &Arc<State>) {
+    let paths = state.paths.clone();
+    let key = state.store_key();
+    let checked = tokio::task::spawn_blocking(move || storehealth::check_identities_once(&paths, key.as_ref())).await;
+    match checked {
+        Ok(Ok(0)) => {}
+        Ok(Ok(count)) => log(state, "warn", format!("{count} unreadable identities put aside, they are fetched anew")),
+        Ok(Err(error)) => log(state, "warn", format!("identities not checked: {}", crate::text::scrub_ids(&error))),
+        Err(_) => log(state, "warn", "identities not checked".to_owned()),
+    }
+}
 /// Drops what the stores can no longer decode and lets the sync go on. Runs
 /// with the client open: the rows it removes are rows nothing could read.
 pub(super) async fn repair_storage(state: &Arc<State>, id: u64) {
@@ -61,11 +73,12 @@ pub(super) async fn repair_storage(state: &Arc<State>, id: u64) {
         state,
         "warn",
         format!(
-            "repair: {} of {} stored rows could not be decoded ({} room(s), {} room key(s), {} of them with no backup) \
+            "repair: {} of {} stored rows could not be decoded ({} room(s), {} identities, {} room key(s), {} of them with no backup) \
              and were put aside into the quarantine",
             report.dropped(),
             report.checked,
             report.rooms,
+            report.identities,
             report.room_keys,
             report.room_keys_unsaved
         ),

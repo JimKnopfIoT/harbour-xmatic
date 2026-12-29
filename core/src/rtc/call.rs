@@ -509,6 +509,8 @@ async fn run_media(engine: Arc<matrix_rtc_call_sdk::CallEngine>, sink: Arc<Sink>
 /// The token service is named by whoever holds the focus, possibly the peer:
 /// https only, no redirects, bounded in time.
 fn token_client() -> Option<reqwest_rtc::Client> {
+    // The address in the answer is that service's word as well; without the rule nothing connects.
+    let _ = matrix_rtc_livekit::session::SFU_ADDRESS_RULE.set(super::public_sfu);
     reqwest_rtc::Client::builder()
         .https_only(true)
         .redirect(reqwest_rtc::redirect::Policy::none())

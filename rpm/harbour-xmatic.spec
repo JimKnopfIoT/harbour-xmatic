@@ -4,8 +4,8 @@
 Name:       harbour-xmatic
 Summary:    Matrix client for Sailfish OS
 # The release this tree is heading for; mb2 appends +main.<date> to dev builds.
-Version:    0.51.0
-Release:    5
+Version:    0.52.0
+Release:    2
 License:    AGPLv3 and LGPLv2+ and ASL 2.0 and MIT and MPLv2.0 and BSD and ISC and zlib and Unicode and Boost and CC0 and CDLA-Permissive and Unlicense
 URL:        https://github.com/JimKnopfIoT/harbour-xmatic
 Source0:    %{name}-%{version}.tar.bz2
@@ -153,6 +153,29 @@ P=$(pidof pulseaudio 2>/dev/null) && kill $P >/dev/null 2>&1 || :
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Tue Dec 29 2026 harbour-xmatic contributors 0.52.0-2
+- Security: matrix-sdk 0.21.0, with the fixes of 0.20.1. A malicious homeserver
+  could interfere with emoji verification and with unlocking by recovery key,
+  read history through a verification request, and have messages sent in the
+  clear in a newly created encrypted room. serde_json and zbus are updated for
+  security fixes of their own.
+- A picture or video that could not be loaded in the full view has a "Try again"
+  button, and is asked for again by itself once the connection is back. A slow
+  download is no longer given up after two minutes while it still moves.
+- Playing, saving or forwarding an attachment that cannot be loaded says so.
+- An invitation into an encrypted room hands over the keys to the earlier
+  messages where the room shows them to new members, now with /invite as well;
+  the dialog says so.
+- The member list cannot show another room's members any more.
+- Resetting the encryption identity: the key backup is deleted only once the new
+  identity stands, and the page says which of the two happened.
+- A stored identity of another person that the updated library cannot read no
+  longer blocks sending; it is put aside.
+- Messages no longer appear twice after the app fell behind a burst of events.
+- Calls: the call library is updated. A media key belongs to the member who sent
+  it, and the call server's address must be public and encrypted.
+- Going back to 0.51 is not supported: it may not read open invitations.
+
 * Sat Dec 26 2026 harbour-xmatic contributors 0.51.0-5
 - The list of banned people is asked of the server each time it opens; the
   member list no longer misses recent changes.

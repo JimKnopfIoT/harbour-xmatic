@@ -12,6 +12,9 @@ Page {
     /// The fetch failed - refused, dropped, given up on. Without it the indicator
     /// turns for the life of the page over something that is not coming.
     property bool mediaFailed: false
+    property bool failedForGood: false
+    /// What `requestMedia` was asked with - source, thumbnail, size, limit - to ask again.
+    property var request: ({})
     property string fileName: ""
     /// The event's own type. Forwarding without it sends the film as a plain file.
     property string mimeType: ""
@@ -33,16 +36,26 @@ Page {
 
     allowedOrientations: Orientation.All
 
+    function retry() {
+        page.mediaFailed = false
+        matrix.requestMedia(page.mediaKey, page.request.source, page.request.thumbnail === true,
+                            page.request.size || 0, page.request.limit || 0)
+    }
+
     Connections {
         target: matrix
         onMediaFailed: {
             if (key === page.mediaKey) {
+                page.failedForGood = permanent
                 page.mediaFailed = true
             }
         }
 
         onMediaReady: {
             if (key === page.mediaKey) {
+                page.mediaFailed = false
+                // Emptied first: the same path again would be no change.
+                page.source = ""
                 page.source = "file://" + path
             }
         }
@@ -81,6 +94,14 @@ Page {
             autoPlay: true
             muted: page.startMuted
             fillMode: VideoOutput.PreserveAspectFit
+
+            // Only where it did not start by itself: a still black page says nothing.
+            Image {
+                anchors.centerIn: parent
+                visible: page.source.length > 0 && !player.autoPlay
+                         && player.playbackState !== MediaPlayer.PlayingState
+                source: "image://theme/icon-l-play?" + Theme.lightPrimaryColor
+            }
 
             MouseArea {
                 anchors.fill: parent
@@ -144,17 +165,16 @@ Page {
         }
     }
 
-    // A state with no action and no explanation is a dead end. The attachment is
-    // still in the room, so trying again is leaving and coming back.
-    Label {
-        anchors.centerIn: parent
-        width: parent.width - 4 * Theme.horizontalPageMargin
-        visible: page.mediaFailed
-        horizontalAlignment: Text.AlignHCenter
-        wrapMode: Text.Wrap
-        color: Theme.secondaryColor
-        textFormat: Text.PlainText
+    AttachmentFailure {
+        failed: page.mediaFailed
         text: qsTr("This attachment could not be loaded")
+        permanent: page.failedForGood
+        inView: page.status === PageStatus.Active && Qt.application.active
+        onRetry: {
+            // Asked for by nobody: the film waits for a tap.
+            player.autoPlay = !byItself
+            page.retry()
+        }
     }
 
     // Sound off without leaving the video. Over the bar rather than at the top

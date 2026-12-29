@@ -1254,18 +1254,6 @@
         <translation>Þjónninn þinn vill fá lykilorðið þitt fyrir þetta. Engu hefur verið breytt enn.</translation>
     </message>
     <message>
-        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
-        <translation>Þjónninn samþykkti ekki lykilorðið. Gamla lyklaafritið gæti þegar verið horfið; byrjaðu upp á nýtt.</translation>
-    </message>
-    <message>
-        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
-        <translation>Endurstillingin var stöðvuð. Gamla lyklaafritið gæti þegar verið horfið; byrjaðu upp á nýtt til að ljúka henni.</translation>
-    </message>
-    <message>
-        <source>No approval arrived in time. Start again to finish the reset.</source>
-        <translation>Ekkert samþykki barst í tæka tíð. Byrjaðu upp á nýtt til að ljúka endurstillingunni.</translation>
-    </message>
-    <message>
         <source>A reset is already running.</source>
         <translation>Endurstilling er þegar í gangi.</translation>
     </message>
@@ -1285,6 +1273,18 @@
         <source>The reset failed. Start again to finish it.</source>
         <translation>Endurstillingin mistókst. Byrjaðu upp á nýtt til að ljúka henni.</translation>
     </message>
+    <message>
+        <source>The server did not accept the password. Nothing has been changed.</source>
+        <translation>Þjónninn samþykkti ekki lykilorðið. Engu var breytt.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. Nothing has been changed.</source>
+        <translation>Endurstillingin var stöðvuð. Engu var breytt.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Nothing has been changed.</source>
+        <translation>Ekkert samþykki barst í tæka tíð. Engu var breytt.</translation>
+    </message>
 </context>
 <context>
     <name>IdentityResetPage</name>
@@ -1299,10 +1299,6 @@
     <message>
         <source>Encryption identity</source>
         <translation>Dulkóðunarauðkenni</translation>
-    </message>
-    <message>
-        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
-        <translation>Lyklaafritinu þínu er eytt fyrst. Skilaboð sem þú getur ekki lesið núna verða ólæsileg að eilífu, og allir og öll tæki þurfa að staðfesta þig aftur.</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -1347,6 +1343,14 @@
     <message>
         <source>Set up the key backup</source>
         <translation>Setja upp lyklaafrit</translation>
+    </message>
+    <message>
+        <source>This device holds a new identity, but the old key backup could not be removed. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Þetta tæki hefur nýtt auðkenni, en ekki tókst að fjarlægja gamla lyklaafritið. Settu upp nýtt lyklaafrit núna og staðfestu hin tækin þín aftur.</translation>
+    </message>
+    <message>
+        <source>Your key backup on the server is deleted. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Lyklaafritinu þínu á þjóninum er eytt. Skilaboð sem þú getur ekki lesið núna verða ólæsileg að eilífu, og allir og öll tæki þurfa að staðfesta þig aftur.</translation>
     </message>
 </context>
 <context>
@@ -1548,6 +1552,10 @@
     <message>
         <source>They appear in the member list as invited until they accept.</source>
         <translation>Þeir standa sem boðnir í meðlimalistanum þar til þeir samþykkja.</translation>
+    </message>
+    <message>
+        <source>In an encrypted room the person also gets the keys to the earlier messages, unless the room hides its history from new members.</source>
+        <translation>Í dulkóðaðri spjallrás fær viðkomandi líka lyklana að fyrri skilaboðum, nema spjallrásin feli ferilinn fyrir nýjum meðlimum.</translation>
     </message>
 </context>
 <context>
@@ -5836,6 +5844,14 @@
     <message>
         <source>The server has not confirmed the invitation yet.</source>
         <translation>Þjónninn hefur ekki enn staðfest boðið.</translation>
+    </message>
+    <message>
+        <source>Invited, but the server did not take the message.</source>
+        <translation>Boðið var sent, en þjónninn tók ekki við skilaboðunum.</translation>
+    </message>
+    <message>
+        <source>Invited, but the keys to the earlier messages could not be handed over.</source>
+        <translation>Boðið var sent, en ekki tókst að afhenda lyklana að fyrri skilaboðum.</translation>
     </message>
 </context>
 </TS>

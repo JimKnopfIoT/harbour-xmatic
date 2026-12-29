@@ -1252,18 +1252,6 @@
         <translation>کارسازت برای این کار گذرواژه‌ات را می‌خواهد. هنوز چیزی تغییر نکرده است.</translation>
     </message>
     <message>
-        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
-        <translation>کارساز گذرواژه را نپذیرفت. پشتیبان کلید قدیمی ممکن است دیگر از میان رفته باشد؛ از نو شروع کن.</translation>
-    </message>
-    <message>
-        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
-        <translation>بازنشانی متوقف شد. پشتیبان کلید قدیمی ممکن است دیگر از میان رفته باشد؛ برای تمام کردن از نو شروع کن.</translation>
-    </message>
-    <message>
-        <source>No approval arrived in time. Start again to finish the reset.</source>
-        <translation>تأییدی به‌موقع نرسید. برای تمام کردن بازنشانی از نو شروع کن.</translation>
-    </message>
-    <message>
         <source>A reset is already running.</source>
         <translation>یک بازنشانی هم‌اکنون در جریان است.</translation>
     </message>
@@ -1283,6 +1271,18 @@
         <source>The reset failed. Start again to finish it.</source>
         <translation>بازنشانی ناموفق بود. برای تمام کردنش از نو شروع کن.</translation>
     </message>
+    <message>
+        <source>The server did not accept the password. Nothing has been changed.</source>
+        <translation>کارساز گذرواژه را نپذیرفت. چیزی تغییر نکرده است.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. Nothing has been changed.</source>
+        <translation>بازنشانی متوقف شد. چیزی تغییر نکرده است.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Nothing has been changed.</source>
+        <translation>تأییدی به‌موقع نرسید. چیزی تغییر نکرده است.</translation>
+    </message>
 </context>
 <context>
     <name>IdentityResetPage</name>
@@ -1297,10 +1297,6 @@
     <message>
         <source>Encryption identity</source>
         <translation>هویت رمزگذاری</translation>
-    </message>
-    <message>
-        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
-        <translation>نخست پشتیبان کلیدت حذف می‌شود. پیام‌هایی که اکنون نمی‌توانی بخوانی برای همیشه ناخوانا می‌مانند، و هر شخص و هر دستگاه باید دوباره تو را تأیید کند.</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -1345,6 +1341,14 @@
     <message>
         <source>Set up the key backup</source>
         <translation>برپاسازی پشتیبان کلید</translation>
+    </message>
+    <message>
+        <source>This device holds a new identity, but the old key backup could not be removed. Set up a new key backup now and verify your other devices again.</source>
+        <translation>این دستگاه هویت تازه‌ای دارد، اما پشتیبان کلید قدیمی حذف نشد. همین حالا پشتیبان کلید تازه‌ای برپا کن و دستگاه‌های دیگرت را دوباره تأیید کن.</translation>
+    </message>
+    <message>
+        <source>Your key backup on the server is deleted. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>پشتیبان کلیدت روی کارساز حذف می‌شود. پیام‌هایی که اکنون نمی‌توانی بخوانی برای همیشه ناخوانا می‌مانند، و هر شخص و هر دستگاه باید دوباره تو را تأیید کند.</translation>
     </message>
 </context>
 <context>
@@ -1546,6 +1550,10 @@
     <message>
         <source>They appear in the member list as invited until they accept.</source>
         <translation>تا زمانی که نپذیرند، در فهرست اعضا به‌عنوان دعوت‌شده دیده می‌شوند.</translation>
+    </message>
+    <message>
+        <source>In an encrypted room the person also gets the keys to the earlier messages, unless the room hides its history from new members.</source>
+        <translation>در اتاق رمزنگاری‌شده، آن شخص کلیدهای پیام‌های پیشین را هم دریافت می‌کند، مگر اینکه اتاق تاریخچه‌اش را از اعضای تازه پنهان کند.</translation>
     </message>
 </context>
 <context>
@@ -5820,6 +5828,14 @@
     <message>
         <source>The server has not confirmed the invitation yet.</source>
         <translation>سرور هنوز دعوت را تأیید نکرده است.</translation>
+    </message>
+    <message>
+        <source>Invited, but the server did not take the message.</source>
+        <translation>دعوت فرستاده شد، اما کارساز پیام همراه آن را نپذیرفت.</translation>
+    </message>
+    <message>
+        <source>Invited, but the keys to the earlier messages could not be handed over.</source>
+        <translation>دعوت فرستاده شد، اما کلیدهای پیام‌های پیشین تحویل داده نشدند.</translation>
     </message>
 </context>
 </TS>

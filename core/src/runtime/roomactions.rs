@@ -171,8 +171,8 @@ pub(super) async fn invite_to_room(state: &Arc<State>, id: u64, room_id: String,
         state.sink.emit(reply_ok(id, json!({ "doubt": doubt, "roomId": room_id })));
         return;
     }
-    match timeline::invite_user(&client, &room_id, &user_id).await {
-        Ok(()) => state.sink.emit(reply_ok(id, json!({ "invited": true }))),
+    match invitation::plain(&client, &room_id, &user_id).await {
+        Ok(note) => state.sink.emit(reply_ok(id, json!({ "invited": true, "note": note }))),
         Err(message) => state.sink.emit(reply_error(id, message)),
     }
 }

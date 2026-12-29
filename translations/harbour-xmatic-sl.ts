@@ -1258,18 +1258,6 @@
         <translation>Tvoj strežnik za to zahteva tvoje geslo. Ničesar še ni spremenjeno.</translation>
     </message>
     <message>
-        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
-        <translation>Strežnik gesla ni sprejel. Stara varnostna kopija ključev je morda že izbrisana; začni znova.</translation>
-    </message>
-    <message>
-        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
-        <translation>Ponastavitev je bila ustavljena. Stara varnostna kopija ključev je morda že izbrisana; začni znova, da jo dokončaš.</translation>
-    </message>
-    <message>
-        <source>No approval arrived in time. Start again to finish the reset.</source>
-        <translation>Odobritev ni prispela pravočasno. Začni znova, da dokončaš ponastavitev.</translation>
-    </message>
-    <message>
         <source>A reset is already running.</source>
         <translation>Ponastavitev že poteka.</translation>
     </message>
@@ -1289,6 +1277,18 @@
         <source>The reset failed. Start again to finish it.</source>
         <translation>Ponastavitev ni uspela. Začni znova, da jo dokončaš.</translation>
     </message>
+    <message>
+        <source>The server did not accept the password. Nothing has been changed.</source>
+        <translation>Strežnik gesla ni sprejel. Nič ni bilo spremenjeno.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. Nothing has been changed.</source>
+        <translation>Ponastavitev je bila ustavljena. Nič ni bilo spremenjeno.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Nothing has been changed.</source>
+        <translation>Odobritev ni prispela pravočasno. Nič ni bilo spremenjeno.</translation>
+    </message>
 </context>
 <context>
     <name>IdentityResetPage</name>
@@ -1303,10 +1303,6 @@
     <message>
         <source>Encryption identity</source>
         <translation>Šifrirna identiteta</translation>
-    </message>
-    <message>
-        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
-        <translation>Najprej se izbriše tvoja varnostna kopija ključev. Sporočila, ki jih zdaj ne moreš prebrati, ostanejo za vedno neberljiva, in vsaka oseba in vsaka naprava te mora znova preveriti.</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -1351,6 +1347,14 @@
     <message>
         <source>Set up the key backup</source>
         <translation>Nastavi varnostno kopijo ključev</translation>
+    </message>
+    <message>
+        <source>This device holds a new identity, but the old key backup could not be removed. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Ta naprava ima novo identiteto, vendar stare varnostne kopije ključev ni bilo mogoče odstraniti. Zdaj nastavi novo varnostno kopijo ključev in znova preveri svoje druge naprave.</translation>
+    </message>
+    <message>
+        <source>Your key backup on the server is deleted. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Tvoja varnostna kopija ključev na strežniku se izbriše. Sporočila, ki jih zdaj ne moreš prebrati, ostanejo za vedno neberljiva, in vsaka oseba in vsaka naprava te mora znova preveriti.</translation>
     </message>
 </context>
 <context>
@@ -1552,6 +1556,10 @@
     <message>
         <source>They appear in the member list as invited until they accept.</source>
         <translation>Na seznamu članov so vodeni kot povabljeni, dokler ne sprejmejo.</translation>
+    </message>
+    <message>
+        <source>In an encrypted room the person also gets the keys to the earlier messages, unless the room hides its history from new members.</source>
+        <translation>V šifrirani sobi oseba dobi tudi ključe prejšnjih sporočil, razen če soba svojo zgodovino skriva pred novimi člani.</translation>
     </message>
 </context>
 <context>
@@ -5868,6 +5876,14 @@
     <message>
         <source>The server has not confirmed the invitation yet.</source>
         <translation>Strežnik vabila še ni potrdil.</translation>
+    </message>
+    <message>
+        <source>Invited, but the server did not take the message.</source>
+        <translation>Vabilo je poslano, vendar strežnik ni sprejel sporočila.</translation>
+    </message>
+    <message>
+        <source>Invited, but the keys to the earlier messages could not be handed over.</source>
+        <translation>Vabilo je poslano, vendar ključev prejšnjih sporočil ni bilo mogoče predati.</translation>
     </message>
 </context>
 </TS>

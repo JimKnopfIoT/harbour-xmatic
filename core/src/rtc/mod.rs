@@ -125,6 +125,15 @@ async fn pick(client: &Client, sink: &Sink, room_id: &str) -> Result<serde_json:
     Ok(json!({ "roomId": room_id, "native": true, "join": false, "why": why, "encrypted": encrypted }))
 }
 
+/// The SFU a token answer names: the same rule, over a WebSocket.
+#[cfg_attr(not(any(target_arch = "aarch64", target_arch = "arm")), allow(dead_code))]
+pub(crate) fn public_sfu(url: &str) -> bool {
+    match url.get(..6) {
+        Some(scheme) if scheme.eq_ignore_ascii_case("wss://") => public_https(&format!("https://{}", &url[6..])),
+        _ => public_https(url),
+    }
+}
+
 /// https to a public host: what a focus named by a room member must be.
 #[cfg_attr(not(any(target_arch = "aarch64", target_arch = "arm")), allow(dead_code))]
 pub(crate) fn public_https(url: &str) -> bool {
@@ -182,6 +191,17 @@ mod tests {
         assert!(!public_https("https://nas"));
         assert!(!public_https("https://user:pw@example.org"));
         assert!(!public_https("not a url"));
+    }
+
+    #[test]
+    fn the_sfu_named_by_a_token_must_be_public_and_secured() {
+        for url in ["wss://sfu.example.org", "WSS://sfu.example.org:7880/x", "https://sfu.example.org"] {
+            assert!(super::public_sfu(url), "{url}");
+        }
+        for url in ["ws://sfu.example.org", "http://sfu.example.org", "wss://192.168.1.1:7880", "wss://nas",
+                    "wss://router.local", "wss://[::1]", "wss://u:p@sfu.example.org", "wss://", "", "ü"] {
+            assert!(!super::public_sfu(url), "{url}");
+        }
     }
 }
 

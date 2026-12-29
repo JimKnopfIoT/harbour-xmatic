@@ -1256,18 +1256,6 @@
         <translation>Tavs serveris šim prasa tavu paroli. Pagaidām nekas nav mainīts.</translation>
     </message>
     <message>
-        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
-        <translation>Serveris nepieņēma paroli. Vecais atslēgu dublējums, iespējams, jau ir dzēsts; sāc no jauna.</translation>
-    </message>
-    <message>
-        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
-        <translation>Atiestatīšana tika apturēta. Vecais atslēgu dublējums, iespējams, jau ir dzēsts; sāc no jauna, lai to pabeigtu.</translation>
-    </message>
-    <message>
-        <source>No approval arrived in time. Start again to finish the reset.</source>
-        <translation>Apstiprinājums nepienāca laikā. Sāc no jauna, lai pabeigtu atiestatīšanu.</translation>
-    </message>
-    <message>
         <source>A reset is already running.</source>
         <translation>Atiestatīšana jau notiek.</translation>
     </message>
@@ -1287,6 +1275,18 @@
         <source>The reset failed. Start again to finish it.</source>
         <translation>Atiestatīšana neizdevās. Sāc no jauna, lai to pabeigtu.</translation>
     </message>
+    <message>
+        <source>The server did not accept the password. Nothing has been changed.</source>
+        <translation>Serveris nepieņēma paroli. Nekas nav mainīts.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. Nothing has been changed.</source>
+        <translation>Atiestatīšana tika apturēta. Nekas nav mainīts.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Nothing has been changed.</source>
+        <translation>Apstiprinājums nepienāca laikā. Nekas nav mainīts.</translation>
+    </message>
 </context>
 <context>
     <name>IdentityResetPage</name>
@@ -1301,10 +1301,6 @@
     <message>
         <source>Encryption identity</source>
         <translation>Šifrēšanas identitāte</translation>
-    </message>
-    <message>
-        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
-        <translation>Vispirms tiek dzēsts tavs atslēgu dublējums. Ziņas, kuras tagad nevari izlasīt, paliek nelasāmas uz visiem laikiem, un katrai personai un ierīcei tevi būs jāapstiprina no jauna.</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -1349,6 +1345,14 @@
     <message>
         <source>Set up the key backup</source>
         <translation>Iestatīt atslēgu dublējumu</translation>
+    </message>
+    <message>
+        <source>This device holds a new identity, but the old key backup could not be removed. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Šai ierīcei ir jauna identitāte, bet veco atslēgu dublējumu neizdevās noņemt. Tagad iestati jaunu atslēgu dublējumu un vēlreiz apstiprini savas pārējās ierīces.</translation>
+    </message>
+    <message>
+        <source>Your key backup on the server is deleted. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Tavs atslēgu dublējums serverī tiek dzēsts. Ziņas, kuras tagad nevari izlasīt, paliek nelasāmas uz visiem laikiem, un katrai personai un ierīcei tevi būs jāapstiprina no jauna.</translation>
     </message>
 </context>
 <context>
@@ -1550,6 +1554,10 @@
     <message>
         <source>They appear in the member list as invited until they accept.</source>
         <translation>Dalībnieku sarakstā viņi ir kā ielūgti, līdz piekrīt.</translation>
+    </message>
+    <message>
+        <source>In an encrypted room the person also gets the keys to the earlier messages, unless the room hides its history from new members.</source>
+        <translation>Šifrētā istabā persona saņem arī iepriekšējo ziņu atslēgas, ja vien istaba neslēpj savu vēsturi no jauniem dalībniekiem.</translation>
     </message>
 </context>
 <context>
@@ -5852,6 +5860,14 @@
     <message>
         <source>The server has not confirmed the invitation yet.</source>
         <translation>Serveris vēl nav apstiprinājis uzaicinājumu.</translation>
+    </message>
+    <message>
+        <source>Invited, but the server did not take the message.</source>
+        <translation>Uzaicinājums nosūtīts, bet serveris nepieņēma ziņu.</translation>
+    </message>
+    <message>
+        <source>Invited, but the keys to the earlier messages could not be handed over.</source>
+        <translation>Uzaicinājums nosūtīts, bet iepriekšējo ziņu atslēgas neizdevās nodot.</translation>
     </message>
 </context>
 </TS>

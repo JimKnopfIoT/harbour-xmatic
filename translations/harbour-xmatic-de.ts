@@ -1254,18 +1254,6 @@
         <translation>Dein Server verlangt dafür dein Passwort. Noch wurde nichts geändert.</translation>
     </message>
     <message>
-        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
-        <translation>Der Server hat das Passwort nicht angenommen. Die alte Schlüsselsicherung ist womöglich schon weg; fang neu an.</translation>
-    </message>
-    <message>
-        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
-        <translation>Das Zurücksetzen wurde abgebrochen. Die alte Schlüsselsicherung ist womöglich schon weg; fang neu an, um es abzuschließen.</translation>
-    </message>
-    <message>
-        <source>No approval arrived in time. Start again to finish the reset.</source>
-        <translation>Keine Bestätigung kam rechtzeitig. Fang neu an, um das Zurücksetzen abzuschließen.</translation>
-    </message>
-    <message>
         <source>A reset is already running.</source>
         <translation>Ein Zurücksetzen läuft bereits.</translation>
     </message>
@@ -1285,6 +1273,18 @@
         <source>The reset failed. Start again to finish it.</source>
         <translation>Das Zurücksetzen ist fehlgeschlagen. Fang neu an, um es abzuschließen.</translation>
     </message>
+    <message>
+        <source>The server did not accept the password. Nothing has been changed.</source>
+        <translation>Der Server hat das Passwort nicht angenommen. Es wurde nichts geändert.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. Nothing has been changed.</source>
+        <translation>Das Zurücksetzen wurde abgebrochen. Es wurde nichts geändert.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Nothing has been changed.</source>
+        <translation>Keine Bestätigung kam rechtzeitig. Es wurde nichts geändert.</translation>
+    </message>
 </context>
 <context>
     <name>IdentityResetPage</name>
@@ -1299,10 +1299,6 @@
     <message>
         <source>Encryption identity</source>
         <translation>Verschlüsselungsidentität</translation>
-    </message>
-    <message>
-        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
-        <translation>Zuerst wird deine Schlüsselsicherung gelöscht. Nachrichten, die du jetzt nicht lesen kannst, bleiben für immer unlesbar, und jede Person und jedes Gerät muss dich erneut verifizieren.</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -1347,6 +1343,14 @@
     <message>
         <source>Set up the key backup</source>
         <translation>Schlüsselsicherung einrichten</translation>
+    </message>
+    <message>
+        <source>This device holds a new identity, but the old key backup could not be removed. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Dieses Gerät hat eine neue Identität, aber die alte Schlüsselsicherung ließ sich nicht entfernen. Richte jetzt eine neue Schlüsselsicherung ein und verifiziere deine anderen Geräte erneut.</translation>
+    </message>
+    <message>
+        <source>Your key backup on the server is deleted. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Deine Schlüsselsicherung auf dem Server wird gelöscht. Nachrichten, die du jetzt nicht lesen kannst, bleiben für immer unlesbar, und jede Person und jedes Gerät muss dich erneut verifizieren.</translation>
     </message>
 </context>
 <context>
@@ -1548,6 +1552,10 @@
     <message>
         <source>They appear in the member list as invited until they accept.</source>
         <translation>In der Mitgliederliste stehen sie als eingeladen, bis sie annehmen.</translation>
+    </message>
+    <message>
+        <source>In an encrypted room the person also gets the keys to the earlier messages, unless the room hides its history from new members.</source>
+        <translation>In einem verschlüsselten Raum bekommt die Person auch die Schlüssel zu den früheren Nachrichten, außer der Raum verbirgt seinen Verlauf vor neuen Mitgliedern.</translation>
     </message>
 </context>
 <context>
@@ -5836,6 +5844,14 @@
     <message>
         <source>The server has not confirmed the invitation yet.</source>
         <translation>Der Server hat die Einladung noch nicht bestätigt.</translation>
+    </message>
+    <message>
+        <source>Invited, but the server did not take the message.</source>
+        <translation>Eingeladen, aber der Server hat die Nachricht nicht angenommen.</translation>
+    </message>
+    <message>
+        <source>Invited, but the keys to the earlier messages could not be handed over.</source>
+        <translation>Eingeladen, aber die Schlüssel zu den früheren Nachrichten ließen sich nicht übergeben.</translation>
     </message>
 </context>
 </TS>

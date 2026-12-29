@@ -38,7 +38,8 @@ signals:
     void commandReady(const QString &command, const QJsonObject &arguments);
     void secretCommandReady(const QString &command, const QJsonObject &arguments,
                             const QString &password);
-    void done();
+    /// `leftovers`: the new identity stands, the old backup was not removed.
+    void done(bool leftovers);
     void failed(const QString &message);
 
 private:

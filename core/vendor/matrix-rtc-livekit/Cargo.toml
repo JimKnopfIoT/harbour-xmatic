@@ -1,0 +1,35 @@
+# Copyright 2026 Element Creations Ltd.
+#
+# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Element-Commercial
+# Changed for harbour-xmatic: see NOTICE.md.
+
+[package]
+name = "matrix-rtc-livekit"
+version = "0.6.1"
+edition = "2024"
+license = "AGPL-3.0-only OR LicenseRef-Element-Commercial"
+publish = false
+description = "MSC4195 LiveKit transport for MatrixRTC: SFU token exchange, media session, and E2EE key bridging."
+
+[lib]
+crate-type = ["rlib"]
+# Its tests need the upstream workspace.
+test = false
+doctest = false
+
+[dependencies]
+matrix-rtc-core = { git = "https://github.com/element-hq/matrix-rust-rtc", rev = "c6f371337d652e17afdcd640b3fa6b2135597a29" }
+matrix-rtc-transport = { git = "https://github.com/element-hq/matrix-rust-rtc", rev = "c6f371337d652e17afdcd640b3fa6b2135597a29" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+async-trait = "0.1"
+log = "0.4"
+tokio = { version = "1", features = ["rt", "sync", "time"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "rustls-tls-native-roots"] }
+livekit = { version = "0.9.7", features = ["rustls-tls-native-roots", "rustls-tls-webpki-roots"] }
+livekit-signaling = { version = "0.1.7", default-features = false }
+futures-util = "0.3"
+
+[features]
+testing = []

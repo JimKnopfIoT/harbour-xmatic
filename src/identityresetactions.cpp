@@ -2,6 +2,7 @@
 
 #include "secretpayload.h"
 
+#include <QCoreApplication>
 #include <QUrl>
 
 namespace {
@@ -51,7 +52,6 @@ void IdentityResetActions::noteApproval(const QString &url)
 
 bool IdentityResetActions::deliver(const QString &command, const QJsonObject &data)
 {
-    Q_UNUSED(data)
     if (command == QLatin1String("identity.resetCancel")) {
         return true;
     }
@@ -64,7 +64,7 @@ bool IdentityResetActions::deliver(const QString &command, const QJsonObject &da
         m_needsPassword = false;
         emit needsPasswordChanged();
     }
-    emit done();
+    emit done(data.value(QStringLiteral("leftovers")).toBool());
     return true;
 }
 
@@ -118,13 +118,16 @@ QString IdentityResetActions::describe(const QString &code)
         return tr("Your server wants your password for this. Nothing has been changed yet.");
     }
     if (code == QLatin1String("wrong-password")) {
-        return tr("The server did not accept the password. The old key backup may already be gone; start again.");
+        return tr("The server did not accept the password. Nothing has been changed.");
     }
     if (code == QLatin1String("cancelled")) {
-        return tr("The reset was stopped. The old key backup may already be gone; start again to finish.");
+        return tr("The reset was stopped. Nothing has been changed.");
     }
     if (code == QLatin1String("timeout")) {
-        return tr("No approval arrived in time. Start again to finish the reset.");
+        return tr("No approval arrived in time. Nothing has been changed.");
+    }
+    if (code == QLatin1String("offline")) {
+        return QCoreApplication::translate("DeviceActions", "The server did not answer in time.");
     }
     if (code == QLatin1String("busy")) {
         return tr("A reset is already running.");

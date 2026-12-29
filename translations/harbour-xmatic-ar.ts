@@ -1262,18 +1262,6 @@
         <translation>يطلب خادمك كلمة مرورك لهذا. لم يتغيّر شيء بعد.</translation>
     </message>
     <message>
-        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
-        <translation>لم يقبل الخادم كلمة المرور. ربما حُذفت النسخة الاحتياطية القديمة للمفاتيح بالفعل؛ ابدأ من جديد.</translation>
-    </message>
-    <message>
-        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
-        <translation>أُوقفت إعادة التعيين. ربما حُذفت النسخة الاحتياطية القديمة للمفاتيح بالفعل؛ ابدأ من جديد لإكمالها.</translation>
-    </message>
-    <message>
-        <source>No approval arrived in time. Start again to finish the reset.</source>
-        <translation>لم تصل موافقة في الوقت المحدد. ابدأ من جديد لإكمال إعادة التعيين.</translation>
-    </message>
-    <message>
         <source>A reset is already running.</source>
         <translation>هناك إعادة تعيين جارية بالفعل.</translation>
     </message>
@@ -1293,6 +1281,18 @@
         <source>The reset failed. Start again to finish it.</source>
         <translation>فشلت إعادة التعيين. ابدأ من جديد لإكمالها.</translation>
     </message>
+    <message>
+        <source>The server did not accept the password. Nothing has been changed.</source>
+        <translation>لم يقبل الخادم كلمة المرور. لم يتغيّر شيء.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. Nothing has been changed.</source>
+        <translation>أُوقفت إعادة التعيين. لم يتغيّر شيء.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Nothing has been changed.</source>
+        <translation>لم تصل موافقة في الوقت المحدد. لم يتغيّر شيء.</translation>
+    </message>
 </context>
 <context>
     <name>IdentityResetPage</name>
@@ -1307,10 +1307,6 @@
     <message>
         <source>Encryption identity</source>
         <translation>هوية التعمية</translation>
-    </message>
-    <message>
-        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
-        <translation>تُحذف نسختك الاحتياطية للمفاتيح أولًا. الرسائل التي لا تستطيع قراءتها الآن تبقى غير مقروءة إلى الأبد، ويجب على كل شخص وكل جهاز التحقق منك مجددًا.</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -1355,6 +1351,14 @@
     <message>
         <source>Set up the key backup</source>
         <translation>إعداد النسخة الاحتياطية للمفاتيح</translation>
+    </message>
+    <message>
+        <source>This device holds a new identity, but the old key backup could not be removed. Set up a new key backup now and verify your other devices again.</source>
+        <translation>يحمل هذا الجهاز هوية جديدة، لكن تعذّر حذف النسخة الاحتياطية القديمة للمفاتيح. أنشئ نسخة احتياطية جديدة للمفاتيح الآن وتحقّق من أجهزتك الأخرى مجددًا.</translation>
+    </message>
+    <message>
+        <source>Your key backup on the server is deleted. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>تُحذف نسختك الاحتياطية للمفاتيح من الخادم. الرسائل التي لا تستطيع قراءتها الآن تبقى غير مقروءة إلى الأبد، ويجب على كل شخص وكل جهاز التحقق منك مجددًا.</translation>
     </message>
 </context>
 <context>
@@ -1556,6 +1560,10 @@
     <message>
         <source>They appear in the member list as invited until they accept.</source>
         <translation>يظهرون في قائمة الأعضاء كمدعوّين حتى يقبلوا.</translation>
+    </message>
+    <message>
+        <source>In an encrypted room the person also gets the keys to the earlier messages, unless the room hides its history from new members.</source>
+        <translation>في الغرفة المشفّرة يحصل الشخص أيضًا على مفاتيح الرسائل السابقة، إلا إذا كانت الغرفة تخفي سجلّها عن الأعضاء الجدد.</translation>
     </message>
 </context>
 <context>
@@ -5900,6 +5908,14 @@
     <message>
         <source>The server has not confirmed the invitation yet.</source>
         <translation>لم يؤكد الخادم الدعوة بعد.</translation>
+    </message>
+    <message>
+        <source>Invited, but the server did not take the message.</source>
+        <translation>أُرسلت الدعوة، لكن الخادم لم يقبل الرسالة المرفقة.</translation>
+    </message>
+    <message>
+        <source>Invited, but the keys to the earlier messages could not be handed over.</source>
+        <translation>أُرسلت الدعوة، لكن تعذّر تسليم مفاتيح الرسائل السابقة.</translation>
     </message>
 </context>
 </TS>

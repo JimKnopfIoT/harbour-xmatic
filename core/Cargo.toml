@@ -4,7 +4,7 @@ name = "xmatic-core"
 # this out and the app logs it at startup, so a tester's first log line names
 # the build they are on — it read "0.2.0" for eleven releases because this was
 # never moved, which cost a round of chasing a version that was not the problem.
-version = "0.51.0"
+version = "0.52.0"
 edition = "2021"
 license = "AGPL-3.0-or-later"
 publish = false
@@ -22,7 +22,7 @@ crate-type = ["staticlib"]
 # TLS is rustls throughout — no OpenSSL, so nothing has to match the device's
 # libssl. SQLite is compiled from bundled sources instead of linking the
 # device's library, which keeps the cross build self-contained.
-matrix-sdk = { version = "=0.20.0", default-features = false, features = [
+matrix-sdk = { version = "=0.21.0", default-features = false, features = [
     # The message search: a Tantivy index per room, filled by the event cache
     # as events arrive and encrypted on disk under the store key. Experimental
     # in the SDK's own naming, and the only local full-text search there is -
@@ -62,19 +62,19 @@ matrix-sdk = { version = "=0.20.0", default-features = false, features = [
     # Olm-encrypted custom to-device sends: MatrixRTC media keys (rtc.rs).
     "experimental-send-custom-to-device",
 ] }
-matrix-sdk-ui = "=0.20.0"
+matrix-sdk-ui = "=0.21.0"
 # Pinned until leghorn is on crates.io. No `macros`: `main` is C++.
 leghorn = { git = "https://git.agnos.is/projectmoon/foghorn.git", rev = "bbe2a0091288605d5371fa2369f26a43547c91a5", default-features = false, features = ["matrix"] }
 # Installs aws-lc-rs as the default provider before Leghorn would install ring.
 rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs"] }
 # Gives the old connector's registration back to its distributor. Already in
 # the tree through Leghorn, pinned to what the lock file resolved, same features.
-zbus = { version = "=5.19.0", default-features = false, features = ["tokio"] }
+zbus = { version = "=5.19.1", default-features = false, features = ["tokio"] }
 # Only for `UtdCause`: the timeline hands the reason a message could not be
 # decrypted over as this type, and neither matrix-sdk nor matrix-sdk-ui
 # re-exports it. The crate is already in the tree as a dependency of both, and
 # it is pinned to the same version, so nothing new is pulled in.
-matrix-sdk-base = { version = "=0.20.0", default-features = false, features = [
+matrix-sdk-base = { version = "=0.21.0", default-features = false, features = [
     "e2e-encryption",
 ] }
 # For the device-code login (RFC 8628), which the SDK only wires up for its
@@ -82,7 +82,7 @@ matrix-sdk-base = { version = "=0.20.0", default-features = false, features = [
 # enters the tree; reqwest stays rustls-only like everything else.
 oauth2 = { version = "=5.0.0", default-features = false }
 oauth2-reqwest = "=0.1.0-alpha.3"
-reqwest = { version = "0.13", default-features = false, features = ["rustls", "json"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "json", "http2"] }
 # `sync` is used directly (mpsc, Mutex, RwLock, Semaphore) and was only
 # compiling because the SDK happens to switch it on. A dependency on another
 # crate's feature choice is not a dependency.
@@ -98,7 +98,9 @@ libc = "0.2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 futures-util = "0.3"
-# Draws the QR code a device link shows (qrlogin.rs); the SDK carries it anyway.
+# The SDK reports download progress through it.
+eyeball = "0.8"
+# Draws the QR code a device link shows (qrlogin.rs).
 qrcode = { version = "0.14", default-features = false }
 # Reads a QR code another device shows, from camera frames the page hands in.
 rqrr = { version = "0.11", default-features = false }
@@ -117,7 +119,7 @@ zeroize = "=1.9.2"
 # dependency of the SDK's message types, and pinned to the version the lock
 # file resolved for them, so nothing new enters the build.
 ruma-html = "=0.10.0"
-matrix-sdk-store-encryption = "=0.20.0"
+matrix-sdk-store-encryption = "=0.21.0"
 base64 = "=0.23.1"
 # Names the files in the media cache (core/src/media.rs). Already in the tree:
 # sha2 0.10 via leghorn, oauth2 and p256 (the SDK moved to 0.11), hex via the SDK.
@@ -127,18 +129,21 @@ hex = "=0.4.3"
 # (core/src/storehealth.rs) - the SDK has no API for that. Both come in through
 # matrix-sdk-sqlite already, pinned to what the lock file resolved, and the
 # bundled SQLite is shared: no second copy is compiled.
-rusqlite = { version = "=0.41.1", default-features = false }
+rusqlite = { version = "=0.43.0", default-features = false }
 rmp-serde = "=1.3.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util", "macros"] }
 
 [target.'cfg(any(target_arch = "aarch64", target_arch = "arm"))'.dependencies]
 # MatrixRTC calls (rtc/), with a libwebrtc built here for both architectures (XM_WEBRTC_DIR).
 # Membership, media keys and ring from matrix-rust-rtc,
-# AGPL-3.0-only, by commit (not on crates.io); our own backend over SDK 0.20.
-matrix-rtc-core = { git = "https://github.com/element-hq/matrix-rust-rtc", rev = "65a6303ee8772ed3cfcf118b502d70265f669e84" }
-matrix-rtc-call = { git = "https://github.com/element-hq/matrix-rust-rtc", rev = "65a6303ee8772ed3cfcf118b502d70265f669e84" }
-matrix-rtc-call-sdk = { git = "https://github.com/element-hq/matrix-rust-rtc", rev = "65a6303ee8772ed3cfcf118b502d70265f669e84", features = ["livekit"] }
-matrix-rtc-livekit = { git = "https://github.com/element-hq/matrix-rust-rtc", rev = "65a6303ee8772ed3cfcf118b502d70265f669e84" }
-matrix-rtc-transport = { git = "https://github.com/element-hq/matrix-rust-rtc", rev = "65a6303ee8772ed3cfcf118b502d70265f669e84" }
+# AGPL-3.0-only, by commit (not on crates.io); our own backend over SDK 0.21.
+matrix-rtc-core = { git = "https://github.com/element-hq/matrix-rust-rtc", rev = "c6f371337d652e17afdcd640b3fa6b2135597a29" }
+matrix-rtc-call = { git = "https://github.com/element-hq/matrix-rust-rtc", rev = "c6f371337d652e17afdcd640b3fa6b2135597a29" }
+matrix-rtc-call-sdk = { git = "https://github.com/element-hq/matrix-rust-rtc", rev = "c6f371337d652e17afdcd640b3fa6b2135597a29", features = ["livekit"] }
+matrix-rtc-livekit = { git = "https://github.com/element-hq/matrix-rust-rtc", rev = "c6f371337d652e17afdcd640b3fa6b2135597a29" }
+matrix-rtc-transport = { git = "https://github.com/element-hq/matrix-rust-rtc", rev = "c6f371337d652e17afdcd640b3fa6b2135597a29" }
 # The SFU client and libwebrtc (static; built here, scripts/webrtc).
 livekit = { version = "0.9.7", features = ["rustls-tls-native-roots", "rustls-tls-webpki-roots"] }
 async-trait = "0.1"
@@ -159,3 +164,7 @@ overflow-checks = true
 [patch.crates-io]
 # webrtc-sys 0.3.51 with armv7hl support, no desktop capture, a rebuild on a new libwebrtc.
 webrtc-sys = { path = "vendor/webrtc-sys" }
+
+[patch."https://github.com/element-hq/matrix-rust-rtc"]
+# Puts the SFU address from the token answer to a rule of ours (rtc/mod.rs) before connecting.
+matrix-rtc-livekit = { path = "vendor/matrix-rtc-livekit" }

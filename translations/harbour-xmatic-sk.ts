@@ -1256,18 +1256,6 @@
         <translation>Tvoj server na to žiada tvoje heslo. Zatiaľ sa nič nezmenilo.</translation>
     </message>
     <message>
-        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
-        <translation>Server heslo neprijal. Stará záloha kľúčov už možno neexistuje; začni znova.</translation>
-    </message>
-    <message>
-        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
-        <translation>Reset bol zastavený. Stará záloha kľúčov už možno neexistuje; začni znova, aby si ho dokončil.</translation>
-    </message>
-    <message>
-        <source>No approval arrived in time. Start again to finish the reset.</source>
-        <translation>Schválenie neprišlo včas. Začni znova, aby si reset dokončil.</translation>
-    </message>
-    <message>
         <source>A reset is already running.</source>
         <translation>Reset už prebieha.</translation>
     </message>
@@ -1287,6 +1275,18 @@
         <source>The reset failed. Start again to finish it.</source>
         <translation>Reset zlyhal. Začni znova, aby si ho dokončil.</translation>
     </message>
+    <message>
+        <source>The server did not accept the password. Nothing has been changed.</source>
+        <translation>Server heslo neprijal. Nič sa nezmenilo.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. Nothing has been changed.</source>
+        <translation>Reset bol zastavený. Nič sa nezmenilo.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Nothing has been changed.</source>
+        <translation>Schválenie neprišlo včas. Nič sa nezmenilo.</translation>
+    </message>
 </context>
 <context>
     <name>IdentityResetPage</name>
@@ -1301,10 +1301,6 @@
     <message>
         <source>Encryption identity</source>
         <translation>Šifrovacia identita</translation>
-    </message>
-    <message>
-        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
-        <translation>Najprv sa zmaže tvoja záloha kľúčov. Správy, ktoré teraz nedokážeš prečítať, zostanú nečitateľné navždy a každá osoba aj každé zariadenie ťa musí znova overiť.</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -1349,6 +1345,14 @@
     <message>
         <source>Set up the key backup</source>
         <translation>Nastaviť zálohu kľúčov</translation>
+    </message>
+    <message>
+        <source>This device holds a new identity, but the old key backup could not be removed. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Toto zariadenie má novú identitu, ale starú zálohu kľúčov sa nepodarilo odstrániť. Teraz nastav novú zálohu kľúčov a znova over svoje ostatné zariadenia.</translation>
+    </message>
+    <message>
+        <source>Your key backup on the server is deleted. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Tvoja záloha kľúčov na serveri sa zmaže. Správy, ktoré teraz nedokážeš prečítať, zostanú nečitateľné navždy a každá osoba aj každé zariadenie ťa musí znova overiť.</translation>
     </message>
 </context>
 <context>
@@ -1550,6 +1554,10 @@
     <message>
         <source>They appear in the member list as invited until they accept.</source>
         <translation>V zozname členov sú vedení ako pozvaní, kým pozvanie neprijmú.</translation>
+    </message>
+    <message>
+        <source>In an encrypted room the person also gets the keys to the earlier messages, unless the room hides its history from new members.</source>
+        <translation>V šifrovanej miestnosti dostane pozvaná osoba aj kľúče k starším správam, ak miestnosť svoju históriu pred novými členmi neskrýva.</translation>
     </message>
 </context>
 <context>
@@ -5852,6 +5860,14 @@
     <message>
         <source>The server has not confirmed the invitation yet.</source>
         <translation>Server pozvánku zatiaľ nepotvrdil.</translation>
+    </message>
+    <message>
+        <source>Invited, but the server did not take the message.</source>
+        <translation>Pozvánka odoslaná, ale server neprijal správu k nej.</translation>
+    </message>
+    <message>
+        <source>Invited, but the keys to the earlier messages could not be handed over.</source>
+        <translation>Pozvánka odoslaná, ale kľúče k starším správam sa nepodarilo odovzdať.</translation>
     </message>
 </context>
 </TS>

@@ -2168,21 +2168,6 @@ pub async fn enable_encryption(client: &Client, room_id: &str) -> Result<(), Str
         .map_err(|error| format!("could not enable encryption: {error}"))
 }
 
-/// Invites a user into a room. Nothing changes on this side until the other
-/// one accepts; the member list shows them as invited in the meantime.
-pub async fn invite_user(client: &Client, room_id: &str, user_id: &str) -> Result<(), String> {
-    let parsed = matrix_sdk::ruma::RoomId::parse(room_id)
-        .map_err(|_| "not a room identifier".to_owned())?;
-    let user = UserId::parse(user_id.trim())
-        .map_err(|_| "not a user identifier — expected @name:server".to_owned())?;
-    let room = client
-        .get_room(&parsed)
-        .ok_or_else(|| "room is not known".to_owned())?;
-    room.invite_user_by_id(&user)
-        .await
-        .map_err(|error| format!("could not invite: {error}"))
-}
-
 /// Everything the room-info page shows, all from local state - no request, so
 /// the page fills at once. Counts are the sync summary, not a member list.
 pub async fn room_info(client: &Client, room_id: &str) -> Result<Value, String> {

@@ -1,7 +1,11 @@
 //! Fetching and sending attachments. Media keys live in the event, not in the
 //! URL, so the front end passes the source back as opaque JSON.
 
+use std::collections::BTreeMap;
+use std::future::{Future, IntoFuture};
 use std::path::{Path, PathBuf};
+use std::pin::pin;
+use std::sync::{Arc, Mutex as StdMutex, Weak};
 use std::time::Duration;
 
 use matrix_sdk::{
@@ -18,7 +22,9 @@ use matrix_sdk::{
     },
     Client,
 };
+use eyeball::Subscriber;
 use futures_util::FutureExt;
+use matrix_sdk::TransmissionProgress;
 use matrix_sdk_ui::timeline::{AttachmentConfig, AttachmentSource, Timeline};
 
 use crate::protocol::MediaStill;
@@ -67,6 +73,82 @@ static SINCE_SWEEP: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUs
 const FETCH_LANES: usize = 4;
 
 static LANES: tokio::sync::Semaphore = tokio::sync::Semaphore::const_new(FETCH_LANES);
+
+/// A download that brought nothing for this long is over. The bridge has no limit of
+/// its own for these: it cannot tell a slow one from a dead one.
+const IDLE_LIMIT: Duration = Duration::from_secs(120);
+
+/// What has to arrive within one idle period. The SDK adds up all its attempts, so
+/// a few error pages must not reach it.
+const PROGRESS_FROM: usize = 64 * 1024;
+
+/// First word of an error no second attempt can change.
+pub const PERMANENT: &str = "permanent";
+
+/// One download per cache file: two keys can name the same one.
+static IN_FLIGHT: StdMutex<BTreeMap<PathBuf, Weak<tokio::sync::Mutex<()>>>> =
+    StdMutex::new(BTreeMap::new());
+
+fn claim(path: &Path) -> Arc<tokio::sync::Mutex<()>> {
+    let mut held = IN_FLIGHT.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+    held.retain(|_, lock| lock.strong_count() > 0);
+    if let Some(lock) = held.get(path).and_then(Weak::upgrade) {
+        return lock;
+    }
+    let lock = Arc::new(tokio::sync::Mutex::new(()));
+    held.insert(path.to_owned(), Arc::downgrade(&lock));
+    lock
+}
+
+/// Runs `work` for as long as it moves, not for a fixed time.
+async fn while_moving<T>(
+    work: impl Future<Output = T>,
+    mut moved: Subscriber<TransmissionProgress>,
+    idle: Duration,
+) -> Option<T> {
+    let mut work = pin!(work);
+    let mut deadline = tokio::time::Instant::now() + idle;
+    let mut open = true;
+    let mut counted = 0;
+    loop {
+        tokio::select! {
+            done = &mut work => return Some(done),
+            step = moved.next(), if open => match step {
+                Some(step) if step.current.saturating_sub(counted) >= PROGRESS_FROM => {
+                    counted = step.current;
+                    deadline = tokio::time::Instant::now() + idle;
+                }
+                Some(_) => {}
+                None => open = false,
+            },
+            _ = tokio::time::sleep_until(deadline) => return None,
+        }
+    }
+}
+
+async fn download(
+    client: &Client,
+    request: &MediaRequestParameters,
+) -> Result<Result<Vec<u8>, matrix_sdk::Error>, String> {
+    let media = client.media();
+    // `use_cache` stays off: it would copy every download into the store as well.
+    let mut asked = media.get_media_content(request, false);
+    let moved = asked.subscribe_to_recv_progress();
+    while_moving(asked.into_future(), moved, IDLE_LIMIT)
+        .await
+        .ok_or_else(|| "download failed: nothing arrived in time".to_owned())
+}
+
+/// Gone or refused for good. Everything else may work in a minute.
+fn refused_for_good(status: Option<u16>) -> bool {
+    matches!(status, Some(400 | 403 | 404 | 410 | 413))
+}
+
+fn download_error(error: &matrix_sdk::Error) -> String {
+    let status = error.as_client_api_error().map(|api| api.status_code.as_u16());
+    let mark = if refused_for_good(status) { "permanent " } else { "" };
+    format!("{mark}download failed: {error}")
+}
 
 /// Drops the oldest files until the directory is inside its budget. Everything
 /// here can be fetched again; what the user kept was copied out.
@@ -228,7 +310,7 @@ pub async fn fetch(
     // The parse error is not passed on: serde quotes the input, and the input is a
     // media address including the homeserver.
     let source: MediaSource = serde_json::from_value(source)
-        .map_err(|_| "media source is neither a plain address nor an encrypted file".to_owned())?;
+        .map_err(|_| format!("{PERMANENT} media source is neither a plain address nor an encrypted file"))?;
 
     // Encrypted media has no server-side thumbnail and cannot have one. The SDK
     // ignores the request, so asking filed the same bytes under a second name.
@@ -255,17 +337,23 @@ pub async fn fetch(
     // thumbnail is weighed below. The SDK has no way to stream.
     declared_gate(&request.format, declared, ceiling)?;
 
+    // Before the lane, so a second asker does not take one only to wait.
+    let claimed = claim(&path);
+    let _alone = claimed.lock().await;
+    if path.is_file() {
+        return Ok(path.to_string_lossy().into_owned());
+    }
+
     // Held for the request and released with it. A closed semaphore never
     // happens here - nothing closes it - so the error is mapped, not expected.
-    let _lane = LANES
-        .acquire()
+    let _lane = tokio::time::timeout(IDLE_LIMIT, LANES.acquire())
         .await
+        .map_err(|_| "download failed: too many others are waiting".to_owned())?
         .map_err(|_| "the download queue is closed".to_owned())?;
 
-    // `use_cache` stays off: it would copy every download into the store as well.
     let bytes = match stored(client, &request).await {
         Some(bytes) => Ok(bytes),
-        None => client.media().get_media_content(&request, false).await,
+        None => download(client, &request).await?,
     };
     let bytes = match bytes {
         Ok(bytes) => bytes,
@@ -282,19 +370,16 @@ pub async fn fetch(
                 format: MediaFormat::File,
             };
             declared_gate(&original.format, declared, ceiling)?;
-            client
-                .media()
-                .get_media_content(&original, false)
-                .await
-                .map_err(|error| format!("download failed: {error}"))?
+            download(client, &original).await?.map_err(|error| download_error(&error))?
         }
-        Err(error) => return Err(format!("download failed: {error}")),
+        Err(error) => return Err(download_error(&error)),
     };
 
     // A ceiling before the bytes reach a decoder: the decoders on this old Qt are
     // the real target, and a hundred megabytes is past any genuine thumbnail. This
     // is the half that counts - the figure above is a claim, this is the weight.
-    check_size(bytes.len() as u64, ceiling, "attachment")?;
+    check_size(bytes.len() as u64, ceiling, "attachment")
+        .map_err(|error| format!("{PERMANENT} {error}"))?;
 
     // Write beside the target and rename, so a cancelled download is never
     // mistaken for a complete file. The counter: the same media, asked twice.
@@ -327,7 +412,7 @@ fn declared_gate(format: &MediaFormat, declared: u64, ceiling: u64) -> Result<()
     if matches!(format, MediaFormat::Thumbnail(_)) {
         return Ok(());
     }
-    check_size(declared, ceiling, "attachment")
+    check_size(declared, ceiling, "attachment").map_err(|error| format!("{PERMANENT} {error}"))
 }
 
 /// What this app can say about a file it sends. The SDK writes an empty `info`
@@ -530,6 +615,61 @@ pub async fn send(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn progress(current: usize) -> TransmissionProgress {
+        TransmissionProgress { current, total: 0 }
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn a_download_lives_as_long_as_it_moves() {
+        let seen = eyeball::SharedObservable::new(progress(0));
+        let source = seen.clone();
+        let work = async move {
+            for step in 1..=5 {
+                tokio::time::sleep(Duration::from_secs(50)).await;
+                source.set(progress(step * PROGRESS_FROM));
+            }
+            7
+        };
+        // 250 seconds in all, never 60 without a byte.
+        assert_eq!(while_moving(work, seen.subscribe(), Duration::from_secs(60)).await, Some(7));
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn a_download_that_only_meets_error_pages_ends() {
+        let seen = eyeball::SharedObservable::new(progress(0));
+        let source = seen.clone();
+        let work = async move {
+            // Counted on across the attempts, as the SDK does.
+            for attempt in 1.. {
+                tokio::time::sleep(Duration::from_secs(10)).await;
+                source.set(progress(attempt * 6 * 1024));
+            }
+        };
+        let ended: Option<()> = while_moving(work, seen.subscribe(), Duration::from_secs(60)).await;
+        assert!(ended.is_none());
+    }
+
+    #[test]
+    fn one_file_has_one_claim_and_a_finished_one_leaves_none() {
+        let path = Path::new("/nowhere/claim-test.bin");
+        let first = claim(path);
+        assert!(Arc::ptr_eq(&first, &claim(path)));
+        assert!(!Arc::ptr_eq(&first, &claim(Path::new("/nowhere/other-claim.bin"))));
+        drop(first);
+        claim(Path::new("/nowhere/third-claim.bin"));
+        assert!(!IN_FLIGHT.lock().unwrap().contains_key(path));
+    }
+
+    #[test]
+    fn only_a_clear_no_is_for_good() {
+        for status in [403, 404, 410, 413] {
+            assert!(refused_for_good(Some(status)));
+        }
+        for status in [None, Some(401), Some(429), Some(500), Some(502), Some(504)] {
+            assert!(!refused_for_good(status));
+        }
+    }
     use matrix_sdk::ruma::{events::room::MediaSource, OwnedMxcUri};
 
     fn plain(uri: &str, thumbnail: bool) -> MediaRequestParameters {

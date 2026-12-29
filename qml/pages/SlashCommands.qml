@@ -105,6 +105,9 @@ Item {
         if (note) {
             notes.push(qsTr("The message with an invitation is not encrypted. The servers involved can read it."))
         }
+        if (page.encrypted) {
+            notes.push(qsTranslate("InviteToRoomDialog", "In an encrypted room the person also gets the keys to the earlier messages, unless the room hides its history from new members."))
+        }
         if (notes.length === 0) {
             slash.invite(command, text)
             return

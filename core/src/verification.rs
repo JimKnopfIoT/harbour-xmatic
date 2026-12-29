@@ -109,6 +109,9 @@ async fn release(slot: &Slot, flow_id: &str) {
 }
 
 /// Announces a request to the UI and drives it to completion in the background.
+/// Without a network the page must not wait for the other side to be told.
+const CANCEL_LIMIT: std::time::Duration = std::time::Duration::from_secs(10);
+
 async fn track(sink: Arc<Sink>, request: VerificationRequest, slot: Slot) {
     let flow_id = request.flow_id().to_owned();
 
@@ -146,7 +149,7 @@ async fn track(sink: Arc<Sink>, request: VerificationRequest, slot: Slot) {
                     _ => {
                         // Only the emoji flow is implemented; anything else is
                         // declined rather than left hanging.
-                        let _ = request.cancel().await;
+                        let _ = tokio::time::timeout(CANCEL_LIMIT, request.cancel()).await;
                         sink.emit(event("verification.cancelled", json!({ "flowId": flow_id })));
                         release(&slot, &flow_id).await;
                         return;
@@ -165,6 +168,11 @@ async fn track(sink: Arc<Sink>, request: VerificationRequest, slot: Slot) {
                                 "verification.failed",
                                 json!({ "flowId": flow_id, "message": crate::text::scrub_ids(&error.to_string()) }),
                             ));
+                            // Not started is over: nothing would ever move this flow again.
+                            let _ = tokio::time::timeout(CANCEL_LIMIT, request.cancel()).await;
+                            sink.emit(event("verification.cancelled", json!({ "flowId": flow_id })));
+                            release(&slot, &flow_id).await;
+                            return;
                         }
                     }
                 }

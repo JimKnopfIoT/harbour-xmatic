@@ -14,6 +14,13 @@ Page {
 
     Component.onCompleted: matrix.loadMembers(roomId)
 
+    // Another room's list was open on top: the model holds that one now.
+    onStatusChanged: {
+        if (status === PageStatus.Active && matrix.membersRoomId !== roomId) {
+            matrix.loadMembers(roomId)
+        }
+    }
+
     // The same confirmation as the profile page's; the row leaves on the answer.
     function confirmBan(userId, name) {
         var dialog = pageStack.push(
@@ -21,7 +28,8 @@ Page {
                     {
                         question: qsTranslate("MemberProfilePage", "Really ban this member?"),
                         subject: name.length > 0 ? name : userId,
-                        explanation: qsTranslate("MemberProfilePage", "%1 is removed from the room and cannot come back until the ban is lifted.").arg(userId),
+                        explanation: (page.roomName.length > 0 ? page.roomName + "\n\n" : "")
+                                     + qsTranslate("MemberProfilePage", "%1 is removed from the room and cannot come back until the ban is lifted.").arg(userId),
                         acceptLabel: qsTranslate("MemberProfilePage", "Ban")
                     })
         dialog.accepted.connect(function() {
@@ -43,7 +51,7 @@ Page {
         id: memberList
 
         anchors.fill: parent
-        model: matrix.members
+        model: matrix.membersRoomId === page.roomId ? matrix.members : null
 
         header: Column {
             width: memberList.width

@@ -292,6 +292,24 @@ pub static BOUNDED_REQUESTS: std::sync::atomic::AtomicBool =
 /// One HTTP attempt; under `pushcmd::YIELD_FINISH`.
 pub const BOUNDED_REQUEST: std::time::Duration = std::time::Duration::from_secs(6);
 
+/// The SDK's own default, which a client of ours does not inherit.
+const REQUEST: std::time::Duration = std::time::Duration::from_secs(30);
+
+/// The SDK's own client pings every 10 s and hangs up after 5: an upload on a slow uplink
+/// holds the answer back longer than that. Measured: cut after 15 s at 1 Mbit/s.
+/// `limit` holds for what carries none itself: the SDK's token requests.
+fn http_client(limit: std::time::Duration) -> Result<reqwest::Client, BuildFailure> {
+    reqwest::Client::builder()
+        .timeout(limit)
+        .user_agent("matrix-rust-sdk")
+        .tls_version_min(reqwest::tls::Version::TLS_1_2)
+        .http2_keep_alive_interval(std::time::Duration::from_secs(30))
+        .http2_keep_alive_timeout(std::time::Duration::from_secs(120))
+        .http2_keep_alive_while_idle(true)
+        .build()
+        .map_err(|error| BuildFailure::Refused(crate::text::scrub_ids(&error.to_string())))
+}
+
 pub async fn build_client_at(
     target: Target<'_>,
     paths: &Paths,
@@ -315,7 +333,8 @@ pub async fn build_client_at(
         Target::Discover(server) => Client::builder().server_name_or_homeserver_url(server),
         Target::Resolved(url) => Client::builder().homeserver_url(url),
     };
-    let builder = if BOUNDED_REQUESTS.load(std::sync::atomic::Ordering::SeqCst) {
+    let bounded = BOUNDED_REQUESTS.load(std::sync::atomic::Ordering::SeqCst);
+    let builder = if bounded {
         builder.request_config(
             // `retry_limit(1)` is the SDK's "one attempt": it counts the first.
             matrix_sdk::config::RequestConfig::new()
@@ -326,6 +345,7 @@ pub async fn build_client_at(
         builder
     };
     let client = builder
+        .http_client(http_client(if bounded { BOUNDED_REQUEST } else { REQUEST })?)
         .search_index_store(search_store)
         // The homeserver stays what discovery decided. The SDK would otherwise
         // take `well_known` from the login answer, unchecked, http included.
@@ -673,6 +693,18 @@ fn restrict_permissions(_path: &Path) -> Result<(), std::io::Error> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The SDK sends its token requests on the bare client: a silent server must not hold them.
+    #[tokio::test]
+    async fn the_own_http_client_gives_up_on_a_silent_server() {
+        let silent = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let address = format!("http://{}/", silent.local_addr().unwrap());
+        let Ok(client) = http_client(std::time::Duration::from_millis(200)) else {
+            panic!("no client");
+        };
+        let asked = tokio::time::timeout(std::time::Duration::from_secs(10), client.get(address).send()).await;
+        assert!(asked.expect("ended by itself").unwrap_err().is_timeout());
+    }
 
     /// A directory of its own per test, removed at the end.
     struct Sandbox(PathBuf);

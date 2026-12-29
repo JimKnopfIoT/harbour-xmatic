@@ -206,6 +206,8 @@ class MatrixBridge : public QObject
     Q_PROPERTY(QObject *directory READ directory CONSTANT)
     Q_PROPERTY(bool directoryAtEnd READ directoryAtEnd NOTIFY directoryStateChanged)
     Q_PROPERTY(QObject *members READ members CONSTANT)
+    /// Whose members the model holds; a list page of another room shows none of them.
+    Q_PROPERTY(QString membersRoomId READ membersRoomId NOTIFY membersRoomChanged)
 
 public:
     /// `storeKey` carries the base64 key and how the attempt ended: the key goes
@@ -250,6 +252,7 @@ public:
     /// A request for older messages is in flight. Separate from `busy`, which an
     /// avatar thumbnail also sets - that made the timeline controls dead.
     bool paginating() const { return m_paginateId != 0; }
+    QString membersRoomId() const { return m_membersRoomId; }
     bool startingDirectChat() const { return m_directChatId != 0; }
     QObject *searchResults() { return &m_searchResults; }
     bool searching() const { return m_searchRequest != 0; }
@@ -760,7 +763,7 @@ public:
     /// The local path of an attachment that was already downloaded, or empty.
     qint64 maximumAvatarBytes() const { return MAX_AVATAR_BYTES; }
 
-    Q_INVOKABLE QString mediaPath(const QString &key) const { return m_media.value(key); }
+    Q_INVOKABLE QString mediaPath(const QString &key) const;
 
     /// Whether this file may be handed to an image decoder: not for an SVG or a
     /// header too large for memory. Such a file can still be saved and shared.
@@ -810,6 +813,7 @@ public:
     Q_INVOKABLE QString saveToDownloads(const QString &path, const QString &suggestedName);
 
 signals:
+    void membersRoomChanged();
     void spaceCountsChanged();
     void unreadTotalsChanged();
 
@@ -906,7 +910,8 @@ signals:
 
     /// A media fetch that will not arrive - refused, failed or given up on.
     /// The row that asked stops waiting instead of spinning for good.
-    void mediaFailed(const QString &key);
+    /// `permanent`: asking again changes nothing (gone, refused, too large).
+    void mediaFailed(const QString &key, bool permanent);
 
     /// Answer to loadReaders(): who has read up to that message.
     void readersReady(const QString &eventId, const QVariantList &readers);
@@ -1152,6 +1157,7 @@ private:
     /// Which room `m_members` was loaded for, so an action in another room
     /// does not rewrite this one's rows.
     QString m_membersRoomId;
+    quint64 m_membersRequest = 0;
     /// Root event of the open thread, to drop late diffs after a switch.
     QString m_openThreadRoot;
     /// The `timeline.open` that is waiting for its answer: an older one's reply
@@ -1277,6 +1283,9 @@ private:
     /// Lets go of everything a finished, failed or abandoned command was
     /// remembered by.
     void forgetRequest(quint64 id);
+    static bool endsInCore(const QString &command);
+    /// From the event loop: the page that asks is still being built.
+    void failMediaLater(const QString &key, bool permanent);
     /// Whether an attachment is on its way out: the helper is decoding, or a
     /// send command is waiting for its answer.
     bool sendInFlight() const;

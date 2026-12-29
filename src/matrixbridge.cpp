@@ -757,14 +757,14 @@ void MatrixBridge::checkStalledCommands()
     // on this list - one lost answer froze the sign-in page until a restart.
     static const qint64 giveUp = 120000;
     QStringList abandoned;
-    QStringList lostMedia;
+    bool lostDirectChat = false;
     QList<quint64> lostLocations;
     QList<quint64> lostPushes;
     QList<quint64> lostJoins;
     QList<quint64> lostInvitations;
     bool lostQueue = false;
     for (auto it = m_pending.begin(); it != m_pending.end();) {
-        if (now - it->sentAt < giveUp) {
+        if (now - it->sentAt < giveUp || endsInCore(it->command)) {
             ++it;
             continue;
         }
@@ -777,6 +777,7 @@ void MatrixBridge::checkStalledCommands()
         }
         if (it.key() == m_directChatId) {
             m_directChatId = 0;
+            lostDirectChat = true;
             emit startingDirectChatChanged();
         }
         // Same reason as the error path: an open whose answer never comes would
@@ -829,19 +830,19 @@ void MatrixBridge::checkStalledCommands()
         if (it->command.startsWith(QLatin1String("invites.block"))) {
             m_inviteBlock->abandon();
         }
-        // Everything the answer would have cleared - a lost `media.fetch` kept its
-        // key and refused that picture for good. Collected, not emitted: rehash.
-        if (m_mediaRequests.contains(it.key())) {
-            lostMedia.append(m_mediaRequests.value(it.key()));
-        }
         // The recording stays on disk: the reply that would have deleted it looks
         // the command up in `m_pending`, which this loop has just erased.
         forgetRequest(it.key());
         it = m_pending.erase(it);
     }
     // Outside the loop, for the reason given inside it.
-    for (const QString &key : lostMedia) {
-        emit mediaFailed(key);
+    if (lostDirectChat) {
+        const QString reason = Invitations::describe(QStringLiteral("no-answer"));
+        if (m_directChatMessage.isEmpty()) {
+            setLastError(reason);
+        } else {
+            emit directChatFailed(m_directChatUser, m_directChatMessage, reason);
+        }
     }
     for (quint64 id : lostLocations) {
         m_locations->abandon(id);
@@ -1849,9 +1850,10 @@ void MatrixBridge::loadMembers(const QString &roomId)
     setLastError(QString());
     m_members.clear();
     m_membersRoomId = roomId;
+    emit membersRoomChanged();
     QJsonObject arguments;
     arguments.insert(QStringLiteral("roomId"), roomId);
-    send(QStringLiteral("members.load"), arguments);
+    m_membersRequest = send(QStringLiteral("members.load"), arguments);
 }
 
 void MatrixBridge::removeMember(const QString &roomId, const QString &userId)
@@ -2807,7 +2809,11 @@ QString MatrixBridge::saveInto(QStandardPaths::StandardLocation location,
 void MatrixBridge::requestMedia(const QString &key, const QVariant &source, bool thumbnail,
                                 qint64 declaredSize, qint64 limitBytes)
 {
-    if (key.isEmpty() || !source.isValid()) {
+    if (key.isEmpty()) {
+        return;
+    }
+    if (!source.isValid()) {
+        failMediaLater(key, true);
         return;
     }
 
@@ -2837,6 +2843,7 @@ void MatrixBridge::requestMedia(const QString &key, const QVariant &source, bool
     const QJsonValue encoded = QJsonValue::fromVariant(plain);
     if (!encoded.isObject()) {
         qWarning("xmatic: media request has no usable source (variant type %s)", source.typeName());
+        failMediaLater(key, true);
         return;
     }
 
@@ -2858,7 +2865,32 @@ void MatrixBridge::requestMedia(const QString &key, const QVariant &source, bool
     const quint64 id = send(QStringLiteral("media.fetch"), arguments);
     if (id != 0) {
         m_mediaRequests.insert(id, key);
+    } else {
+        failMediaLater(key, false);
     }
+}
+
+bool MatrixBridge::endsInCore(const QString &command)
+{
+    // Bounded there and always answered, some past the two minutes given up on here.
+    return command == QLatin1String("media.fetch")
+            || command == QLatin1String("identity.reset")
+            || command == QLatin1String("room.invite")
+            || command == QLatin1String("roomAdmin.answerKnock")
+            || command == QLatin1String("invitation.send");
+}
+
+void MatrixBridge::failMediaLater(const QString &key, bool permanent)
+{
+    QMetaObject::invokeMethod(this, "mediaFailed", Qt::QueuedConnection,
+                              Q_ARG(QString, key), Q_ARG(bool, permanent));
+}
+
+QString MatrixBridge::mediaPath(const QString &key) const
+{
+    // Remembered is not still there: the cache sweep drops the oldest.
+    const QString path = m_media.value(key);
+    return !path.isEmpty() && QFile::exists(path) ? path : QString();
 }
 
 QString MatrixBridge::imageSource(const QString &key) const
@@ -3046,6 +3078,12 @@ void MatrixBridge::handleReply(const QJsonObject &message)
             }
             return;
         }
+        if (command == QLatin1String("room.invite") && error != QLatin1String("not signed in")
+                && error != QLatin1String("signed out")) {
+            noteError(command, error);
+            setLastError(Invitations::describe(error));
+            return;
+        }
         // Shown as "could not ask" on the page; the core logged why.
         if (m_invitations->deliverError(id, command, error)) {
             return;
@@ -3127,10 +3165,12 @@ void MatrixBridge::handleReply(const QJsonObject &message)
         // A failed media fetch has to say so, or the row keeps a spinner over a
         // download that will never arrive - refused oversized ones included.
         const bool wasMedia = m_mediaRequests.contains(id);
-        if (wasMedia) {
-            emit mediaFailed(m_mediaRequests.value(id));
-        }
+        const QString mediaKey = m_mediaRequests.value(id);
+        // First: a page that asks again at once must not meet its own old request.
         forgetRequest(id);
+        if (wasMedia) {
+            emit mediaFailed(mediaKey, error.startsWith(QLatin1String("permanent ")));
+        }
         // A push without its message is no failure to show.
         if (m_push->reportFailure(id, command, error)) {
             return;
@@ -3386,6 +3426,9 @@ bool MatrixBridge::replyAccount(const QString &command, const QJsonObject &data)
 /// Replies about rooms and spaces.
 bool MatrixBridge::replyRoom(quint64 id, const QString &command, const QJsonObject &data)
 {
+    if (command == QLatin1String("room.invite")) {
+        m_invitations->noteOutcome(data);
+    }
     if (m_joins->deliver(id, command, data) || m_invitations->deliver(id, command, data)) {
         return true;
     }
@@ -4313,7 +4356,10 @@ bool MatrixBridge::eventLists(const QString &name, const QJsonObject &data)
     } else if (name == QLatin1String("directory.diff")) {
         m_directory.applyOperations(data.value(QStringLiteral("ops")).toArray());
     } else if (name == QLatin1String("members.diff")) {
-        m_members.applyOperations(data.value(QStringLiteral("ops")).toArray());
+        // An answer for a page that is gone: its people are not in this room.
+        if (static_cast<quint64>(data.value(QStringLiteral("request")).toDouble()) == m_membersRequest) {
+            m_members.applyOperations(data.value(QStringLiteral("ops")).toArray());
+        }
     } else if (name == QLatin1String("directory.state")) {
         const bool atEnd = data.value(QStringLiteral("atEnd")).toBool();
         if (atEnd != m_directoryAtEnd) {
@@ -4444,6 +4490,10 @@ bool MatrixBridge::eventSession(const QString &name, const QJsonObject &data)
             m_spaceRooms.clear();
             m_leftRooms->setCount(0);
             m_bans->clear();
+            m_members.clear();
+            m_membersRequest = 0;
+            m_membersRoomId.clear();
+            emit membersRoomChanged();
             m_unread.clear();
             m_notified.clear();
             m_spaceChildRooms.clear();
@@ -4472,6 +4522,8 @@ bool MatrixBridge::eventSession(const QString &name, const QJsonObject &data)
             m_reports->clear();
             m_joins->clear();
             m_invitations->clear();
+            m_directChatUser.clear();
+            m_directChatMessage.clear();
             m_inviteBlock->clear();
             m_blockedServers->clear();
             m_identityReset->reset();

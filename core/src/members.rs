@@ -10,11 +10,16 @@ use matrix_sdk::ruma::{Int, RoomId, UserId};
 use matrix_sdk::{Client, Room, RoomMemberships};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
+use std::sync::Mutex;
 use std::time::Duration;
+use tokio::task::JoinHandle;
 
 /// Up to here the whole list costs no more than a page of messages.
 const SMALL_ROOM: u64 = 500;
 const REFRESH_LIMIT: Duration = Duration::from_secs(15);
+const STOP_LIMIT: Duration = Duration::from_secs(2);
+
+static REFRESHES: Mutex<Vec<JoinHandle<()>>> = Mutex::new(Vec::new());
 
 /// The room, or the reason there is none.
 fn known_room(client: &Client, room_id: &str) -> Result<Room, String> {
@@ -57,13 +62,34 @@ async fn refresh(room: &Room) {
     if counted <= SMALL_ROOM || counted != stored {
         room.mark_members_missing();
     }
-    // Its own task: a late answer still reaches the store.
+    // Its own task: a late answer still reaches the store. `stop_refreshes` ends it.
     let asked = room.clone();
-    let asking = tokio::spawn(async move { asked.sync_members().await });
-    match tokio::time::timeout(REFRESH_LIMIT, asking).await {
+    let (answer, answered) = tokio::sync::oneshot::channel();
+    let asking = tokio::spawn(async move {
+        let _ = answer.send(asked.sync_members().await);
+    });
+    {
+        let mut running = REFRESHES.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+        running.retain(|task| !task.is_finished());
+        running.push(asking);
+    }
+    match tokio::time::timeout(REFRESH_LIMIT, answered).await {
         Ok(Ok(Ok(()))) => {}
         Ok(Ok(Err(error))) => tracing::warn!("members: stored list shown: {}", scrub_ids(&error.to_string())),
         _ => tracing::warn!("members: stored list shown, no answer in time"),
+    }
+}
+
+/// Teardown, after the commands are drained: these write into a store about to go.
+pub async fn stop_refreshes() {
+    let running = std::mem::take(&mut *REFRESHES.lock().unwrap_or_else(|poisoned| poisoned.into_inner()));
+    for task in &running {
+        task.abort();
+    }
+    for task in running {
+        if tokio::time::timeout(STOP_LIMIT, task).await.is_err() {
+            tracing::warn!("members: a refresh outlived the session's teardown");
+        }
     }
 }
 

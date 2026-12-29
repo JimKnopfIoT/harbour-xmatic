@@ -1254,18 +1254,6 @@
         <translation>Il tuo server chiede la tua password per questo. Finora non è stato cambiato nulla.</translation>
     </message>
     <message>
-        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
-        <translation>Il server non ha accettato la password. Il vecchio backup delle chiavi potrebbe essere già sparito; ricomincia.</translation>
-    </message>
-    <message>
-        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
-        <translation>Il ripristino è stato interrotto. Il vecchio backup delle chiavi potrebbe essere già sparito; ricomincia per completarlo.</translation>
-    </message>
-    <message>
-        <source>No approval arrived in time. Start again to finish the reset.</source>
-        <translation>Nessuna approvazione è arrivata in tempo. Ricomincia per completare il ripristino.</translation>
-    </message>
-    <message>
         <source>A reset is already running.</source>
         <translation>Un ripristino è già in corso.</translation>
     </message>
@@ -1285,6 +1273,18 @@
         <source>The reset failed. Start again to finish it.</source>
         <translation>Il ripristino non è riuscito. Ricomincia per completarlo.</translation>
     </message>
+    <message>
+        <source>The server did not accept the password. Nothing has been changed.</source>
+        <translation>Il server non ha accettato la password. Non è stato cambiato nulla.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. Nothing has been changed.</source>
+        <translation>Il ripristino è stato interrotto. Non è stato cambiato nulla.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Nothing has been changed.</source>
+        <translation>Nessuna approvazione è arrivata in tempo. Non è stato cambiato nulla.</translation>
+    </message>
 </context>
 <context>
     <name>IdentityResetPage</name>
@@ -1299,10 +1299,6 @@
     <message>
         <source>Encryption identity</source>
         <translation>Identità di cifratura</translation>
-    </message>
-    <message>
-        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
-        <translation>Prima viene eliminato il tuo backup delle chiavi. I messaggi che ora non puoi leggere restano illeggibili per sempre, e ogni persona e ogni dispositivo dovrà verificarti di nuovo.</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -1347,6 +1343,14 @@
     <message>
         <source>Set up the key backup</source>
         <translation>Configura il backup delle chiavi</translation>
+    </message>
+    <message>
+        <source>This device holds a new identity, but the old key backup could not be removed. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Questo dispositivo ha una nuova identità, ma non è stato possibile rimuovere il vecchio backup delle chiavi. Configura ora un nuovo backup delle chiavi e verifica di nuovo gli altri tuoi dispositivi.</translation>
+    </message>
+    <message>
+        <source>Your key backup on the server is deleted. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Il tuo backup delle chiavi sul server viene eliminato. I messaggi che ora non puoi leggere restano illeggibili per sempre, e ogni persona e ogni dispositivo dovrà verificarti di nuovo.</translation>
     </message>
 </context>
 <context>
@@ -1548,6 +1552,10 @@
     <message>
         <source>They appear in the member list as invited until they accept.</source>
         <translation>Compaiono nell&apos;elenco dei membri come invitati finché non accettano.</translation>
+    </message>
+    <message>
+        <source>In an encrypted room the person also gets the keys to the earlier messages, unless the room hides its history from new members.</source>
+        <translation>In una stanza cifrata la persona riceve anche le chiavi dei messaggi precedenti, a meno che la stanza non nasconda la cronologia ai nuovi membri.</translation>
     </message>
 </context>
 <context>
@@ -5836,6 +5844,14 @@
     <message>
         <source>The server has not confirmed the invitation yet.</source>
         <translation>Il server non ha ancora confermato l’invito.</translation>
+    </message>
+    <message>
+        <source>Invited, but the server did not take the message.</source>
+        <translation>Invito inviato, ma il server non ha accettato il messaggio.</translation>
+    </message>
+    <message>
+        <source>Invited, but the keys to the earlier messages could not be handed over.</source>
+        <translation>Invito inviato, ma non è stato possibile consegnare le chiavi dei messaggi precedenti.</translation>
     </message>
 </context>
 </TS>

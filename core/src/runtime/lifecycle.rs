@@ -76,6 +76,8 @@ async fn restore_stored_session(
         return;
     }
 
+    check_identities(state).await;
+
     // Kept address: no network. Older files: discovery once.
     let target = match &homeserver_url {
         Some(url) => session::Target::Resolved(url),
@@ -907,6 +909,7 @@ async fn teardown(state: &Arc<State>, gate: &Gate<'_>) -> Option<Client> {
     // Again after the drain: a command that got the client before `Closing` may have started either.
     crate::rtc::shutdown().await;
     crate::qrlogin::cancel_grant().await;
+    members::stop_refreshes().await;
     forget_subscriptions(state).await;
     if let Some(handle) = state.timeline.lock().await.take() {
         handle.close().await;

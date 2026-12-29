@@ -1199,6 +1199,7 @@
     </message>
     <message>
         <location filename="../src/deviceactions.cpp" line="130"/>
+        <location filename="../src/identityresetactions.cpp" line="130"/>
         <source>The server did not answer in time.</source>
         <translation>सर्वर ने समय पर उत्तर नहीं दिया।</translation>
     </message>
@@ -1574,41 +1575,41 @@
     </message>
     <message>
         <location filename="../src/identityresetactions.cpp" line="121"/>
-        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
-        <translation>सर्वर ने पासवर्ड स्वीकार नहीं किया। पुराना कुंजी बैकअप शायद पहले ही मिट चुका है; फिर से शुरू करो।</translation>
+        <source>The server did not accept the password. Nothing has been changed.</source>
+        <translation>सर्वर ने पासवर्ड स्वीकार नहीं किया। कुछ नहीं बदला गया है।</translation>
     </message>
     <message>
         <location filename="../src/identityresetactions.cpp" line="124"/>
-        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
-        <translation>रीसेट रोक दिया गया। पुराना कुंजी बैकअप शायद पहले ही मिट चुका है; पूरा करने के लिए फिर से शुरू करो।</translation>
+        <source>The reset was stopped. Nothing has been changed.</source>
+        <translation>रीसेट रोक दिया गया। कुछ नहीं बदला गया है।</translation>
     </message>
     <message>
         <location filename="../src/identityresetactions.cpp" line="127"/>
-        <source>No approval arrived in time. Start again to finish the reset.</source>
-        <translation>समय पर कोई स्वीकृति नहीं आई। रीसेट पूरा करने के लिए फिर से शुरू करो।</translation>
+        <source>No approval arrived in time. Nothing has been changed.</source>
+        <translation>समय पर कोई स्वीकृति नहीं आई। कुछ नहीं बदला गया है।</translation>
     </message>
     <message>
-        <location filename="../src/identityresetactions.cpp" line="130"/>
+        <location filename="../src/identityresetactions.cpp" line="133"/>
         <source>A reset is already running.</source>
         <translation>एक रीसेट पहले से चल रहा है।</translation>
     </message>
     <message>
-        <location filename="../src/identityresetactions.cpp" line="133"/>
+        <location filename="../src/identityresetactions.cpp" line="136"/>
         <source>Your server named no secure page to approve the reset.</source>
         <translation>तुम्हारे सर्वर ने रीसेट स्वीकृत करने के लिए कोई सुरक्षित पेज नहीं बताया।</translation>
     </message>
     <message>
-        <location filename="../src/identityresetactions.cpp" line="136"/>
+        <location filename="../src/identityresetactions.cpp" line="139"/>
         <source>The reset was not confirmed.</source>
         <translation>रीसेट की पुष्टि नहीं हुई।</translation>
     </message>
     <message>
-        <location filename="../src/identityresetactions.cpp" line="139"/>
+        <location filename="../src/identityresetactions.cpp" line="142"/>
         <source>Not signed in.</source>
         <translation>साइन इन नहीं है।</translation>
     </message>
     <message>
-        <location filename="../src/identityresetactions.cpp" line="141"/>
+        <location filename="../src/identityresetactions.cpp" line="144"/>
         <source>The reset failed. Start again to finish it.</source>
         <translation>रीसेट विफल रहा। उसे पूरा करने के लिए फिर से शुरू करो।</translation>
     </message>
@@ -1616,79 +1617,84 @@
 <context>
     <name>IdentityResetPage</name>
     <message>
-        <location filename="../qml/pages/IdentityResetPage.qml" line="25"/>
+        <location filename="../qml/pages/IdentityResetPage.qml" line="27"/>
         <source>Done. This device holds a new identity. Set up a new key backup now and verify your other devices again.</source>
         <translation>हो गया। इस उपकरण के पास अब नई पहचान है। अभी नया कुंजी बैकअप सेट करो और अपने दूसरे उपकरणों को फिर से सत्यापित करो।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/IdentityResetPage.qml" line="49"/>
+        <location filename="../qml/pages/IdentityResetPage.qml" line="51"/>
         <source>Really reset your identity?</source>
         <translation>क्या सच में अपनी पहचान रीसेट करनी है?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/IdentityResetPage.qml" line="50"/>
+        <location filename="../qml/pages/IdentityResetPage.qml" line="52"/>
         <source>Encryption identity</source>
         <translation>एन्क्रिप्शन पहचान</translation>
     </message>
     <message>
-        <location filename="../qml/pages/IdentityResetPage.qml" line="51"/>
-        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
-        <translation>पहले तुम्हारा कुंजी बैकअप मिटाया जाता है। जो संदेश तुम अभी नहीं पढ़ सकते, वे हमेशा के लिए अपठनीय रहेंगे, और हर व्यक्ति और हर उपकरण को तुम्हें फिर से सत्यापित करना होगा।</translation>
+        <location filename="../qml/pages/IdentityResetPage.qml" line="26"/>
+        <source>This device holds a new identity, but the old key backup could not be removed. Set up a new key backup now and verify your other devices again.</source>
+        <translation>इस उपकरण के पास अब नई पहचान है, लेकिन पुराना कुंजी बैकअप हटाया नहीं जा सका। अभी नया कुंजी बैकअप सेट करो और अपने दूसरे उपकरणों को फिर से सत्यापित करो।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/IdentityResetPage.qml" line="52"/>
+        <location filename="../qml/pages/IdentityResetPage.qml" line="53"/>
+        <source>Your key backup on the server is deleted. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>सर्वर पर तुम्हारा कुंजी बैकअप मिटाया जाता है। जो संदेश तुम अभी नहीं पढ़ सकते, वे हमेशा के लिए अपठनीय रहेंगे, और हर व्यक्ति और हर उपकरण को तुम्हें फिर से सत्यापित करना होगा।</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/IdentityResetPage.qml" line="54"/>
         <source>Reset</source>
         <translation>रीसेट करें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/IdentityResetPage.qml" line="68"/>
-        <location filename="../qml/pages/IdentityResetPage.qml" line="125"/>
+        <location filename="../qml/pages/IdentityResetPage.qml" line="70"/>
+        <location filename="../qml/pages/IdentityResetPage.qml" line="127"/>
         <source>Reset identity</source>
         <translation>पहचान रीसेट करें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/IdentityResetPage.qml" line="89"/>
+        <location filename="../qml/pages/IdentityResetPage.qml" line="91"/>
         <source>Only for when your recovery key is lost and none of your other devices is verified. A reset cannot be undone: the key backup on the server is deleted, encrypted history this device cannot read now is lost, and everybody who verified you sees a warning until they verify you again.</source>
         <translation>केवल तब के लिए जब तुम्हारी रिकवरी कुंजी खो गई हो और तुम्हारा कोई भी दूसरा उपकरण सत्यापित न हो। रीसेट पूर्ववत नहीं किया जा सकता: सर्वर पर कुंजी बैकअप मिटा दिया जाता है, जो एन्क्रिप्टेड इतिहास यह उपकरण अभी नहीं पढ़ सकता वह खो जाता है, और जिसने भी तुम्हें सत्यापित किया है उसे तब तक चेतावनी दिखती है जब तक वह तुम्हें फिर से सत्यापित न करे।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/IdentityResetPage.qml" line="99"/>
+        <location filename="../qml/pages/IdentityResetPage.qml" line="101"/>
         <source>If you still have the recovery key or a verified device, go back and use that instead.</source>
         <translation>अगर तुम्हारे पास अभी भी रिकवरी कुंजी या कोई सत्यापित उपकरण है, तो वापस जाओ और उसी का उपयोग करो।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/IdentityResetPage.qml" line="106"/>
+        <location filename="../qml/pages/IdentityResetPage.qml" line="108"/>
         <source>I understand and want to reset</source>
         <translation>मुझे समझ आ गया, रीसेट करना है</translation>
     </message>
     <message>
-        <location filename="../qml/pages/IdentityResetPage.qml" line="107"/>
+        <location filename="../qml/pages/IdentityResetPage.qml" line="109"/>
         <source>Arms the button below.</source>
         <translation>नीचे का बटन सक्रिय करता है।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/IdentityResetPage.qml" line="116"/>
-        <location filename="../qml/pages/IdentityResetPage.qml" line="117"/>
+        <location filename="../qml/pages/IdentityResetPage.qml" line="118"/>
+        <location filename="../qml/pages/IdentityResetPage.qml" line="119"/>
         <source>Your password</source>
         <translation>तुम्हारा पासवर्ड</translation>
     </message>
     <message>
-        <location filename="../qml/pages/IdentityResetPage.qml" line="145"/>
+        <location filename="../qml/pages/IdentityResetPage.qml" line="147"/>
         <source>Approve the reset on your account page in the browser, then come back. This page waits.</source>
         <translation>ब्राउज़र में अपने खाता पेज पर रीसेट स्वीकृत करो, फिर वापस आओ। यह पेज प्रतीक्षा करता है।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/IdentityResetPage.qml" line="151"/>
+        <location filename="../qml/pages/IdentityResetPage.qml" line="153"/>
         <source>Open the account page again</source>
         <translation>खाता पेज फिर से खोलें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/IdentityResetPage.qml" line="158"/>
+        <location filename="../qml/pages/IdentityResetPage.qml" line="160"/>
         <source>Stop</source>
         <translation>रोकें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/IdentityResetPage.qml" line="175"/>
+        <location filename="../qml/pages/IdentityResetPage.qml" line="177"/>
         <source>Set up the key backup</source>
         <translation>कुंजी बैकअप सेट करें</translation>
     </message>
@@ -1792,42 +1798,42 @@
 <context>
     <name>ImageViewPage</name>
     <message>
-        <location filename="../qml/pages/ImageViewPage.qml" line="77"/>
+        <location filename="../qml/pages/ImageViewPage.qml" line="88"/>
         <source>Forward</source>
         <translation>आगे भेजें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ImageViewPage.qml" line="86"/>
+        <location filename="../qml/pages/ImageViewPage.qml" line="97"/>
         <source>Share</source>
         <translation>साझा करें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ImageViewPage.qml" line="95"/>
+        <location filename="../qml/pages/ImageViewPage.qml" line="106"/>
         <source>Save to gallery</source>
         <translation>गैलरी में सहेजें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ImageViewPage.qml" line="245"/>
+        <location filename="../qml/pages/ImageViewPage.qml" line="250"/>
         <source>This attachment could not be loaded</source>
         <translation>यह अनुलग्नक लोड नहीं हो सका</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ImageViewPage.qml" line="256"/>
+        <location filename="../qml/pages/ImageViewPage.qml" line="262"/>
         <source>This picture is not shown on this device. Save or share it from the pull-down menu.</source>
         <translation>यह तस्वीर इस डिवाइस पर नहीं दिखाई जाती। इसे पुल-डाउन मेनू से सहेजो या साझा करो।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ImageViewPage.qml" line="263"/>
+        <location filename="../qml/pages/ImageViewPage.qml" line="269"/>
         <source>Share picture</source>
         <translation>चित्र साझा करें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ImageViewPage.qml" line="288"/>
+        <location filename="../qml/pages/ImageViewPage.qml" line="294"/>
         <source>Saved to gallery</source>
         <translation>गैलरी में सहेजा गया</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ImageViewPage.qml" line="288"/>
+        <location filename="../qml/pages/ImageViewPage.qml" line="294"/>
         <source>Could not save</source>
         <translation>सहेजा नहीं जा सका</translation>
     </message>
@@ -1873,27 +1879,27 @@
 <context>
     <name>Invitations</name>
     <message>
-        <location filename="../src/invitations.cpp" line="124"/>
+        <location filename="../src/invitations.cpp" line="133"/>
         <source>This is not a valid address. It looks like @name:server.</source>
         <translation>यह मान्य पता नहीं है। यह ऐसा दिखता है: @name:server.</translation>
     </message>
     <message>
-        <location filename="../src/invitations.cpp" line="127"/>
+        <location filename="../src/invitations.cpp" line="136"/>
         <source>The server refused the invitation. You may not be allowed to invite here, or the person is already in the room or banned from it.</source>
         <translation>सर्वर ने निमंत्रण अस्वीकार कर दिया। शायद तुम्हें यहाँ आमंत्रित करने की अनुमति नहीं है, या वह व्यक्ति पहले से कक्ष में है या उस पर प्रतिबंध है।</translation>
     </message>
     <message>
-        <location filename="../src/invitations.cpp" line="130"/>
+        <location filename="../src/invitations.cpp" line="139"/>
         <source>The server did not answer. Check whether the invitation arrived before you try again.</source>
         <translation>सर्वर ने जवाब नहीं दिया। दोबारा कोशिश करने से पहले देख लो कि निमंत्रण पहुँचा या नहीं।</translation>
     </message>
     <message>
-        <location filename="../src/invitations.cpp" line="133"/>
+        <location filename="../src/invitations.cpp" line="142"/>
         <source>The message with the invitation is too long.</source>
         <translation>निमंत्रण के साथ का संदेश बहुत लंबा है।</translation>
     </message>
     <message>
-        <location filename="../src/invitations.cpp" line="135"/>
+        <location filename="../src/invitations.cpp" line="144"/>
         <source>The invitation could not be sent. Try again later.</source>
         <translation>निमंत्रण भेजा नहीं जा सका। बाद में फिर से कोशिश करो।</translation>
     </message>
@@ -1943,6 +1949,12 @@
         <location filename="../qml/pages/InviteToRoomDialog.qml" line="64"/>
         <source>They appear in the member list as invited until they accept.</source>
         <translation>स्वीकार करने तक वे सदस्य सूची में आमंत्रित के रूप में दिखते हैं।</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/InviteToRoomDialog.qml" line="73"/>
+        <location filename="../qml/pages/SlashCommands.qml" line="109"/>
+        <source>In an encrypted room the person also gets the keys to the earlier messages, unless the room hides its history from new members.</source>
+        <translation>एन्क्रिप्टेड रूम में उस व्यक्ति को पिछले संदेशों की कुंजियाँ भी मिलती हैं, जब तक कि रूम अपना इतिहास नए सदस्यों से न छिपाता हो।</translation>
     </message>
 </context>
 <context>
@@ -2305,23 +2317,23 @@
         <translation>प्रोटोकॉल कोर उपलब्ध नहीं है।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="1001"/>
-        <location filename="../src/matrixbridge.cpp" line="1040"/>
-        <location filename="../src/matrixbridge.cpp" line="1056"/>
-        <location filename="../src/matrixbridge.cpp" line="1073"/>
+        <location filename="../src/matrixbridge.cpp" line="1002"/>
+        <location filename="../src/matrixbridge.cpp" line="1041"/>
+        <location filename="../src/matrixbridge.cpp" line="1057"/>
+        <location filename="../src/matrixbridge.cpp" line="1074"/>
         <source>Enter a homeserver first.</source>
         <translation>पहले कोई होमसर्वर दर्ज करो।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="1022"/>
+        <location filename="../src/matrixbridge.cpp" line="1023"/>
         <source>Enter username and password first.</source>
         <translation>पहले उपयोगकर्ता नाम और पासवर्ड दर्ज करो।</translation>
     </message>
     <message>
         <location filename="../qml/pages/SpaceColourPage.qml" line="57"/>
         <location filename="../src/matrixbridge.cpp" line="268"/>
-        <location filename="../src/matrixbridge.cpp" line="2124"/>
-        <location filename="../src/matrixbridge.cpp" line="2139"/>
+        <location filename="../src/matrixbridge.cpp" line="2126"/>
+        <location filename="../src/matrixbridge.cpp" line="2141"/>
         <source>The stored lists cannot be read right now.</source>
         <translation>सहेजी सूचियाँ अभी पढ़ी नहीं जा सकतीं।</translation>
     </message>
@@ -2331,83 +2343,83 @@
         <translation>गेटवे एक https URL होना चाहिए।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2381"/>
+        <location filename="../src/matrixbridge.cpp" line="2383"/>
         <source>Enter your recovery key first.</source>
         <translation>पहले अपनी रिकवरी कुंजी दर्ज करो।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2620"/>
+        <location filename="../src/matrixbridge.cpp" line="2622"/>
         <source>This picture could not be made smaller, and it carries metadata such as where it was taken, so it was not sent. Send it at original resolution to send it as it is.</source>
         <translation>यह तस्वीर छोटी नहीं की जा सकी और इसमें मेटाडेटा है, जैसे यह कहाँ ली गई, इसलिए इसे नहीं भेजा गया। इसे जैसी है वैसी भेजने के लिए मूल रिज़ॉल्यूशन में भेजो।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="2773"/>
-        <location filename="../src/matrixbridge.cpp" line="2801"/>
+        <location filename="../src/matrixbridge.cpp" line="2775"/>
+        <location filename="../src/matrixbridge.cpp" line="2803"/>
         <source>The file could not be saved.</source>
         <translation>फ़ाइल सहेजी नहीं जा सकी।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="3279"/>
+        <location filename="../src/matrixbridge.cpp" line="3319"/>
         <source>The homeserver did not return a login page.</source>
         <translation>होमसर्वर ने कोई लॉगिन पृष्ठ नहीं लौटाया।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="3312"/>
+        <location filename="../src/matrixbridge.cpp" line="3352"/>
         <source>The homeserver did not return a sign-in code.</source>
         <translation>होमसर्वर ने कोई साइन-इन कोड नहीं लौटाया।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4358"/>
+        <location filename="../src/matrixbridge.cpp" line="4404"/>
         <source>Your session has ended. Please sign in again.</source>
         <translation>आपका सत्र समाप्त हो गया। फिर से साइन इन करें।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4525"/>
+        <location filename="../src/matrixbridge.cpp" line="4577"/>
         <source>The push registration could not be removed from the homeserver. It is removed the next time this account signs in here.</source>
         <translation>पुश पंजीकरण होमसर्वर से हटाया नहीं जा सका। अगली बार जब यह खाता यहाँ साइन इन करेगा, तब इसे हटा दिया जाएगा।</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4806"/>
+        <location filename="../src/matrixbridge.cpp" line="4858"/>
         <source>Picture</source>
         <translation>चित्र</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4809"/>
+        <location filename="../src/matrixbridge.cpp" line="4861"/>
         <source>Video</source>
         <translation>वीडियो</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4812"/>
+        <location filename="../src/matrixbridge.cpp" line="4864"/>
         <source>Voice message</source>
         <translation>वॉइस संदेश</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4815"/>
+        <location filename="../src/matrixbridge.cpp" line="4867"/>
         <source>File</source>
         <translation>फ़ाइल</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4818"/>
+        <location filename="../src/matrixbridge.cpp" line="4870"/>
         <source>Location</source>
         <translation>स्थान</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4821"/>
+        <location filename="../src/matrixbridge.cpp" line="4873"/>
         <source>Poll</source>
         <translation>मतदान</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4821"/>
+        <location filename="../src/matrixbridge.cpp" line="4873"/>
         <source>Poll: %1</source>
         <translation>मतदान: %1</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4824"/>
+        <location filename="../src/matrixbridge.cpp" line="4876"/>
         <source>Encrypted message</source>
         <translation>एन्क्रिप्टेड संदेश</translation>
     </message>
     <message>
-        <location filename="../src/matrixbridge.cpp" line="4827"/>
+        <location filename="../src/matrixbridge.cpp" line="4879"/>
         <source>Invitation</source>
         <translation>निमंत्रण</translation>
     </message>
@@ -2415,37 +2427,37 @@
 <context>
     <name>MemberListPage</name>
     <message>
-        <location filename="../qml/pages/MemberListPage.qml" line="52"/>
+        <location filename="../qml/pages/MemberListPage.qml" line="60"/>
         <source>Members</source>
         <translation>सदस्य</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberListPage.qml" line="93"/>
+        <location filename="../qml/pages/MemberListPage.qml" line="101"/>
         <source>Ban…</source>
         <translation>प्रतिबंधित करें…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberListPage.qml" line="132"/>
+        <location filename="../qml/pages/MemberListPage.qml" line="140"/>
         <source>invited</source>
         <translation>आमंत्रित</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberListPage.qml" line="134"/>
+        <location filename="../qml/pages/MemberListPage.qml" line="142"/>
         <source>Admin</source>
         <translation>प्रशासक</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberListPage.qml" line="136"/>
+        <location filename="../qml/pages/MemberListPage.qml" line="144"/>
         <source>Moderator</source>
         <translation>संचालक</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberListPage.qml" line="157"/>
+        <location filename="../qml/pages/MemberListPage.qml" line="165"/>
         <source>No members yet</source>
         <translation>अभी कोई सदस्य नहीं</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberListPage.qml" line="158"/>
+        <location filename="../qml/pages/MemberListPage.qml" line="166"/>
         <source>The people in this room show up here.</source>
         <translation>इस कक्ष के लोग यहाँ दिखते हैं।</translation>
     </message>
@@ -2453,120 +2465,120 @@
 <context>
     <name>MemberProfilePage</name>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="107"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="111"/>
         <source>Admin</source>
         <translation>प्रशासक</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="108"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="112"/>
         <source>Moderator</source>
         <translation>संचालक</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="108"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="112"/>
         <source>Member</source>
         <translation>सदस्य</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="120"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="124"/>
         <source>invited</source>
         <translation>आमंत्रित</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="123"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="127"/>
         <source>banned</source>
         <translation>प्रतिबंधित</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="126"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="130"/>
         <source>left the room</source>
         <translation>कक्ष छोड़ दिया</translation>
     </message>
     <message>
         <location filename="../qml/pages/BannedMembersPage.qml" line="56"/>
         <location filename="../qml/pages/IgnoredUsersPage.qml" line="281"/>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="185"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="189"/>
         <source>Reload</source>
         <translation>फिर से लोड करें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="196"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="200"/>
         <source>Make moderator</source>
         <translation>संचालक बनाएँ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="203"/>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="213"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="207"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="217"/>
         <source>Make admin</source>
         <translation>प्रशासक बनाएँ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="210"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="214"/>
         <source>Really make this member an admin?</source>
         <translation>सचमुच इस सदस्य को प्रशासक बनाना है?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="212"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="216"/>
         <source>This cannot be taken back: only they themselves can step down afterwards.</source>
         <translation>यह वापस नहीं लिया जा सकता: बाद में केवल वे स्वयं ही पद छोड़ सकते हैं।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="222"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="226"/>
         <source>Demote to member</source>
         <translation>सदस्य बना दें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="228"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="232"/>
         <source>Set power level</source>
         <translation>अधिकार स्तर तय करो</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="241"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="245"/>
         <source>Revoke invitation</source>
         <translation>निमंत्रण वापस लें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="241"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="245"/>
         <source>Remove from room</source>
         <translation>कक्ष से हटाएँ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="243"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="247"/>
         <source>Removing</source>
         <translation>हटाया जा रहा है</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="250"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="254"/>
         <source>Ban from room</source>
         <translation>कक्ष से प्रतिबंधित करें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberListPage.qml" line="22"/>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="256"/>
+        <location filename="../qml/pages/MemberListPage.qml" line="29"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="260"/>
         <source>Really ban this member?</source>
         <translation>सचमुच इस सदस्य को प्रतिबंधित करना है?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberListPage.qml" line="24"/>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="258"/>
+        <location filename="../qml/pages/MemberListPage.qml" line="32"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="262"/>
         <source>%1 is removed from the room and cannot come back until the ban is lifted.</source>
         <translation>%1 को कक्ष से हटा दिया जाता है और प्रतिबंध हटने तक वे लौट नहीं सकते।</translation>
     </message>
     <message>
         <location filename="../qml/pages/BanUserDialog.qml" line="38"/>
-        <location filename="../qml/pages/MemberListPage.qml" line="25"/>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="259"/>
+        <location filename="../qml/pages/MemberListPage.qml" line="33"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="263"/>
         <source>Ban</source>
         <translation>प्रतिबंधित करें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="262"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="266"/>
         <source>Banning</source>
         <translation>प्रतिबंधित किया जा रहा है</translation>
     </message>
     <message>
         <location filename="../qml/pages/BannedMembersPage.qml" line="127"/>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="270"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="274"/>
         <source>Lift ban</source>
         <translation>प्रतिबंध हटाएँ</translation>
     </message>
@@ -2611,112 +2623,112 @@
         <translation>हटाया जा रहा है…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="177"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="181"/>
         <source>Report</source>
         <translation>रिपोर्ट करें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="190"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="194"/>
         <source>Remove recent messages</source>
         <translation>हाल के संदेश हटाएँ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="371"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="375"/>
         <source>Address copied</source>
         <translation>पता कॉपी हो गया</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="389"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="393"/>
         <source>Role</source>
         <translation>भूमिका</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="397"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="401"/>
         <source>Member since</source>
         <translation>सदस्य कब से</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="405"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="409"/>
         <source>Invited by</source>
         <translation>किसने आमंत्रित किया</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="411"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="415"/>
         <source>Devices</source>
         <translation>उपकरण</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="419"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="423"/>
         <source>Identity</source>
         <translation>पहचान</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="437"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="441"/>
         <source>verified</source>
         <translation>सत्यापित</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="440"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="444"/>
         <source>changed since it was verified — verify again or withdraw</source>
         <translation>सत्यापन के बाद बदल गई — फिर से सत्यापित करो या वापस लो</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="442"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="446"/>
         <source>not verified</source>
         <translation>असत्यापित</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="453"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="457"/>
         <source>none</source>
         <translation>कोई नहीं</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="478"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="482"/>
         <source>Send direct message</source>
         <translation>सीधा संदेश भेजें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="486"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="490"/>
         <source>Mention</source>
         <translation>उल्लेख करें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="497"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="501"/>
         <source>Verify</source>
         <translation>सत्यापित करें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="510"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="514"/>
         <source>Withdraw verification</source>
         <translation>सत्यापन वापस लें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="524"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="528"/>
         <source>Forbid calls</source>
         <translation>कॉल मना करें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="524"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="528"/>
         <source>Allow calls</source>
         <translation>कॉल की अनुमति दें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="540"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="544"/>
         <source>Stop ignoring</source>
         <translation>अनदेखा करना बंद करें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="540"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="544"/>
         <source>Ignore</source>
         <translation>अनदेखा करें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="545"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="549"/>
         <source>Ignoring</source>
         <translation>अनदेखा किया जा रहा है</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MemberProfilePage.qml" line="449"/>
+        <location filename="../qml/pages/MemberProfilePage.qml" line="453"/>
         <source>Shared rooms</source>
         <translation>साझा कक्ष</translation>
     </message>
@@ -2970,98 +2982,98 @@
         <translation>और…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="865"/>
+        <location filename="../qml/pages/MessageRow.qml" line="866"/>
         <source>The quoted message cannot be loaded: it no longer exists or you are not allowed to see it.</source>
         <translation>उद्धृत संदेश नहीं लाया जा सका: वह अब मौजूद नहीं है या तुम्हें उसे देखने की अनुमति नहीं है।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1073"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1078"/>
         <source>Not shown on this device. Tap to open.</source>
         <translation>इस डिवाइस पर नहीं दिखाया जाता। खोलने के लिए टैप करो।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1075"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1080"/>
         <source>Could not load. Tap to try again.</source>
         <translation>लोड नहीं हो सका। फिर से कोशिश करने के लिए टैप करो।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1076"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1081"/>
         <source>Tap to load</source>
         <translation>लोड करने के लिए टैप करो</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1132"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1137"/>
         <source>Voice message</source>
         <translation>वॉइस संदेश</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1172"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1177"/>
         <source>Converting to text…</source>
         <translation>टेक्स्ट में बदला जा रहा है…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1192"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1197"/>
         <source>Recognised automatically, may contain mistakes</source>
         <translation>स्वचालित रूप से पहचाना गया, इसमें गलतियाँ हो सकती हैं</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1289"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1294"/>
         <source>Show less</source>
         <translation>कम दिखाएँ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1289"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1294"/>
         <source>Show more</source>
         <translation>और दिखाएँ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1380"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1385"/>
         <source>What do these marks mean?</source>
         <translation>इन चिह्नों का क्या मतलब है?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1405"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1410"/>
         <source>Thread · %1</source>
         <translation>सूत्र · %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1406"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1411"/>
         <source>In thread</source>
         <translation>सूत्र में</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1468"/>
         <location filename="../qml/pages/MessageRow.qml" line="1473"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1478"/>
         <source>The picture could not be loaded</source>
         <translation>चित्र लोड नहीं हो सका</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1491"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1496"/>
         <source>Picture reactions are not loaded. Privacy can allow it, one tap per picture.</source>
         <translation>चित्र प्रतिक्रियाएँ लोड नहीं होतीं। तुम निजता में इसकी अनुमति दे सकते हो, हर चित्र के लिए एक टैप।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1496"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1501"/>
         <source>This reaction hides text and was not sent</source>
         <translation>यह प्रतिक्रिया छिपा हुआ पाठ रखती है और भेजी नहीं गई</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1650"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1655"/>
         <source>not sent</source>
         <translation>भेजा नहीं गया</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1653"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1658"/>
         <source>deletion not sent</source>
         <translation>हटाना भेजा नहीं गया</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1655"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1660"/>
         <source>edit not sent</source>
         <translation>संपादन भेजा नहीं गया</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MessageRow.qml" line="1656"/>
+        <location filename="../qml/pages/MessageRow.qml" line="1661"/>
         <source>edited</source>
         <translation>संपादित</translation>
     </message>
@@ -6360,6 +6372,7 @@
         <translation>xmatic अपने आप कोशिश करता रहता है। दोबारा साइन इन मत करो: इससे एक नया उपकरण बनेगा और तुम्हारे एन्क्रिप्टेड इतिहास की कुंजियाँ खो जाएँगी।</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AttachmentFailure.qml" line="52"/>
         <location filename="../qml/pages/BannedMembersPage.qml" line="105"/>
         <location filename="../qml/pages/NotificationRulesPage.qml" line="145"/>
         <location filename="../qml/pages/SessionOfflinePage.qml" line="95"/>
@@ -6566,17 +6579,17 @@
         <translation>निमंत्रण के साथ का संदेश एन्क्रिप्टेड नहीं होता। संबंधित सर्वर उसे पढ़ सकते हैं।</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlashCommands.qml" line="150"/>
+        <location filename="../qml/pages/SlashCommands.qml" line="153"/>
         <source>Opening the room…</source>
         <translation>कक्ष खोला जा रहा है…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlashCommands.qml" line="173"/>
+        <location filename="../qml/pages/SlashCommands.qml" line="176"/>
         <source>You are in this room already</source>
         <translation>तुम पहले से इस कक्ष में हो</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlashCommands.qml" line="191"/>
+        <location filename="../qml/pages/SlashCommands.qml" line="194"/>
         <source>Invitation sent to %1</source>
         <translation>%1 को निमंत्रण भेजा गया</translation>
     </message>
@@ -6892,48 +6905,48 @@
 <context>
     <name>TimelineActions</name>
     <message>
-        <location filename="../qml/pages/TimelineActions.qml" line="409"/>
+        <location filename="../qml/pages/TimelineActions.qml" line="451"/>
         <source>Sent unencrypted</source>
         <translation>बिना एन्क्रिप्शन भेजा गया</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TimelineActions.qml" line="410"/>
+        <location filename="../qml/pages/TimelineActions.qml" line="452"/>
         <source>Not sent by the account it names</source>
         <translation>जिस खाते का नाम है, उसने नहीं भेजा</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TimelineActions.qml" line="411"/>
+        <location filename="../qml/pages/TimelineActions.qml" line="453"/>
         <source>The sender&apos;s keys changed</source>
         <translation>भेजने वाले की कुंजियाँ बदल गईं</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TimelineActions.qml" line="413"/>
+        <location filename="../qml/pages/TimelineActions.qml" line="455"/>
         <source>From an unverified device</source>
         <translation>अपुष्ट उपकरण से</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TimelineActions.qml" line="414"/>
+        <location filename="../qml/pages/TimelineActions.qml" line="456"/>
         <source>From an unverified person</source>
         <translation>अपुष्ट व्यक्ति से</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TimelineActions.qml" line="415"/>
+        <location filename="../qml/pages/TimelineActions.qml" line="457"/>
         <source>Authenticity not confirmed</source>
         <translation>प्रामाणिकता की पुष्टि नहीं</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TimelineActions.qml" line="427"/>
+        <location filename="../qml/pages/TimelineActions.qml" line="469"/>
         <source>Saved to gallery</source>
         <translation>गैलरी में सहेजा गया</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TimelineActions.qml" line="427"/>
-        <location filename="../qml/pages/TimelineActions.qml" line="430"/>
+        <location filename="../qml/pages/TimelineActions.qml" line="469"/>
+        <location filename="../qml/pages/TimelineActions.qml" line="472"/>
         <source>Could not save</source>
         <translation>सहेजा नहीं जा सका</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TimelineActions.qml" line="430"/>
+        <location filename="../qml/pages/TimelineActions.qml" line="472"/>
         <source>Saved to Downloads</source>
         <translation>डाउनलोड में सहेजा गया</translation>
     </message>
@@ -7133,27 +7146,28 @@
 <context>
     <name>VideoPage</name>
     <message>
-        <location filename="../qml/pages/VideoPage.qml" line="58"/>
+        <location filename="../qml/pages/VideoPage.qml" line="71"/>
         <source>Forward</source>
         <translation>आगे भेजें</translation>
     </message>
     <message>
-        <location filename="../qml/pages/VideoPage.qml" line="157"/>
+        <location filename="../qml/pages/TimelineActions.qml" line="217"/>
+        <location filename="../qml/pages/VideoPage.qml" line="170"/>
         <source>This attachment could not be loaded</source>
         <translation>यह अनुलग्नक लोड नहीं हो सका</translation>
     </message>
     <message>
-        <location filename="../qml/pages/VideoPage.qml" line="203"/>
+        <location filename="../qml/pages/VideoPage.qml" line="223"/>
         <source>Saved to Downloads</source>
         <translation>डाउनलोड में सहेजा गया</translation>
     </message>
     <message>
-        <location filename="../qml/pages/VideoPage.qml" line="203"/>
+        <location filename="../qml/pages/VideoPage.qml" line="223"/>
         <source>Could not save</source>
         <translation>सहेजा नहीं जा सका</translation>
     </message>
     <message>
-        <location filename="../qml/pages/VideoPage.qml" line="67"/>
+        <location filename="../qml/pages/VideoPage.qml" line="80"/>
         <source>Save</source>
         <translation>सहेजें</translation>
     </message>
@@ -7263,23 +7277,33 @@
 <context>
     <name>harbour-xmatic</name>
     <message>
-        <location filename="../qml/harbour-xmatic.qml" line="542"/>
+        <location filename="../qml/harbour-xmatic.qml" line="551"/>
         <source>Incoming video call</source>
         <translation>आने वाला वीडियो कॉल</translation>
     </message>
     <message>
-        <location filename="../qml/harbour-xmatic.qml" line="539"/>
-        <location filename="../qml/harbour-xmatic.qml" line="543"/>
+        <location filename="../qml/harbour-xmatic.qml" line="548"/>
+        <location filename="../qml/harbour-xmatic.qml" line="552"/>
         <source>Incoming call</source>
         <translation>आती हुई कॉल</translation>
     </message>
     <message>
-        <location filename="../qml/harbour-xmatic.qml" line="603"/>
+        <location filename="../qml/harbour-xmatic.qml" line="188"/>
+        <source>Invited, but the server did not take the message.</source>
+        <translation>निमंत्रण भेजा गया, लेकिन सर्वर ने संदेश स्वीकार नहीं किया।</translation>
+    </message>
+    <message>
+        <location filename="../qml/harbour-xmatic.qml" line="189"/>
+        <source>Invited, but the keys to the earlier messages could not be handed over.</source>
+        <translation>निमंत्रण भेजा गया, लेकिन पिछले संदेशों की कुंजियाँ सौंपी नहीं जा सकीं।</translation>
+    </message>
+    <message>
+        <location filename="../qml/harbour-xmatic.qml" line="615"/>
         <source>New message</source>
         <translation>नया संदेश</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/harbour-xmatic.qml" line="609"/>
+        <location filename="../qml/harbour-xmatic.qml" line="621"/>
         <source>%n mention(s)</source>
         <translation>
             <numerusform>%n उल्लेख</numerusform>
@@ -7287,7 +7311,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/harbour-xmatic.qml" line="610"/>
+        <location filename="../qml/harbour-xmatic.qml" line="622"/>
         <source>%n new message(s)</source>
         <translation>
             <numerusform>%n नया संदेश</numerusform>
@@ -7295,17 +7319,17 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/harbour-xmatic.qml" line="620"/>
+        <location filename="../qml/harbour-xmatic.qml" line="632"/>
         <source>You already have a chat with this person. Your message is in the input line.</source>
         <translation>इस व्यक्ति के साथ तुम्हारी चैट पहले से है। तुम्हारा संदेश लिखने की जगह में है।</translation>
     </message>
     <message>
-        <location filename="../qml/harbour-xmatic.qml" line="623"/>
+        <location filename="../qml/harbour-xmatic.qml" line="635"/>
         <source>The server did not take the message with the invitation. It is in the input line.</source>
         <translation>सर्वर ने निमंत्रण के साथ का संदेश स्वीकार नहीं किया। वह लिखने की जगह में है।</translation>
     </message>
     <message>
-        <location filename="../qml/harbour-xmatic.qml" line="626"/>
+        <location filename="../qml/harbour-xmatic.qml" line="638"/>
         <source>The server has not confirmed the invitation yet.</source>
         <translation>सर्वर ने अभी तक निमंत्रण की पुष्टि नहीं की है।</translation>
     </message>

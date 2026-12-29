@@ -63,6 +63,15 @@ Dialog {
                 color: Theme.secondaryColor
                 text: qsTr("They appear in the member list as invited until they accept.")
             }
+
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * Theme.horizontalPageMargin
+                wrapMode: Text.Wrap
+                font.pixelSize: Theme.fontSizeExtraSmall
+                color: Theme.secondaryColor
+                text: qsTr("In an encrypted room the person also gets the keys to the earlier messages, unless the room hides its history from new members.")
+            }
         }
     }
 }

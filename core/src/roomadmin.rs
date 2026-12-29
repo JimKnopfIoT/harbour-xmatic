@@ -488,7 +488,8 @@ async fn answer_knock(
         if !levels.user_can_invite(&own) {
             return Err(code::NOT_ALLOWED);
         }
-        room.invite_user_by_id(&user).await.map_err(|_| code::FAILED)?;
+        // Bounded, and without the keys to earlier messages where those fail.
+        crate::invitation::plain(client, room_id, user_id).await.map_err(|_| code::FAILED)?;
     } else {
         if !levels.user_can_kick(&own) {
             return Err(code::NOT_ALLOWED);

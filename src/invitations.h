@@ -34,12 +34,16 @@ public:
     void abandon(quint64 id);
     void clear();
 
+    void noteOutcome(const QJsonObject &data);
+
 signals:
     void commandReady(const QString &command, const QJsonObject &arguments);
     void details(const QString &roomId, const QVariantMap &inviter);
     /// `complete` is false where the server did not say: none known is not none.
     void sharedRooms(const QString &roomId, const QStringList &names, bool complete);
     void invited(const QString &roomId, const QString &userId);
+    /// Invited, but without the earlier messages (`noHistory`) or without the message (`noMessage`).
+    void incomplete(const QString &note);
     /// Not invited yet: nobody has `userId`, the suggestions exist.
     void doubted(const QString &roomId, const QString &userId, const QVariantList &suggestions);
     void inviteFailed(const QString &roomId, const QString &userId, const QString &message);

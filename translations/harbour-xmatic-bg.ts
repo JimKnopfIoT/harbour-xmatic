@@ -1254,18 +1254,6 @@
         <translation>Сървърът ти иска паролата ти за това. Все още нищо не е променено.</translation>
     </message>
     <message>
-        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
-        <translation>Сървърът не прие паролата. Старото резервно копие на ключове може вече да е изтрито; започни отначало.</translation>
-    </message>
-    <message>
-        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
-        <translation>Нулирането беше спряно. Старото резервно копие на ключове може вече да е изтрито; започни отначало, за да го довършиш.</translation>
-    </message>
-    <message>
-        <source>No approval arrived in time. Start again to finish the reset.</source>
-        <translation>Не пристигна одобрение навреме. Започни отначало, за да довършиш нулирането.</translation>
-    </message>
-    <message>
         <source>A reset is already running.</source>
         <translation>Вече тече нулиране.</translation>
     </message>
@@ -1285,6 +1273,18 @@
         <source>The reset failed. Start again to finish it.</source>
         <translation>Нулирането не успя. Започни отначало, за да го довършиш.</translation>
     </message>
+    <message>
+        <source>The server did not accept the password. Nothing has been changed.</source>
+        <translation>Сървърът не прие паролата. Нищо не е променено.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. Nothing has been changed.</source>
+        <translation>Нулирането беше спряно. Нищо не е променено.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Nothing has been changed.</source>
+        <translation>Не пристигна одобрение навреме. Нищо не е променено.</translation>
+    </message>
 </context>
 <context>
     <name>IdentityResetPage</name>
@@ -1299,10 +1299,6 @@
     <message>
         <source>Encryption identity</source>
         <translation>Идентичност за шифроване</translation>
-    </message>
-    <message>
-        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
-        <translation>Първо се изтрива резервното ти копие на ключове. Съобщенията, които сега не можеш да прочетеш, остават нечетими завинаги, и всеки човек и всяко устройство трябва да те потвърди отново.</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -1347,6 +1343,14 @@
     <message>
         <source>Set up the key backup</source>
         <translation>Настрой резервно копие на ключове</translation>
+    </message>
+    <message>
+        <source>This device holds a new identity, but the old key backup could not be removed. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Това устройство има нова идентичност, но старото резервно копие на ключове не можа да бъде премахнато. Настрой сега ново резервно копие на ключове и потвърди отново другите си устройства.</translation>
+    </message>
+    <message>
+        <source>Your key backup on the server is deleted. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Резервното ти копие на ключове на сървъра се изтрива. Съобщенията, които сега не можеш да прочетеш, остават нечетими завинаги, и всеки човек и всяко устройство трябва да те потвърди отново.</translation>
     </message>
 </context>
 <context>
@@ -1548,6 +1552,10 @@
     <message>
         <source>They appear in the member list as invited until they accept.</source>
         <translation>В списъка с членове стоят като поканени, докато не приемат.</translation>
+    </message>
+    <message>
+        <source>In an encrypted room the person also gets the keys to the earlier messages, unless the room hides its history from new members.</source>
+        <translation>В шифрована стая човекът получава и ключовете за по-старите съобщения, освен ако стаята скрива историята си от нови членове.</translation>
     </message>
 </context>
 <context>
@@ -5836,6 +5844,14 @@
     <message>
         <source>The server has not confirmed the invitation yet.</source>
         <translation>Сървърът още не е потвърдил поканата.</translation>
+    </message>
+    <message>
+        <source>Invited, but the server did not take the message.</source>
+        <translation>Поканата е изпратена, но сървърът не прие съобщението към нея.</translation>
+    </message>
+    <message>
+        <source>Invited, but the keys to the earlier messages could not be handed over.</source>
+        <translation>Поканата е изпратена, но ключовете за по-старите съобщения не можаха да бъдат предадени.</translation>
     </message>
 </context>
 </TS>

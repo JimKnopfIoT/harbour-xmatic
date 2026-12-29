@@ -18,6 +18,9 @@ Page {
     /// The fetch failed - refused, dropped, given up on. Without it the indicator
     /// turns for the life of the page over something that is not coming.
     property bool mediaFailed: false
+    property bool failedForGood: false
+    /// What `requestMedia` was asked with - source, thumbnail, size, limit - to ask again.
+    property var request: ({})
     /// Name the picture gets when saved, taken from the message.
     property string fileName: ""
     property string mimeType: "image/jpeg"
@@ -45,6 +48,12 @@ Page {
         }
     }
 
+    function retry() {
+        page.mediaFailed = false
+        matrix.requestMedia(page.mediaKey, page.request.source, page.request.thumbnail === true,
+                            page.request.size || 0, page.request.limit || 0)
+    }
+
     Component.onCompleted: take(page.mediaKey)
 
     allowedOrientations: Orientation.All
@@ -53,12 +62,14 @@ Page {
         target: matrix
         onMediaFailed: {
             if (key === page.mediaKey) {
+                page.failedForGood = permanent
                 page.mediaFailed = true
             }
         }
 
         onMediaReady: {
             if (key === page.mediaKey) {
+                page.mediaFailed = false
                 // The file is here either way - "Save" and "Share" work from the
                 // pulley. A refused one is only not handed to a decoder.
                 page.take(key)
@@ -232,17 +243,12 @@ Page {
         running: page.filePath.length === 0 && !page.mediaFailed
     }
 
-    // A state with no action and no explanation is a dead end. The attachment is
-    // still in the room, so trying again is leaving and coming back.
-    Label {
-        anchors.centerIn: parent
-        width: parent.width - 4 * Theme.horizontalPageMargin
-        visible: page.mediaFailed
-        horizontalAlignment: Text.AlignHCenter
-        wrapMode: Text.Wrap
-        color: Theme.secondaryColor
-        textFormat: Text.PlainText
+    AttachmentFailure {
+        failed: page.mediaFailed
+        permanent: page.failedForGood
+        inView: page.status === PageStatus.Active && Qt.application.active
         text: qsTr("This attachment could not be loaded")
+        onRetry: page.retry()
     }
 
     Label {

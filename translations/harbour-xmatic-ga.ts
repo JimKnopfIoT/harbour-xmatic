@@ -1256,18 +1256,6 @@
         <translation>Tá do phasfhocal ag teastáil ó do fhreastalaí chuige seo. Níor athraíodh aon rud fós.</translation>
     </message>
     <message>
-        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
-        <translation>Níor ghlac an freastalaí leis an bpasfhocal. D&apos;fhéadfadh go bhfuil an seanchúltaca eochracha imithe cheana; tosaigh arís.</translation>
-    </message>
-    <message>
-        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
-        <translation>Stopadh an t-athshocrú. D&apos;fhéadfadh go bhfuil an seanchúltaca eochracha imithe cheana; tosaigh arís chun é a chríochnú.</translation>
-    </message>
-    <message>
-        <source>No approval arrived in time. Start again to finish the reset.</source>
-        <translation>Níor tháinig aon cheadú in am. Tosaigh arís chun an t-athshocrú a chríochnú.</translation>
-    </message>
-    <message>
         <source>A reset is already running.</source>
         <translation>Tá athshocrú ar siúl cheana.</translation>
     </message>
@@ -1287,6 +1275,18 @@
         <source>The reset failed. Start again to finish it.</source>
         <translation>Theip ar an athshocrú. Tosaigh arís chun é a chríochnú.</translation>
     </message>
+    <message>
+        <source>The server did not accept the password. Nothing has been changed.</source>
+        <translation>Níor ghlac an freastalaí leis an bpasfhocal. Níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. Nothing has been changed.</source>
+        <translation>Stopadh an t-athshocrú. Níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Nothing has been changed.</source>
+        <translation>Níor tháinig aon cheadú in am. Níor athraíodh aon rud.</translation>
+    </message>
 </context>
 <context>
     <name>IdentityResetPage</name>
@@ -1301,10 +1301,6 @@
     <message>
         <source>Encryption identity</source>
         <translation>Aitheantas criptithe</translation>
-    </message>
-    <message>
-        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
-        <translation>Scriostar do chúltaca eochracha ar dtús. Fanann teachtaireachtaí nach féidir leat a léamh anois do-léite go deo, agus caithfidh gach duine agus gach gléas tú a fhíorú arís.</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -1349,6 +1345,14 @@
     <message>
         <source>Set up the key backup</source>
         <translation>Socraigh an cúltaca eochracha</translation>
+    </message>
+    <message>
+        <source>This device holds a new identity, but the old key backup could not be removed. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Tá aitheantas nua ag an ngléas seo, ach níorbh fhéidir an seanchúltaca eochracha a bhaint. Socraigh cúltaca eochracha nua anois agus fíoraigh do ghléasanna eile arís.</translation>
+    </message>
+    <message>
+        <source>Your key backup on the server is deleted. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Scriostar do chúltaca eochracha ar an bhfreastalaí. Fanann teachtaireachtaí nach féidir leat a léamh anois do-léite go deo, agus caithfidh gach duine agus gach gléas tú a fhíorú arís.</translation>
     </message>
 </context>
 <context>
@@ -1550,6 +1554,10 @@
     <message>
         <source>They appear in the member list as invited until they accept.</source>
         <translation>Taispeántar iad i liosta na mball mar dhaoine a fuair cuireadh go dtí go nglacann siad leis.</translation>
+    </message>
+    <message>
+        <source>In an encrypted room the person also gets the keys to the earlier messages, unless the room hides its history from new members.</source>
+        <translation>I seomra criptithe faigheann an duine eochracha na dteachtaireachtaí roimhe seo freisin, mura gceileann an seomra a stair ar bhaill nua.</translation>
     </message>
 </context>
 <context>
@@ -5852,6 +5860,14 @@
     <message>
         <source>The server has not confirmed the invitation yet.</source>
         <translation>Níor dheimhnigh an freastalaí an cuireadh fós.</translation>
+    </message>
+    <message>
+        <source>Invited, but the server did not take the message.</source>
+        <translation>Seoladh an cuireadh, ach níor ghlac an freastalaí leis an teachtaireacht.</translation>
+    </message>
+    <message>
+        <source>Invited, but the keys to the earlier messages could not be handed over.</source>
+        <translation>Seoladh an cuireadh, ach níorbh fhéidir eochracha na dteachtaireachtaí roimhe seo a thabhairt ar aghaidh.</translation>
     </message>
 </context>
 </TS>

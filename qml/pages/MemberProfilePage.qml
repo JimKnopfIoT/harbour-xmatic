@@ -83,7 +83,11 @@ Page {
         pageStack.push(Qt.resolvedUrl("ImageViewPage.qml"), {
                            mediaKey: key,
                            fileName: "",
-                           mimeType: "image/jpeg"
+                           mimeType: "image/jpeg",
+                           request: {
+                               source: { "url": profile.avatar },
+                               limit: matrix.maximumAvatarBytes
+                           }
                        })
     }
 

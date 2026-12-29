@@ -1254,18 +1254,6 @@
         <translation>Sinu server tahab selleks sinu parooli. Midagi pole veel muudetud.</translation>
     </message>
     <message>
-        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
-        <translation>Server ei aktsepteerinud parooli. Vana võtmete varukoopia võib juba kadunud olla; alusta uuesti.</translation>
-    </message>
-    <message>
-        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
-        <translation>Lähtestamine peatati. Vana võtmete varukoopia võib juba kadunud olla; alusta uuesti, et see lõpetada.</translation>
-    </message>
-    <message>
-        <source>No approval arrived in time. Start again to finish the reset.</source>
-        <translation>Kinnitust ei tulnud õigel ajal. Alusta uuesti, et lähtestamine lõpetada.</translation>
-    </message>
-    <message>
         <source>A reset is already running.</source>
         <translation>Lähtestamine juba käib.</translation>
     </message>
@@ -1285,6 +1273,18 @@
         <source>The reset failed. Start again to finish it.</source>
         <translation>Lähtestamine ebaõnnestus. Alusta uuesti, et see lõpetada.</translation>
     </message>
+    <message>
+        <source>The server did not accept the password. Nothing has been changed.</source>
+        <translation>Server ei aktsepteerinud parooli. Midagi ei muudetud.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. Nothing has been changed.</source>
+        <translation>Lähtestamine peatati. Midagi ei muudetud.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Nothing has been changed.</source>
+        <translation>Kinnitust ei tulnud õigel ajal. Midagi ei muudetud.</translation>
+    </message>
 </context>
 <context>
     <name>IdentityResetPage</name>
@@ -1299,10 +1299,6 @@
     <message>
         <source>Encryption identity</source>
         <translation>Krüptimisidentiteet</translation>
-    </message>
-    <message>
-        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
-        <translation>Esmalt kustutatakse sinu võtmete varukoopia. Sõnumid, mida sa praegu lugeda ei saa, jäävad jäädavalt loetamatuks, ja iga inimene ning seade peab sind uuesti kinnitama.</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -1347,6 +1343,14 @@
     <message>
         <source>Set up the key backup</source>
         <translation>Seadista võtmete varukoopia</translation>
+    </message>
+    <message>
+        <source>This device holds a new identity, but the old key backup could not be removed. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Sellel seadmel on uus identiteet, kuid vana võtmete varukoopiat ei saanud eemaldada. Seadista nüüd uus võtmete varukoopia ja kinnita oma teised seadmed uuesti.</translation>
+    </message>
+    <message>
+        <source>Your key backup on the server is deleted. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Sinu võtmete varukoopia serveris kustutatakse. Sõnumid, mida sa praegu lugeda ei saa, jäävad jäädavalt loetamatuks, ja iga inimene ning seade peab sind uuesti kinnitama.</translation>
     </message>
 </context>
 <context>
@@ -1548,6 +1552,10 @@
     <message>
         <source>They appear in the member list as invited until they accept.</source>
         <translation>Nad on liikmete nimekirjas kutsututena, kuni nad vastu võtavad.</translation>
+    </message>
+    <message>
+        <source>In an encrypted room the person also gets the keys to the earlier messages, unless the room hides its history from new members.</source>
+        <translation>Krüptitud jututoas saab inimene ka varasemate sõnumite võtmed, välja arvatud juhul, kui jututuba peidab oma ajaloo uute liikmete eest.</translation>
     </message>
 </context>
 <context>
@@ -5836,6 +5844,14 @@
     <message>
         <source>The server has not confirmed the invitation yet.</source>
         <translation>Server ei ole kutset veel kinnitanud.</translation>
+    </message>
+    <message>
+        <source>Invited, but the server did not take the message.</source>
+        <translation>Kutse on saadetud, kuid server ei võtnud sõnumit vastu.</translation>
+    </message>
+    <message>
+        <source>Invited, but the keys to the earlier messages could not be handed over.</source>
+        <translation>Kutse on saadetud, kuid varasemate sõnumite võtmeid ei saanud üle anda.</translation>
     </message>
 </context>
 </TS>

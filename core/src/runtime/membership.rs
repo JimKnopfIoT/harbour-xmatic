@@ -17,12 +17,12 @@ pub(super) async fn members_load(state: &Arc<State>, id: u64, room_id: String) {
             let first = chunks.next().unwrap_or(&[]);
             state.sink.emit(event(
                 "members.diff",
-                json!({ "ops": [{ "op": "reset", "values": first }] }),
+                json!({ "request": id, "ops": [{ "op": "reset", "values": first }] }),
             ));
             for chunk in chunks {
                 state.sink.emit(event(
                     "members.diff",
-                    json!({ "ops": [{ "op": "append", "values": chunk }] }),
+                    json!({ "request": id, "ops": [{ "op": "append", "values": chunk }] }),
                 ));
             }
             state.sink.emit(reply_ok(id, json!({ "count": count })));

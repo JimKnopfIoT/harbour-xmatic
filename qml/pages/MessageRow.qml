@@ -789,7 +789,8 @@ ListItem {
                         Connections {
                             target: row.actions
                             onMediaRetry: {
-                                if (quoteThumb.source == "") {
+                                if (quoteThumb.source == ""
+                                        && row.actions.lostMedia[quoteThumb.mediaKey] !== true) {
                                     quoteThumb.load()
                                 }
                             }
@@ -1023,7 +1024,11 @@ ListItem {
 
                     Connections {
                         target: row.actions
-                        onMediaRetry: attachment.fetch(false)
+                        onMediaRetry: {
+                            if (row.actions.lostMedia[row.mediaId] !== true) {
+                                attachment.fetch(false)
+                            }
+                        }
                     }
 
                     BusyIndicator {

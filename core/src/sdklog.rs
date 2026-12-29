@@ -44,6 +44,8 @@ impl Line {
             }
             // A routing hint for the SDK's crash reporter, not information.
             "sentry" => {}
+            // A verification's state carries the emoji and numbers two people compare.
+            "state" | "qr_state" => {}
             name => {
                 let _ = write!(self.fields, " {name}={value}");
             }

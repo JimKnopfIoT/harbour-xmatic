@@ -16,6 +16,7 @@ use matrix_sdk::ruma::api::client::profile::get_profile;
 use matrix_sdk::ruma::api::client::room::create_room;
 use matrix_sdk::ruma::api::client::state::send_state_event;
 use matrix_sdk::ruma::api::{MatrixVersion, SupportedVersions};
+use matrix_sdk::ruma::events::room::history_visibility::HistoryVisibility;
 use matrix_sdk::ruma::events::room::member::{MembershipState, RoomMemberEventContent};
 use matrix_sdk::ruma::serde::Raw;
 use matrix_sdk::ruma::{OwnedRoomId, OwnedUserId, RoomId, UserId};
@@ -24,7 +25,7 @@ use serde_json::{json, Value};
 
 use crate::protocol::{reply_error, reply_ok, Command};
 use crate::runtime::Sink;
-use crate::text::{scrub_ids, strip_bidi};
+use crate::text::{few_breaks, one_line, scrub_ids, strip_bidi};
 use crate::{roomlist, timeline};
 
 const UNSTABLE_FEATURE: &str = "uk.half-shot.msc2666.query_mutual_rooms";
@@ -32,6 +33,8 @@ const STABLE_FEATURE: &str = "uk.half-shot.msc2666.query_mutual_rooms.stable";
 /// For everything the server is asked here, all pages together.
 const ASK_LIMIT: Duration = Duration::from_secs(15);
 const INVITE_TIMEOUT: Duration = Duration::from_secs(30);
+/// Reading the keys out of the backup takes its time in a long room.
+const HISTORY_LIMIT: Duration = Duration::from_secs(120);
 const MAX_PAGES: usize = 5;
 /// Each one is a question to the server.
 const MAX_SPELLINGS: usize = 8;
@@ -80,7 +83,7 @@ async fn details(client: &Client, room_id: &str) -> Result<Value, &'static str> 
         .inviter
         .as_ref()
         .and_then(|member| member.display_name())
-        .map(|name| strip_bidi(name.trim()))
+        .map(one_line)
         .unwrap_or_default();
     Ok(json!({
         "userId": strip_bidi(invite.inviter_id.as_str()),
@@ -90,7 +93,7 @@ async fn details(client: &Client, room_id: &str) -> Result<Value, &'static str> 
 }
 
 fn shown_reason(reason: &str) -> String {
-    let cleaned = strip_bidi(reason.trim());
+    let cleaned = few_breaks(reason);
     if cleaned.chars().count() <= REASON_CHARS {
         return cleaned;
     }
@@ -122,7 +125,7 @@ async fn shared_rooms(client: &Client, room_id: &str) -> Result<Value, &'static 
             client
                 .get_room(id)
                 .and_then(|room| room.cached_display_name())
-                .map(|name| strip_bidi(&name.to_string()))
+                .map(|name| one_line(&name.to_string()))
                 .unwrap_or_else(|| id.as_str().to_owned())
         })
         .collect();
@@ -141,15 +144,62 @@ async fn send(client: &Client, room_id: &str, user_id: &str, reason: &str) -> Re
     if let Some(doubt) = doubt(client, user_id).await {
         return Ok(json!({ "doubt": doubt }));
     }
-    let mut invitee = InviteUserId::new(user);
-    invitee.reason = Some(reason).filter(|text| !text.is_empty());
+    let note = invite(&room, &user, &reason).await?;
+    Ok(json!({ "invited": true, "note": note }))
+}
+
+/// The menu's invitation: the same one, without a message.
+pub async fn plain(client: &Client, room_id: &str, user_id: &str) -> Result<&'static str, &'static str> {
+    let room = known_room(client, room_id)?;
+    let user = UserId::parse(user_id.trim()).map_err(|_| "bad-user")?;
+    invite(&room, &user, "").await
+}
+
+/// Invites, and hands over the keys to the earlier messages where the room shows them to
+/// new members (MSC4268). Answers what did not come along: "", `noHistory`, `noMessage`.
+async fn invite(room: &Room, user: &UserId, reason: &str) -> Result<&'static str, &'static str> {
+    let shares = room.encryption_state().is_encrypted() && shown_to_new_members(&room.history_visibility_or_default());
+    if !shares {
+        request_invite(room, user, reason).await?;
+        return Ok("");
+    }
+    // Without an own identity the SDK hands over nothing and does not say so.
+    let own = room.own_user_id();
+    if !matches!(room.client().encryption().get_user_identity(own).await, Ok(Some(_))) {
+        request_invite(room, user, reason).await?;
+        return Ok("noHistory");
+    }
+    // The SDK sends the keys, then an invitation without a message.
+    match tokio::time::timeout(HISTORY_LIMIT, room.invite_user_by_id(user)).await {
+        Ok(Ok(())) if reason.is_empty() => Ok(""),
+        // Inviting again only adds the message.
+        Ok(Ok(())) => Ok(request_invite(room, user, reason).await.map_or("noMessage", |()| "")),
+        failed => {
+            if let Ok(Err(error)) = failed {
+                tracing::warn!("invitation: history not shared: {}", scrub_ids(&error.to_string()));
+            } else {
+                tracing::warn!("invitation: history not shared in time");
+            }
+            // The keys must not stand in the way of the invitation; its own answer counts.
+            request_invite(room, user, reason).await.map(|()| "noHistory")
+        }
+    }
+}
+
+fn shown_to_new_members(visibility: &HistoryVisibility) -> bool {
+    matches!(visibility, HistoryVisibility::Shared | HistoryVisibility::WorldReadable)
+}
+
+async fn request_invite(room: &Room, user: &UserId, reason: &str) -> Result<(), &'static str> {
+    let mut invitee = InviteUserId::new(user.to_owned());
+    invitee.reason = Some(reason.to_owned()).filter(|text| !text.is_empty());
     let request =
         invite_user::v3::Request::new(room.room_id().to_owned(), InvitationRecipient::UserId(invitee));
     let config = RequestConfig::new().disable_retry().timeout(INVITE_TIMEOUT);
-    client.send(request).with_request_config(config).await.map_err(|error| refusal(&error))?;
+    room.client().send(request).with_request_config(config).await.map_err(|error| refusal(&error))?;
     // As the SDK's own invite does: the next send must know the new member.
     room.mark_members_missing();
-    Ok(json!({ "invited": true }))
+    Ok(())
 }
 
 /// What to ask the user before an invitation goes out: a server invites an account

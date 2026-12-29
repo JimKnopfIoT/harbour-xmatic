@@ -1252,18 +1252,6 @@
         <translation>この操作にはサーバーがパスワードを求めています。まだ何も変更されていません。</translation>
     </message>
     <message>
-        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
-        <translation>サーバーがパスワードを受け付けませんでした。古い鍵のバックアップはすでに削除されている可能性があります。最初からやり直してください。</translation>
-    </message>
-    <message>
-        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
-        <translation>リセットは中断されました。古い鍵のバックアップはすでに削除されている可能性があります。完了するには最初からやり直してください。</translation>
-    </message>
-    <message>
-        <source>No approval arrived in time. Start again to finish the reset.</source>
-        <translation>時間内に承認が届きませんでした。リセットを完了するには最初からやり直してください。</translation>
-    </message>
-    <message>
         <source>A reset is already running.</source>
         <translation>リセットはすでに実行中です。</translation>
     </message>
@@ -1283,6 +1271,18 @@
         <source>The reset failed. Start again to finish it.</source>
         <translation>リセットに失敗しました。完了するには最初からやり直してください。</translation>
     </message>
+    <message>
+        <source>The server did not accept the password. Nothing has been changed.</source>
+        <translation>サーバーがパスワードを受け付けませんでした。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. Nothing has been changed.</source>
+        <translation>リセットは中断されました。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Nothing has been changed.</source>
+        <translation>時間内に承認が届きませんでした。何も変更されていません。</translation>
+    </message>
 </context>
 <context>
     <name>IdentityResetPage</name>
@@ -1297,10 +1297,6 @@
     <message>
         <source>Encryption identity</source>
         <translation>暗号化 ID</translation>
-    </message>
-    <message>
-        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
-        <translation>最初に鍵のバックアップが削除されます。いま読めないメッセージは永久に読めないままになり、すべての人とデバイスがあなたを再度検証する必要があります。</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -1345,6 +1341,14 @@
     <message>
         <source>Set up the key backup</source>
         <translation>鍵のバックアップを設定</translation>
+    </message>
+    <message>
+        <source>This device holds a new identity, but the old key backup could not be removed. Set up a new key backup now and verify your other devices again.</source>
+        <translation>このデバイスは新しい ID を持っていますが、古い鍵のバックアップを削除できませんでした。いますぐ新しい鍵のバックアップを設定し、ほかのデバイスをもう一度検証してください。</translation>
+    </message>
+    <message>
+        <source>Your key backup on the server is deleted. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>サーバー上の鍵のバックアップが削除されます。いま読めないメッセージは永久に読めないままになり、すべての人とデバイスがあなたを再度検証する必要があります。</translation>
     </message>
 </context>
 <context>
@@ -1546,6 +1550,10 @@
     <message>
         <source>They appear in the member list as invited until they accept.</source>
         <translation>相手が承諾するまで、メンバー一覧には招待済みとして表示されます。</translation>
+    </message>
+    <message>
+        <source>In an encrypted room the person also gets the keys to the earlier messages, unless the room hides its history from new members.</source>
+        <translation>暗号化されたルームでは、ルームが新しいメンバーに履歴を隠していない限り、相手は以前のメッセージの鍵も受け取ります。</translation>
     </message>
 </context>
 <context>
@@ -5820,6 +5828,14 @@
     <message>
         <source>The server has not confirmed the invitation yet.</source>
         <translation>サーバーはまだ招待を確認していません。</translation>
+    </message>
+    <message>
+        <source>Invited, but the server did not take the message.</source>
+        <translation>招待しましたが、サーバーがメッセージを受け付けませんでした。</translation>
+    </message>
+    <message>
+        <source>Invited, but the keys to the earlier messages could not be handed over.</source>
+        <translation>招待しましたが、以前のメッセージの鍵を渡せませんでした。</translation>
     </message>
 </context>
 </TS>

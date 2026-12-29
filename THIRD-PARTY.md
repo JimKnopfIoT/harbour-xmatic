@@ -1,7 +1,7 @@
 # Third-party notices
 
 harbour-xmatic itself is AGPL-3.0-or-later (see `LICENSE`). The application
-binary links a static Rust library that compiles 644 further crates into
+binary links a static Rust library that compiles 649 further crates into
 it, and it bundles SQLite. Their terms are listed here because a binary
 that carries them has to carry their notices too.
 
@@ -73,6 +73,13 @@ creates a capturer (libwebrtc is built without X11 and PipeWire), and
 `include/livekit/desktop_capturer.h` reads a rectangle's corner through the
 accessor this libwebrtc has. The crate's `NOTICE.md` ships with the package.
 
+## matrix-rtc-livekit, vendored
+
+The crate `matrix-rtc-livekit` 0.6.1 (Element Creations Ltd., AGPL-3.0-only)
+is carried in `core/vendor/matrix-rtc-livekit` with one change of this project:
+the call server's address is checked before the connection is opened. Its
+`NOTICE.md` names origin, commit and changes.
+
 ## Copyleft components (AGPL-3.0)
 
 - matrix-rtc-core, matrix-rtc-call, matrix-rtc-call-sdk, matrix-rtc-livekit,
@@ -100,7 +107,7 @@ accessor this libwebrtc has. The crate's `NOTICE.md` ships with the package.
 | anymap3 | 1.1.0 | BlueOak-1.0.0 OR MIT OR Apache-2.0 |
 | arc-swap | 1.9.2 | MIT OR Apache-2.0 |
 | archery | 1.2.2 | MIT |
-| arrayvec | 0.7.8 | MIT OR Apache-2.0 |
+| arrayvec | 0.7.9 | MIT OR Apache-2.0 |
 | as_variant | 1.3.0 | MPL-2.0 |
 | assign | 1.1.1 | MIT |
 | async-broadcast | 0.7.2 | MIT OR Apache-2.0 |
@@ -117,7 +124,7 @@ accessor this libwebrtc has. The crate's `NOTICE.md` ships with the package.
 | aws-lc-sys | 0.45.0 | ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0) |
 | axum | 0.8.9 | MIT |
 | axum-core | 0.5.6 | MIT |
-| backon | 1.6.0 | Apache-2.0 |
+| backon | 1.7.1 | Apache-2.0 |
 | base16ct | 1.0.0 | Apache-2.0 OR MIT |
 | base64 | 0.21.7 | MIT OR Apache-2.0 |
 | base64 | 0.22.1 | MIT OR Apache-2.0 |
@@ -125,7 +132,7 @@ accessor this libwebrtc has. The crate's `NOTICE.md` ships with the package.
 | base64ct | 1.8.3 | Apache-2.0 OR MIT |
 | bitflags | 2.13.2 | MIT OR Apache-2.0 |
 | bitpacking | 0.9.3 | MIT |
-| blake3 | 1.8.7 | CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception |
+| blake3 | 1.8.9 | CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception |
 | block-buffer | 0.10.4 | MIT OR Apache-2.0 |
 | block-buffer | 0.12.1 | MIT OR Apache-2.0 |
 | block-padding | 0.4.2 | MIT OR Apache-2.0 |
@@ -136,7 +143,7 @@ accessor this libwebrtc has. The crate's `NOTICE.md` ships with the package.
 | bs58 | 0.5.1 | MIT/Apache-2.0 |
 | bumpalo | 3.20.3 | MIT OR Apache-2.0 |
 | bytemuck | 1.25.2 | Zlib OR Apache-2.0 OR MIT |
-| byteorder | 1.5.0 | Unlicense OR MIT |
+| byteorder | 1.5.1 | Unlicense OR MIT |
 | bytes | 1.12.2 | MIT |
 | bytesize | 2.7.0 | Apache-2.0 |
 | cbc | 0.2.1 | MIT OR Apache-2.0 |
@@ -161,7 +168,6 @@ accessor this libwebrtc has. The crate's `NOTICE.md` ships with the package.
 | compression-core | 0.4.32 | MIT OR Apache-2.0 |
 | const-oid | 0.10.2 | Apache-2.0 OR MIT |
 | const_panic | 0.2.15 | Zlib |
-| constant_time_eq | 0.4.2 | CC0-1.0 OR MIT-0 OR Apache-2.0 |
 | constant_time_eq | 0.6.2 | CC0-1.0 OR MIT-0 OR Apache-2.0 |
 | core-foundation | 0.10.1 | MIT OR Apache-2.0 |
 | core-foundation-sys | 0.8.7 | MIT OR Apache-2.0 |
@@ -196,7 +202,7 @@ accessor this libwebrtc has. The crate's `NOTICE.md` ships with the package.
 | data-encoding | 2.11.1 | MIT |
 | datasketches | 0.5.0 | Apache-2.0 |
 | date_header | 1.0.5 | MIT/Apache-2.0 |
-| deadpool | 0.13.0 | MIT OR Apache-2.0 |
+| deadpool | 0.13.1 | MIT OR Apache-2.0 |
 | deadpool-runtime | 0.3.1 | MIT OR Apache-2.0 |
 | deadpool-sync | 0.2.0 | MIT OR Apache-2.0 |
 | decancer | 4.0.0 | MIT |
@@ -252,6 +258,7 @@ accessor this libwebrtc has. The crate's `NOTICE.md` ships with the package.
 | frostem | 1.20260821.8 | BSD-3-Clause |
 | fs2 | 0.4.3 | MIT/Apache-2.0 |
 | fs4 | 0.13.1 | MIT OR Apache-2.0 |
+| fs4 | 1.1.1 | MIT OR Apache-2.0 |
 | fs_extra | 1.3.0 | MIT |
 | futures-channel | 0.3.34 | MIT OR Apache-2.0 |
 | futures-core | 0.3.34 | MIT OR Apache-2.0 |
@@ -270,7 +277,7 @@ accessor this libwebrtc has. The crate's `NOTICE.md` ships with the package.
 | generic-array | 0.14.7 | MIT |
 | getrandom | 0.2.17 | MIT OR Apache-2.0 |
 | getrandom | 0.3.4 | MIT OR Apache-2.0 |
-| getrandom | 0.4.3 | MIT OR Apache-2.0 |
+| getrandom | 0.4.4 | MIT OR Apache-2.0 |
 | ghash | 0.5.1 | Apache-2.0 OR MIT |
 | glob | 0.3.4 | MIT OR Apache-2.0 |
 | gloo-timers | 0.3.0 | MIT OR Apache-2.0 |
@@ -289,10 +296,10 @@ accessor this libwebrtc has. The crate's `NOTICE.md` ships with the package.
 | hkdf | 0.13.0 | MIT OR Apache-2.0 |
 | hmac | 0.12.1 | MIT OR Apache-2.0 |
 | hmac | 0.13.0 | MIT OR Apache-2.0 |
-| hpke | 0.14.1 | MIT/Apache-2.0 |
+| hpke | 0.15.3 | MIT/Apache-2.0 |
 | html5ever | 0.39.0 | MIT OR Apache-2.0 |
 | htmlescape | 0.3.1 | Apache-2.0 / MIT / MPL-2.0 |
-| http | 1.5.0 | MIT OR Apache-2.0 |
+| http | 1.6.0 | MIT OR Apache-2.0 |
 | http-auth | 0.1.10 | MIT/Apache-2.0 |
 | http-body | 1.1.0 | MIT |
 | http-body-util | 0.1.4 | MIT |
@@ -325,9 +332,9 @@ accessor this libwebrtc has. The crate's `NOTICE.md` ships with the package.
 | itertools | 0.14.0 | MIT OR Apache-2.0 |
 | itertools | 0.15.0 | MIT OR Apache-2.0 |
 | itoa | 1.0.18 | MIT OR Apache-2.0 |
-| jiff | 1.0.3 | Unlicense OR MIT |
-| jiff-core | 1.0.2 | Unlicense OR MIT |
-| jiff-static | 1.0.3 | Unlicense OR MIT |
+| jiff | 1.1.1 | Unlicense OR MIT |
+| jiff-core | 1.1.1 | Unlicense OR MIT |
+| jiff-static | 1.1.1 | Unlicense OR MIT |
 | jni | 0.21.1 | MIT/Apache-2.0 |
 | jni | 0.22.4 | MIT OR Apache-2.0 |
 | jni-macros | 0.22.4 | MIT OR Apache-2.0 |
@@ -344,11 +351,11 @@ accessor this libwebrtc has. The crate's `NOTICE.md` ships with the package.
 | leghorn | 0.5.1 | MPL-2.0 (git: https://git.agnos.is/projectmoon/foghorn, commit b6e29b2291eac3275f3804c9aaa148939d60a261) |
 | leghorn-build | 0.5.0 | MPL-2.0 (git: https://git.agnos.is/projectmoon/foghorn, commit b6e29b2291eac3275f3804c9aaa148939d60a261) |
 | levenshtein_automata | 0.2.1 | MIT |
-| libc | 0.2.189 | MIT OR Apache-2.0 |
+| libc | 0.2.192 | MIT OR Apache-2.0 |
 | libloading | 0.8.9 | ISC |
 | libpulse-binding | 2.30.1 | MIT OR Apache-2.0 |
 | libpulse-sys | 1.23.0 | MIT OR Apache-2.0 |
-| libsqlite3-sys | 0.39.1 | MIT |
+| libsqlite3-sys | 0.40.0 | MIT |
 | libwebrtc | 0.3.54 | Apache-2.0 |
 | link-cplusplus | 1.0.12 | MIT OR Apache-2.0 |
 | linux-raw-sys | 0.12.1 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
@@ -366,6 +373,7 @@ accessor this libwebrtc has. The crate's `NOTICE.md` ships with the package.
 | log | 0.4.33 | MIT OR Apache-2.0 |
 | loom | 0.7.2 | MIT |
 | lru | 0.18.5 | MIT |
+| lru | 0.19.3 | MIT |
 | lru-slab | 0.1.2 | MIT OR Apache-2.0 OR Zlib |
 | lz4_flex | 0.14.2 | MIT |
 | macroific | 2.0.0 | Apache-2.0 |
@@ -378,21 +386,21 @@ accessor this libwebrtc has. The crate's `NOTICE.md` ships with the package.
 | matchit | 0.8.4 | MIT AND BSD-3-Clause |
 | matrix-pickle | 0.2.3 | Apache-2.0 |
 | matrix-pickle-derive | 0.2.3 | Apache-2.0 |
-| matrix-rtc-call | 0.6.1 | AGPL-3.0-only OR LicenseRef-Element-Commercial (git: https://github.com/element-hq/matrix-rust-rtc, commit 65a6303ee8772ed3cfcf118b502d70265f669e84) |
-| matrix-rtc-call-sdk | 0.6.1 | AGPL-3.0-only OR LicenseRef-Element-Commercial (git: https://github.com/element-hq/matrix-rust-rtc, commit 65a6303ee8772ed3cfcf118b502d70265f669e84) |
-| matrix-rtc-core | 0.6.1 | AGPL-3.0-only OR LicenseRef-Element-Commercial (git: https://github.com/element-hq/matrix-rust-rtc, commit 65a6303ee8772ed3cfcf118b502d70265f669e84) |
-| matrix-rtc-livekit | 0.6.1 | AGPL-3.0-only OR LicenseRef-Element-Commercial (git: https://github.com/element-hq/matrix-rust-rtc, commit 65a6303ee8772ed3cfcf118b502d70265f669e84) |
-| matrix-rtc-transport | 0.6.1 | AGPL-3.0-only OR LicenseRef-Element-Commercial (git: https://github.com/element-hq/matrix-rust-rtc, commit 65a6303ee8772ed3cfcf118b502d70265f669e84) |
-| matrix-sdk | 0.20.0 | Apache-2.0 |
-| matrix-sdk-base | 0.20.0 | Apache-2.0 |
-| matrix-sdk-common | 0.20.0 | Apache-2.0 |
-| matrix-sdk-crypto | 0.20.0 | Apache-2.0 |
-| matrix-sdk-indexeddb | 0.20.0 | Apache-2.0 |
-| matrix-sdk-qrcode | 0.20.0 | Apache-2.0 |
-| matrix-sdk-search | 0.20.0 | Apache-2.0 |
-| matrix-sdk-sqlite | 0.20.0 | Apache-2.0 |
-| matrix-sdk-store-encryption | 0.20.0 | Apache-2.0 |
-| matrix-sdk-ui | 0.20.0 | Apache-2.0 |
+| matrix-rtc-call | 0.6.1 | AGPL-3.0-only OR LicenseRef-Element-Commercial (git: https://github.com/element-hq/matrix-rust-rtc, commit c6f371337d652e17afdcd640b3fa6b2135597a29) |
+| matrix-rtc-call-sdk | 0.6.1 | AGPL-3.0-only OR LicenseRef-Element-Commercial (git: https://github.com/element-hq/matrix-rust-rtc, commit c6f371337d652e17afdcd640b3fa6b2135597a29) |
+| matrix-rtc-core | 0.6.1 | AGPL-3.0-only OR LicenseRef-Element-Commercial (git: https://github.com/element-hq/matrix-rust-rtc, commit c6f371337d652e17afdcd640b3fa6b2135597a29) |
+| matrix-rtc-livekit | 0.6.1 | AGPL-3.0-only OR LicenseRef-Element-Commercial (vendored with changes: core/vendor/matrix-rtc-livekit) |
+| matrix-rtc-transport | 0.6.1 | AGPL-3.0-only OR LicenseRef-Element-Commercial (git: https://github.com/element-hq/matrix-rust-rtc, commit c6f371337d652e17afdcd640b3fa6b2135597a29) |
+| matrix-sdk | 0.21.0 | Apache-2.0 |
+| matrix-sdk-base | 0.21.0 | Apache-2.0 |
+| matrix-sdk-common | 0.21.0 | Apache-2.0 |
+| matrix-sdk-crypto | 0.21.0 | Apache-2.0 |
+| matrix-sdk-indexeddb | 0.21.0 | Apache-2.0 |
+| matrix-sdk-qrcode | 0.21.0 | Apache-2.0 |
+| matrix-sdk-search | 0.21.0 | Apache-2.0 |
+| matrix-sdk-sqlite | 0.21.0 | Apache-2.0 |
+| matrix-sdk-store-encryption | 0.21.0 | Apache-2.0 |
+| matrix-sdk-ui | 0.21.0 | Apache-2.0 |
 | matrix_indexed_db_futures | 0.7.0 | MIT |
 | matrix_indexed_db_futures_macros_internal | 1.0.0 | MIT |
 | measure_time | 0.9.0 | MIT |
@@ -453,7 +461,7 @@ accessor this libwebrtc has. The crate's `NOTICE.md` ships with the package.
 | phf_codegen | 0.13.1 | MIT |
 | phf_generator | 0.13.1 | MIT |
 | phf_shared | 0.13.1 | MIT |
-| pin-project-lite | 0.2.18 | Apache-2.0 OR MIT |
+| pin-project-lite | 0.2.19 | Apache-2.0 OR MIT |
 | pkcs8 | 0.11.0 | Apache-2.0 OR MIT |
 | pkg-config | 0.3.33 | MIT OR Apache-2.0 |
 | poly1305 | 0.9.1 | Apache-2.0 OR MIT |
@@ -470,17 +478,18 @@ accessor this libwebrtc has. The crate's `NOTICE.md` ships with the package.
 | primeorder | 0.14.0 | Apache-2.0 OR MIT |
 | proc-macro-crate | 3.5.0 | MIT OR Apache-2.0 |
 | proc-macro2 | 1.0.107 | MIT OR Apache-2.0 |
-| prost | 0.14.4 | Apache-2.0 |
+| prost | 0.14.6 | Apache-2.0 |
 | prost-build | 0.14.4 | Apache-2.0 |
-| prost-derive | 0.14.4 | Apache-2.0 |
+| prost-derive | 0.14.6 | Apache-2.0 |
 | prost-types | 0.14.4 | Apache-2.0 |
 | qrcode | 0.14.1 | MIT OR Apache-2.0 |
+| qrcode | 0.15.0 | MIT OR Apache-2.0 |
 | quinn | 0.11.11 | MIT OR Apache-2.0 |
 | quinn-proto | 0.11.19 | MIT OR Apache-2.0 |
 | quinn-udp | 0.5.16 | MIT OR Apache-2.0 |
 | quote | 1.0.47 | MIT OR Apache-2.0 |
 | r-efi | 5.3.0 | MIT OR Apache-2.0 OR LGPL-2.1-or-later |
-| r-efi | 6.0.0 | MIT OR Apache-2.0 OR LGPL-2.1-or-later |
+| r-efi | 7.2.0 | MIT OR Apache-2.0 OR LGPL-2.1-or-later |
 | rand | 0.10.4 | MIT OR Apache-2.0 |
 | rand | 0.8.7 | MIT OR Apache-2.0 |
 | rand | 0.9.5 | MIT OR Apache-2.0 |
@@ -516,7 +525,7 @@ accessor this libwebrtc has. The crate's `NOTICE.md` ships with the package.
 | ruma-identifiers-validation | 0.14.1 | MIT |
 | ruma-macros | 0.20.3 | MIT |
 | ruma-signatures | 0.23.0 | MIT |
-| rusqlite | 0.41.1 | MIT |
+| rusqlite | 0.43.0 | MIT |
 | rustc-hash | 2.1.3 | Apache-2.0 OR MIT |
 | rustc_version | 0.4.1 | MIT OR Apache-2.0 |
 | rustix | 1.1.6 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
@@ -536,6 +545,7 @@ accessor this libwebrtc has. The crate's `NOTICE.md` ships with the package.
 | scratch | 1.0.9 | MIT OR Apache-2.0 |
 | sealed | 0.6.0 | MIT OR Apache-2.0 |
 | sec1 | 0.8.1 | Apache-2.0 OR MIT |
+| secrecy | 0.10.3 | Apache-2.0 OR MIT |
 | security-framework | 3.7.0 | MIT OR Apache-2.0 |
 | security-framework-sys | 2.17.0 | MIT OR Apache-2.0 |
 | semver | 1.0.28 | MIT OR Apache-2.0 |
@@ -545,8 +555,8 @@ accessor this libwebrtc has. The crate's `NOTICE.md` ships with the package.
 | serde_bytes | 0.11.19 | MIT OR Apache-2.0 |
 | serde_core | 1.0.229 | MIT OR Apache-2.0 |
 | serde_derive | 1.0.229 | MIT OR Apache-2.0 |
-| serde_html_form | 0.4.1 | MIT |
-| serde_json | 1.0.154 | MIT OR Apache-2.0 |
+| serde_html_form | 0.4.2 | MIT |
+| serde_json | 1.0.157 | MIT OR Apache-2.0 |
 | serde_path_to_error | 0.1.20 | MIT OR Apache-2.0 |
 | serde_repr | 0.1.21 | MIT OR Apache-2.0 |
 | serde_spanned | 1.1.1 | MIT OR Apache-2.0 |
@@ -554,7 +564,7 @@ accessor this libwebrtc has. The crate's `NOTICE.md` ships with the package.
 | serdect | 0.4.3 | Apache-2.0 OR MIT |
 | sha1 | 0.10.7 | MIT OR Apache-2.0 |
 | sha2 | 0.10.9 | MIT OR Apache-2.0 |
-| sha2 | 0.11.2 | MIT OR Apache-2.0 |
+| sha2 | 0.11.3 | MIT OR Apache-2.0 |
 | sharded-slab | 0.1.7 | MIT |
 | shlex | 2.0.1 | MIT OR Apache-2.0 |
 | signal-hook-registry | 1.4.8 | MIT OR Apache-2.0 |
@@ -647,7 +657,7 @@ accessor this libwebrtc has. The crate's `NOTICE.md` ships with the package.
 | valuable | 0.1.1 | MIT |
 | vcpkg | 0.2.15 | MIT/Apache-2.0 |
 | version_check | 0.9.5 | MIT/Apache-2.0 |
-| vodozemac | 0.11.2 | Apache-2.0 |
+| vodozemac | 0.12.0 | Apache-2.0 |
 | walkdir | 2.5.0 | Unlicense/MIT |
 | want | 0.3.1 | MIT |
 | wasi | 0.11.1+wasi-snapshot-preview1 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
@@ -676,9 +686,11 @@ accessor this libwebrtc has. The crate's `NOTICE.md` ships with the package.
 | windows-core | 0.62.2 | MIT OR Apache-2.0 |
 | windows-implement | 0.60.2 | MIT OR Apache-2.0 |
 | windows-interface | 0.59.3 | MIT OR Apache-2.0 |
+| windows-link | 0.101.0 | MIT OR Apache-2.0 |
 | windows-link | 0.2.1 | MIT OR Apache-2.0 |
 | windows-result | 0.4.1 | MIT OR Apache-2.0 |
 | windows-strings | 0.5.1 | MIT OR Apache-2.0 |
+| windows-sys | 0.101.0 | MIT OR Apache-2.0 |
 | windows-sys | 0.45.0 | MIT OR Apache-2.0 |
 | windows-sys | 0.52.0 | MIT OR Apache-2.0 |
 | windows-sys | 0.59.0 | MIT OR Apache-2.0 |
@@ -708,8 +720,8 @@ accessor this libwebrtc has. The crate's `NOTICE.md` ships with the package.
 | xxhash-rust | 0.8.18 | BSL-1.0 |
 | yoke | 0.8.3 | Unicode-3.0 |
 | yoke-derive | 0.8.2 | Unicode-3.0 |
-| zbus | 5.19.0 | MIT |
-| zbus_macros | 5.19.0 | MIT |
+| zbus | 5.19.1 | MIT |
+| zbus_macros | 5.19.1 | MIT |
 | zbus_names | 4.3.4 | MIT |
 | zcheapstr | 1.1.0 | MIT |
 | zerocopy | 0.8.55 | BSD-2-Clause OR Apache-2.0 OR MIT |

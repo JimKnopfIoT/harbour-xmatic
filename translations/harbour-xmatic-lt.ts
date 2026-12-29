@@ -1256,18 +1256,6 @@
         <translation>Tavo serveris tam prašo tavo slaptažodžio. Kol kas niekas nepakeista.</translation>
     </message>
     <message>
-        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
-        <translation>Serveris nepriėmė slaptažodžio. Senoji raktų atsarginė kopija jau gali būti ištrinta; pradėk iš naujo.</translation>
-    </message>
-    <message>
-        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
-        <translation>Atstatymas sustabdytas. Senoji raktų atsarginė kopija jau gali būti ištrinta; pradėk iš naujo, kad jį užbaigtum.</translation>
-    </message>
-    <message>
-        <source>No approval arrived in time. Start again to finish the reset.</source>
-        <translation>Patvirtinimas negautas laiku. Pradėk iš naujo, kad užbaigtum atstatymą.</translation>
-    </message>
-    <message>
         <source>A reset is already running.</source>
         <translation>Atstatymas jau vykdomas.</translation>
     </message>
@@ -1287,6 +1275,18 @@
         <source>The reset failed. Start again to finish it.</source>
         <translation>Atstatymas nepavyko. Pradėk iš naujo, kad jį užbaigtum.</translation>
     </message>
+    <message>
+        <source>The server did not accept the password. Nothing has been changed.</source>
+        <translation>Serveris nepriėmė slaptažodžio. Niekas nepakeista.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. Nothing has been changed.</source>
+        <translation>Atstatymas sustabdytas. Niekas nepakeista.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Nothing has been changed.</source>
+        <translation>Patvirtinimas negautas laiku. Niekas nepakeista.</translation>
+    </message>
 </context>
 <context>
     <name>IdentityResetPage</name>
@@ -1301,10 +1301,6 @@
     <message>
         <source>Encryption identity</source>
         <translation>Šifravimo tapatybė</translation>
-    </message>
-    <message>
-        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
-        <translation>Pirmiausia ištrinama tavo raktų atsarginė kopija. Žinutės, kurių dabar negali perskaityti, liks neįskaitomos visam laikui, o kiekvienas asmuo ir įrenginys turės tave patvirtinti iš naujo.</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -1349,6 +1345,14 @@
     <message>
         <source>Set up the key backup</source>
         <translation>Sukurti raktų atsarginę kopiją</translation>
+    </message>
+    <message>
+        <source>This device holds a new identity, but the old key backup could not be removed. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Šis įrenginys turi naują tapatybę, bet senos raktų atsarginės kopijos pašalinti nepavyko. Dabar sukurk naują raktų atsarginę kopiją ir iš naujo patvirtink kitus savo įrenginius.</translation>
+    </message>
+    <message>
+        <source>Your key backup on the server is deleted. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Tavo raktų atsarginė kopija serveryje ištrinama. Žinutės, kurių dabar negali perskaityti, liks neįskaitomos visam laikui, o kiekvienas asmuo ir įrenginys turės tave patvirtinti iš naujo.</translation>
     </message>
 </context>
 <context>
@@ -1550,6 +1554,10 @@
     <message>
         <source>They appear in the member list as invited until they accept.</source>
         <translation>Narių sąraše jie rodomi kaip pakviesti, kol nesutinka.</translation>
+    </message>
+    <message>
+        <source>In an encrypted room the person also gets the keys to the earlier messages, unless the room hides its history from new members.</source>
+        <translation>Šifruotame kambaryje asmuo gauna ir ankstesnių žinučių raktus, nebent kambarys slepia savo istoriją nuo naujų narių.</translation>
     </message>
 </context>
 <context>
@@ -5852,6 +5860,14 @@
     <message>
         <source>The server has not confirmed the invitation yet.</source>
         <translation>Serveris dar nepatvirtino kvietimo.</translation>
+    </message>
+    <message>
+        <source>Invited, but the server did not take the message.</source>
+        <translation>Kvietimas išsiųstas, bet serveris nepriėmė žinutės.</translation>
+    </message>
+    <message>
+        <source>Invited, but the keys to the earlier messages could not be handed over.</source>
+        <translation>Kvietimas išsiųstas, bet ankstesnių žinučių raktų perduoti nepavyko.</translation>
     </message>
 </context>
 </TS>

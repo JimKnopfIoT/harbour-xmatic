@@ -42,7 +42,13 @@ Item {
         pageStack.push(Qt.resolvedUrl("ImageViewPage.qml"), {
                            mediaKey: card.mediaKey,
                            fileName: "",
-                           mimeType: "image/jpeg"
+                           mimeType: "image/jpeg",
+                           request: {
+                               source: card.preview.image,
+                               thumbnail: true,
+                               size: card.preview.imageSize || 0,
+                               limit: matrix.linkPreviews.maximumImageBytes
+                           }
                        })
     }
 

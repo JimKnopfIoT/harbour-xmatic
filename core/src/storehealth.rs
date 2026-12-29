@@ -16,6 +16,7 @@ use std::sync::Mutex;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use matrix_sdk_base::crypto::olm::PickledInboundGroupSession;
+use matrix_sdk_base::crypto::UserIdentityData;
 use matrix_sdk_base::RoomInfo;
 use matrix_sdk_store_encryption::{EncryptedValue, StoreCipher};
 use rusqlite::{Connection, OpenFlags, OptionalExtension};
@@ -93,6 +94,8 @@ pub enum Scope {
     State,
     Crypto,
     Both,
+    /// Published identities, the public half of the own one included.
+    Identities,
     /// Throwaway data: no scrub, the way out is the rebuild.
     EventCache,
 }
@@ -104,6 +107,10 @@ impl Scope {
 
     fn crypto(self) -> bool {
         matches!(self, Scope::Crypto | Scope::Both)
+    }
+
+    fn identities(self) -> bool {
+        self.crypto() || self == Scope::Identities
     }
 }
 
@@ -133,6 +140,8 @@ pub struct Report {
     pub checked: usize,
     pub rooms: usize,
     pub room_keys: usize,
+    /// Published identities: with one unreadable, nothing can be sent where that person is.
+    pub identities: usize,
     /// Room keys the server had no copy of. The number that decides whether the
     /// user lost anything, and the one the journal used to leave out.
     pub room_keys_unsaved: usize,
@@ -144,7 +153,7 @@ pub struct Report {
 
 impl Report {
     pub fn dropped(&self) -> usize {
-        self.rooms + self.room_keys
+        self.rooms + self.room_keys + self.identities
     }
 }
 
@@ -254,10 +263,47 @@ pub fn scrub(paths: &Paths, key: Option<&StoreKey>, scope: Scope) -> Result<Repo
         report.kept += outcome.kept;
     }
 
+    if scope.identities() {
+        let outcome = scrub_table(
+            &paths.store.join("matrix-sdk-crypto.sqlite3"),
+            key,
+            &TableSpec { table: "identity", key: "user_id" },
+            readable_identity,
+            &quarantine,
+        );
+        // Beside the room keys it is the lesser half: its refusal does not undo theirs.
+        let outcome = match outcome {
+            Err(error) if scope.crypto() => {
+                tracing::warn!("store repair: identities left as they are: {error}");
+                Outcome::default()
+            }
+            other => other?,
+        };
+        report.checked += outcome.checked;
+        report.identities = outcome.dropped;
+        report.kept += outcome.kept;
+    }
+
     // The connection may have created a `-wal` or `-shm` under the process
     // umask; the files beside it hold the device identity and the room keys.
     restrict_store(paths);
     Ok(report)
+}
+
+fn readable_identity(bytes: &[u8]) -> Result<(), ()> {
+    rmp_serde::from_slice::<UserIdentityData>(bytes).map(|_| ()).map_err(drop)
+}
+
+/// SDK 0.20.1 stopped reading identities with more than one key per role and never replaces
+/// a stored one: looked through once per store. A failure leaves the mark out, so it runs again.
+pub fn check_identities_once(paths: &Paths, key: Option<&StoreKey>) -> Result<usize, String> {
+    let mark = paths.store.join(".identities-checked");
+    if mark.exists() || !paths.store.join("matrix-sdk-crypto.sqlite3").exists() {
+        return Ok(0);
+    }
+    let report = scrub(paths, key, Scope::Identities)?;
+    std::fs::write(&mark, "1").map_err(|error| format!("the mark could not be written: {error}"))?;
+    Ok(report.identities)
 }
 
 /// What was looked at and what went. The decoder is the SDK's own type: "can
@@ -691,6 +737,25 @@ mod tests {
         for id in good..good + bad {
             write(id, b"{\"kind\":\0truncated");
         }
+    }
+
+    /// The row as the SDK writes it, once with one key per role and once with two.
+    #[test]
+    fn an_identity_with_two_keys_is_the_unreadable_one() {
+        const A: &str = "nqOvzeuGWT/sRx3h7+MHoInYj3Uk2LD/unI9kDYcHwk";
+        const B: &str = "Cl7juA/J85CAdsIKbGyFSNj8w7oz2gg1FOxckXXFmz8";
+        let row = |keys: Value| {
+            let part = |usage: &str| json!({ "user_id": "@a:example.org", "usage": [usage], "keys": keys, "signatures": {} });
+            rmp_serde::to_vec_named(&json!({ "Other": {
+                "version": "2", "user_id": "@a:example.org", "previously_verified": false,
+                "master_key": part("master"), "self_signing_key": part("self_signing"),
+                "pinned_master_key": part("master"),
+            }})).expect("row")
+        };
+        let one = format!("ed25519:{A}");
+        let two = format!("ed25519:{B}");
+        assert!(readable_identity(&row(json!({ one.as_str(): A }))).is_ok());
+        assert!(readable_identity(&row(json!({ one.as_str(): A, two.as_str(): B }))).is_err());
     }
 
     const PLAIN: TableSpec = TableSpec { table: "things", key: "id" };

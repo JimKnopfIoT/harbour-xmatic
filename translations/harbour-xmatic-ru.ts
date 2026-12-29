@@ -1256,18 +1256,6 @@
         <translation>Твой сервер требует для этого твой пароль. Пока ничего не изменено.</translation>
     </message>
     <message>
-        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
-        <translation>Сервер не принял пароль. Старая резервная копия ключей, возможно, уже удалена; начни заново.</translation>
-    </message>
-    <message>
-        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
-        <translation>Сброс остановлен. Старая резервная копия ключей, возможно, уже удалена; начни заново, чтобы завершить его.</translation>
-    </message>
-    <message>
-        <source>No approval arrived in time. Start again to finish the reset.</source>
-        <translation>Подтверждение не пришло вовремя. Начни заново, чтобы завершить сброс.</translation>
-    </message>
-    <message>
         <source>A reset is already running.</source>
         <translation>Сброс уже выполняется.</translation>
     </message>
@@ -1287,6 +1275,18 @@
         <source>The reset failed. Start again to finish it.</source>
         <translation>Сброс не удался. Начни заново, чтобы завершить его.</translation>
     </message>
+    <message>
+        <source>The server did not accept the password. Nothing has been changed.</source>
+        <translation>Сервер не принял пароль. Ничего не изменено.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. Nothing has been changed.</source>
+        <translation>Сброс остановлен. Ничего не изменено.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Nothing has been changed.</source>
+        <translation>Подтверждение не пришло вовремя. Ничего не изменено.</translation>
+    </message>
 </context>
 <context>
     <name>IdentityResetPage</name>
@@ -1301,10 +1301,6 @@
     <message>
         <source>Encryption identity</source>
         <translation>Личность шифрования</translation>
-    </message>
-    <message>
-        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
-        <translation>Сначала удаляется твоя резервная копия ключей. Сообщения, которые ты сейчас не можешь прочитать, останутся нечитаемыми навсегда, и каждому человеку и каждому устройству придётся подтвердить тебя заново.</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -1349,6 +1345,14 @@
     <message>
         <source>Set up the key backup</source>
         <translation>Настроить резервную копию ключей</translation>
+    </message>
+    <message>
+        <source>This device holds a new identity, but the old key backup could not be removed. Set up a new key backup now and verify your other devices again.</source>
+        <translation>У этого устройства новая личность, но старую резервную копию ключей не удалось удалить. Теперь настрой новую резервную копию ключей и снова подтверди свои другие устройства.</translation>
+    </message>
+    <message>
+        <source>Your key backup on the server is deleted. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Твоя резервная копия ключей на сервере удаляется. Сообщения, которые ты сейчас не можешь прочитать, останутся нечитаемыми навсегда, и каждому человеку и каждому устройству придётся подтвердить тебя заново.</translation>
     </message>
 </context>
 <context>
@@ -1550,6 +1554,10 @@
     <message>
         <source>They appear in the member list as invited until they accept.</source>
         <translation>В списке участников они значатся как приглашённые, пока не примут приглашение.</translation>
+    </message>
+    <message>
+        <source>In an encrypted room the person also gets the keys to the earlier messages, unless the room hides its history from new members.</source>
+        <translation>В зашифрованной комнате человек получает и ключи к прежним сообщениям, если комната не скрывает историю от новых участников.</translation>
     </message>
 </context>
 <context>
@@ -5852,6 +5860,14 @@
     <message>
         <source>The server has not confirmed the invitation yet.</source>
         <translation>Сервер ещё не подтвердил приглашение.</translation>
+    </message>
+    <message>
+        <source>Invited, but the server did not take the message.</source>
+        <translation>Приглашение отправлено, но сервер не принял сообщение.</translation>
+    </message>
+    <message>
+        <source>Invited, but the keys to the earlier messages could not be handed over.</source>
+        <translation>Приглашение отправлено, но ключи к прежним сообщениям передать не удалось.</translation>
     </message>
 </context>
 </TS>

@@ -1254,18 +1254,6 @@
         <translation>Din server vill ha ditt lösenord för detta. Inget har ändrats ännu.</translation>
     </message>
     <message>
-        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
-        <translation>Servern godtog inte lösenordet. Den gamla nyckelsäkerhetskopian kan redan vara borta; börja om.</translation>
-    </message>
-    <message>
-        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
-        <translation>Återställningen avbröts. Den gamla nyckelsäkerhetskopian kan redan vara borta; börja om för att slutföra.</translation>
-    </message>
-    <message>
-        <source>No approval arrived in time. Start again to finish the reset.</source>
-        <translation>Inget godkännande kom i tid. Börja om för att slutföra återställningen.</translation>
-    </message>
-    <message>
         <source>A reset is already running.</source>
         <translation>En återställning pågår redan.</translation>
     </message>
@@ -1285,6 +1273,18 @@
         <source>The reset failed. Start again to finish it.</source>
         <translation>Återställningen misslyckades. Börja om för att slutföra den.</translation>
     </message>
+    <message>
+        <source>The server did not accept the password. Nothing has been changed.</source>
+        <translation>Servern godtog inte lösenordet. Inget har ändrats.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. Nothing has been changed.</source>
+        <translation>Återställningen avbröts. Inget har ändrats.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Nothing has been changed.</source>
+        <translation>Inget godkännande kom i tid. Inget har ändrats.</translation>
+    </message>
 </context>
 <context>
     <name>IdentityResetPage</name>
@@ -1299,10 +1299,6 @@
     <message>
         <source>Encryption identity</source>
         <translation>Krypteringsidentitet</translation>
-    </message>
-    <message>
-        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
-        <translation>Din nyckelsäkerhetskopia raderas först. Meddelanden du inte kan läsa nu förblir oläsliga för gott, och alla personer och enheter måste verifiera dig igen.</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -1347,6 +1343,14 @@
     <message>
         <source>Set up the key backup</source>
         <translation>Sätt upp nyckelsäkerhetskopian</translation>
+    </message>
+    <message>
+        <source>This device holds a new identity, but the old key backup could not be removed. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Den här enheten har en ny identitet, men den gamla nyckelsäkerhetskopian kunde inte tas bort. Sätt upp en ny nyckelsäkerhetskopia nu och verifiera dina andra enheter igen.</translation>
+    </message>
+    <message>
+        <source>Your key backup on the server is deleted. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Din nyckelsäkerhetskopia på servern raderas. Meddelanden du inte kan läsa nu förblir oläsliga för gott, och alla personer och enheter måste verifiera dig igen.</translation>
     </message>
 </context>
 <context>
@@ -1548,6 +1552,10 @@
     <message>
         <source>They appear in the member list as invited until they accept.</source>
         <translation>De står som inbjudna i medlemslistan tills de accepterar.</translation>
+    </message>
+    <message>
+        <source>In an encrypted room the person also gets the keys to the earlier messages, unless the room hides its history from new members.</source>
+        <translation>I ett krypterat rum får personen också nycklarna till de tidigare meddelandena, om inte rummet döljer sin historik för nya medlemmar.</translation>
     </message>
 </context>
 <context>
@@ -5836,6 +5844,14 @@
     <message>
         <source>The server has not confirmed the invitation yet.</source>
         <translation>Servern har inte bekräftat inbjudan än.</translation>
+    </message>
+    <message>
+        <source>Invited, but the server did not take the message.</source>
+        <translation>Inbjudan skickad, men servern tog inte emot meddelandet.</translation>
+    </message>
+    <message>
+        <source>Invited, but the keys to the earlier messages could not be handed over.</source>
+        <translation>Inbjudan skickad, men nycklarna till de tidigare meddelandena kunde inte lämnas över.</translation>
     </message>
 </context>
 </TS>

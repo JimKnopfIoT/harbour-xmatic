@@ -1254,18 +1254,6 @@
         <translation>Palvelimesi pyytää tähän salasanaasi. Mitään ei ole vielä muutettu.</translation>
     </message>
     <message>
-        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
-        <translation>Palvelin ei hyväksynyt salasanaa. Vanha avainten varmuuskopio voi olla jo poistettu; aloita alusta.</translation>
-    </message>
-    <message>
-        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
-        <translation>Nollaus keskeytettiin. Vanha avainten varmuuskopio voi olla jo poistettu; aloita alusta viedäksesi sen loppuun.</translation>
-    </message>
-    <message>
-        <source>No approval arrived in time. Start again to finish the reset.</source>
-        <translation>Hyväksyntää ei tullut ajoissa. Aloita alusta viedäksesi nollauksen loppuun.</translation>
-    </message>
-    <message>
         <source>A reset is already running.</source>
         <translation>Nollaus on jo käynnissä.</translation>
     </message>
@@ -1285,6 +1273,18 @@
         <source>The reset failed. Start again to finish it.</source>
         <translation>Nollaus epäonnistui. Aloita alusta viedäksesi sen loppuun.</translation>
     </message>
+    <message>
+        <source>The server did not accept the password. Nothing has been changed.</source>
+        <translation>Palvelin ei hyväksynyt salasanaa. Mitään ei muutettu.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. Nothing has been changed.</source>
+        <translation>Nollaus keskeytettiin. Mitään ei muutettu.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Nothing has been changed.</source>
+        <translation>Hyväksyntää ei tullut ajoissa. Mitään ei muutettu.</translation>
+    </message>
 </context>
 <context>
     <name>IdentityResetPage</name>
@@ -1299,10 +1299,6 @@
     <message>
         <source>Encryption identity</source>
         <translation>Salausidentiteetti</translation>
-    </message>
-    <message>
-        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
-        <translation>Avainten varmuuskopio poistetaan ensin. Viestit, joita et nyt pysty lukemaan, jäävät lopullisesti lukukelvottomiksi, ja jokaisen henkilön ja laitteen on varmennettava sinut uudelleen.</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -1347,6 +1343,14 @@
     <message>
         <source>Set up the key backup</source>
         <translation>Ota avainten varmuuskopio käyttöön</translation>
+    </message>
+    <message>
+        <source>This device holds a new identity, but the old key backup could not be removed. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Tällä laitteella on uusi identiteetti, mutta vanhaa avainten varmuuskopiota ei voitu poistaa. Ota nyt käyttöön uusi avainten varmuuskopio ja varmenna muut laitteesi uudelleen.</translation>
+    </message>
+    <message>
+        <source>Your key backup on the server is deleted. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Palvelimella oleva avainten varmuuskopiosi poistetaan. Viestit, joita et nyt pysty lukemaan, jäävät lopullisesti lukukelvottomiksi, ja jokaisen henkilön ja laitteen on varmennettava sinut uudelleen.</translation>
     </message>
 </context>
 <context>
@@ -1548,6 +1552,10 @@
     <message>
         <source>They appear in the member list as invited until they accept.</source>
         <translation>He näkyvät jäsenluettelossa kutsuttuina, kunnes hyväksyvät.</translation>
+    </message>
+    <message>
+        <source>In an encrypted room the person also gets the keys to the earlier messages, unless the room hides its history from new members.</source>
+        <translation>Salatussa huoneessa henkilö saa myös aiempien viestien avaimet, ellei huone piilota historiaansa uusilta jäseniltä.</translation>
     </message>
 </context>
 <context>
@@ -5836,6 +5844,14 @@
     <message>
         <source>The server has not confirmed the invitation yet.</source>
         <translation>Palvelin ei ole vielä vahvistanut kutsua.</translation>
+    </message>
+    <message>
+        <source>Invited, but the server did not take the message.</source>
+        <translation>Kutsu lähetettiin, mutta palvelin ei hyväksynyt viestiä.</translation>
+    </message>
+    <message>
+        <source>Invited, but the keys to the earlier messages could not be handed over.</source>
+        <translation>Kutsu lähetettiin, mutta aiempien viestien avaimia ei voitu luovuttaa.</translation>
     </message>
 </context>
 </TS>

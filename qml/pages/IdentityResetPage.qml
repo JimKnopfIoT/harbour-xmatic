@@ -22,7 +22,9 @@ Page {
         onDone: {
             page.finished = true
             armSwitch.checked = false
-            page.message = qsTr("Done. This device holds a new identity. Set up a new key backup now and verify your other devices again.")
+            page.message = leftovers
+                    ? qsTr("This device holds a new identity, but the old key backup could not be removed. Set up a new key backup now and verify your other devices again.")
+                    : qsTr("Done. This device holds a new identity. Set up a new key backup now and verify your other devices again.")
             page.messageIsError = false
         }
         onFailed: {
@@ -48,7 +50,7 @@ Page {
         var dialog = pageStack.push(Qt.resolvedUrl("ConfirmDialog.qml"), {
             question: qsTr("Really reset your identity?"),
             subject: qsTr("Encryption identity"),
-            explanation: qsTr("Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again."),
+            explanation: qsTr("Your key backup on the server is deleted. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again."),
             acceptLabel: qsTr("Reset")
         })
         dialog.accepted.connect(page.start)

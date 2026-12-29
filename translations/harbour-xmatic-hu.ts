@@ -1252,18 +1252,6 @@
         <translation>A kiszolgálód ehhez a jelszavadat kéri. Még semmi sem változott.</translation>
     </message>
     <message>
-        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
-        <translation>A kiszolgáló nem fogadta el a jelszót. A régi kulcsmentés már törlődhetett; kezdd újra.</translation>
-    </message>
-    <message>
-        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
-        <translation>A visszaállítás leállt. A régi kulcsmentés már törlődhetett; kezdd újra a befejezéshez.</translation>
-    </message>
-    <message>
-        <source>No approval arrived in time. Start again to finish the reset.</source>
-        <translation>Nem érkezett jóváhagyás időben. Kezdd újra a visszaállítás befejezéséhez.</translation>
-    </message>
-    <message>
         <source>A reset is already running.</source>
         <translation>Már fut egy visszaállítás.</translation>
     </message>
@@ -1283,6 +1271,18 @@
         <source>The reset failed. Start again to finish it.</source>
         <translation>A visszaállítás nem sikerült. Kezdd újra a befejezéshez.</translation>
     </message>
+    <message>
+        <source>The server did not accept the password. Nothing has been changed.</source>
+        <translation>A kiszolgáló nem fogadta el a jelszót. Semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. Nothing has been changed.</source>
+        <translation>A visszaállítás leállt. Semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Nothing has been changed.</source>
+        <translation>Nem érkezett jóváhagyás időben. Semmi sem változott.</translation>
+    </message>
 </context>
 <context>
     <name>IdentityResetPage</name>
@@ -1297,10 +1297,6 @@
     <message>
         <source>Encryption identity</source>
         <translation>Titkosítási személyazonosság</translation>
-    </message>
-    <message>
-        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
-        <translation>Először a kulcsmentésed törlődik. Azok az üzenetek, amelyeket most nem tudsz elolvasni, végleg olvashatatlanok maradnak, és minden személynek és eszköznek újra ellenőriznie kell téged.</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -1345,6 +1341,14 @@
     <message>
         <source>Set up the key backup</source>
         <translation>Kulcsmentés beállítása</translation>
+    </message>
+    <message>
+        <source>This device holds a new identity, but the old key backup could not be removed. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Ennek az eszköznek új személyazonossága van, de a régi kulcsmentést nem sikerült eltávolítani. Állíts be most új kulcsmentést, és ellenőrizd újra a többi eszközödet.</translation>
+    </message>
+    <message>
+        <source>Your key backup on the server is deleted. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>A kiszolgálón lévő kulcsmentésed törlődik. Azok az üzenetek, amelyeket most nem tudsz elolvasni, végleg olvashatatlanok maradnak, és minden személynek és eszköznek újra ellenőriznie kell téged.</translation>
     </message>
 </context>
 <context>
@@ -1546,6 +1550,10 @@
     <message>
         <source>They appear in the member list as invited until they accept.</source>
         <translation>A taglistában meghívottként szerepelnek, amíg el nem fogadják.</translation>
+    </message>
+    <message>
+        <source>In an encrypted room the person also gets the keys to the earlier messages, unless the room hides its history from new members.</source>
+        <translation>Titkosított szobában a meghívott a korábbi üzenetek kulcsait is megkapja, kivéve, ha a szoba elrejti az előzményeit az új tagok elől.</translation>
     </message>
 </context>
 <context>
@@ -5820,6 +5828,14 @@
     <message>
         <source>The server has not confirmed the invitation yet.</source>
         <translation>A szerver még nem erősítette meg a meghívót.</translation>
+    </message>
+    <message>
+        <source>Invited, but the server did not take the message.</source>
+        <translation>A meghívó elment, de a kiszolgáló nem fogadta el az üzenetet.</translation>
+    </message>
+    <message>
+        <source>Invited, but the keys to the earlier messages could not be handed over.</source>
+        <translation>A meghívó elment, de a korábbi üzenetek kulcsait nem sikerült átadni.</translation>
     </message>
 </context>
 </TS>

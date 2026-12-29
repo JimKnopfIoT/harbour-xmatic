@@ -1254,18 +1254,6 @@
         <translation>Je server wil hiervoor je wachtwoord. Er is nog niets gewijzigd.</translation>
     </message>
     <message>
-        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
-        <translation>De server heeft het wachtwoord niet geaccepteerd. De oude sleutelback-up is mogelijk al weg; begin opnieuw.</translation>
-    </message>
-    <message>
-        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
-        <translation>Het resetten is gestopt. De oude sleutelback-up is mogelijk al weg; begin opnieuw om het af te ronden.</translation>
-    </message>
-    <message>
-        <source>No approval arrived in time. Start again to finish the reset.</source>
-        <translation>Er kwam niet op tijd een goedkeuring. Begin opnieuw om het resetten af te ronden.</translation>
-    </message>
-    <message>
         <source>A reset is already running.</source>
         <translation>Er loopt al een reset.</translation>
     </message>
@@ -1285,6 +1273,18 @@
         <source>The reset failed. Start again to finish it.</source>
         <translation>De reset is mislukt. Begin opnieuw om hem af te ronden.</translation>
     </message>
+    <message>
+        <source>The server did not accept the password. Nothing has been changed.</source>
+        <translation>De server heeft het wachtwoord niet geaccepteerd. Er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. Nothing has been changed.</source>
+        <translation>Het resetten is gestopt. Er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Nothing has been changed.</source>
+        <translation>Er kwam niet op tijd een goedkeuring. Er is niets gewijzigd.</translation>
+    </message>
 </context>
 <context>
     <name>IdentityResetPage</name>
@@ -1299,10 +1299,6 @@
     <message>
         <source>Encryption identity</source>
         <translation>Versleutelingsidentiteit</translation>
-    </message>
-    <message>
-        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
-        <translation>Eerst wordt je sleutelback-up verwijderd. Berichten die je nu niet kunt lezen, blijven voorgoed onleesbaar, en iedere persoon en elk apparaat moet je opnieuw verifiëren.</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -1347,6 +1343,14 @@
     <message>
         <source>Set up the key backup</source>
         <translation>Sleutelback-up instellen</translation>
+    </message>
+    <message>
+        <source>This device holds a new identity, but the old key backup could not be removed. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Dit apparaat heeft een nieuwe identiteit, maar de oude sleutelback-up kon niet worden verwijderd. Stel nu een nieuwe sleutelback-up in en verifieer je andere apparaten opnieuw.</translation>
+    </message>
+    <message>
+        <source>Your key backup on the server is deleted. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Je sleutelback-up op de server wordt verwijderd. Berichten die je nu niet kunt lezen, blijven voorgoed onleesbaar, en iedere persoon en elk apparaat moet je opnieuw verifiëren.</translation>
     </message>
 </context>
 <context>
@@ -1548,6 +1552,10 @@
     <message>
         <source>They appear in the member list as invited until they accept.</source>
         <translation>Ze staan als uitgenodigd in de ledenlijst tot ze accepteren.</translation>
+    </message>
+    <message>
+        <source>In an encrypted room the person also gets the keys to the earlier messages, unless the room hides its history from new members.</source>
+        <translation>In een versleutelde kamer krijgt de persoon ook de sleutels van de eerdere berichten, tenzij de kamer zijn geschiedenis voor nieuwe leden verbergt.</translation>
     </message>
 </context>
 <context>
@@ -5836,6 +5844,14 @@
     <message>
         <source>The server has not confirmed the invitation yet.</source>
         <translation>De server heeft de uitnodiging nog niet bevestigd.</translation>
+    </message>
+    <message>
+        <source>Invited, but the server did not take the message.</source>
+        <translation>Uitgenodigd, maar de server heeft het bericht niet geaccepteerd.</translation>
+    </message>
+    <message>
+        <source>Invited, but the keys to the earlier messages could not be handed over.</source>
+        <translation>Uitgenodigd, maar de sleutels van de eerdere berichten konden niet worden overgedragen.</translation>
     </message>
 </context>
 </TS>

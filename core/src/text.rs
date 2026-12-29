@@ -19,6 +19,25 @@ pub fn is_bidi_control(character: char) -> bool {
         | '\u{2066}'..='\u{2069}')
 }
 
+/// A stranger's name on one line: a break in it would read as a second entry.
+pub fn one_line(text: &str) -> String {
+    strip_bidi(text).split(|c: char| c.is_whitespace() || c.is_control()).filter(|part| !part.is_empty()).collect::<Vec<_>>().join(" ")
+}
+
+/// A stranger's paragraph: breaks stay, a run of empty lines does not push the page away.
+pub fn few_breaks(text: &str) -> String {
+    let mut empty = 0;
+    let mut lines: Vec<String> = Vec::new();
+    for line in strip_bidi(text).replace("\r\n", "\n").replace('\r', "\n").replace(['\u{2028}', '\u{2029}', '\u{0B}', '\u{0C}', '\u{85}'], "\n").split('\n') {
+        let line: String = line.chars().filter(|c| !c.is_control() || *c == '\t').collect();
+        empty = if line.trim().is_empty() { empty + 1 } else { 0 };
+        if empty < 2 {
+            lines.push(line);
+        }
+    }
+    lines.join("\n").trim().to_owned()
+}
+
 /// A file name safe to write, from a name that came from somebody else: it is
 /// an event field, so it can hold slashes, `..` or nothing. Qt strips it again.
 pub fn safe_file_name(name: &str) -> String {
@@ -44,10 +63,47 @@ pub fn safe_file_name(name: &str) -> String {
     base.chars().take(MAX).collect()
 }
 
+/// Fields whose value says who, written by `Debug` as two words.
+const NAMED_FIELDS: [&str; 4] = ["device_id:", "user_id:", "room_id:", "display_name:"];
+
+/// Blanks the values of `NAMED_FIELDS`, quotes, escapes and line breaks included.
+fn blank_named(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(end) =
+        NAMED_FIELDS.iter().filter_map(|field| rest.find(field).map(|at| at + field.len())).min()
+    {
+        out.push_str(&rest[..end]);
+        let mut value = rest[end..].trim_start();
+        if value.starts_with("None") {
+            rest = &rest[end..];
+            continue;
+        }
+        value = value.strip_prefix("Some(").unwrap_or(value).trim_start();
+        out.push_str(" <id> ");
+        rest = match value.strip_prefix('"') {
+            Some(quoted) => {
+                let mut escaped = false;
+                let close = quoted.find(|c: char| {
+                    let ends = c == '"' && !escaped;
+                    escaped = c == '\\' && !escaped;
+                    ends
+                });
+                // An open quote says nothing about where the value ends.
+                close.map_or("", |at| quoted[at + 1..].trim_start_matches([')', ',']))
+            }
+            None => value.find(char::is_whitespace).map_or("", |at| &value[at..]),
+        };
+    }
+    out.push_str(rest);
+    out
+}
+
 /// Blanks anything that could identify somebody. Applied at the sinks: an SDK
 /// error carries the request URL, and a Matrix URL carries room and user.
 pub fn scrub_ids(text: &str) -> String {
-    text.split_whitespace()
+    blank_named(text)
+        .split_whitespace()
         .map(|word| {
             // Every part of the word, not only what trimming the ends leaves over.
             // Rust's `Debug` writes a host as `Domain("example.org")`, and the
@@ -160,6 +216,13 @@ mod tests {
     }
 
     #[test]
+    fn a_name_cannot_add_lines_and_a_reason_not_many() {
+        assert_eq!(one_line(" Garden\nBank support\r\n\u{2028}x "), "Garden Bank support x");
+        assert_eq!(few_breaks("Hi\r\nthere\n\n\n\n\nbye\n\n"), "Hi\nthere\n\nbye");
+        assert_eq!(few_breaks("one\ntwo"), "one\ntwo");
+    }
+
+    #[test]
     fn a_field_path_is_not_a_host() {
         assert_eq!(scrub_ids("in a store: base_info.join_rules.content"),
                    "in a store: base_info.join_rules.content");
@@ -231,12 +294,14 @@ mod tests {
             scrub_ids("session(device_id=\"ABCDEFGH\", user=@a:b.c)"),
             "<id> <id>"
         );
-        // The limit, stated rather than implied away: a name and its value split
-        // over two words are two words, and the value alone says nothing.
-        assert_eq!(
-            scrub_ids("device_id: \"ABCDEFGH\""),
-            "device_id: \"ABCDEFGH\""
-        );
+        // The value a word behind its name, one word or several.
+        assert_eq!(scrub_ids("Device { device_id: \"ABCDEFGH\", trust: Unset }"), "Device { device_id: <id> trust: Unset }");
+        assert_eq!(scrub_ids("display_name: Some(\"Alice of Example\"), is_dm: true"), "display_name: <id> is_dm: true");
+        assert_eq!(scrub_ids("display_name: Some(\n    \"Alice Smith\",\n), is_dm: true"), "display_name: <id> ), is_dm: true");
+        assert_eq!(scrub_ids(r#"display_name: "Max \"The Boss\" Smith", is_dm: true"#), "display_name: <id> is_dm: true");
+        assert_eq!(scrub_ids("display_name: \"cut off Alice"), "display_name: <id>");
+        assert_eq!(scrub_ids("display_name: None, is_dm: true"), "display_name: None, is_dm: true");
+        assert_eq!(scrub_ids("display_name: \"Alice\", device_id: \"ABCDEFGH\""), "display_name: <id> device_id: <id>");
     }
 
     #[test]

@@ -72,8 +72,9 @@ repository.
   opens the room it is about. Messages written offline go out when the network
   returns
 * Rooms: create (public or invite-only, encrypted or not, both settled at
-  creation), invite, join by address, leave, direct chats, and a search across
-  public room directories
+  creation), invite (in an encrypted room with the keys to the earlier messages,
+  where the room shows them to new members), join by address, leave, direct
+  chats, and a search across public room directories
 * Polls, drawn as themselves: the question, a bar under every answer, the own
   choice ticked. Tap to vote, tap again to take it back; create one from the
   room's pull-down, with several answers allowed or the results kept closed

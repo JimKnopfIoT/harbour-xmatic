@@ -1254,18 +1254,6 @@
         <translation>Serveren din vil ha passordet ditt for dette. Ingenting er endret ennå.</translation>
     </message>
     <message>
-        <source>The server did not accept the password. The old key backup may already be gone; start again.</source>
-        <translation>Serveren godtok ikke passordet. Den gamle nøkkelsikkerhetskopien kan allerede være borte; start på nytt.</translation>
-    </message>
-    <message>
-        <source>The reset was stopped. The old key backup may already be gone; start again to finish.</source>
-        <translation>Tilbakestillingen ble stoppet. Den gamle nøkkelsikkerhetskopien kan allerede være borte; start på nytt for å fullføre.</translation>
-    </message>
-    <message>
-        <source>No approval arrived in time. Start again to finish the reset.</source>
-        <translation>Ingen godkjenning kom i tide. Start på nytt for å fullføre tilbakestillingen.</translation>
-    </message>
-    <message>
         <source>A reset is already running.</source>
         <translation>En tilbakestilling pågår allerede.</translation>
     </message>
@@ -1285,6 +1273,18 @@
         <source>The reset failed. Start again to finish it.</source>
         <translation>Tilbakestillingen mislyktes. Start på nytt for å fullføre den.</translation>
     </message>
+    <message>
+        <source>The server did not accept the password. Nothing has been changed.</source>
+        <translation>Serveren godtok ikke passordet. Ingenting er endret.</translation>
+    </message>
+    <message>
+        <source>The reset was stopped. Nothing has been changed.</source>
+        <translation>Tilbakestillingen ble stoppet. Ingenting er endret.</translation>
+    </message>
+    <message>
+        <source>No approval arrived in time. Nothing has been changed.</source>
+        <translation>Ingen godkjenning kom i tide. Ingenting er endret.</translation>
+    </message>
 </context>
 <context>
     <name>IdentityResetPage</name>
@@ -1299,10 +1299,6 @@
     <message>
         <source>Encryption identity</source>
         <translation>Krypteringsidentitet</translation>
-    </message>
-    <message>
-        <source>Your key backup is deleted first. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
-        <translation>Nøkkelsikkerhetskopien din slettes først. Meldinger du ikke kan lese nå, forblir uleselige for godt, og alle personer og enheter må verifisere deg på nytt.</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -1347,6 +1343,14 @@
     <message>
         <source>Set up the key backup</source>
         <translation>Sett opp nøkkelsikkerhetskopien</translation>
+    </message>
+    <message>
+        <source>This device holds a new identity, but the old key backup could not be removed. Set up a new key backup now and verify your other devices again.</source>
+        <translation>Denne enheten har en ny identitet, men den gamle nøkkelsikkerhetskopien kunne ikke fjernes. Sett opp en ny nøkkelsikkerhetskopi nå, og verifiser de andre enhetene dine på nytt.</translation>
+    </message>
+    <message>
+        <source>Your key backup on the server is deleted. Messages you cannot read now stay unreadable for good, and every person and device has to verify you again.</source>
+        <translation>Nøkkelsikkerhetskopien din på serveren slettes. Meldinger du ikke kan lese nå, forblir uleselige for godt, og alle personer og enheter må verifisere deg på nytt.</translation>
     </message>
 </context>
 <context>
@@ -1548,6 +1552,10 @@
     <message>
         <source>They appear in the member list as invited until they accept.</source>
         <translation>De vises i medlemslisten som invitert inntil de godtar.</translation>
+    </message>
+    <message>
+        <source>In an encrypted room the person also gets the keys to the earlier messages, unless the room hides its history from new members.</source>
+        <translation>I et kryptert rom får personen også nøklene til de tidligere meldingene, med mindre rommet skjuler historikken sin for nye medlemmer.</translation>
     </message>
 </context>
 <context>
@@ -5836,6 +5844,14 @@
     <message>
         <source>The server has not confirmed the invitation yet.</source>
         <translation>Serveren har ikke bekreftet invitasjonen ennå.</translation>
+    </message>
+    <message>
+        <source>Invited, but the server did not take the message.</source>
+        <translation>Invitert, men serveren godtok ikke meldingen.</translation>
+    </message>
+    <message>
+        <source>Invited, but the keys to the earlier messages could not be handed over.</source>
+        <translation>Invitert, men nøklene til de tidligere meldingene kunne ikke overleveres.</translation>
     </message>
 </context>
 </TS>
