@@ -5619,6 +5619,14 @@
         <source>As long as this device is unverified, no other device can be shown as verified — not even one that is. Verify it under Account → Encryption, or send anyway.</source>
         <translation>Cât timp acest dispozitiv nu este verificat, niciun alt dispozitiv nu poate fi arătat ca verificat — nici măcar unul care este. Verifică-l în Cont → Criptare sau trimite oricum.</translation>
     </message>
+    <message>
+        <source>Recipients not checked</source>
+        <translation>Destinatari necontrolați</translation>
+    </message>
+    <message>
+        <source>Whether every recipient is verified could not be checked right now. Try again later, or send anyway.</source>
+        <translation>Momentan nu s-a putut stabili dacă toți destinatarii sunt verificați. Încearcă mai târziu sau trimite oricum.</translation>
+    </message>
 </context>
 <context>
     <name>VerificationPage</name>

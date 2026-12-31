@@ -8,6 +8,9 @@ Dialog {
 
     allowedOrientations: Orientation.All
 
+    /// The finished poll. The room sends it, after its recipient warning.
+    signal created(var poll)
+
     /// Twenty is the spec's ceiling; two is what makes a poll a poll.
     readonly property int maxAnswers: 20
 
@@ -52,9 +55,12 @@ Dialog {
                 answers.push(text)
             }
         }
-        matrix.polls.create(questionField.text.trim(), answers,
-                          hideSwitch.checked,
-                          multiSwitch.checked ? answers.length : 1)
+        dialog.created({
+                           "question": questionField.text.trim(),
+                           "answers": answers,
+                           "undisclosed": hideSwitch.checked,
+                           "maxSelections": multiSwitch.checked ? answers.length : 1
+                       })
     }
 
     SilicaFlickable {

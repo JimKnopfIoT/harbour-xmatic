@@ -3,6 +3,8 @@
 
 #include "secretskeeper.h"
 
+#include "fileprobe.h"
+
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
 #include <QDBusMessage>
@@ -63,16 +65,16 @@ QByteArray randomKey()
 
 bool encryptedDataPresent(const QString &dataDirectory)
 {
-    if (QFile::exists(dataDirectory + QStringLiteral("/store/.encrypted"))) {
+    if (possiblyThere(dataDirectory + QStringLiteral("/store/.encrypted"))) {
         return true;
     }
     // The encrypted lists can be the only thing on disk - allowed a caller, then
     // signed out. Minting a fresh key over them makes them unreadable for good.
-    if (QFile::exists(dataDirectory + QStringLiteral("/private.json"))) {
+    if (possiblyThere(dataDirectory + QStringLiteral("/private.json"))) {
         return true;
     }
     QFile session(dataDirectory + QStringLiteral("/session.json"));
-    if (!session.exists()) {
+    if (!possiblyThere(session.fileName())) {
         return false;
     }
     if (!session.open(QIODevice::ReadOnly)) {
@@ -90,13 +92,16 @@ bool encryptedDataPresent(const QString &dataDirectory)
 
 bool localDataPresent(const QString &dataDirectory)
 {
-    if (QFile::exists(dataDirectory + QStringLiteral("/session.json"))
-        || QFile::exists(dataDirectory + QStringLiteral("/private.json"))) {
+    if (possiblyThere(dataDirectory + QStringLiteral("/session.json"))
+        || possiblyThere(dataDirectory + QStringLiteral("/private.json"))) {
         return true;
     }
     QDir store(dataDirectory + QStringLiteral("/store"));
-    if (!store.exists()) {
+    if (!possiblyThere(store.path())) {
         return false;
+    }
+    if (!store.isReadable()) {
+        return true;
     }
     // The core's `prepare()` creates this directory, so "exists and empty" is a
     // fresh install. Hidden entries count - `.encrypted` is one.

@@ -5605,6 +5605,14 @@
         <source>As long as this device is unverified, no other device can be shown as verified — not even one that is. Verify it under Account → Encryption, or send anyway.</source>
         <translation>As long as this device is unverified, no other device can be shown as verified — not even one that is. Verify it under Account → Encryption, or send anyway.</translation>
     </message>
+    <message>
+        <source>Recipients not checked</source>
+        <translation>Recipients not checked</translation>
+    </message>
+    <message>
+        <source>Whether every recipient is verified could not be checked right now. Try again later, or send anyway.</source>
+        <translation>Whether every recipient is verified could not be checked right now. Try again later, or send anyway.</translation>
+    </message>
 </context>
 <context>
     <name>VerificationPage</name>

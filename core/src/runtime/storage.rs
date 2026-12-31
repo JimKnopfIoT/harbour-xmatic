@@ -15,7 +15,7 @@ pub(super) fn storage_status(state: &Arc<State>, id: u64) {
             "keyAvailable": storage.key_available,
             // True where the stores could be encrypted but are not and a key exists - the
             // only case in which offering it is honest. A sign-out away, not a switch.
-            "canEncrypt": storage.key_available && !storage.store_encrypted,
+            "canEncrypt": storage.can_encrypt(),
         }),
     ));
 }

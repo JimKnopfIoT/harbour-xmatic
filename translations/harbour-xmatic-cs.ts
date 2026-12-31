@@ -5619,6 +5619,14 @@
         <source>As long as this device is unverified, no other device can be shown as verified — not even one that is. Verify it under Account → Encryption, or send anyway.</source>
         <translation>Dokud není toto zařízení ověřené, nelze žádné jiné zařízení zobrazit jako ověřené — ani takové, které ověřené je. Ověř ho v Účet → Šifrování, nebo odešli i tak.</translation>
     </message>
+    <message>
+        <source>Recipients not checked</source>
+        <translation>Příjemci nezkontrolováni</translation>
+    </message>
+    <message>
+        <source>Whether every recipient is verified could not be checked right now. Try again later, or send anyway.</source>
+        <translation>Teď se nepodařilo zjistit, zda jsou všichni příjemci ověření. Zkus to později, nebo odešli i tak.</translation>
+    </message>
 </context>
 <context>
     <name>VerificationPage</name>

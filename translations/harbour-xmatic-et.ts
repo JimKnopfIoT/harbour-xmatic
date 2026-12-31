@@ -5605,6 +5605,14 @@
         <source>As long as this device is unverified, no other device can be shown as verified — not even one that is. Verify it under Account → Encryption, or send anyway.</source>
         <translation>Kuni see seade on kinnitamata, ei saa ühtegi teist seadet näidata kinnitatuna — ka mitte sellist, mis seda on. Kinnita see menüüs Konto → Krüptimine või saada ikkagi.</translation>
     </message>
+    <message>
+        <source>Recipients not checked</source>
+        <translation>Saajad on kontrollimata</translation>
+    </message>
+    <message>
+        <source>Whether every recipient is verified could not be checked right now. Try again later, or send anyway.</source>
+        <translation>Praegu ei õnnestunud kontrollida, kas kõik saajad on kinnitatud. Proovi hiljem uuesti või saada ikkagi.</translation>
+    </message>
 </context>
 <context>
     <name>VerificationPage</name>

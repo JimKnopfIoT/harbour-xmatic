@@ -5605,6 +5605,14 @@
         <source>As long as this device is unverified, no other device can be shown as verified — not even one that is. Verify it under Account → Encryption, or send anyway.</source>
         <translation>Niin kauan kuin tätä laitetta ei ole varmennettu, mitään muuta laitetta ei voi näyttää varmennettuna — ei edes sellaista, joka on. Varmenna se kohdassa Tili → Salaus tai lähetä silti.</translation>
     </message>
+    <message>
+        <source>Recipients not checked</source>
+        <translation>Vastaanottajia ei tarkistettu</translation>
+    </message>
+    <message>
+        <source>Whether every recipient is verified could not be checked right now. Try again later, or send anyway.</source>
+        <translation>Juuri nyt ei voitu tarkistaa, onko kaikki vastaanottajat varmennettu. Yritä myöhemmin uudelleen, tai lähetä silti.</translation>
+    </message>
 </context>
 <context>
     <name>VerificationPage</name>

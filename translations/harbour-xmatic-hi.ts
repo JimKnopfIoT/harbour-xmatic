@@ -7016,6 +7016,14 @@
         <source>Applies until you verify or clear it.</source>
         <translation>जब तक तुम सत्यापित नहीं करते या इसे रीसेट नहीं करते, तब तक लागू।</translation>
     </message>
+    <message>
+        <source>Recipients not checked</source>
+        <translation>प्राप्तकर्ताओं की जाँच नहीं हुई</translation>
+    </message>
+    <message>
+        <source>Whether every recipient is verified could not be checked right now. Try again later, or send anyway.</source>
+        <translation>अभी यह जाँचा नहीं जा सका कि सभी प्राप्तकर्ता सत्यापित हैं या नहीं। बाद में फिर कोशिश करो, या फिर भी भेजो।</translation>
+    </message>
 </context>
 <context>
     <name>VerificationPage</name>

@@ -5591,6 +5591,14 @@
         <source>Applies until you verify or clear it.</source>
         <translation>تا زمانی که تأیید کنی یا پاکش کنی برقرار است.</translation>
     </message>
+    <message>
+        <source>Recipients not checked</source>
+        <translation>گیرندگان بررسی نشدند</translation>
+    </message>
+    <message>
+        <source>Whether every recipient is verified could not be checked right now. Try again later, or send anyway.</source>
+        <translation>اکنون نشد بررسی شود که همهٔ گیرندگان تأیید شده‌اند یا نه. بعداً دوباره امتحان کن، یا با این حال بفرست.</translation>
+    </message>
 </context>
 <context>
     <name>VerificationPage</name>

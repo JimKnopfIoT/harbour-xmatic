@@ -4,7 +4,7 @@ name = "xmatic-core"
 # this out and the app logs it at startup, so a tester's first log line names
 # the build they are on — it read "0.2.0" for eleven releases because this was
 # never moved, which cost a round of chasing a version that was not the problem.
-version = "0.52.0"
+version = "0.52.1"
 edition = "2021"
 license = "AGPL-3.0-or-later"
 publish = false
@@ -69,7 +69,7 @@ leghorn = { git = "https://git.agnos.is/projectmoon/foghorn.git", rev = "bbe2a00
 rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs"] }
 # Gives the old connector's registration back to its distributor. Already in
 # the tree through Leghorn, pinned to what the lock file resolved, same features.
-zbus = { version = "=5.19.1", default-features = false, features = ["tokio"] }
+zbus = { version = "=5.19.2", default-features = false, features = ["tokio"] }
 # Only for `UtdCause`: the timeline hands the reason a message could not be
 # decrypted over as this type, and neither matrix-sdk nor matrix-sdk-ui
 # re-exports it. The crate is already in the tree as a dependency of both, and

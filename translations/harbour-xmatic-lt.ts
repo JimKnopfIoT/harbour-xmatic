@@ -5619,6 +5619,14 @@
         <source>As long as this device is unverified, no other device can be shown as verified — not even one that is. Verify it under Account → Encryption, or send anyway.</source>
         <translation>Kol šis įrenginys nepatvirtintas, joks kitas įrenginys negali būti rodomas kaip patvirtintas — net ir toks, kuris yra. Patvirtink jį per Paskyra → Šifravimas arba vis tiek siųsk.</translation>
     </message>
+    <message>
+        <source>Recipients not checked</source>
+        <translation>Gavėjai nepatikrinti</translation>
+    </message>
+    <message>
+        <source>Whether every recipient is verified could not be checked right now. Try again later, or send anyway.</source>
+        <translation>Šiuo metu nepavyko patikrinti, ar visi gavėjai patvirtinti. Bandyk vėliau arba vis tiek siųsk.</translation>
+    </message>
 </context>
 <context>
     <name>VerificationPage</name>

@@ -5619,6 +5619,14 @@
         <source>As long as this device is unverified, no other device can be shown as verified — not even one that is. Verify it under Account → Encryption, or send anyway.</source>
         <translation>Kým nie je toto zariadenie overené, žiadne iné zariadenie nemožno zobraziť ako overené — ani také, ktoré overené je. Over ho v Účet → Šifrovanie, alebo pošli aj tak.</translation>
     </message>
+    <message>
+        <source>Recipients not checked</source>
+        <translation>Príjemcovia neskontrolovaní</translation>
+    </message>
+    <message>
+        <source>Whether every recipient is verified could not be checked right now. Try again later, or send anyway.</source>
+        <translation>Teraz sa nepodarilo zistiť, či sú všetci príjemcovia overení. Skús to neskôr, alebo pošli aj tak.</translation>
+    </message>
 </context>
 <context>
     <name>VerificationPage</name>

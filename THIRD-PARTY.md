@@ -720,8 +720,8 @@ the call server's address is checked before the connection is opened. Its
 | xxhash-rust | 0.8.18 | BSL-1.0 |
 | yoke | 0.8.3 | Unicode-3.0 |
 | yoke-derive | 0.8.2 | Unicode-3.0 |
-| zbus | 5.19.1 | MIT |
-| zbus_macros | 5.19.1 | MIT |
+| zbus | 5.19.2 | MIT |
+| zbus_macros | 5.19.2 | MIT |
 | zbus_names | 4.3.4 | MIT |
 | zcheapstr | 1.1.0 | MIT |
 | zerocopy | 0.8.55 | BSD-2-Clause OR Apache-2.0 OR MIT |
@@ -739,9 +739,9 @@ the call server's address is checked before the connection is opened. Its
 | zstd | 0.14.5 | BSD-3-Clause |
 | zstd-safe | 8.4.0 | BSD-3-Clause |
 | zstd-sys | 2.2.0+zstd.1.6.0 | BSD-3-Clause AND BSD-2-Clause |
-| zvariant | 5.15.0 | MIT |
+| zvariant | 5.15.2 | MIT |
 | zvariant_derive | 5.15.0 | MIT |
-| zvariant_utils | 4.2.0 | MIT |
+| zvariant_utils | 4.2.1 | MIT |
 
 Generated from `core/Cargo.lock` and the crates' own `Cargo.toml`
 licence fields (`tools/third-party.py`). Regenerate it whenever a

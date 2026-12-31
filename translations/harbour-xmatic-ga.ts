@@ -5619,6 +5619,14 @@
         <source>As long as this device is unverified, no other device can be shown as verified — not even one that is. Verify it under Account → Encryption, or send anyway.</source>
         <translation>Fad is nach bhfuil an gléas seo fíoraithe, ní féidir aon ghléas eile a thaispeáint mar cheann fíoraithe — fiú ceann atá fíoraithe. Fíoraigh é faoi Cuntas → Criptiú, nó seol mar sin féin.</translation>
     </message>
+    <message>
+        <source>Recipients not checked</source>
+        <translation>Níor seiceáladh na faighteoirí</translation>
+    </message>
+    <message>
+        <source>Whether every recipient is verified could not be checked right now. Try again later, or send anyway.</source>
+        <translation>Níorbh fhéidir a sheiceáil anois an bhfuil gach faighteoir fíoraithe. Bain triail eile as níos déanaí, nó seol mar sin féin.</translation>
+    </message>
 </context>
 <context>
     <name>VerificationPage</name>

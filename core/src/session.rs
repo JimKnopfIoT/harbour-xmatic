@@ -156,16 +156,18 @@ impl StoredSession {
 }
 
 /// Whether the stores were created under the key. Opening a plaintext
-/// store with one mints a fresh cipher and turns it into garbage.
-pub fn store_marked_encrypted(paths: &Paths) -> bool {
-    paths.store.join(".encrypted").exists()
+/// store with one mints a fresh cipher and turns it into garbage. An error is
+/// "could not look", never "not encrypted".
+pub fn store_marked_encrypted(paths: &Paths) -> std::io::Result<bool> {
+    paths.store.join(".encrypted").try_exists()
 }
 
 /// Stores and session file are separate facts: the marker never changes
 /// side, the session file follows whatever key exists at each write.
 pub struct StorageState {
-    /// The SQLite stores (state, crypto, event cache) are encrypted.
-    pub store_encrypted: bool,
+    /// The SQLite stores (state, crypto, event cache) are encrypted. `None`:
+    /// the marker could not be read.
+    pub store_encrypted: Option<bool>,
     /// A session file exists.
     pub session_present: bool,
     /// That session file is an encryption envelope rather than plaintext.
@@ -179,7 +181,12 @@ impl StorageState {
     /// Everything on disk encrypted. No session file yet counts as
     /// encrypted - there is nothing else to protect.
     pub fn fully_encrypted(&self) -> bool {
-        self.store_encrypted && (!self.session_present || self.session_encrypted)
+        self.store_encrypted == Some(true) && (!self.session_present || self.session_encrypted)
+    }
+
+    /// Only a store known to be plaintext may be offered the way over.
+    pub fn can_encrypt(&self) -> bool {
+        self.key_available && self.store_encrypted == Some(false)
     }
 }
 
@@ -200,7 +207,7 @@ pub fn storage_state(paths: &Paths, key: Option<&StoreKey>) -> StorageState {
     };
 
     StorageState {
-        store_encrypted: store_marked_encrypted(paths),
+        store_encrypted: store_marked_encrypted(paths).ok(),
         session_present,
         session_encrypted,
         key_available: key.is_some(),
@@ -210,7 +217,9 @@ pub fn storage_state(paths: &Paths, key: Option<&StoreKey>) -> StorageState {
 /// Open under the key, open an existing plaintext store, or refuse.
 /// Every doubtful case takes the answer that changes nothing on disk.
 fn store_plan<'a>(paths: &Paths, key: Option<&'a StoreKey>) -> Result<Option<&'a StoreKey>, String> {
-    if store_marked_encrypted(paths) {
+    let marked = store_marked_encrypted(paths)
+        .map_err(|error| format!("whether the local store is encrypted could not be read: {}", error.kind()))?;
+    if marked {
         // The SDK does *not* refuse a missing key: with `None` it opens
         // cipherless and writes plaintext beside the ciphertext. So this does.
         let key = key.ok_or("the local store is encrypted and its key is not available")?;
@@ -860,6 +869,23 @@ mod tests {
         assert!(store_plan(&paths, None).is_err());
         let key = a_key();
         assert!(store_plan(&paths, Some(&key)).expect("plan").is_some());
+    }
+
+    #[test]
+    fn an_unreadable_marker_is_not_a_plaintext_store() {
+        let sandbox = Sandbox::new("marker");
+        let paths = sandbox.paths();
+        std::fs::create_dir_all(&paths.store).expect("store");
+        std::fs::write(paths.store.join("matrix-sdk-state.sqlite3"), b"x").expect("db");
+        // A link to itself: there, and not to be read, for root as well.
+        std::os::unix::fs::symlink(".encrypted", paths.store.join(".encrypted")).expect("link");
+        let key = a_key();
+        assert!(store_marked_encrypted(&paths).is_err());
+        assert!(store_plan(&paths, Some(&key)).is_err());
+        assert!(store_plan(&paths, None).is_err());
+        let state = storage_state(&paths, Some(&key));
+        assert!(!state.fully_encrypted());
+        assert!(!state.can_encrypt());
     }
 
     #[test]

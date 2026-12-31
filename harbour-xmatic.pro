@@ -142,6 +142,7 @@ HEADERS += \
     src/outgoingimage.h \
     src/videostill.h \
     src/imagefacts.h \
+    src/fileprobe.h \
     src/secretskeeper.h \
     src/roomlistmodel.h \
     src/roomsortmodel.h \
@@ -213,6 +214,19 @@ CORE_SOURCE = $$cat($${CORE_LIB}.source)
 TREE_SOURCE = $$system(cd $$PWD/core && find src vendor Cargo.toml Cargo.lock -type f | LC_ALL=C sort | xargs sha256sum | sha256sum | cut -c1-16)
 !equals(CORE_SOURCE, $$TREE_SOURCE) {
     error("The Rust core was built from other sources than core/ holds now. Re-run scripts/build-core.sh.")
+}
+
+# A release (no "+" in its version) needs scripts/check.sh green on these sources.
+CHECK_STAMP = $$PWD/core/target/check.stamp
+CHECK_GREEN =
+exists($$CHECK_STAMP): CHECK_GREEN = $$cat($$CHECK_STAMP)
+CHECK_TREE = $$system(sh $$PWD/scripts/source-digest.sh)
+!equals(CHECK_GREEN, $$CHECK_TREE) {
+    contains(XMATIC_VERSION_VALUE, "[0-9.]+-[0-9.]+") {
+        error("scripts/check.sh is not green for these sources; no release build without it.")
+    } else {
+        warning("scripts/check.sh has not passed for these sources.")
+    }
 }
 
 LIBS += $$CORE_LIB -lpthread -ldl -lm -lrt
@@ -428,6 +442,7 @@ DISTFILES += \
     qml/pages/ConfirmDialog.qml \
     qml/pages/ImageViewPage.qml \
     qml/pages/ForwardPage.qml \
+    qml/pages/RecipientGate.qml \
     qml/pages/ShareToRoomPage.qml \
     qml/pages/MessageActionsPage.qml \
     qml/pages/ReactionDialog.qml \

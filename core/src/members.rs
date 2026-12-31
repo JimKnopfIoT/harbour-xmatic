@@ -175,7 +175,12 @@ pub fn forget_asked() {
 
 pub async fn unverified_recipients(client: &Client, room_id: &str) -> Result<Vec<Value>, String> {
     let room = known_room(client, room_id)?;
-    if !room.encryption_state().is_encrypted() {
+    // Unknown is asked for, not taken as unencrypted: that would skip the warning.
+    let encryption_state = room
+        .latest_encryption_state()
+        .await
+        .map_err(|error| format!("encryption state unavailable: {}", scrub_ids(&error.to_string())))?;
+    if !encryption_state.is_encrypted() {
         return Ok(Vec::new());
     }
 

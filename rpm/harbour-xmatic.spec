@@ -4,8 +4,8 @@
 Name:       harbour-xmatic
 Summary:    Matrix client for Sailfish OS
 # The release this tree is heading for; mb2 appends +main.<date> to dev builds.
-Version:    0.52.0
-Release:    2
+Version:    0.52.1
+Release:    1
 License:    AGPLv3 and LGPLv2+ and ASL 2.0 and MIT and MPLv2.0 and BSD and ISC and zlib and Unicode and Boost and CC0 and CDLA-Permissive and Unlicense
 URL:        https://github.com/JimKnopfIoT/harbour-xmatic
 Source0:    %{name}-%{version}.tar.bz2
@@ -153,6 +153,17 @@ P=$(pidof pulseaudio 2>/dev/null) && kill $P >/dev/null 2>&1 || :
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Thu Dec 31 2026 harbour-xmatic contributors 0.52.1-1
+- The warning about unverified recipients now stands before forwarding, sharing
+  from another app, sending or starting a live location, and before a poll.
+  Where the recipients of a forward, a share or a location cannot be checked,
+  the app says so and leaves the choice to you.
+- Keys that changed after you verified somebody always warn. "Do not warn again"
+  no longer covers them.
+- Local storage whose encryption mark cannot be read is treated as locked. It is
+  never opened as unencrypted, and no new key is made for it.
+- Security: zbus 5.19.2 and zvariant 5.15.2.
+
 * Tue Dec 29 2026 harbour-xmatic contributors 0.52.0-2
 - Security: matrix-sdk 0.21.0, with the fixes of 0.20.1. A malicious homeserver
   could interfere with emoji verification and with unlocking by recovery key,

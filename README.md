@@ -284,6 +284,7 @@ rooms.
 cargo install cbindgen                     # once
 XM_WEBRTC_DIR=<webrtc>/linux-arm64-release scripts/build-core.sh   # the Rust core
 scripts/build-aec.sh                       # classic-call echo canceller, once per arch
+scripts/check.sh                           # tests; a release version does not build without
 mb2 -t SailfishOS-5.0.0.62-aarch64 build   # build the RPM
 ```
 

@@ -5605,6 +5605,14 @@
         <source>As long as this device is unverified, no other device can be shown as verified — not even one that is. Verify it under Account → Encryption, or send anyway.</source>
         <translation>Så længe denne enhed ikke er verificeret, kan ingen anden enhed vises som verificeret — heller ikke en, der er det. Verificér den under Konto → Kryptering, eller send alligevel.</translation>
     </message>
+    <message>
+        <source>Recipients not checked</source>
+        <translation>Modtagere ikke kontrolleret</translation>
+    </message>
+    <message>
+        <source>Whether every recipient is verified could not be checked right now. Try again later, or send anyway.</source>
+        <translation>Det kunne ikke kontrolleres lige nu, om alle modtagere er verificeret. Prøv igen senere, eller send alligevel.</translation>
+    </message>
 </context>
 <context>
     <name>VerificationPage</name>

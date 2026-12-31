@@ -5605,6 +5605,14 @@
         <source>As long as this device is unverified, no other device can be shown as verified — not even one that is. Verify it under Account → Encryption, or send anyway.</source>
         <translation>Enquanto este dispositivo não estiver verificado, nenhum outro dispositivo pode aparecer como verificado — nem sequer um que esteja. Verifica-o em Conta → Cifragem, ou envia mesmo assim.</translation>
     </message>
+    <message>
+        <source>Recipients not checked</source>
+        <translation>Destinatários por controlar</translation>
+    </message>
+    <message>
+        <source>Whether every recipient is verified could not be checked right now. Try again later, or send anyway.</source>
+        <translation>De momento não foi possível apurar se todos os destinatários estão verificados. Tenta mais tarde, ou envia mesmo assim.</translation>
+    </message>
 </context>
 <context>
     <name>VerificationPage</name>

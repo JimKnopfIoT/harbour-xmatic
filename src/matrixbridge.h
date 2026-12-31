@@ -855,6 +855,8 @@ signals:
     /// The result of `checkRecipients`: joined recipients with unverified devices,
     /// as maps of userId, name and devices. Empty where there is nothing to warn.
     void recipientsChecked(const QString &roomId, const QVariantList &users);
+    /// The question got no answer: nothing is known about the recipients.
+    void recipientsCheckFailed(const QString &roomId);
 
     /// The freshly created recovery key. Shown once, never stored.
     void recoveryKeyReady(const QString &key);
@@ -1264,6 +1266,7 @@ private:
     QString m_profileAvatar;
     /// Which space a pending `space.hierarchy` request was made for.
     QHash<quint64, QString> m_hierarchyRequests;
+    QHash<quint64, QString> m_recipientRequests;
     DirectoryModel m_directory;
     bool m_directoryAtEnd = true;
     MemberModel m_members;

@@ -905,7 +905,7 @@ async fn handle(state: Arc<State>, command: Command) {
         // core/src/drafts.rs: written only into an encrypted store.
         Command::DraftSave { .. } | Command::DraftLoad { .. } => {
             let key = state.store_key();
-            let encrypted = session::storage_state(&state.paths, key.as_ref()).store_encrypted;
+            let encrypted = session::storage_state(&state.paths, key.as_ref()).store_encrypted == Some(true);
             drafts::handle(command, state.client().await, encrypted, &state.sink).await
         }
         // core/src/devices.rs.

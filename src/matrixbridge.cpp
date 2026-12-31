@@ -1668,6 +1668,7 @@ void MatrixBridge::forgetRequest(quint64 id)
     // on the error, and - a dropped answer being neither - by the watchdog.
     m_mediaRequests.remove(id);
     m_hierarchyRequests.remove(id);
+    m_recipientRequests.remove(id);
     m_removeRequests.remove(id);
     m_readerRequests.remove(id);
     m_reactorRequests.remove(id);
@@ -1717,7 +1718,8 @@ void MatrixBridge::checkRecipients(const QString &roomId)
 {
     QJsonObject arguments;
     arguments.insert(QStringLiteral("roomId"), roomId);
-    send(QStringLiteral("room.checkRecipients"), arguments);
+    const quint64 id = send(QStringLiteral("room.checkRecipients"), arguments);
+    m_recipientRequests.insert(id, roomId);
 }
 
 void MatrixBridge::enableEncryption(const QString &roomId)
@@ -3108,6 +3110,9 @@ void MatrixBridge::handleReply(const QJsonObject &message)
         if (command == QLatin1String("member.profile")) {
             emit memberProfileFailed(error);
         }
+        if (m_recipientRequests.contains(id)) {
+            emit recipientsCheckFailed(m_recipientRequests.take(id));
+        }
         if (command.startsWith(QLatin1String("poll."))) {
             m_polls->reportFailure(command);
         }
@@ -3445,6 +3450,7 @@ bool MatrixBridge::replyRoom(quint64 id, const QString &command, const QJsonObje
     }
 
     if (command == QLatin1String("room.checkRecipients")) {
+        m_recipientRequests.remove(id);
         emit recipientsChecked(data.value(QStringLiteral("roomId")).toString(),
                                data.value(QStringLiteral("users")).toArray().toVariantList());
         return true;

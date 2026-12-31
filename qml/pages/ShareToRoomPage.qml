@@ -29,19 +29,11 @@ Page {
             contentHeight: Theme.itemSizeSmall
 
             // A room one has only been invited to cannot receive anything yet.
-            enabled: model.membership === "joined"
-            opacity: enabled ? 1.0 : 0.4
+            enabled: model.membership === "joined" && !gate.busy
+            opacity: model.membership === "joined" ? 1.0 : 0.4
 
-            onClicked: {
-                // Fresh from another application, not a picture that has been
-                // through the network once: it goes through the same shrinking.
-                matrix.forwardToRoom(model.id, page.body, page.path, page.mimeType, false)
-                pageStack.replace(Qt.resolvedUrl("RoomPage.qml"), {
-                                      roomId: model.id,
-                                      roomName: model.name,
-                                      encrypted: model.encrypted
-                                  })
-            }
+            onClicked: gate.ask({ id: model.id, name: model.name,
+                                  encrypted: model.encrypted })
 
             Label {
                 anchors {
@@ -63,5 +55,21 @@ Page {
         }
 
         VerticalScrollDecorator { }
+    }
+
+    RecipientGate {
+        id: gate
+
+        page: page
+        onPassed: {
+            // Fresh from another application, not a picture that has been
+            // through the network once: it goes through the same shrinking.
+            matrix.forwardToRoom(room.id, page.body, page.path, page.mimeType, false)
+            pageStack.replace(Qt.resolvedUrl("RoomPage.qml"), {
+                                  roomId: room.id,
+                                  roomName: room.name,
+                                  encrypted: room.encrypted
+                              })
+        }
     }
 }

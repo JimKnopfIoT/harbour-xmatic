@@ -5591,6 +5591,14 @@
         <source>Applies until you verify or clear it.</source>
         <translation>検証するか、設定を消すまで有効です。</translation>
     </message>
+    <message>
+        <source>Recipients not checked</source>
+        <translation>受信者を確認できませんでした</translation>
+    </message>
+    <message>
+        <source>Whether every recipient is verified could not be checked right now. Try again later, or send anyway.</source>
+        <translation>すべての受信者が検証済みかどうかを、現在確認できません。後でもう一度試すか、そのまま送信してください。</translation>
+    </message>
 </context>
 <context>
     <name>VerificationPage</name>

@@ -1,12 +1,17 @@
 .pragma library
 
+/// Whether "do not warn again" covers this entry. Keys that changed after a
+/// verification are never waved through.
+function canRemember(user) {
+    return user.reason !== "violation"
+}
+
 /// Recipients with unverified devices the user has not chosen to trust yet.
-/// Empty means nothing stands in the way of sending. Shared by the room and
-/// the thread: one warning, one rule.
+/// Empty means nothing stands in the way. One rule for every way of sending.
 function pendingUnverified(users, matrix) {
     var out = []
     for (var i = 0; i < users.length; i++) {
-        if (!matrix.recipientTrusted(users[i].userId)) {
+        if (!canRemember(users[i]) || !matrix.recipientTrusted(users[i].userId)) {
             out.push(users[i])
         }
     }

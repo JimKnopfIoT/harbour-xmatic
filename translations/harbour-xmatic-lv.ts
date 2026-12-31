@@ -5619,6 +5619,14 @@
         <source>As long as this device is unverified, no other device can be shown as verified — not even one that is. Verify it under Account → Encryption, or send anyway.</source>
         <translation>Kamēr šī ierīce nav apstiprināta, nevienu citu ierīci nevar rādīt kā apstiprinātu — pat tādu ne, kas ir. Apstiprini to sadaļā Konts → Šifrēšana vai tomēr sūti.</translation>
     </message>
+    <message>
+        <source>Recipients not checked</source>
+        <translation>Saņēmēji nav pārbaudīti</translation>
+    </message>
+    <message>
+        <source>Whether every recipient is verified could not be checked right now. Try again later, or send anyway.</source>
+        <translation>Pašlaik neizdevās pārbaudīt, vai visi saņēmēji ir apstiprināti. Mēģini vēlāk vēlreiz vai tomēr sūti.</translation>
+    </message>
 </context>
 <context>
     <name>VerificationPage</name>

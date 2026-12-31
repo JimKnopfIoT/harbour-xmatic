@@ -5619,6 +5619,14 @@
         <source>As long as this device is unverified, no other device can be shown as verified — not even one that is. Verify it under Account → Encryption, or send anyway.</source>
         <translation>Dok ovaj uređaj nije provjeren, nijedan drugi uređaj ne može biti prikazan kao provjeren — ni onaj koji jest. Provjeri ga u Račun → Šifriranje ili ipak pošalji.</translation>
     </message>
+    <message>
+        <source>Recipients not checked</source>
+        <translation>Primatelji nisu pregledani</translation>
+    </message>
+    <message>
+        <source>Whether every recipient is verified could not be checked right now. Try again later, or send anyway.</source>
+        <translation>Trenutačno se nije moglo utvrditi jesu li svi primatelji provjereni. Pokušaj ponovno kasnije ili ipak pošalji.</translation>
+    </message>
 </context>
 <context>
     <name>VerificationPage</name>

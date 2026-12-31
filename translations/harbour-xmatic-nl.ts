@@ -5605,6 +5605,14 @@
         <source>As long as this device is unverified, no other device can be shown as verified — not even one that is. Verify it under Account → Encryption, or send anyway.</source>
         <translation>Zolang dit apparaat niet geverifieerd is, kan geen enkel ander apparaat als geverifieerd worden getoond — ook geen apparaat dat het wel is. Verifieer het onder Account → Versleuteling, of verstuur toch.</translation>
     </message>
+    <message>
+        <source>Recipients not checked</source>
+        <translation>Ontvangers niet gecontroleerd</translation>
+    </message>
+    <message>
+        <source>Whether every recipient is verified could not be checked right now. Try again later, or send anyway.</source>
+        <translation>Er kon nu niet worden gecontroleerd of alle ontvangers geverifieerd zijn. Probeer het later opnieuw, of verstuur toch.</translation>
+    </message>
 </context>
 <context>
     <name>VerificationPage</name>

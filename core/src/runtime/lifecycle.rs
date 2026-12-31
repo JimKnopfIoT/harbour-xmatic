@@ -69,7 +69,9 @@ async fn restore_stored_session(
 
     // An encrypted store without its key is the same locked state — opening
     // it anyway would surface as decryption garbage three layers further down.
-    if session::store_marked_encrypted(&state.paths) && key.is_none() {
+    // A marker that cannot be read is locked too: an error would show the login page.
+    let marked = session::store_marked_encrypted(&state.paths);
+    if marked.is_err() || (marked.is_ok_and(|marked| marked) && key.is_none()) {
         let data = json!({ "state": "locked" });
         state.sink.emit(reply_ok(id, data.clone()));
         state.sink.emit(event("session.changed", data));

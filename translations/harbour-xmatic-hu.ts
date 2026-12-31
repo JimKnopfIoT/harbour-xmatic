@@ -5591,6 +5591,14 @@
         <source>As long as this device is unverified, no other device can be shown as verified — not even one that is. Verify it under Account → Encryption, or send anyway.</source>
         <translation>Amíg ez az eszköz nincs ellenőrizve, semelyik másik eszköz sem jeleníthető meg ellenőrzöttként — még olyan sem, amelyik az. Ellenőrizd a Fiók → Titkosítás alatt, vagy küldd el mégis.</translation>
     </message>
+    <message>
+        <source>Recipients not checked</source>
+        <translation>A címzettek állapota ismeretlen</translation>
+    </message>
+    <message>
+        <source>Whether every recipient is verified could not be checked right now. Try again later, or send anyway.</source>
+        <translation>Most nem sikerült megállapítani, hogy minden címzett ellenőrzött-e. Próbáld újra később, vagy küldd el mégis.</translation>
+    </message>
 </context>
 <context>
     <name>VerificationPage</name>

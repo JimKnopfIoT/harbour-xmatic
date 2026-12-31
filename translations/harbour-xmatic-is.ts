@@ -5605,6 +5605,14 @@
         <source>As long as this device is unverified, no other device can be shown as verified — not even one that is. Verify it under Account → Encryption, or send anyway.</source>
         <translation>Á meðan þetta tæki er óstaðfest er ekki hægt að sýna neitt annað tæki sem staðfest — ekki einu sinni tæki sem er það. Staðfestu það undir Reikningur → Dulkóðun, eða sendu samt.</translation>
     </message>
+    <message>
+        <source>Recipients not checked</source>
+        <translation>Viðtakendur ekki athugaðir</translation>
+    </message>
+    <message>
+        <source>Whether every recipient is verified could not be checked right now. Try again later, or send anyway.</source>
+        <translation>Ekki tókst að athuga núna hvort allir viðtakendur séu staðfestir. Reyndu aftur síðar, eða sendu samt.</translation>
+    </message>
 </context>
 <context>
     <name>VerificationPage</name>

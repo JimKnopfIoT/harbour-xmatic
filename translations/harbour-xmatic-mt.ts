@@ -5633,6 +5633,14 @@
         <source>As long as this device is unverified, no other device can be shown as verified — not even one that is. Verify it under Account → Encryption, or send anyway.</source>
         <translation>Sakemm dan l-apparat mhux ivverifikat, l-ebda apparat ieħor ma jista&apos; jintwera bħala vverifikat — lanqas wieħed li huwa. Ivverifikah f&apos;Kont → Ċifrar, jew ibgħat xorta waħda.</translation>
     </message>
+    <message>
+        <source>Recipients not checked</source>
+        <translation>Ir-riċevituri ma ġewx iċċekkjati</translation>
+    </message>
+    <message>
+        <source>Whether every recipient is verified could not be checked right now. Try again later, or send anyway.</source>
+        <translation>Bħalissa ma setax jiġi ċċekkjat jekk ir-riċevituri kollha humiex ivverifikati. Erġa&apos; pprova aktar tard, jew ibgħat xorta waħda.</translation>
+    </message>
 </context>
 <context>
     <name>VerificationPage</name>

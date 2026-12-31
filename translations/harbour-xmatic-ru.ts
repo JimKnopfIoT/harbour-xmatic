@@ -5619,6 +5619,14 @@
         <source>As long as this device is unverified, no other device can be shown as verified — not even one that is. Verify it under Account → Encryption, or send anyway.</source>
         <translation>Пока это устройство не подтверждено, ни одно другое устройство нельзя показать как подтверждённое — даже то, которое подтверждено. Подтверди его в разделе Учётная запись → Шифрование или всё равно отправь.</translation>
     </message>
+    <message>
+        <source>Recipients not checked</source>
+        <translation>Получатели не проверены</translation>
+    </message>
+    <message>
+        <source>Whether every recipient is verified could not be checked right now. Try again later, or send anyway.</source>
+        <translation>Сейчас не удалось проверить, все ли получатели подтверждены. Попробуй позже или всё равно отправь.</translation>
+    </message>
 </context>
 <context>
     <name>VerificationPage</name>

@@ -27,6 +27,20 @@ Page {
     }
     Component.onDestruction: matrix.locations.release()
 
+    RecipientGate {
+        id: gate
+
+        z: 1
+        page: page
+        onPassed: {
+            if (room.minutes > 0) {
+                matrix.locations.startLive(room.id, room.minutes)
+            } else if (matrix.locations.sendCurrent()) {
+                pageStack.pop()
+            }
+        }
+    }
+
     SilicaFlickable {
         anchors.fill: parent
         contentHeight: content.height
@@ -107,13 +121,9 @@ Page {
             WrapButton {
                 anchors.horizontalCenter: parent.horizontalCenter
                 width: content.buttonWidth
-                enabled: page.hasFix
+                enabled: page.hasFix && !gate.busy
                 label: qsTr("Send this position")
-                onClicked: {
-                    if (matrix.locations.sendCurrent()) {
-                        pageStack.pop()
-                    }
-                }
+                onClicked: gate.ask({ id: page.roomId, minutes: 0 })
             }
 
             SectionHeader {
@@ -149,9 +159,10 @@ Page {
                 anchors.horizontalCenter: parent.horizontalCenter
                 width: content.buttonWidth
                 visible: !page.sharingHere
+                enabled: !gate.busy
                 label: qsTr("Share live location")
-                onClicked: matrix.locations.startLive(page.roomId,
-                                                      page.durations[durationBox.currentIndex])
+                onClicked: gate.ask({ id: page.roomId,
+                                      minutes: page.durations[durationBox.currentIndex] })
             }
 
             Label {

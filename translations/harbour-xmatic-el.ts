@@ -5605,6 +5605,14 @@
         <source>As long as this device is unverified, no other device can be shown as verified — not even one that is. Verify it under Account → Encryption, or send anyway.</source>
         <translation>Όσο αυτή η συσκευή δεν είναι επαληθευμένη, καμία άλλη συσκευή δεν μπορεί να εμφανιστεί ως επαληθευμένη — ούτε καν κάποια που είναι. Επαλήθευσέ την στο Λογαριασμός → Κρυπτογράφηση ή στείλε ούτως ή άλλως.</translation>
     </message>
+    <message>
+        <source>Recipients not checked</source>
+        <translation>Οι παραλήπτες δεν ελέγχθηκαν</translation>
+    </message>
+    <message>
+        <source>Whether every recipient is verified could not be checked right now. Try again later, or send anyway.</source>
+        <translation>Δεν ήταν δυνατό να ελεγχθεί τώρα αν όλοι οι παραλήπτες είναι επαληθευμένοι. Δοκίμασε αργότερα ή στείλε ούτως ή άλλως.</translation>
+    </message>
 </context>
 <context>
     <name>VerificationPage</name>

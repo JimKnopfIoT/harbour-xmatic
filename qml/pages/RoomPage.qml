@@ -609,7 +609,7 @@ Page {
                     beginReply(action.eventId, action.senderName, action.body)
                 } else if (action.kind === "edit") {
                     beginEdit(action.eventId, action.body)
-                } else if (action.kind === "sendMedia") {
+                } else if (action.kind === "sendMedia" || action.kind === "poll") {
                     submitMedia(action)
                 } else if (action.kind === "otherFiles") {
                     pageStack.push(multiContentPicker)
@@ -1195,7 +1195,10 @@ Page {
                     if (page.inSlice) {
                         page.backToLive()
                     }
-                    pageStack.push(Qt.resolvedUrl("CreatePollDialog.qml"))
+                    var dialog = pageStack.push(Qt.resolvedUrl("CreatePollDialog.qml"))
+                    dialog.created.connect(function(poll) {
+                        page.pendingAction = { "kind": "poll", "poll": poll }
+                    })
                 }
             }
 
@@ -2146,7 +2149,7 @@ Page {
         page.expandedRevision++
     }
 
-    /// An attachment through the same gate a typed message goes through. What
+    /// An attachment or a poll through the gate a typed message goes through. What
     /// follows a send happens after it, so calling off at the warning changes nothing.
     function submitMedia(action) {
         // Not while the stack is moving: Silica drops a push issued during a
@@ -2195,6 +2198,11 @@ Page {
     }
 
     function sendMediaNow(action) {
+        if (action.kind === "poll") {
+            matrix.polls.create(action.poll.question, action.poll.answers,
+                                action.poll.undisclosed, action.poll.maxSelections)
+            return
+        }
         // One event per file, in the order they were picked. Caption and reply
         // belong to the first: a reply answers one event, not a batch.
         for (var i = 0; i < action.files.length; i++) {

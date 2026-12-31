@@ -7002,6 +7002,14 @@
         <source>Applies until you verify or clear it.</source>
         <translation>在你完成验证或重置之前一直有效。</translation>
     </message>
+    <message>
+        <source>Recipients not checked</source>
+        <translation>未能检查收件人</translation>
+    </message>
+    <message>
+        <source>Whether every recipient is verified could not be checked right now. Try again later, or send anyway.</source>
+        <translation>目前无法检查是否所有收件人都已验证。请稍后再试，或者仍然发送。</translation>
+    </message>
 </context>
 <context>
     <name>VerificationPage</name>

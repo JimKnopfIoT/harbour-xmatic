@@ -5661,6 +5661,14 @@
         <source>Applies until you verify or clear it.</source>
         <translation>يسري حتى تتحقق أو تمسحه.</translation>
     </message>
+    <message>
+        <source>Recipients not checked</source>
+        <translation>لم يُفحص المستلمون</translation>
+    </message>
+    <message>
+        <source>Whether every recipient is verified could not be checked right now. Try again later, or send anyway.</source>
+        <translation>تعذّر الآن التحقق مما إذا كان جميع المستلمين مُتحقَّقًا منهم. حاول لاحقًا، أو أرسل رغم ذلك.</translation>
+    </message>
 </context>
 <context>
     <name>VerificationPage</name>

@@ -25,13 +25,10 @@ Page {
             contentHeight: Theme.itemSizeSmall
 
             // Invitations cannot receive messages yet.
-            enabled: model.membership === "joined"
-            opacity: enabled ? 1.0 : 0.4
+            enabled: model.membership === "joined" && !gate.busy
+            opacity: model.membership === "joined" ? 1.0 : 0.4
 
-            onClicked: {
-                matrix.forwardToRoom(model.id, page.body, page.path, page.mimeType)
-                pageStack.pop()
-            }
+            onClicked: gate.ask({ id: model.id })
 
             Label {
                 anchors {
@@ -47,5 +44,15 @@ Page {
         }
 
         VerticalScrollDecorator { }
+    }
+
+    RecipientGate {
+        id: gate
+
+        page: page
+        onPassed: {
+            matrix.forwardToRoom(room.id, page.body, page.path, page.mimeType)
+            pageStack.pop()
+        }
     }
 }
